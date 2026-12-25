@@ -97,6 +97,15 @@ Added while building P2:
 10. **Undeclared losses.** Section 5 accepts a logged loss only if config or SQL declares it. When a bundle has no code or config for a job, that cannot be checked. Such a loss is accepted if its rate is inside the baseline, and the hop says that the declaration was not confirmed. If we do have the job's code and it declares nothing, the loss counts as abnormal.
 11. **Size fit without record loss.** For failures such as a permission error, size is "yes" when the change and the new error name the same specific thing, such as a service account. Otherwise it is "unknown".
 
+Added while building P3:
+
+12. **When the model's answer fails.** If the model is unreachable, runs out of budget, gives two invalid answers in a row, or still fails the checks after three loopbacks, GreenGap uses the rule-based diagnosis. That diagnosis passes through the same claim checks and guards. The output states who decided (`model` or `rules`) and why.
+13. **Independent sources.** Section 8 asks for two independent source types but does not define them. We count where evidence comes from, so a ledger built from a log counts as log evidence. The signal, alerts, lineage, past incidents and SLA status never count, because they describe the symptom or are derived from other data.
+14. **Rules mode with incomplete lineage.** When no change passes all three fit tests, but exactly one passes timing and size and only its location is unknown, rules mode accepts it. The confidence rules then limit the result to Medium.
+15. **Extra guards.** Section 7 lists four. We add three: the root cause may not rest on a cleared change, a prime suspect may not be ignored, and the answer must be consistent with the triage.
+16. **Loopbacks.** Only loopbacks that the code enforced are reported, and code works out what changed between the two answers. The model's own account of its loopbacks is not used, because nothing can verify it.
+17. **Ollama's own API.** The OpenAI-compatible endpoint cannot set the context size, and longer prompts would be cut without warning. We use `/api/chat`, which can.
+
 Section 6 adds five more items that come from the problem statement.
 
 The research papers cited in the Level 2 report will be checked at their source before `DESIGN.md` quotes any figure from them.

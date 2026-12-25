@@ -1,5 +1,5 @@
 """Compares each metric inside the window with its own earlier values."""
-from .common import band, parse_ts, real, show
+from .common import band, parse_ts, real, show, plain
 
 
 def check_metrics(bundle, window, config):
@@ -33,7 +33,7 @@ def check_metrics(bundle, window, config):
 
 def describe(c):
     if not c["baseline"]:
-        return f"{c['component']} {c['metric']}: latest value {c['peak']:g} over {c['points']} point(s), no baseline available"
+        return f"{c['component']} {c['metric']}: latest value {plain(c['peak'])} over {c['points']} point(s), no baseline available"
     b = c["baseline"]
     since = f", first outside at {show(c['first'])}" if c["first"] else ""
-    return f"{c['component']} {c['metric']}: furthest value {c['peak']:g}, normal range {b['low']:g} to {b['high']:g} from {b['points']} earlier point(s), {c['status']} the range{since}"
+    return f"{c['component']} {c['metric']}: furthest value {plain(c['peak'])}, normal range {plain(b['low'])} to {plain(b['high'])} from {b['points']} earlier point(s), {c['status']} the range{since}"

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import yaml
 
-from .extractors.common import show
+from .extractors.common import show, plain
 
 CALENDAR_FILE = re.compile(r"(?i)calendar|schedule|holiday|event|planned|maintenance")
 CALENDAR_WORD = re.compile(r"(?i)\b(?:holiday|closed|closure|planned|scheduled|maintenance|expected|peak|promo\w*|sale|festival|shutdown)\b")
@@ -62,7 +62,7 @@ def _weigh(cards):
 
     volume = next((h for h in ledger.hops if h.volume.get("unusual")), None)
     if volume and not ledger.first_divergent:
-        text = f"{volume.name} received about {volume.volume['median_in']:g} records per run, baseline {volume.volume['baseline_median_in']:g}"
+        text = f"{volume.name} received about {plain(volume.volume['median_in'])} records per run, baseline {plain(volume.volume['baseline_median_in'])}"
         if explained:
             notes.append(f"{text}; the known event accounts for it")
         else:
@@ -104,7 +104,7 @@ def _weigh(cards):
 
 
 def _metric_text(m):
-    return f"{m['component']} {m['metric']} reached {m['peak']:g}, usual range {m['baseline']['low']:g} to {m['baseline']['high']:g}"
+    return f"{m['component']} {m['metric']} reached {plain(m['peak'])}, usual range {plain(m['baseline']['low'])} to {plain(m['baseline']['high'])}"
 
 
 def calendar_events(cards):

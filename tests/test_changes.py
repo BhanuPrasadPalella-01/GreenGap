@@ -64,3 +64,9 @@ def test_dedup_change_is_not_cleared_when_dedup_stopped_working(make):
 def test_fault_with_no_known_place_gives_location_unknown(make):
     cards, _ = make(changes=[change(make, "clean")])
     assert cards.changes[0]["fit"]["location"] == "unknown"
+
+
+def test_changes_with_the_same_id_keep_their_own_evidence(make):
+    cards, _ = make(leak(make), [change(make, "clean", summary="first"), change(make, "scan", summary="second")], lineage=LINEAGE)
+    assert len({c["id"] for c in cards.changes}) == 2
+    assert all(c["summary"] in cards.store.get(cards.ids["change", c["id"]]).excerpt_masked for c in cards.changes)

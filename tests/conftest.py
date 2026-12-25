@@ -46,7 +46,7 @@ def make(tmp_path):
                 "inputs": [{"dataset": source, "rowCount": n_in}], "outputs": [{"dataset": target, "rowCount": n_out}], **extra}
 
     def build(runs=(), changes=(), logs=None, files=None, manifest=None, alerts=(), metrics=(), lineage=None, past=(), window=(20, 22)):
-        root = tmp_path / "case"
+        root = build.root = tmp_path / "case"
         root.mkdir()
         info = {"incident_id": "T", "signal": {"type": "count", "source": "monitor", "message": "row count is off", "ts": hour(window[1])},
                 "window": {"start": hour(window[0]), "end": hour(window[1])}, **(manifest or {})}

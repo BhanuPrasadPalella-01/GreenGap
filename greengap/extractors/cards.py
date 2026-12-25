@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from ..config import settings
 from ..evidence.store import EvidenceStore
 from . import alerts, changes, errors, freshness, metrics, past
-from .common import parse_ts, show
+from .common import parse_ts, show, plain
 from .counts import read_runs, resolve_window
 from .ledger import build_ledger
 from .lineage import build_graph
@@ -79,12 +79,14 @@ def _store(cards):
 
     if bundle.signal:
         s = bundle.signal
-        put("signal", 0, str(s.get("source") or "signal"), f"{s.get('ts') or ''} {s.get('type') or ''}: {s.get('message') or ''}".strip())
+        put("signal", 0, str(s.get("source") or "signal"), f"{s.get('ts') or ''} {s.get('type') or ''}: {s.get('message') or ''}".strip() + (f" [signal time {show(cards.signal_ts)}]" if cards.signal_ts else ""))
     for h in cards.ledger.hops:
         text = f"{h.name}: status {', '.join(h.statuses)}; in={h.n_in} out={h.n_out}"
         text += "".join(f" {k}={v}" for k, v in h.logged.items()) + f" missing={h.missing} unexplained={h.unexplained} abnormal={h.abnormal}"
         text += f"; runs checked {h.runs_checked}, abnormal {h.runs_abnormal}" + (f"; onset {show(h.onset)}" if h.onset else "")
-        text += f"; baseline of {h.baseline['runs']} runs, median in {h.baseline['median_in']:g}, median out {h.baseline['median_out']:g}" if h.baseline else ""
+        text += f"; baseline of {h.baseline['runs']} runs, median in {plain(h.baseline['median_in'])}, median out {plain(h.baseline['median_out'])}" if h.baseline else ""
+        if h.volume.get("unusual"):
+            text += f"; unusual input volume: about {plain(h.volume['median_in'])} records per run, baseline {plain(h.volume['baseline_median_in'])}"
         spans = [n for span in h.lines for n in span]
         put("ledger", h.name, "ledger", text + "".join(f"; {n}" for n in h.notes), h.path or None, (min(spans), max(spans)) if spans else None)
     for i, e in enumerate(cards.errors):
@@ -98,7 +100,7 @@ def _store(cards):
     put("sla", 0, "sla", f"SLA {cards.freshness['sla']['status']}: {cards.freshness['sla']['detail']}")
     late = cards.freshness["lateness"]
     if late["late_records"] or late["settings"]:
-        rules = ", ".join(f"{s['name']} {s['minutes']:g} minutes" + ("" if s["unit_stated"] else " (unit not stated)") + f" at {s['path']}:{s['line']}" for s in late["settings"]) or "no lateness setting found"
+        rules = ", ".join(f"{s['name']} {plain(s['minutes'])} minutes" + ("" if s["unit_stated"] else " (unit not stated)") + f" at {s['path']}:{s['line']}" for s in late["settings"]) or "no lateness setting found"
         put("late", 0, "freshness", f"{late['late_records']} late record(s), outcome {late['outcome']}; {rules}")
     for c in cards.changes:
         fit = ", ".join(f"{k} {v}" for k, v in c["fit"].items())

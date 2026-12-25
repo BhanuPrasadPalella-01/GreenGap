@@ -49,6 +49,11 @@ def show(ts):
     return ts.strftime("%Y-%m-%d %H:%M:%SZ") if ts else "unknown time"
 
 
+def plain(value):
+    """A number as a person writes it: no exponent, at most four decimals."""
+    return f"{value:.4f}".rstrip("0").rstrip(".")
+
+
 def number(value):
     """A non-negative whole count, or None."""
     if isinstance(value, bool) or value is None:

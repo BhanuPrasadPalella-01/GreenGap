@@ -61,3 +61,27 @@ severity:
 triage:
   min_domain_score: 3
   min_domain_margin: 1
+
+agent:
+  provider: ollama           # ollama, gemini, replay or none. Nothing leaves the machine unless gemini is chosen.
+  max_llm_calls: 25
+  max_tool_calls: 40
+  max_total_tokens: 250000
+  max_seconds: 600
+  max_loopbacks: 3
+  max_tool_result_chars: 6000
+
+llm:
+  temperature: 0
+  max_output_tokens: 3000
+  request_timeout_s: 240
+  max_attempts: 3
+  max_wait_s: 45
+  providers:
+    ollama: {api: ollama, url: "http://localhost:11434/api/chat", model: "qwen2.5:7b", context_tokens: 16384, seed: 7}
+    gemini: {api: openai, url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", model: gemini-3.8-flash, key_env: GEMINI_API_KEY,
+             context_tokens: 200000, reasoning_effort: low, fallback: [ollama]}
+
+confidence:
+  max_unexplained_pct_for_high: 5
+  max_unexplained_pct_for_medium: 50

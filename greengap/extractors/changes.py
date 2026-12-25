@@ -40,6 +40,10 @@ def fit_changes(bundle, graph, ledger, errors, fault, window, config):
                        "components": places, "summary": str(change.get("summary") or "")[:500], "fit": fit, "verdict": verdict,
                        "reason": "; ".join(reasons[k] for k in why), "explained_records": explained, "explains_unlogged": explained if not logged else 0,
                        "proof": proof, "path": change["_path"], "line": change["_line"]})
+    ids = [c["id"] for c in result]
+    for c in result:                       # two changes with one ID must not share evidence
+        if ids.count(c["id"]) > 1:
+            c["id"] += f" ({c['path']}:{c['line']})"
     rank = {"prime_suspect": 0, "unknown": 1, "cleared": 2}
     return sorted(result, key=lambda c: (rank[c["verdict"]], -sum(v == "yes" for v in c["fit"].values()), -(c["ts"].timestamp() if c["ts"] else 0)))
 
