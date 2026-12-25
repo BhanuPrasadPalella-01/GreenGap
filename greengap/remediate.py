@@ -133,7 +133,7 @@ def _diff(cards, cause, change, fix, summary, kind, values, config, ask):
         if diff := reverse_diff(found.lines):
             path = re.search(r"(?m)^\+\+\+ (?:b/)?(\S+)", diff)
             item = cards.store.add("code", found.path, "\n".join(found.lines[:60]), found.path, (1, min(len(found.lines), 60)))
-            return path[1] if path else named, _cut(diff), _masked("This is the exact reverse of the recorded change. It was not tested.", diff), [item.id]
+            return path[1] if path else named, _cut(diff), _masked("This is the exact reverse of the recorded change. It was not tested." + _doubts(diff, edited, config), diff), [item.id]
     if values["lateness_needed"] and "{lateness_needed}" in fix.summary:
         for s in cards.freshness["lateness"]["settings"]:
             file = next((f for f in cards.bundle.files if f.path == s["path"] and f.section == "code"), None)
@@ -172,6 +172,19 @@ def _repo_path(path):
 
 def _masked(note, diff):
     return note + (" It contains masked values, so it cannot be applied as it stands." if re.search(r"<[A-Z]+_\d+>", diff) else "")
+
+
+def _doubts(diff, files, config):
+    """What a reviewer must know before trusting a reversed change."""
+    notes = ""
+    hunks = re.split(r"(?m)^@@ .*\n", diff)[1:]
+    before = ["\n".join(x[1:] for x in h.split("\n") if x[:1] in ("-", " ") and not x.startswith("--- ")) for h in hunks]
+    current = ["\n".join(f.lines) for f in files]
+    if current and not all(any(b in text for text in current) for b in before):
+        notes += " The current file no longer matches the recorded change, so the diff may not apply cleanly."
+    if m := re.search(config["fix"]["unsafe"], "\n".join(x for x in diff.split("\n") if x.startswith("+") and not x.startswith("+++")), re.I):
+        notes += f" It would bring back text that weakens security or destroys data ({m[0][:40]}). Ask the security owner first."
+    return notes
 
 
 def _cut(diff, limit=120):

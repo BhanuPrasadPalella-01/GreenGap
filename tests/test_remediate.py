@@ -153,6 +153,8 @@ def test_recorded_change_is_reversed_exactly(make, tmp_path):
     files = {"repo_snapshot/jobs/clean.sql": NEW, "repo_snapshot/diffs/C1.diff": "diff --git a/jobs/clean.sql b/jobs/clean.sql\n" + make_diff("jobs/clean.sql", OLD.split("\n"), NEW.split("\n"))}
     cards, _, outcome = solve(make, runs=runs(make, 800, filtered=200), files=files, changes=[change(make, "rewrite where clause and join", files=["jobs/clean.sql"], diff_path="repo_snapshot/diffs/C1.diff")])
     stop = outcome.remediation.stop_the_leak
+    card = cards.store.get(cards.ids["change", "C1"]).excerpt_masked
+    assert "\n-left join b" in card and "\n+join b" in card and "+++" not in card          # the investigator sees what changed
     assert stop.file == "jobs/clean.sql" and "exact reverse" in stop.diff_note and stop.change_summary.startswith("Revert change C1")
     assert applies(tmp_path, "jobs/clean.sql", NEW, stop.proposed_diff) == OLD
 
@@ -290,3 +292,10 @@ def test_a_new_class_needs_only_a_yaml_file(make, tmp_path, monkeypatch):
 def test_word_lists_hold_only_text():
     # YAML reads a bare true, null, on or no as a value and not as a word
     assert all(isinstance(w, str) for w in [*settings()["fix"]["language_words"], *settings()["changes"]["common_words"]])
+
+
+@pytest.mark.parametrize("old,current,warning", [(OLD, NEW, None), (OLD, NEW.replace("join b", "join b2"), "no longer matches"), (OLD.replace("from a", "from a -- grant all"), NEW, "weakens security")])
+def test_reversed_change_carries_its_warnings(make, old, current, warning):
+    files = {"repo_snapshot/clean.sql": current, "repo_snapshot/C1.diff": make_diff("clean.sql", old.split("\n"), NEW.split("\n"))}
+    note = solve(make, runs=runs(make, 800, filtered=200), files=files, changes=[change(make, "rewrite where clause and join", files=["clean.sql"], diff_path="repo_snapshot/C1.diff")])[2].remediation.stop_the_leak.diff_note
+    assert "exact reverse" in note and (warning in note if warning else note.endswith("It was not tested."))

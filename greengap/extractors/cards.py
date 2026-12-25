@@ -71,6 +71,14 @@ def _locate(cards):
     return {"component": component, "basis": basis, "onset": onset or min(times, default=cards.signal_ts), "onset_end": None, "last_healthy": None}
 
 
+def _edited(bundle, change, limit=800):
+    """The lines that the change removed and added, if the bundle holds its diff."""
+    file = next((f for f in bundle.files if change["diff_path"] and f.path == change["diff_path"]), None)
+    lines = [line for line in file.lines if line[:1] in ("+", "-") and line[:3] not in ("+++", "---")] if file else []
+    text = "\n".join(lines)
+    return f"\nLines removed (-) and added (+) by this change:\n{text[:limit]}" + ("\n[cut]" if len(text) > limit else "") if lines else ""
+
+
 def _store(cards):
     add, ids, bundle = cards.store.add, cards.ids, cards.bundle
 
@@ -104,7 +112,7 @@ def _store(cards):
         put("late", 0, "freshness", f"{late['late_records']} late record(s), outcome {late['outcome']}; {rules}")
     for c in cards.changes:
         fit = ", ".join(f"{k} {v}" for k, v in c["fit"].items())
-        put("change", c["id"], c["type"], f"{c['id']} at {show(c['ts'])}: {c['summary']} [{c['verdict']}; {fit}; {c['reason']}]", c["path"], (c["line"], c["line"]))
+        put("change", c["id"], c["type"], f"{c['id']} at {show(c['ts'])}: {c['summary']} [{c['verdict']}; {fit}; {c['reason']}]" + _edited(bundle, c), c["path"], (c["line"], c["line"]))
         for path, line in c["proof"]:
             text = next((f.lines[line - 1] for f in bundle.files if f.path == path and line <= len(f.lines)), None)
             if text:
