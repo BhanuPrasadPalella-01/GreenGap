@@ -142,6 +142,8 @@ Decision on 25 Dec 2026: free options only, with no paid credit. The paid rows s
 - Local: Ollama, using its OpenAI-compatible endpoint. `qwen2.5:7b` is installed. A stronger model means a download of several GB, with 9.7 GB free on this disk, so I will ask first.
 - Replay and no-LLM modes stay as planned.
 
+Measured in P3 with `qwen2.5:7b` on this Mac, one run each on the four Level 1 samples and one incident we wrote ourselves: all five diagnoses were correct, using 3 to 5 model calls and 55 to 218 seconds per incident. These incidents were known during development, so this is a check that the loop works and not an accuracy figure. The model once got stuck requesting the same tools without end. Replies are now streamed and cut off at 12 tool calls. Gemini has not been run yet because there is no key.
+
 Effects on the design:
 
 1. Daily request limits may be the tightest constraint. Google shows the real numbers only in AI Studio. Third-party pages disagree, and one reports 20 requests a day for Flash and 500 for Flash-Lite. At 20 a day, a single incident using the default cap of 25 LLM calls would not finish.
