@@ -122,14 +122,18 @@ Prices are US dollars per million tokens, read from provider pages on 25 Dec 202
 | Cerebras | 0.35 / 0.75 for `gpt-oss-120b` | No permanent free tier. The $5 trial credit needs a payment method and expires after 30 days. |
 | Ollama on this Mac (M4, 16 GB) | Free | Nothing leaves the machine. Only `qwen2.5:7b` is installed, and it is untested on this task. |
 
-Proposal:
+Decision on 25 Dec 2026: free options only, with no paid credit. The paid rows stay for reference.
 
-- Primary: OpenRouter with `qwen/qwen3.8-27b`, the Level 1 model, with a pinned host order, `data_collection: "deny"` and `require_parameters: true`.
-- Fallback: `gemini-3.8-flash`, for synthetic incidents only while we are on the free tier.
-- Offline: the replay and no-LLM modes stay as planned. Ollama needs only a base URL in `config.yaml`, because it has an OpenAI-compatible endpoint.
-- P3 compares Qwen with `gpt-oss-120b` on the same three incidents before the model is fixed.
+- Live: Gemini free tier. P3 compares `gemini-3.8-flash` with `gemini-3.5-flash-lite` on three incidents and picks one.
+- Local: Ollama, using its OpenAI-compatible endpoint. `qwen2.5:7b` is installed. A stronger model means a download of several GB, with 9.7 GB free on this disk, so I will ask first.
+- Replay and no-LLM modes stay as planned.
 
-At 200,000 tokens per incident (the Level 2 report's estimate), split 90% input and 10% output, Qwen costs about $0.06 per incident. Thirty incidents run three times would cost about $6, so $10 of credit should cover practice and evaluation. This is an estimate until P3 records real usage.
+Effects on the design:
+
+1. Daily request limits may be the tightest constraint. Google shows the real numbers only in AI Studio. Third-party pages disagree, and one reports 20 requests a day for Flash and 500 for Flash-Lite. At 20 a day, a single incident using the default cap of 25 LLM calls would not finish.
+2. The agent will therefore request several tools in one turn, and P3 aims for at most 6 LLM calls per incident. The cap of 25 stays as a safety limit.
+3. Responses are saved as traces, so tests and UI work use replay and spend no quota.
+4. Google uses free-tier content to improve its products. Only masked text is sent, and we use Gemini on synthetic incidents only. Hidden incidents run on Ollama or in no-LLM mode unless the organisers say Gemini's free tier counts as an approved environment.
 
 ## 8. Open questions
 
@@ -137,7 +141,8 @@ At 200,000 tokens per incident (the Level 2 report's estimate), split 90% input 
 |---|---|---|
 | 1 | Do you have the FAQ or any practice bundles? Without them P1 uses our own format plus the Level 1 adapter. | P1, if they exist |
 | 2 | Who pushes? The active GitHub login on this machine, `BhanuPrasadPalella-01`, has read-only access to the repo. Abhiram can add it as a collaborator, or we can use a fork. | End of P1 |
-| 3 | Can you create an OpenRouter key with $10 of credit, plus a free Gemini key? Put both in `.env` on this machine and never in chat. | P3 |
+| 3 | Can you create a free Gemini key, put it in `.env` on this machine (never in chat), and read your daily limits for the two models in AI Studio? | P3 |
 | 4 | Where will Docker be tested? It is not installed here, and the disk has 9.7 GB free. Without it I can write the Dockerfile and test the venv path only. | P7 |
 | 5 | Who builds the held-out set, and in which bundle version? They need the final format from P1. This session must not see the files before the official run. | End of P1 |
 | 6 | Does Abhiram have a newer `agent.py` with the file-reading check, and the `misleading_change` trace? If so, please push both. If not, the Level 1 README should be corrected. | Now |
+| 7 | Do the organisers accept a free-tier external API as an "approved environment" for hidden incidents? | Before evaluation |
