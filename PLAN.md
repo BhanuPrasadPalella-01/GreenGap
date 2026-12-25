@@ -34,9 +34,13 @@ The same runs showed more defects:
 - The root README's run command fails from the repo root because `agent.py` is one folder down.
 - The root README says "three samples" but lists four, and its 9,336-token total leaves out `misleading_change`.
 
+### Coverage claim in the Level 1 submission text
+
+The README, the Round 1 deck and the written summary all say that code requires the files to be read. The pushed `agent.py` has no such check, and the committed `.pyc` was compiled from a source file of the same size with the same strings. Either the check exists only on someone's machine or it was never added. See question 6.
+
 ### Organiser material
 
-None found. The repo and its history contain no bundle, FAQ or problem PDF, and `./organiser/` does not exist. The Level 2 report mentions an official problem statement PDF, but I have not seen it.
+The official problem statement (5 pages) is now in `./organiser/`, which stays out of git because the repo is public. It gives no bundle format and no judging weights, and its Level 2 date is "to be confirmed". It refers to practice and evaluation incidents, but we have received none. We have no FAQ either.
 
 ## 2. What we keep
 
@@ -65,11 +69,11 @@ The folder layout follows Section 3 of the build prompt, with a `prompts/` folde
 | Phase | Done when |
 |---|---|
 | P1 Loader, masking, injection, hashing, proxy, evidence store | 10 sample secrets or PII masked; 8 injection patterns flagged, with at most 1 false flag on clean logs; write attempt blocked and logged; hashes equal |
-| P2 Extractors and triage | Every ledger edge case and the Level 1 samples pass; the misleading filter change is cleared |
+| P2 Extractors and triage | Past-incident card built; every ledger edge case and the Level 1 samples pass; the misleading filter change is cleared |
 | P3 Agent, guards, confidence, providers | 3 incidents run end to end in live and no-LLM modes; guard tests pass; `usage.json` written |
 | P4 Playbooks and remediation | Unseen class falls back to "unclassified"; every package has NOT APPLIED, risks, validation and rollback |
 | P5 Package, HTML, server | All packages validate; summary fits 1366×768; decision saved |
-| P6 Generator and evaluation | At least 20 practice incidents, each under 15 minutes; no-hardcoding test passes |
+| P6 Generator and evaluation | At least 20 practice incidents, each under 15 minutes; 3 incidents run 3 times each to measure how much results vary; no-hardcoding test passes |
 | P7 Docker, docs, fresh clone | `git clone` then `./run.sh incidents/` works on a clean machine |
 
 If time runs short, cuts follow the order in Section 18 of the build prompt. Presidio is left out from the start.
@@ -88,14 +92,52 @@ If time runs short, cuts follow the order in Section 18 of the build prompt. Pre
 8. **Counts in Level 1 logs.** These samples have no `runs.jsonl`. Proposal: a generic `key=value` parser, with count synonyms such as `received` and `written` in `config.yaml`.
 9. **Changes with unknown location.** `missing_records` has no lineage file, so its dashboard theme change gets location "unknown" and stays on the list. That follows Section 6, and the package will say why it was not cleared.
 
+Section 6 adds five more items that come from the problem statement.
+
 The research papers cited in the Level 2 report will be checked at their source before `DESIGN.md` quotes any figure from them.
 
-## 6. Open questions
+## 6. What the problem statement changes
+
+| Problem statement | Build prompt today | Change |
+|---|---|---|
+| The agent compares the case with past incidents (scope and step 2) | No input for them | Add optional `past_incidents.jsonl`, an evidence card and a read-only `search_past_incidents` tool. A similar past case can suggest a hypothesis but never raises confidence by itself. |
+| A fix can be a code, configuration, infrastructure or permission change, a data correction, waiting, or an escalation | Assumes a file and a diff | Add `remediation.type` with those seven values. The diff is optional for the ones that change no file. |
+| Traces show hypotheses opened and closed, and every loop back | Logs LLM and tool calls only | Add `hypothesis_opened`, `hypothesis_closed` and `loopback` events to `trace.jsonl`. |
+| "Tool endpoints enforce this, and attempted writes are logged and penalised" | Assumes local folders only | The organisers may supply their own tool endpoints. The proxy will sit in front of a small data-source interface so that one can be added. No endpoint client gets built until we see a specification. |
+| Sensitive data is "never sent to services outside the approved environment" | Mask, then call any provider | Keep masking before every call. Send requests only to hosts that do not collect data, and name the provider in the usage declaration. |
+
+It also confirms the nine failure classes, a 15-minute limit that is "proposed" and "not strict", hidden incidents run by judges, and a design document of up to 4 pages.
+
+## 7. LLM provider, replacing Groq
+
+Prices are US dollars per million tokens, read from provider pages on 25 Dec 2026.
+
+| Option | Input / output | Fit |
+|---|---|---|
+| OpenRouter, `qwen/qwen3.8-27b` | 0.15 / 1.875 on DeepInfra; 0.20 / 1.25 on CoreWeave | One key and more than 15 hosts for the same open model. Supports tools, temperature and seed on most hosts. Hosts can be pinned, and hosts that collect data can be excluded. Adds a 5.5% fee on card top-ups ($0.80 minimum). |
+| OpenRouter, `openai/gpt-oss-120b` | 0.037 / 0.17 on DeepInfra | Cheapest. The Round 1 deck records a wrong answer from this model, given without reading any file. |
+| DeepInfra direct | Same as its rows above | No OpenRouter fee; 200 concurrent requests per model; does not store or train on inputs. A single host is a risk in a live demo: OpenRouter showed 74% uptime for its Qwen endpoint over one 30-minute window. |
+| Gemini API, `gemini-3.8-flash` | Free tier; paid 0.75 / 3.75, doubling on 1 Jan 2027 | Free to start. Google shows the free limits only inside AI Studio, and free-tier content is used to improve its products. |
+| Claude API, `claude-haiku-5-5` | 0.10 / 0.50 for prompts up to 100,000 tokens | Low price. It rejects `temperature` below 1 and ignores `seed` on the OpenAI-compatible endpoint, which weakens our answer to the reproducibility rule. |
+| Cerebras | 0.35 / 0.75 for `gpt-oss-120b` | No permanent free tier. The $5 trial credit needs a payment method and expires after 30 days. |
+| Ollama on this Mac (M4, 16 GB) | Free | Nothing leaves the machine. Only `qwen2.5:7b` is installed, and it is untested on this task. |
+
+Proposal:
+
+- Primary: OpenRouter with `qwen/qwen3.8-27b`, the Level 1 model, with a pinned host order, `data_collection: "deny"` and `require_parameters: true`.
+- Fallback: `gemini-3.8-flash`, for synthetic incidents only while we are on the free tier.
+- Offline: the replay and no-LLM modes stay as planned. Ollama needs only a base URL in `config.yaml`, because it has an OpenAI-compatible endpoint.
+- P3 compares Qwen with `gpt-oss-120b` on the same three incidents before the model is fixed.
+
+At 200,000 tokens per incident (the Level 2 report's estimate), split 90% input and 10% output, Qwen costs about $0.06 per incident. Thirty incidents run three times would cost about $6, so $10 of credit should cover practice and evaluation. This is an estimate until P3 records real usage.
+
+## 8. Open questions
 
 | # | Question | Needed by |
 |---|---|---|
-| 1 | Can you put the official problem statement, FAQ and any practice bundles in `./organiser/`? Their format decides the adapter and may change the output schema. | P1 |
+| 1 | Do you have the FAQ or any practice bundles? Without them P1 uses our own format plus the Level 1 adapter. | P1, if they exist |
 | 2 | Who pushes? The active GitHub login on this machine, `BhanuPrasadPalella-01`, has read-only access to the repo. Abhiram can add it as a collaborator, or we can use a fork. | End of P1 |
-| 3 | Which model and Groq plan? The build prompt suggests `openai/gpt-oss-120b`; Level 1 used `qwen/qwen3.8-27b`. No Groq or Gemini key is set in this shell. | P3 |
+| 3 | Can you create an OpenRouter key with $10 of credit, plus a free Gemini key? Put both in `.env` on this machine and never in chat. | P3 |
 | 4 | Where will Docker be tested? It is not installed here, and the disk has 9.7 GB free. Without it I can write the Dockerfile and test the venv path only. | P7 |
 | 5 | Who builds the held-out set, and in which bundle version? They need the final format from P1. This session must not see the files before the official run. | End of P1 |
+| 6 | Does Abhiram have a newer `agent.py` with the file-reading check, and the `misleading_change` trace? If so, please push both. If not, the Level 1 README should be corrected. | Now |
