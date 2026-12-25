@@ -1,23 +1,14 @@
 """Real incident or false alarm, failure domain, severity and first affected component.
 Every answer lists the evidence it rests on."""
 import re
-from functools import cache
-from pathlib import Path
 
-import yaml
-
+from .playbook import playbooks
 from .extractors.common import show, plain
 
 CALENDAR_FILE = re.compile(r"(?i)calendar|schedule|holiday|event|planned|maintenance")
 CALENDAR_WORD = re.compile(r"(?i)\b(?:holiday|closed|closure|planned|scheduled|maintenance|expected|peak|promo\w*|sale|festival|shutdown)\b")
 RANGE = re.compile(r"(\d{1,3})(?:\s?%)?\s?(?:-|to)\s?(\d{1,3})\s?%")
 CHANGE_PCT = re.compile(r"(?i)(\d{1,3})(?:\.\d+)?\s?%\s*(below|under|lower|less|down|drop\w*|above|over|higher|more|up)|(?:down|dropped|fell|up|rose)\s+(?:by\s+)?(\d{1,3})(?:\.\d+)?\s?%")
-
-
-@cache
-def playbooks():
-    folder = Path(__file__).parent / "playbooks"
-    return {p["name"]: p for p in (yaml.safe_load(f.read_text(encoding="utf-8")) for f in sorted(folder.glob("*.yaml")))}
 
 
 def triage(cards, config):
@@ -132,12 +123,13 @@ def calendar_events(cards):
     return found
 
 
-def classify(cards, config):
-    """Score every playbook. A weak or tied winner is reported as unclassified."""
+def classify(cards, config, cause=None):
+    """Score every playbook. A weak or tied winner is reported as unclassified. `cause` is the ID of a change
+    that the investigation has confirmed. It counts as much as a prime suspect."""
     texts = []                                 # (weight, text)
     for c in cards.changes:
-        if c["verdict"] == "prime_suspect":
-            texts.append((3, c["summary"]))
+        if c["verdict"] == "prime_suspect" or c["id"] == cause:
+            texts.append((3, " ".join([c["summary"], *c["files"]])))
         elif c["verdict"] == "unknown" and c["fit"]["timing"] == "yes":
             texts.append((2 if c["fit"]["location"] == "yes" else 1, c["summary"]))
     first = cards.ledger.first
@@ -152,14 +144,14 @@ def classify(cards, config):
 
     scores = {}
     for name, book in playbooks().items():
-        signals, score = book["signals"], 0
-        for pattern in signals["keywords"]:    # each keyword counts once, at its strongest mention
+        signals, score = book.signals, 0
+        for pattern in signals.keywords:    # each keyword counts once, at its strongest mention
             score += max((w for w, t in texts if re.search(pattern, t, re.I)), default=0)
         for c in cards.changes:
-            if c["type"].lower() in signals["change_types"] and c["verdict"] != "cleared" and c["fit"]["location"] == "yes" and c["fit"]["timing"] == "yes":
-                score += 2 if c["verdict"] == "prime_suspect" else 1
+            if c["type"].lower() in signals.change_types and c["verdict"] != "cleared" and c["fit"]["location"] == "yes" and c["fit"]["timing"] == "yes":
+                score += 2 if c["verdict"] == "prime_suspect" or c["id"] == cause else 1
                 break
-        score += len(statuses & set(signals["ledger_statuses"])) + 2 * len(observed & set(signals["observations"]))
+        score += len(statuses & set(signals.ledger_statuses)) + 2 * len(observed & set(signals.observations))
         if score:
             scores[name] = score
     ranked = sorted(scores.items(), key=lambda s: -s[1])

@@ -9,8 +9,10 @@ from string import Template
 
 from pydantic import ValidationError
 
+from .. import remediate
+from ..playbook import playbooks
 from ..tools.proxy import ToolProxy
-from ..triage import playbooks
+from ..triage import classify
 from ..verify import claims, guards
 from ..verify.confidence import rate
 from . import rules
@@ -26,6 +28,7 @@ CHARS_PER_TOKEN = 3
 class Outcome:
     diagnosis: object
     confidence: dict
+    remediation: object
     decided_by: str                     # "model" or "rules"
     guard_results: list
     removed_claims: list
@@ -71,8 +74,13 @@ def investigate(cards, triage, llm, trace, config):
     diagnosis, removed, results = answer
     confidence = rate(diagnosis, cards, results, config)
     trace.log("diagnosis", decided_by=decided_by, confidence=confidence["level"], abstain=confidence["abstain"], rule_trace=confidence["rule_trace"], guards=results, removed_claims=removed)
+    if diagnosis.root_cause and triage["domain"] == "unclassified":        # a confirmed change can say more than the first look did
+        triage["domain"], triage["domain_scores"] = classify(cards, config, diagnosis.root_cause.change_id)
+        trace.log("reclassified", domain=triage["domain"], scores=triage["domain_scores"])
+    remediation = remediate.draft(cards, triage, diagnosis, confidence, config, (lambda files, summary: run.draft_edit(files, summary, diagnosis)) if decided_by == "model" else None)
+    trace.log("remediation", **remediation.model_dump())
     usage = {"llm_calls": run.llm_calls, "tool_calls": run.proxy.calls, "tokens_in": run.tokens_in, "tokens_out": run.tokens_out, "agent_seconds": round(time.monotonic() - started, 1)}
-    return Outcome(diagnosis, confidence, decided_by, results, removed, run.loopbacks, run.open_questions(diagnosis, confidence), "" if decided_by == "model" else note,
+    return Outcome(diagnosis, confidence, remediation, decided_by, results, removed, run.loopbacks, run.open_questions(diagnosis, confidence), "" if decided_by == "model" else note,
                    usage, prompt_versions() if llm else {}, run.proxy.attempted_writes)
 
 
@@ -152,7 +160,7 @@ class _Run:
         book = playbooks().get(self.triage["domain"], playbooks()["unclassified"])
         keep = ("status", "real_signs", "false_alarm_signs", "notes", "first_affected_component", "onset", "domain", "severity")
         return prompt("start", triage=untrusted("triage", json.dumps({k: self.triage[k] for k in keep}, ensure_ascii=False)[:4000]), cards=untrusted("evidence", previews),
-                      files=untrusted("file list", ", ".join(f.path for f in bundle.files[:60])), checklist="\n".join(f"- {q}" for q in book.get("checklist", [])) or "- none for this type",
+                      files=untrusted("file list", ", ".join(f.path for f in bundle.files[:60])), checklist="\n".join(f"- {q}" for q in book.checklist),
                       gaps=untrusted("gaps", "; ".join(bundle.gaps[:15]) or "none"), llm_calls=self.budget["max_llm_calls"], tool_calls=self.budget["max_tool_calls"], kinds=", ".join(self.toolkit.required))
 
     def _chat(self, tools, answer_schema):
@@ -187,6 +195,28 @@ class _Run:
             text = text[:limit] + " ... [cut, ask for a smaller part]"
         self.messages.append({"role": "tool", "id": call["id"], "name": call["name"], "content": untrusted(call["name"], text)})
         return fresh
+
+    def draft_edit(self, files, summary, diagnosis):
+        """Ask once for a small edit. Returns (edit, None) or (None, why there is none)."""
+        if self._over_budget() or self.deadline - time.monotonic() < 30:
+            return None, "the budget was used up before a fix could be drafted"
+        shown = "\n".join(untrusted(f.path, "\n".join(f.lines)) for f in files)
+        cause = diagnosis.root_cause
+        text = prompt("fix", cause=untrusted("root cause", f"{cause.component}: {cause.mechanism}"), summary=untrusted("planned fix", summary), files=shown,
+                      facts=untrusted("evidence", "\n".join(self.cards.store.get(i).excerpt_masked[:600] for i in claims.support(diagnosis)[:6])))
+        self.messages, self.sent = [{"role": "user", "content": text}], 0
+        fields = ("path", "find", "replace")
+        try:
+            reply = self._chat(None, {"type": "object", "properties": {k: {"type": "string"} for k in fields}, "required": list(fields)})
+            edit = json.JSONDecoder().raw_decode(reply.text[max(reply.text.find("{"), 0):])[0]
+        except LLMError as error:
+            self.trace.log("llm_error", error=str(error))
+            return None, "the model could not be reached to draft one"
+        except (ValueError, RecursionError):
+            return None, "the model did not give a usable edit"
+        if not isinstance(edit, dict) or not all(isinstance(edit.get(k), str) for k in fields):
+            return None, "the model did not give a usable edit"
+        return (edit, None) if edit["find"] else (None, "the model sees no edit in the files that were provided")
 
     # --- budget
 

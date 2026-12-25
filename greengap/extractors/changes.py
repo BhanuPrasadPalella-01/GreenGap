@@ -12,6 +12,7 @@ from .counts import _line_counts
 
 TOKEN = re.compile(r"[A-Za-z][\w\-]{2,}")
 FIELD_NAME = re.compile(r"[\"']?\b[\w.\-]+[\"']?\s?(?:=|:(?=\s?[\"'\d]))")      # `carrier` in carrier=X says nothing about X
+REVERSIBLE = {"commit", "code", "deploy", "schema", "config", "iam", "infra"}      # an event such as maintenance cannot be undone
 
 
 def fit_changes(bundle, graph, ledger, errors, fault, window, config):
@@ -39,7 +40,7 @@ def fit_changes(bundle, graph, ledger, errors, fault, window, config):
         result.append({"id": str(change.get("id") or f"{change['_path']}:{change['_line']}"), "ts": ts, "type": str(change.get("type") or "unknown"),
                        "components": places, "summary": str(change.get("summary") or "")[:500], "fit": fit, "verdict": verdict,
                        "reason": "; ".join(reasons[k] for k in why), "explained_records": explained, "explains_unlogged": explained if not logged else 0,
-                       "proof": proof, "path": change["_path"], "line": change["_line"]})
+                       "files": change.get("files", []), "diff_path": change.get("diff_path"), "proof": proof, "path": change["_path"], "line": change["_line"]})
     ids = [c["id"] for c in result]
     for c in result:                       # two changes with one ID must not share evidence
         if ids.count(c["id"]) > 1:

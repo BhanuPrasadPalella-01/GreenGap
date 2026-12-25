@@ -52,6 +52,7 @@ def run_incident(folder, out="out", provider=None, replay_from=None, config=None
         "diagnosis": {**outcome.diagnosis.model_dump(by_alias=True), "confidence": outcome.confidence["level"], "status": "insufficient_evidence" if outcome.confidence["abstain"] else "confirmed",
                       "independent_sources": outcome.confidence["sources"], "unexplained_pct": outcome.confidence["unexplained_pct"], "confidence_rule_trace": outcome.confidence["rule_trace"],
                       "open_questions": outcome.open_questions},
+        "remediation": outcome.remediation.model_dump(),
         "loopbacks": outcome.loopbacks, "guard_results": outcome.guard_results, "removed_claims": outcome.removed_claims,
         "ledger": cards.ledger.to_dict(), "security_flags": bundle.security_flags, "masking_summary": bundle.masker.summary(),
         "readonly_proof": {"bundle_hash_before": bundle.hash_before, "bundle_hash_after": after, "unchanged": after == bundle.hash_before, "attempted_writes": outcome.attempted_writes},

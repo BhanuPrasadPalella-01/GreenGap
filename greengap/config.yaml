@@ -86,3 +86,17 @@ llm:
 confidence:
   max_unexplained_pct_for_high: 5
   max_unexplained_pct_for_medium: 50
+
+fix:
+  max_edit_lines: 12         # a larger edit from the model is not minimal
+  max_file_lines: 300
+  max_unexplained_pct_after: 0.5
+  # text that a drafted edit may add only if it already stood there: conditions that remove records
+  narrowing: '\b(?:and|where|having|filter|distinct|limit|qualify|inner|except|intersect|continue|drop\w*)\b'
+  # words of the language itself. Any other name in an edit must already exist in the incident data.
+  language_words: [select, from, where, join, left, right, full, outer, inner, cross, "on", using, and, or, "not", is, in, "null", as, case, when, then, else, end, coalesce, ifnull, nullif,
+                   cast, safe_cast, group, by, order, partition, over, row_number, qualify, having, union, all, distinct, exists, between, like, limit, asc, desc, insert, into, merge, matched, update, set,
+                   values, with, count, sum, max, min, trim, upper, lower, string, int64, float64, numeric, timestamp, date, bool, "true", "false", "none", def, return, if, elif, for, while, try, except, raise,
+                   import, lambda, get, str, int, float, len, self, class, pass, "yes", "no"]
+  # text that a drafted edit may not introduce
+  unsafe: '\b(?:drop\s+(?:table|schema|database)|truncate\s+table|delete\s+from|grant\s+all|allUsers|allAuthenticatedUsers|roles/(?:owner|editor)|0\.0\.0\.0/0|verify\s*=\s*False|chmod\s+777|rm\s+-rf|os\.system|subprocess|eval\(|curl\s|disable_?(?:auth|ssl|tls))'

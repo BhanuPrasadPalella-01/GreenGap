@@ -1,12 +1,53 @@
 name: data_pipeline_failure
-version: 1
+version: 2
 signals:
   keywords:
     - '\b(?:task|job|dag|pipeline|stage|worker|scheduler|operator)\b[^\n]{0,40}\b(?:fail\w*|abort\w*|killed|stuck|stall\w*|retr(?:y|ies) exhausted|not started|did not (?:run|start))'
-    - 'upstream_failed'
+    - upstream_failed
     - '\bcheckpoint\w*'
     - '\b(?:consumer lag|backlog|backpressure)\b'
     - '\b(?:duplicate\w*|dedup\w*|idempoten\w*|replay\w*|reprocess\w*)\b'
   change_types: []
-  ledger_statuses: ["zero_output_job_failed", "excess"]
-  observations: ["missing_run", "slow_run"]
+  ledger_statuses:
+    - zero_output_job_failed
+    - excess
+  observations:
+    - missing_run
+    - slow_run
+checklist:
+  - Which job failed, stalled or did not start first, and which jobs only waited for it?
+  - Did the same job succeed with the same code and config before?
+  - Did a retry or a manual rerun process the same input twice?
+  - Does the job record its progress, so that a rerun continues from the right place?
+  - Did the input arrive complete and on time?
+typical_evidence:
+  - run status and duration
+  - record counts per run
+  - scheduler or worker log
+  - changes to the job or its schedule
+fixes:
+  - when_change: true
+    type: code
+    summary: Revert change {change} in {component}, then roll it forward again once the problem is corrected.
+    risks:
+      - Reverting also removes any other improvement that was part of the same change.
+  - ledger:
+      - excess
+    type: code
+    summary: 'Make the write step of {step} safe to repeat: merge on the business key, so that a rerun replaces records and does not add them again.'
+    risks:
+      - A wrong business key would merge records that are really different.
+  - when: '\b(?:out ?of ?memory|oom|disk|worker|evicted|preempted)\b'
+    type: infrastructure
+    summary: Give the workers of {component} enough memory or disk for the current input, then rerun the failed run.
+    risks:
+      - A larger worker can hide a leak or a skewed key that will fill it again.
+  - type: escalation
+    summary: Ask the team that owns {component} to rerun the failed run and to find out why it stopped. The data shows the failure but not a change that explains it.
+    risks:
+      - A rerun without a fix can fail again and delay the downstream jobs further.
+validation:
+  - The next scheduled run of {component} succeeds without a manual step.
+  - A second run on the same input leaves the number of output records unchanged.
+rollback:
+  - Pause the schedule of {component} and return to the previous job version.

@@ -1,11 +1,48 @@
 name: auth_permissions_connectivity
-version: 1
+version: 2
 signals:
   keywords:
     - '\b(?:permission\s?denied|access\s?denied|unauthori[sz]ed|unauthenticated|forbidden|401|403)\b'
     - '\b(?:credentials?|token|certificate|cert|secret|key)\b[^\n]{0,25}\b(?:expired|revoked|invalid|rotated|rotation)'
     - '\b(?:connection (?:refused|reset|timed out)|no route to host|name resolution|dns|tls|handshake|firewall|vpc|unreachable)\b'
     - '\b(?:iam|role|grant|service account)\b[^\n]{0,40}\b(?:remov\w*|revok\w*|chang\w*|updat\w*|missing|lacks?)'
-  change_types: ["iam"]
+  change_types:
+    - iam
   ledger_statuses: []
   observations: []
+checklist:
+  - Which identity was refused, on which resource, and for which action?
+  - Was a role, grant, key, certificate or network rule changed or did one expire before the first refusal?
+  - Do other jobs with the same identity fail as well?
+  - What is the smallest permission that this job needs?
+  - Did the job write part of its output before it was refused?
+typical_evidence:
+  - the refusal in the log with its identity and resource
+  - access or network changes
+  - key or certificate expiry date
+fixes:
+  - when: '\b(?:expired|expir\w*|rotat\w*|revoked|certificate|credential\w*)\b'
+    type: permission
+    summary: Renew the credential that {component} uses, store it in the secret manager, and set a reminder before it expires.
+    risks:
+      - Other jobs that share the credential need the new one at the same moment.
+  - when: '\b(?:iam|role|grant|permission|access|forbidden|denied|403)\b'
+    type: permission
+    summary: Give {component} back only the permission that it lost, on only the resource that it needs. Check first whether the removal was a deliberate security decision.
+    risks:
+      - The permission may have been removed on purpose. Ask the security owner before restoring it.
+      - A broader role than needed would create a security risk.
+  - when: '\b(?:firewall|dns|vpc|network|route|connection|tls|handshake|unreachable)\b'
+    type: infrastructure
+    summary: Restore the network path that {component} needs, limited to its own source, target and port.
+    risks:
+      - A rule that is too wide exposes the service to other networks.
+  - type: escalation
+    summary: Ask the owner of the access policy why {component} is refused. The data does not show which permission or connection is missing.
+    risks:
+      - The job keeps failing until the owner answers.
+validation:
+  - '{component} completes a run with its own identity and without a refusal.'
+  - The identity has no permission that it does not need.
+rollback:
+  - Remove the restored permission or rule again.

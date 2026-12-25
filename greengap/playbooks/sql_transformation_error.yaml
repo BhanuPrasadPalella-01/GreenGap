@@ -1,5 +1,5 @@
 name: sql_transformation_error
-version: 1
+version: 2
 signals:
   keywords:
     - '\b(?:syntax error|ambiguous column|division by zero|invalid identifier)\b'
@@ -9,3 +9,39 @@ signals:
   change_types: []
   ledger_statuses: []
   observations: []
+checklist:
+  - Which query or model changed, and what is different in its joins, filters, grouping and keys?
+  - Does an inner join drop rows without a match, or does a join on a non-unique key multiply them?
+  - Do NULL values fail a filter or a join condition?
+  - Did the deduplication key or its sort order change?
+  - Do the row counts change at exactly this step?
+typical_evidence:
+  - the query text before and after
+  - input and output counts of the step
+  - the commit that changed the query
+fixes:
+  - when_change: true
+    type: code
+    summary: Revert change {change} in {component}, then roll it forward again once the problem is corrected.
+    risks:
+      - Reverting also removes any other improvement that was part of the same change.
+  - when: '\bjoin\b'
+    type: code
+    summary: Correct the join in {component} so that rows without a match are kept, and make sure that the join key is unique on the lookup side.
+    risks:
+      - Rows without a match will now carry empty lookup values. Consumers must accept them.
+  - ledger:
+      - excess
+    type: code
+    summary: 'Remove the duplicate rows at their origin in {component}: join on a unique key, or deduplicate on the business key.'
+    risks:
+      - Deduplicating on a key that is too short deletes real records.
+  - type: code
+    summary: Correct the query in {component} so that its output matches its input, and add a row-count test for it.
+    risks:
+      - A corrected query changes results that others may already have used.
+validation:
+  - Run the old and the corrected query on the same input and compare row counts and key totals.
+  - A row-count test on {component} fails with the faulty query and passes with the corrected one.
+rollback:
+  - Deploy the previous version of the query in {component}.

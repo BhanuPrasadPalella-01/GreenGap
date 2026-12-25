@@ -1,5 +1,5 @@
 name: data_quality_source_condition
-version: 1
+version: 2
 signals:
   keywords:
     - '\b(?:null|nan|malformed|corrupt\w*|garbled|encoding|out[- ]of[- ]range|negative|invalid (?:value|date|format|barcode|code))\b'
@@ -8,4 +8,50 @@ signals:
     - '\bdropped_late\b'
   change_types: []
   ledger_statuses: []
-  observations: ["volume"]
+  observations:
+    - volume
+checklist:
+  - Did the source send less, later, or different data than usual?
+  - Is there a known event at the source, such as maintenance, an outage or a holiday?
+  - Were the late or bad records stored somewhere, or dropped?
+  - Does the problem affect one site, partner or device type, or all of them?
+  - Are our limits, such as allowed lateness or value checks, still right for this source?
+typical_evidence:
+  - late and rejected counts
+  - source or partner notices
+  - record volume per source
+  - lateness setting
+fixes:
+  - ledger:
+      - late
+    type: configuration
+    summary: Raise the allowed lateness at {step} from {lateness_now} to at least {lateness_needed} minutes, and send later records to a side output so that they are never dropped.
+    risks:
+      - Results become final later, because {step} waits longer.
+      - The job keeps more data in memory.
+  - ledger:
+      - late
+    type: configuration
+    summary: Send late records at {step} to a side output so that they are never dropped, and review the allowed lateness for this source.
+    risks:
+      - Someone must process the side output, or the records are lost there instead.
+  - ledger:
+      - rejected
+    type: data correction
+    summary: Keep the check at {step}, store the bad records with a reason, and ask the source to correct and resend them.
+    risks:
+      - The records stay missing until the source responds.
+  - observation: volume
+    type: escalation
+    summary: Ask the owner of the source why its volume changed. Our own jobs passed on every record that they received.
+    risks:
+      - Reports show the wrong volume until the source confirms it.
+  - type: escalation
+    summary: Ask the owner of the source to confirm what it sent, and mark the affected period as incomplete until then.
+    risks:
+      - Decisions could be based on incomplete data in the meantime.
+validation:
+  - A test with records as late or as malformed as in this incident loses none of them.
+  - Volume per source returns to its usual range.
+rollback:
+  - Return the limit at {step} to its previous value.

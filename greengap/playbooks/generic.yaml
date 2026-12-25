@@ -1,3 +1,31 @@
 name: unclassified
-version: 1
-signals: {keywords: [], change_types: [], ledger_statuses: [], observations: []}
+version: 2
+signals:
+  keywords: []
+  change_types: []
+  ledger_statuses: []
+  observations: []
+checklist:
+  - Where do the numbers or the behaviour first differ from a healthy run?
+  - What changed at that place or upstream of it before the first difference?
+  - Which explanation would make the evidence look different, and can you check it?
+  - Are times, time zones, units and identifiers used in the same way on both sides?
+  - Which missing data would settle the question?
+typical_evidence:
+  - the ledger
+  - recent changes
+  - a healthy run to compare with
+fixes:
+  - when_change: true
+    type: code
+    summary: Revert change {change} in {component}, then roll it forward again once the problem is corrected.
+    risks:
+      - Reverting also removes any other improvement that was part of the same change.
+  - type: escalation
+    summary: Ask the team that owns {component} to review the findings. This failure does not match a known type, so no specific fix is proposed.
+    risks:
+      - The problem continues until the team has found the cause.
+validation:
+  - The first abnormal step behaves as it did in the last healthy run.
+rollback:
+  - Return {component} to its state before the fix.

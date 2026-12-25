@@ -6,7 +6,8 @@ from greengap.bundle.loader import load
 from greengap.config import settings
 from greengap.extractors.cards import build_cards
 from greengap.extractors.lineage import Graph
-from greengap.triage import playbooks, triage
+from greengap.playbook import playbooks
+from greengap.triage import triage
 
 LEVEL1 = pathlib.Path(__file__).parent / "fixtures" / "level1"
 

@@ -1,5 +1,5 @@
 name: schema_contract_change
-version: 1
+version: 2
 signals:
   keywords:
     - '\bschema\b'
@@ -7,6 +7,45 @@ signals:
     - '\b(?:column|field|attribute)s?\b[^\n]{0,40}\b(?:renam\w*|remov\w*|drop\w*|retyp\w*|not found|missing|changed type)'
     - '\b(?:data )?contract\b'
     - '\b(?:type mismatch|incompatible type|cannot cast|avro|protobuf)\b'
-  change_types: ["schema"]
+  change_types:
+    - schema
   ledger_statuses: []
   observations: []
+checklist:
+  - Which field was renamed, removed, added or given another type, and who produces it?
+  - Do all producers send the new form, or only some?
+  - Which consumers still expect the old form?
+  - Were the records rejected, or written with an empty value?
+  - Is there a schema registry or contract test that should have stopped the change?
+typical_evidence:
+  - rejection log lines that name a field
+  - schema or contract file
+  - producer release notes
+  - rejected count per run
+fixes:
+  - when: '\brenam\w*'
+    type: code
+    summary: Let {step} accept both the old and the new field name and map them to one column. Remove the old name when no producer sends it.
+    risks:
+      - If both names arrive with different values, the wrong one could win. Decide which has priority.
+      - Supporting both names becomes permanent if nobody removes the old one.
+  - when: '\b(?:type|cast|retyp\w*|precision|format)\b'
+    type: code
+    summary: Convert the changed field explicitly in {step}, and send values that cannot be converted to a side table with a reason.
+    risks:
+      - A conversion can lose precision without an error.
+  - when_change: true
+    type: code
+    summary: Revert change {change} in {component}, then roll it forward again once the problem is corrected.
+    risks:
+      - Reverting also removes any other improvement that was part of the same change.
+      - Producers that already send the new form would then fail instead.
+  - type: escalation
+    summary: Agree on the field definition with the producer of the data, then change {step} to match it.
+    risks:
+      - Records keep being rejected until both sides agree.
+validation:
+  - Records in the old form and in the new form both pass through {step} in a test.
+  - The rejected count returns to its usual level.
+rollback:
+  - Return {step} to the previous mapping. Records in the new form will be rejected again, so keep the rejected records.

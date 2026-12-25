@@ -1,10 +1,43 @@
 name: framework_app_code_defect
-version: 1
+version: 2
 signals:
   keywords:
     - '\b(?:NullPointer\w*|TypeError|KeyError|IndexError|AttributeError|ValueError|ClassCast\w*|NoSuchMethod\w*|IllegalState\w*|AssertionError|StackOverflow\w*|segfault|panic)\b'
     - '\b(?:regression|bug|race condition|deadlock|off[- ]by[- ]one|unhandled)\b'
     - '\b(?:upgrad\w*|bump\w*|refactor\w*|library|dependency|sdk|connector|framework) [^\n]{0,30}\b(?:version|v?\d+\.\d+|to)\b'
-  change_types: ["commit", "deploy"]
+  change_types:
+    - commit
+    - deploy
   ledger_statuses: []
   observations: []
+checklist:
+  - Which code raised the first error, and what input was it handling?
+  - Did the code, a library or the framework version change before the first error?
+  - Does the same input fail every time, or only sometimes?
+  - Did the code skip the bad record, stop, or continue with a wrong result?
+  - Is there a test that covers this case?
+typical_evidence:
+  - stack trace or error signature
+  - the commit or version change
+  - the input that triggers the error
+fixes:
+  - when: '\b(?:upgrad\w*|bump\w*|version|library|dependency|sdk)\b'
+    when_change: true
+    type: code
+    summary: Pin the library or framework that change {change} upgraded to its last working version in {component}. Upgrade again after a test covers this case.
+    risks:
+      - The older version may lack security fixes. Check its notices first.
+  - when_change: true
+    type: code
+    summary: Revert change {change} in {component}, then roll it forward again once the problem is corrected.
+    risks:
+      - Reverting also removes any other improvement that was part of the same change.
+  - type: code
+    summary: Handle the failing case in {component} explicitly, and add a test with the input that triggered it.
+    risks:
+      - Catching the error too widely would hide other faults.
+validation:
+  - A test with the input that triggered the fault fails before the fix and passes after it.
+  - The error does not return in the next runs of {component}.
+rollback:
+  - Deploy the previous build of {component}.

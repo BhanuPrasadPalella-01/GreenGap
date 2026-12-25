@@ -106,6 +106,13 @@ Added while building P3:
 16. **Loopbacks.** Only loopbacks that the code enforced are reported, and code works out what changed between the two answers. The model's own account of its loopbacks is not used, because nothing can verify it.
 17. **Ollama's own API.** The OpenAI-compatible endpoint cannot set the context size, and longer prompts would be cut without warning. We use `/api/chat`, which can.
 
+Added while building P4:
+
+18. **Where a proposed diff comes from.** There are three sources, tried in this order. If the bundle holds the guilty change's own diff, code reverses it. If the allowed lateness is too low and set in a file we have, code edits that number. Otherwise the model may suggest one small edit. Code accepts a suggestion only if the text to replace occurs exactly once in the file, the edit stays within 12 lines, the file still parses (Python, JSON and YAML only), and it adds nothing on a list of unsafe text. No diff is ever tested, and each one says so.
+19. **Low confidence.** A Low result still includes the draft fix, with a warning, and recommends more investigation in place of approval.
+20. **No established cause.** The draft is an escalation without a fix. It still includes the recovery plan when the ledger shows which records are missing.
+21. **Second classification.** If the first look gives "unclassified" and the investigation then confirms a change, that change counts as strongly as a prime suspect and the class is worked out again.
+
 Section 6 adds five more items that come from the problem statement.
 
 The research papers cited in the Level 2 report will be checked at their source before `DESIGN.md` quotes any figure from them.

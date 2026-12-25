@@ -1,5 +1,5 @@
 name: api_failure_rate_limit_dependency
-version: 1
+version: 2
 signals:
   keywords:
     - '\b(?:429|too many requests|rate[- ]?limit\w*|throttl\w*)\b'
@@ -8,3 +8,35 @@ signals:
   change_types: []
   ledger_statuses: []
   observations: []
+checklist:
+  - Which external service failed, with which code, and from when?
+  - Is it a limit on our side of the contract, or a fault on theirs?
+  - Did our request rate grow before the first refusal?
+  - Does the client wait longer after each failure, and does it respect the wait time that the service asks for?
+  - Were failed requests saved so that they can be repeated?
+typical_evidence:
+  - response codes over time
+  - request rate
+  - client retry settings
+  - provider notices
+fixes:
+  - when: '\b(?:429|rate[- ]?limit\w*|too many requests|throttl\w*|quota)\b'
+    type: configuration
+    summary: Lower the request rate of {component} below the limit, respect the wait time that the service returns, and combine requests where the service allows it.
+    risks:
+      - A lower rate makes the job slower. Check that it still finishes in time.
+  - when_change: true
+    type: code
+    summary: Revert change {change} in {component}, then roll it forward again once the problem is corrected.
+    risks:
+      - Reverting also removes any other improvement that was part of the same change.
+  - type: waiting
+    summary: Wait for the external service to recover. Meanwhile, let {component} store failed requests and repeat them with growing pauses.
+    risks:
+      - Data that depends on the service stays incomplete until it recovers.
+      - Consumers could mistake missing values for real ones. Mark them.
+validation:
+  - The share of failed requests returns to its usual level.
+  - Every stored request has been repeated successfully.
+rollback:
+  - Return the client settings of {component} to their previous values.

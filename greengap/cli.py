@@ -44,6 +44,8 @@ def main(argv=None):
         print(f"{r['incident_id']}: {r['triage']['status']}, {r['triage']['domain']}, {r['triage']['severity']}")
         print(f"  cause: {cause['mechanism'] if cause else 'none' if r['triage']['status'] == 'false_alarm' else 'not established'}")
         print(f"  confidence: {d['confidence']} ({d['status']}), decided by {r['run']['decided_by']}" + (f" because {r['run']['note']}" if r["run"]["note"] else ""))
+        fix = r["remediation"]
+        print(f"  fix ({fix['status']}): {fix['stop_the_leak']['change_summary']}")
         print(f"  {r['usage']['llm_calls']} model calls, {r['usage']['tool_calls']} tool calls, {r['usage']['wall_clock_s']} s, bundle unchanged: {r['readonly_proof']['unchanged']}")
     return 1 if failed else 0
 

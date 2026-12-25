@@ -1,9 +1,48 @@
 name: infra_config_change
-version: 1
+version: 2
 signals:
   keywords:
     - '\b(?:out ?of ?memory|oom\w*|memory limit|evicted|no space left|disk full|cpu throttl\w*|node\w* (?:not ready|preempted))\b'
     - '\b(?:config\w*|setting|parameter|env(?:ironment)? var\w*|feature flag|terraform|helm|replicas?|autoscal\w*|parallelism|allowed[_ ]lateness|watermark|timeout)\b[^\n]{0,40}\b(?:chang\w*|updat\w*|reduc\w*|lower\w*|rais\w*|set to|from \S+ to)'
-  change_types: ["infra", "config"]
+  change_types:
+    - infra
+    - config
   ledger_statuses: []
   observations: []
+checklist:
+  - Which setting or resource changed, and from which value to which?
+  - Does the change apply to the failing component, or only to a neighbour?
+  - Did the load also grow, so that the old value would have failed too?
+  - Is the change the same in every environment?
+  - Is the setting managed in a repository, so that a manual correction would be overwritten?
+typical_evidence:
+  - the config or infrastructure change with old and new value
+  - resource metrics before and after
+  - restarts and evictions in the log
+fixes:
+  - when_change: true
+    type: configuration
+    summary: Revert change {change} in {component}, then roll it forward again once the problem is corrected.
+    risks:
+      - Reverting also removes any other improvement that was part of the same change.
+  - ledger:
+      - late
+    type: configuration
+    summary: Raise the allowed lateness at {step} from {lateness_now} to at least {lateness_needed} minutes, and send later records to a side output.
+    risks:
+      - Results become final later, because {step} waits longer.
+      - The job keeps more data in memory.
+  - when: '\b(?:memory|oom|disk|cpu|evicted|replicas?|workers?)\b'
+    type: infrastructure
+    summary: Raise the resource limit of {component} to fit its measured use, and add an alert below the new limit.
+    risks:
+      - A higher limit costs more and can hide a memory leak.
+  - type: configuration
+    summary: Set the changed setting of {component} back to its last working value in the repository that manages it.
+    risks:
+      - A manual correction outside the repository is overwritten at the next deployment.
+validation:
+  - '{component} runs at its usual load without restarts, evictions or loss.'
+  - The running value matches the value in the repository.
+rollback:
+  - Return the setting of {component} to the value it has now.

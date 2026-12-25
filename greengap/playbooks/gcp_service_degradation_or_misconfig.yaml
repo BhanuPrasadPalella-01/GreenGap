@@ -1,5 +1,5 @@
 name: gcp_service_degradation_or_misconfig
-version: 1
+version: 2
 signals:
   keywords:
     - '\b(?:bigquery|dataflow|pub/?sub|cloud storage|gcs|dataproc|composer|cloud sql|spanner|bigtable|cloud run|gke|google cloud|gcp)\b[^\n]{0,80}\b(?:unavailable|degrad\w*|outage|incident|internal error|backend error|50[0-9]|slots?|quota|capacity|deadline exceeded)'
@@ -8,3 +8,36 @@ signals:
   change_types: []
   ledger_statuses: []
   observations: []
+checklist:
+  - Does the provider's status page report an incident for this service and region at this time?
+  - Is the error a quota or capacity limit, a wrong setting, or a fault on the provider's side?
+  - Did other jobs that use the same service fail at the same time?
+  - Did a setting such as region, reservation or partitioning change?
+  - Do retries succeed later without any change?
+typical_evidence:
+  - service error codes and their times
+  - quota and slot metrics
+  - service configuration
+  - status of other jobs on the same service
+fixes:
+  - when_change: true
+    type: configuration
+    summary: Revert change {change} in {component}, then roll it forward again once the problem is corrected.
+    risks:
+      - Reverting also removes any other improvement that was part of the same change.
+  - when: '\b(?:quota\w*|slots?|capacity|resourcesExceeded|reservation|limit)\b'
+    type: infrastructure
+    summary: Raise the limit that {component} reached, or move other work away from the same time, and retry with growing pauses.
+    risks:
+      - A higher limit costs more.
+      - Moving other work can delay jobs that share the reservation.
+  - type: waiting
+    summary: Wait for the service to recover while {component} retries with growing pauses. Open a support case with the provider if it lasts.
+    risks:
+      - Data stays late until the service recovers.
+      - Many retries at the same moment can slow the recovery.
+validation:
+  - The service answers without errors for several runs in a row.
+  - '{component} catches up with its delayed input.'
+rollback:
+  - Return the limit, region or schedule to its previous value.
