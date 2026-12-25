@@ -1,0 +1,12 @@
+name: schema_contract_change
+version: 1
+signals:
+  keywords:
+    - '\bschema\b'
+    - '\b(?:missing|unknown|unexpected|no such|unrecognized|required)\b[^\n]{0,25}\b(?:column|field|attribute)s?\b'
+    - '\b(?:column|field|attribute)s?\b[^\n]{0,40}\b(?:renam\w*|remov\w*|drop\w*|retyp\w*|not found|missing|changed type)'
+    - '\b(?:data )?contract\b'
+    - '\b(?:type mismatch|incompatible type|cannot cast|avro|protobuf)\b'
+  change_types: ["schema"]
+  ledger_statuses: []
+  observations: []

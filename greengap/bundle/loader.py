@@ -83,7 +83,7 @@ def load(folder):
         elif section == "lineage":
             _add_lineage(bundle, records, name, gaps)
         elif section in RECORDS:
-            getattr(bundle, section).extend({**record, "_path": name, "_line": line} for line, record in records)
+            getattr(bundle, section).extend({**_tidy(record), "_path": name, "_line": line} for line, record in records)
         elif section == "signal" and not bundle.signal:
             bundle.signal = {"type": "unknown", "source": name, "message": masker.mask(text).strip(), "ts": None}
             if records:
@@ -103,6 +103,21 @@ def load(folder):
     bundle.gaps = [masker.mask(g) for g in gaps]
     bundle.security_flags = [{**f, "source": masker.mask(f["source"]), "text": masker.mask(f["text"])[:300]} for f in flags]
     return bundle
+
+
+def _tidy(record):
+    """Give the fields that every extractor relies on a predictable type."""
+    record = dict(record)
+    for key in ("id", "component"):
+        value = record.get(key)
+        if isinstance(value, bool) or not isinstance(value, (str, int, float)) or not str(value).strip():
+            record.pop(key, None)
+        else:
+            record[key] = str(value).strip()
+    if "files" in record:
+        files = record["files"] if isinstance(record["files"], list) else [record["files"]]
+        record["files"] = [f for f in files if isinstance(f, str)]
+    return record
 
 
 def _read_files(root, gaps):

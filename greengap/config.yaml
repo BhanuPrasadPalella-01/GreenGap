@@ -1,0 +1,63 @@
+# Tunable values. Nothing here may name a specific incident, job or table.
+
+ledger:
+  baseline_runs: 20          # how many earlier runs of a job form its baseline
+  min_baseline_runs: 3
+  mad_k: 4                   # allowed distance from the median, in scaled MADs
+  min_abnormal_rate: 0.0005  # share of input below which a change in a rate is noise
+  ratio_tolerance: 0.02      # for jobs whose output is not one row per input row
+  volume_tolerance: 0.3      # relative change in input volume that counts as unusual
+
+# Words that logs and run records use for each count. Case and punctuation are ignored.
+count_words:
+  in: [in, input, inputs, received, read, rows_in, records_in, input_rows, rows_read, records_read, consumed, ingested, source, fetched]
+  out: [out, output, outputs, written, rows_out, records_out, output_rows, rows_written, records_written, produced, loaded, emitted, inserted, destination, published]
+  rejected: [rejected, rejects, rejected_rows, invalid, quarantined, dlq, dead_lettered, bad_records, failed_records, skipped_invalid]
+  late: [late, dropped_late, late_dropped, late_records, late_events, too_late, late_routed]
+  dedup_removed: [dedup_removed, deduped, duplicates_removed, duplicates, dedup_dropped, dups_removed]
+  filtered: [filtered, filtered_out, excluded, filtered_rows, skipped_by_filter]
+
+count_verbs: {in: [read, received, consumed, ingested, fetched], out: [wrote, written, produced, loaded, emitted, inserted, published],
+              rejected: [rejected, quarantined], late: [late], dedup_removed: [deduplicated, deduped, duplicates], filtered: [filtered, excluded]}
+count_nouns: [rows, records, events, messages, items, scans, entries]
+stage_keys: [job, stage, step, task, component, service, operator]
+
+# How code, config and change text refer to each category
+category_words:
+  rejected: '\b(?:reject\w*|validat\w*|required|not[ _]null|constraint|dead[ _-]?letter|dlq|quarantin\w*|schema)\b'
+  late: '\b(?:late|lateness|watermark\w*|allowed[ _]lateness)\b'
+  dedup_removed: '\b(?:dedup\w*|duplicat\w*|distinct|row_number|idempoten\w*|unique[ _]key|merge[ _]key)\b'
+  filtered: '\b(?:filter\w*|exclud\w*|where)\b'
+reshaping_words: '\b(?:group\s+by|join|aggregat\w*|explode|flatten|unnest|flatmap|pivot|rollup)\b'
+
+loss_words: '\b(?:lost|missing|dropped|skipped|discarded|vanished|unmatched|not[ _]written|ignored)\b'
+
+changes:
+  max_lag_hours: 24          # an older change gets timing "unknown", never "no"
+  size_min_share: 0.2        # share of the loss a change must explain for size "yes"
+  # words too common to tie a change to a log line
+  common_words: [the, and, for, from, with, into, new, old, all, job, jobs, run, runs, row, rows, record, records, data, table, tables, pipeline,
+                 update, updated, change, changed, changes, release, released, deploy, deployed, config, version, reason, error, warn, warning, info,
+                 records, value, values, file, files, hour, hours, day, days, set, add, added, remove, removed, use, using, when, where, now, not,
+                 missing, required, column, field, schema, filter, late, hub, site, service, count, counts, time, failed, fix, fixed, success,
+                 region, zone, source, target, input, output, only, that, this, are, was, has, have]
+
+alerts:
+  group_minutes: 30
+
+metrics:
+  min_baseline_points: 5
+  mad_k: 5
+  min_relative_change: 0.1
+
+severity:
+  units: [[10000, 3], [1000, 2], [1, 1]]     # [at least this many records, points]
+  share_of_input: [[0.5, 2], [0.1, 1]]       # adds to the points above
+  sla: {breached: 2, at_risk: 1}
+  downstream: [[5, 2], [1, 1]]               # affected downstream components
+  critical_tag: 1
+  levels: [[6, SEV1], [3, SEV2], [0, SEV3]]
+
+triage:
+  min_domain_score: 3
+  min_domain_margin: 1

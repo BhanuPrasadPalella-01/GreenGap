@@ -1,0 +1,10 @@
+name: gcp_service_degradation_or_misconfig
+version: 1
+signals:
+  keywords:
+    - '\b(?:bigquery|dataflow|pub/?sub|cloud storage|gcs|dataproc|composer|cloud sql|spanner|bigtable|cloud run|gke|google cloud|gcp)\b[^\n]{0,80}\b(?:unavailable|degrad\w*|outage|incident|internal error|backend error|50[0-9]|slots?|quota|capacity|deadline exceeded)'
+    - '\b(?:regional|service) (?:outage|degradation|disruption)\b'
+    - '\b(?:slots? (?:exhaust\w*|reservation)|resourcesExceeded|quotaExceeded|backendError)\b'
+  change_types: []
+  ledger_statuses: []
+  observations: []

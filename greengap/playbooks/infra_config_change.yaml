@@ -1,0 +1,9 @@
+name: infra_config_change
+version: 1
+signals:
+  keywords:
+    - '\b(?:out ?of ?memory|oom\w*|memory limit|evicted|no space left|disk full|cpu throttl\w*|node\w* (?:not ready|preempted))\b'
+    - '\b(?:config\w*|setting|parameter|env(?:ironment)? var\w*|feature flag|terraform|helm|replicas?|autoscal\w*|parallelism|allowed[_ ]lateness|watermark|timeout)\b[^\n]{0,40}\b(?:chang\w*|updat\w*|reduc\w*|lower\w*|rais\w*|set to|from \S+ to)'
+  change_types: ["infra", "config"]
+  ledger_statuses: []
+  observations: []

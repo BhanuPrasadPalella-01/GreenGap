@@ -28,3 +28,41 @@ def bundle_dir(tmp_path):
     (root / "tickets" / "T1.md").write_text("# Slow job\nnothing special\n")
     (root / "answer.json").write_text('{"root_cause": "DO-NOT-READ"}')
     return root
+
+
+@pytest.fixture
+def make(tmp_path):
+    """Build a bundle from hourly runs. `history` healthy hours come before a two-hour incident window."""
+    from greengap.bundle.loader import load
+    from greengap.config import settings
+    from greengap.extractors.cards import build_cards
+    from greengap.triage import triage
+
+    def hour(h):
+        return f"2026-03-0{2 + h // 24}T{h % 24:02d}:00:00Z"
+
+    def run(job, h, n_in, n_out, source="a", target="b", minutes=10, **extra):
+        return {"run_id": f"{job}-{h}", "job": job, "status": "SUCCESS", "start": hour(h), "end": hour(h).replace(":00:00Z", f":{minutes:02d}:00Z"),
+                "inputs": [{"dataset": source, "rowCount": n_in}], "outputs": [{"dataset": target, "rowCount": n_out}], **extra}
+
+    def build(runs=(), changes=(), logs=None, files=None, manifest=None, alerts=(), metrics=(), lineage=None, past=(), window=(20, 22)):
+        root = tmp_path / "case"
+        root.mkdir()
+        info = {"incident_id": "T", "signal": {"type": "count", "source": "monitor", "message": "row count is off", "ts": hour(window[1])},
+                "window": {"start": hour(window[0]), "end": hour(window[1])}, **(manifest or {})}
+        (root / "manifest.json").write_text(json.dumps(info))
+        for name, records in (("runs", runs), ("changes", changes), ("alerts", alerts), ("past_incidents", past)):
+            if records:
+                (root / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in records))
+        if metrics:
+            (root / "metrics.csv").write_text("ts,component,metric,value\n" + "".join(",".join(map(str, m)) + "\n" for m in metrics))
+        if lineage:
+            (root / "lineage.json").write_text(json.dumps({"edges": lineage}))
+        for name, text in {**{f"logs/{k}": v for k, v in (logs or {}).items()}, **(files or {})}.items():
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            (root / name).write_text(text)
+        cards = build_cards(load(root))
+        return cards, triage(cards, settings())
+
+    build.run, build.hour = run, hour
+    return build

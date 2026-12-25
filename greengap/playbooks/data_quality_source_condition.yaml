@@ -1,0 +1,11 @@
+name: data_quality_source_condition
+version: 1
+signals:
+  keywords:
+    - '\b(?:null|nan|malformed|corrupt\w*|garbled|encoding|out[- ]of[- ]range|negative|invalid (?:value|date|format|barcode|code))\b'
+    - '\b(?:late|delayed|buffer\w*|offline|backfill\w*)\b[^\n]{0,40}\b(?:data|events?|scans?|records?|files?|hub|site|device|feed)?'
+    - '\b(?:source|feed|file|supplier|partner)\b[^\n]{0,30}\b(?:empty|missing|incomplete|truncated|partial|late|not (?:received|delivered))'
+    - '\bdropped_late\b'
+  change_types: []
+  ledger_statuses: []
+  observations: ["volume"]

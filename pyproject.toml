@@ -4,7 +4,7 @@ version = "0.2.0"
 description = "Read-only incident investigator for data platforms"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
-dependencies = ["pydantic>=2.7,<3"]
+dependencies = ["pydantic>=2.7,<3", "pyyaml>=6"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
@@ -18,3 +18,6 @@ include = ["greengap*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+greengap = ["config.yaml", "playbooks/*.yaml"]

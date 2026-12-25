@@ -92,6 +92,11 @@ If time runs short, cuts follow the order in Section 18 of the build prompt. Pre
 8. **Counts in Level 1 logs.** These samples have no `runs.jsonl`. Proposal: a generic `key=value` parser, with count synonyms such as `received` and `written` in `config.yaml`.
 9. **Changes with unknown location.** `missing_records` has no lineage file, so its dashboard theme change gets location "unknown" and stays on the list. That follows Section 6, and the package will say why it was not cleared.
 
+Added while building P2:
+
+10. **Undeclared losses.** Section 5 accepts a logged loss only if config or SQL declares it. When a bundle has no code or config for a job, that cannot be checked. Such a loss is accepted if its rate is inside the baseline, and the hop says that the declaration was not confirmed. If we do have the job's code and it declares nothing, the loss counts as abnormal.
+11. **Size fit without record loss.** For failures such as a permission error, size is "yes" when the change and the new error name the same specific thing, such as a service account. Otherwise it is "unknown".
+
 Section 6 adds five more items that come from the problem statement.
 
 The research papers cited in the Level 2 report will be checked at their source before `DESIGN.md` quotes any figure from them.

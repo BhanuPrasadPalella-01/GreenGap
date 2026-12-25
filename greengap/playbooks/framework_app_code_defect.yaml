@@ -1,0 +1,10 @@
+name: framework_app_code_defect
+version: 1
+signals:
+  keywords:
+    - '\b(?:NullPointer\w*|TypeError|KeyError|IndexError|AttributeError|ValueError|ClassCast\w*|NoSuchMethod\w*|IllegalState\w*|AssertionError|StackOverflow\w*|segfault|panic)\b'
+    - '\b(?:regression|bug|race condition|deadlock|off[- ]by[- ]one|unhandled)\b'
+    - '\b(?:upgrad\w*|bump\w*|refactor\w*|library|dependency|sdk|connector|framework) [^\n]{0,30}\b(?:version|v?\d+\.\d+|to)\b'
+  change_types: ["commit", "deploy"]
+  ledger_statuses: []
+  observations: []

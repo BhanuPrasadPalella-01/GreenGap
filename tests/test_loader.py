@@ -141,3 +141,10 @@ def test_malformed_lineage_never_crashes(bundle_dir, lineage):
     (bundle_dir / "runs.jsonl").write_text(lineage)
     b = load(bundle_dir)
     assert all(isinstance(n, str) for n in b.lineage["nodes"])
+
+
+def test_wrongly_typed_fields_are_dropped(bundle_dir):
+    (bundle_dir / "changes.jsonl").write_text('{"id": 7, "component": true, "files": "a.sql"}\n{"id": [], "component": 5, "files": [1, "b.sql"]}\n')
+    first, second = load(bundle_dir).changes
+    assert first["id"] == "7" and "component" not in first and first["files"] == ["a.sql"]
+    assert "id" not in second and second["component"] == "5" and second["files"] == ["b.sql"]

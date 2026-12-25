@@ -1,0 +1,226 @@
+"""Real incident or false alarm, failure domain, severity and first affected component.
+Every answer lists the evidence it rests on."""
+import re
+from functools import cache
+from pathlib import Path
+
+import yaml
+
+from .extractors.common import show
+
+CALENDAR_FILE = re.compile(r"(?i)calendar|schedule|holiday|event|planned|maintenance")
+CALENDAR_WORD = re.compile(r"(?i)\b(?:holiday|closed|closure|planned|scheduled|maintenance|expected|peak|promo\w*|sale|festival|shutdown)\b")
+RANGE = re.compile(r"(\d{1,3})(?:\s?%)?\s?(?:-|to)\s?(\d{1,3})\s?%")
+CHANGE_PCT = re.compile(r"(?i)(\d{1,3})(?:\.\d+)?\s?%\s*(below|under|lower|less|down|drop\w*|above|over|higher|more|up)|(?:down|dropped|fell|up|rose)\s+(?:by\s+)?(\d{1,3})(?:\.\d+)?\s?%")
+
+
+@cache
+def playbooks():
+    folder = Path(__file__).parent / "playbooks"
+    return {p["name"]: p for p in (yaml.safe_load(f.read_text(encoding="utf-8")) for f in sorted(folder.glob("*.yaml")))}
+
+
+def triage(cards, config):
+    real, false, notes = _weigh(cards)
+    if real:
+        status = "real_incident"
+    elif false and any(kind in ("ledger", "metric", "calendar") for kind, _, _ in false):
+        status = "false_alarm"
+    else:
+        status = "insufficient_evidence"
+    result = {
+        "status": status,
+        "real_signs": [{"text": t, "evidence": e} for _, t, e in real],
+        "false_alarm_signs": [{"text": t, "evidence": e} for _, t, e in false],
+        "notes": notes,
+        "first_affected_component": cards.fault["component"] if real else None,
+        "onset": show(cards.fault["onset"]) if real and cards.fault["onset"] else None,
+    }
+    result["domain"], result["domain_scores"] = classify(cards, config) if status != "false_alarm" else ("none", {})
+    result["severity"], result["severity_justification"] = severity(cards, config) if real else ("none", "no impact was found")
+    return result
+
+
+def _weigh(cards):
+    real, false, notes = [], [], []
+    ledger = cards.ledger
+    for hop in ledger.hops:
+        if hop.divergent:
+            text = (f"{hop.name}: job failed with no output" if hop.status == "zero_output_job_failed"
+                    else f"{hop.name}: {hop.abnormal} records missing or in excess ({', '.join(hop.statuses)})")
+            real.append(("ledger", text, [cards.ids["ledger", hop.name]]))
+    if ledger.status == "balanced" and all(h.status in ("balanced", "not_applicable") for h in ledger.hops):
+        false.append(("ledger", "every hop with counts balances", [cards.ids["ledger", h.name] for h in ledger.hops]))
+
+    calendar = calendar_events(cards)
+    explained = [e for e in calendar if e["explains"]]
+    for e in calendar:
+        if e["explains"]:
+            false.append(("calendar", f"a known event covers this date: {e['text']}", [e["evidence"]]))
+        else:
+            notes.append(f"a known event covers this date but does not explain the size of the change: {e['text']}")
+
+    volume = next((h for h in ledger.hops if h.volume.get("unusual")), None)
+    if volume and not ledger.first_divergent:
+        text = f"{volume.name} received about {volume.volume['median_in']:g} records per run, baseline {volume.volume['baseline_median_in']:g}"
+        if explained:
+            notes.append(f"{text}; the known event accounts for it")
+        else:
+            real.append(("volume", text, [cards.ids["ledger", volume.name]]))
+
+    open_errors = [e for e in cards.errors if e["level"] == "ERROR" and e["new"]]
+    delivered = {h.name for h in ledger.hops if h.status == "balanced"}
+    for i, e in enumerate(cards.errors):
+        if e not in open_errors:
+            continue
+        # an error in a step that still delivered every record was retried or harmless
+        if e["component"] in delivered or (not e["component"] and ledger.status == "balanced"):
+            notes.append(f"errors were logged, but the ledger shows that all records arrived: {e['sample'][:160]}")
+        else:
+            real.append(("error", f"new error in {e['component'] or 'an unnamed component'}, {e['count']} time(s): {e['sample'][:160]}", [cards.ids["error", i]]))
+    for i, item in enumerate(cards.freshness["runs"]):
+        if item["problem"] == "missing_run":
+            real.append(("run", f"{item['job']}: {item['detail']}", [cards.ids["run", i]]))
+        else:
+            notes.append(f"{item['job']}: {item['detail']}")
+    if cards.freshness["sla"]["status"] == "breached":
+        real.append(("sla", cards.freshness["sla"]["detail"], [cards.ids["sla", 0]]))
+
+    odd = [i for i, m in enumerate(cards.metrics) if m["status"] == "outside"]
+    normal = [i for i, m in enumerate(cards.metrics) if m["status"] == "inside"]
+    if odd and explained:
+        notes.append("a metric is outside its usual range, and the known event accounts for it")
+    elif odd and ledger.status != "balanced":
+        for i in odd[:3]:
+            real.append(("metric", _metric_text(cards.metrics[i]), [cards.ids["metric", i]]))
+    elif odd:
+        notes.append(f"{_metric_text(cards.metrics[odd[0]])}, but the ledger balances")
+    elif normal:
+        false.append(("metric", f"all {len(normal)} metric(s) with a baseline stayed inside their usual range", [cards.ids["metric", i] for i in normal[:5]]))
+    for i, g in enumerate(cards.alerts):
+        if g["auto_resolved"]:
+            false.append(("alert", "the alerts resolved on their own", [cards.ids["alert", i]]))
+    return real, false, notes
+
+
+def _metric_text(m):
+    return f"{m['component']} {m['metric']} reached {m['peak']:g}, usual range {m['baseline']['low']:g} to {m['baseline']['high']:g}"
+
+
+def calendar_events(cards):
+    """Dated lines in calendar-like files that cover the day of the signal."""
+    found = []
+    if not cards.signal_ts:
+        return found
+    days = {cards.signal_ts.strftime(f) for f in ("%Y-%m-%d", "%Y/%m/%d", "%d/%m/%Y")}
+    message = str(cards.bundle.signal.get("message", ""))
+    m = CHANGE_PCT.search(message)
+    left = None
+    if m:
+        amount = int(m[1] or m[3])
+        down = (m[2] or m[0]).lower().startswith(("below", "under", "lower", "less", "down", "drop", "fell"))
+        left = 100 - amount if down else 100 + amount
+    for file in cards.bundle.files:
+        if not CALENDAR_FILE.search(file.path) or file.section in ("logs", "code", "changes"):
+            continue
+        for i, line in enumerate(file.lines, 1):
+            if any(d in line for d in days) and CALENDAR_WORD.search(line):
+                span = RANGE.search(re.sub(r"\d{4}[-/]\d\d[-/]\d\d", " ", line))
+                fits = True if not span or left is None else int(span[1]) - 5 <= left <= int(span[2]) + 5
+                item = cards.store.add("calendar", file.path, line.strip(), file.path, (i, i))
+                found.append({"text": line.strip()[:200], "explains": fits, "evidence": item.id})
+    return found
+
+
+def classify(cards, config):
+    """Score every playbook. A weak or tied winner is reported as unclassified."""
+    texts = []                                 # (weight, text)
+    for c in cards.changes:
+        if c["verdict"] == "prime_suspect":
+            texts.append((3, c["summary"]))
+        elif c["verdict"] == "unknown" and c["fit"]["timing"] == "yes":
+            texts.append((2 if c["fit"]["location"] == "yes" else 1, c["summary"]))
+    first = cards.ledger.first
+    for e in cards.errors:
+        if e["new"] and (e["level"] == "ERROR" or (first and e["component"] == first.name)):
+            texts.append((3 if e["level"] == "ERROR" else 2, e["sample"]))
+    texts.append((1, str(cards.bundle.signal.get("message", ""))))
+    observed = {r["problem"] for r in cards.freshness["runs"]}
+    if any(h.volume.get("unusual") for h in cards.ledger.hops) and not first:
+        observed.add("volume")
+    statuses = set(first.statuses) if first else set()
+
+    scores = {}
+    for name, book in playbooks().items():
+        signals, score = book["signals"], 0
+        for pattern in signals["keywords"]:    # each keyword counts once, at its strongest mention
+            score += max((w for w, t in texts if re.search(pattern, t, re.I)), default=0)
+        for c in cards.changes:
+            if c["type"].lower() in signals["change_types"] and c["verdict"] != "cleared" and c["fit"]["location"] == "yes" and c["fit"]["timing"] == "yes":
+                score += 2 if c["verdict"] == "prime_suspect" else 1
+                break
+        score += len(statuses & set(signals["ledger_statuses"])) + 2 * len(observed & set(signals["observations"]))
+        if score:
+            scores[name] = score
+    ranked = sorted(scores.items(), key=lambda s: -s[1])
+    rules = config["triage"]
+    clear = ranked and ranked[0][1] >= rules["min_domain_score"] and (len(ranked) == 1 or ranked[0][1] - ranked[1][1] >= rules["min_domain_margin"])
+    return (ranked[0][0] if clear else "unclassified"), dict(ranked)
+
+
+def impact(cards):
+    """Records affected, their share of the input, and where the number comes from."""
+    first = cards.ledger.first
+    if first and first.status != "zero_output_job_failed":
+        total = cards.ledger.abnormal_total
+        return total, total / first.n_in if first.n_in else None, "records missing or in excess"
+    if first:
+        n = first.n_in or first.baseline.get("median_in")
+        return (int(n), 1.0, "records not delivered by the failed job" if first.n_in else "records per run normally delivered by the failed job") if n else (None, None, "")
+    volume = next((h.volume for h in cards.ledger.hops if h.volume.get("unusual")), None)
+    if volume:
+        gap = abs(volume["baseline_median_in"] - volume["median_in"])
+        return int(gap), gap / max(volume["baseline_median_in"], 1), "records per run away from the usual volume"
+    return None, None, ""
+
+
+def severity(cards, config):
+    rules, points, parts = config["severity"], 0, []
+    business = cards.bundle.business
+    unit = str(business.get("unit") or "records").replace("_", " ")
+    affected, share, what = impact(cards)
+    if affected is not None:
+        points += next((p for least, p in rules["units"] if affected >= least), 0)
+        points += next((p for least, p in rules["share_of_input"] if share is not None and share >= least), 0)
+        parts.append(f"{affected} {unit} affected ({what}" + (f", {share:.1%} of input)" if share is not None else ")"))
+    else:
+        parts.append(f"the number of {unit} affected is unknown")
+    sla = cards.freshness["sla"]
+    points += rules["sla"].get(sla["status"], 0)
+    parts.append(f"SLA {sla['status'].replace('_', ' ')}: {sla['detail']}")
+    component = cards.fault["component"]
+    below = cards.graph.downstream(component) if component else []
+    points += next((p for least, p in rules["downstream"] if len(below) >= least), 0)
+    parts.append(f"{len(below)} downstream component(s)" + (f": {', '.join(below[:6])}" if below else "") if component else "downstream spread unknown")
+    tags = _critical_tags(business.get("criticality"), {component, *below})
+    if tags:
+        points += rules["critical_tag"]
+        parts.append(f"critical: {', '.join(tags[:4])}")
+    level = next(name for least, name in rules["levels"] if points >= least)
+    return level, "; ".join(parts) + f". Score {points}."
+
+
+def _critical_tags(criticality, components):
+    """Accepts {"component": "high"}, {"level": "high"} or {"tags": [...]}."""
+    found = []
+    if isinstance(criticality, str):
+        criticality = {"level": criticality}
+    if isinstance(criticality, list):
+        criticality = {"tags": criticality}
+    for key, value in (criticality or {}).items() if isinstance(criticality, dict) else []:
+        if isinstance(value, list):
+            found += [str(v) for v in value if isinstance(v, str)]
+        elif re.fullmatch(r"(?i)critical|high|p0|p1|tier[ _-]?[01]|sev1|true", str(value)) and (key in components or key.lower() in ("level", "tier", "priority", "criticality")):
+            found.append(f"{key}={value}")
+    return found
+

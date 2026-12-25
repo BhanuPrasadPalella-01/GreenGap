@@ -1,0 +1,11 @@
+name: auth_permissions_connectivity
+version: 1
+signals:
+  keywords:
+    - '\b(?:permission\s?denied|access\s?denied|unauthori[sz]ed|unauthenticated|forbidden|401|403)\b'
+    - '\b(?:credentials?|token|certificate|cert|secret|key)\b[^\n]{0,25}\b(?:expired|revoked|invalid|rotated|rotation)'
+    - '\b(?:connection (?:refused|reset|timed out)|no route to host|name resolution|dns|tls|handshake|firewall|vpc|unreachable)\b'
+    - '\b(?:iam|role|grant|service account)\b[^\n]{0,40}\b(?:remov\w*|revok\w*|chang\w*|updat\w*|missing|lacks?)'
+  change_types: ["iam"]
+  ledger_statuses: []
+  observations: []

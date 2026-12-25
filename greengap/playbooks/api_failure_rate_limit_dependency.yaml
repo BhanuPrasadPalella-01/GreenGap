@@ -1,0 +1,10 @@
+name: api_failure_rate_limit_dependency
+version: 1
+signals:
+  keywords:
+    - '\b(?:429|too many requests|rate[- ]?limit\w*|throttl\w*)\b'
+    - '\b(?:api|endpoint|upstream service|third[- ]party|vendor|partner|webhook|dependency)\b[^\n]{0,50}\b(?:fail\w*|error|timeout|timed out|unavailable|5\d\d|slow)'
+    - '\b(?:502|503|504|bad gateway|gateway timeout|circuit breaker|service unavailable)\b'
+  change_types: []
+  ledger_statuses: []
+  observations: []

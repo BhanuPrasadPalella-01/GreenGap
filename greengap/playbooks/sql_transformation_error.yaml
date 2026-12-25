@@ -1,0 +1,11 @@
+name: sql_transformation_error
+version: 1
+signals:
+  keywords:
+    - '\b(?:syntax error|ambiguous column|division by zero|invalid identifier)\b'
+    - '\b(?:join|group by|where clause|partition by|row_number|distinct|cartesian|fan-?out|merge key)\b'
+    - '\b(?:sql|query|dbt|model|transformation)\b[^\n]{0,30}\b(?:error|fail\w*|chang\w*|rewr\w*|updat\w*)'
+    - '\.sql\b'
+  change_types: []
+  ledger_statuses: []
+  observations: []

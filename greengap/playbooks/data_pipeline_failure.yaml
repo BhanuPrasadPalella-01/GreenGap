@@ -1,0 +1,12 @@
+name: data_pipeline_failure
+version: 1
+signals:
+  keywords:
+    - '\b(?:task|job|dag|pipeline|stage|worker|scheduler|operator)\b[^\n]{0,40}\b(?:fail\w*|abort\w*|killed|stuck|stall\w*|retr(?:y|ies) exhausted|not started|did not (?:run|start))'
+    - 'upstream_failed'
+    - '\bcheckpoint\w*'
+    - '\b(?:consumer lag|backlog|backpressure)\b'
+    - '\b(?:duplicate\w*|dedup\w*|idempoten\w*|replay\w*|reprocess\w*)\b'
+  change_types: []
+  ledger_statuses: ["zero_output_job_failed", "excess"]
+  observations: ["missing_run", "slow_run"]
