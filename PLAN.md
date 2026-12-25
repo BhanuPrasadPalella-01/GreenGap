@@ -113,6 +113,14 @@ Added while building P4:
 20. **No established cause.** The draft is an escalation without a fix. It still includes the recovery plan when the ledger shows which records are missing.
 21. **Second classification.** If the first look gives "unclassified" and the investigation then confirms a change, that change counts as strongly as a prime suspect and the class is worked out again.
 
+Added while building P5:
+
+22. **Files.** Each run writes `package.json`, `report.html`, `usage.json` and `trace.jsonl`. The package replaces the earlier `diagnosis.json`. Its schema is in `greengap/package/schema.json`, and a run fails if its package does not match or cites evidence that does not exist.
+23. **Where the decision is kept.** `decision.chosen` in the package is always null. The human's choice goes to `out/decisions/<id>.json` with the name, time, comment and hash of the package. If the package changes later, the report asks for a new decision. Earlier decisions are kept in the same file.
+24. **The name is typed, not verified.** The server listens only on this computer and has no login, so the name shows who claims to have decided.
+25. **No JavaScript.** Every value in a report is escaped, and characters that are invisible or reorder text are shown as codes. The static report shows the command for each decision, because a file cannot save one.
+26. **Wording at Low confidence.** The headline says "Suspected cause" and not "Cause".
+
 Section 6 adds five more items that come from the problem statement.
 
 The research papers cited in the Level 2 report will be checked at their source before `DESIGN.md` quotes any figure from them.

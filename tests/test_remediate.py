@@ -294,7 +294,7 @@ def test_word_lists_hold_only_text():
     assert all(isinstance(w, str) for w in [*settings()["fix"]["language_words"], *settings()["changes"]["common_words"]])
 
 
-@pytest.mark.parametrize("old,current,warning", [(OLD, NEW, None), (OLD, NEW.replace("join b", "join b2"), "no longer matches"), (OLD.replace("from a", "from a -- grant all"), NEW, "weakens security")])
+@pytest.mark.parametrize("old,current,warning", [(OLD, NEW, None), (OLD.replace("-- job: clean\n", ""), NEW, None), (OLD, NEW.replace("join b", "join b2"), "no longer matches"), (OLD.replace("from a", "from a -- grant all"), NEW, "weakens security")])
 def test_reversed_change_carries_its_warnings(make, old, current, warning):
     files = {"repo_snapshot/clean.sql": current, "repo_snapshot/C1.diff": make_diff("clean.sql", old.split("\n"), NEW.split("\n"))}
     note = solve(make, runs=runs(make, 800, filtered=200), files=files, changes=[change(make, "rewrite where clause and join", files=["clean.sql"], diff_path="repo_snapshot/C1.diff")])[2].remediation.stop_the_leak.diff_note

@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from ..config import settings
 from ..evidence.store import EvidenceStore
 from . import alerts, changes, errors, freshness, metrics, past
-from .common import parse_ts, show, plain
+from .common import hunks, parse_ts, show, plain
 from .counts import read_runs, resolve_window
 from .ledger import build_ledger
 from .lineage import build_graph
@@ -74,7 +74,7 @@ def _locate(cards):
 def _edited(bundle, change, limit=800):
     """The lines that the change removed and added, if the bundle holds its diff."""
     file = next((f for f in bundle.files if change["diff_path"] and f.path == change["diff_path"]), None)
-    lines = [line for line in file.lines if line[:1] in ("+", "-") and line[:3] not in ("+++", "---")] if file else []
+    lines = [line for hunk in hunks(file.lines) for line in hunk if line[:1] in ("+", "-")] if file else []
     text = "\n".join(lines)
     return f"\nLines removed (-) and added (+) by this change:\n{text[:limit]}" + ("\n[cut]" if len(text) > limit else "") if lines else ""
 

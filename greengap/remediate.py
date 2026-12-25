@@ -11,7 +11,7 @@ import yaml
 from pydantic import BaseModel, Field
 
 from .extractors.changes import REVERSIBLE
-from .extractors.common import plain, show
+from .extractors.common import hunks, plain, show
 from .extractors.counts import DEAD_LETTER, code_about
 from .extractors.freshness import LATENESS
 from .playbook import FixType, playbooks
@@ -177,12 +177,12 @@ def _masked(note, diff):
 def _doubts(diff, files, config):
     """What a reviewer must know before trusting a reversed change."""
     notes = ""
-    hunks = re.split(r"(?m)^@@ .*\n", diff)[1:]
-    before = ["\n".join(x[1:] for x in h.split("\n") if x[:1] in ("-", " ") and not x.startswith("--- ")) for h in hunks]
+    parts = hunks(diff.split("\n"))
+    before = ["\n".join(x[1:] for x in h if x[:1] in ("-", " ")) for h in parts]
     current = ["\n".join(f.lines) for f in files]
     if current and not all(any(b in text for text in current) for b in before):
         notes += " The current file no longer matches the recorded change, so the diff may not apply cleanly."
-    if m := re.search(config["fix"]["unsafe"], "\n".join(x for x in diff.split("\n") if x.startswith("+") and not x.startswith("+++")), re.I):
+    if m := re.search(config["fix"]["unsafe"], "\n".join(x for h in parts for x in h if x[:1] == "+"), re.I):
         notes += f" It would bring back text that weakens security or destroys data ({m[0][:40]}). Ask the security owner first."
     return notes
 

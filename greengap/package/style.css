@@ -1,0 +1,47 @@
+:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); scroll-margin-top: 8px; } .evidence:target { background: var(--warn); }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }

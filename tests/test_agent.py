@@ -295,9 +295,9 @@ def test_no_llm_run(tmp_path, name):
     proof = result["readonly_proof"]
     assert proof["bundle_hash_before"] == proof["bundle_hash_after"] and proof["unchanged"] and proof["attempted_writes"] == []
     assert result["run"]["mode"] == "no_llm" and result["diagnosis"]["status"] == "confirmed" and result["usage"]["llm_calls"] == 0
-    assert {p.name for p in (tmp_path / name).iterdir()} == {"trace.jsonl", "diagnosis.json", "usage.json"}
+    assert {p.name for p in (tmp_path / name).iterdir()} == {"trace.jsonl", "package.json", "usage.json", "report.html"}
     known = {e["id"] for e in result["evidence"]}
-    cited = [i for h in result["diagnosis"]["hypotheses"] for i in (*h["evidence_for"], *h["evidence_against"])] + [i for e in result["diagnosis"]["timeline"] for i in e["evidence"]]
+    cited = [i for h in result["hypotheses"] for i in (*h["evidence_for"], *h["evidence_against"])] + [i for e in result["timeline"] for i in e["evidence"]]
     assert cited and set(cited) <= known
 
 

@@ -1,10 +1,17 @@
 import argparse
 import os
+import shlex
 import sys
 from pathlib import Path
 
+from . import decisions
 from .agent.llm import LLMError
+from .package.render import write_report
+from .package.schema import OPTIONS
 from .run import find_incidents, run_incident
+from .server import make_server
+
+STATUS = {True: "real incident", False: "false alarm", None: "not clear if real"}
 
 
 def load_env(path=".env"):
@@ -24,7 +31,21 @@ def main(argv=None):
     run.add_argument("--provider", choices=["ollama", "gemini", "none"], help="default: agent.provider in config.yaml")
     run.add_argument("--replay", metavar="TRACE", help="play back the model replies recorded in a trace.jsonl")
     run.add_argument("--out", default="out")
+    serve = commands.add_parser("serve", help="show the reports on this computer and record decisions")
+    serve.add_argument("--out", default="out")
+    serve.add_argument("--port", type=int, default=8080)
+    decide = commands.add_parser("decide", help="record your decision on a package. Nothing is applied")
+    decide.add_argument("incident_id")
+    decide.add_argument("decision", choices=OPTIONS)
+    decide.add_argument("--by", required=True, help="the name of the person who decides")
+    decide.add_argument("--comment", default="")
+    decide.add_argument("--package", metavar="HASH", help="start of the hash of the package that you read. The report shows it")
+    decide.add_argument("--out", default="out")
     args = parser.parse_args(argv)
+    if args.command == "serve":
+        return _serve(args, parser)
+    if args.command == "decide":
+        return _decide(args)
     load_env()
     failed = 0
     try:
@@ -40,14 +61,40 @@ def main(argv=None):
             if sys.flags.dev_mode:
                 raise
             continue
-        d, cause = r["diagnosis"], r["diagnosis"]["root_cause"]
-        print(f"{r['incident_id']}: {r['triage']['status']}, {r['triage']['domain']}, {r['triage']['severity']}")
-        print(f"  cause: {cause['mechanism'] if cause else 'none' if r['triage']['status'] == 'false_alarm' else 'not established'}")
+        d, s = r["diagnosis"], r["summary"]
+        print(f"{r['incident_id']}: {STATUS[s['is_real_incident']]}, {s['failure_domain']}, {s['severity']}")
+        print(f"  {s['one_line']}")
         print(f"  confidence: {d['confidence']} ({d['status']}), decided by {r['run']['decided_by']}" + (f" because {r['run']['note']}" if r["run"]["note"] else ""))
         fix = r["remediation"]
         print(f"  fix ({fix['status']}): {fix['stop_the_leak']['change_summary']}")
         print(f"  {r['usage']['llm_calls']} model calls, {r['usage']['tool_calls']} tool calls, {r['usage']['wall_clock_s']} s, bundle unchanged: {r['readonly_proof']['unchanged']}")
+    if failed < len(incidents):
+        print(f"No fix was applied. To review and decide: greengap serve{'' if args.out == 'out' else ' --out ' + shlex.quote(args.out)}")
     return 1 if failed else 0
+
+
+def _serve(args, parser):
+    try:
+        server = make_server(args.out, args.port)
+    except OSError as error:
+        parser.error(f"cannot use port {args.port}: {error.strerror}")
+    print(f"Reports: http://127.0.0.1:{server.server_port}/  (Ctrl+C stops the server)", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        server.server_close()
+    return 0
+
+
+def _decide(args):
+    try:
+        entry = decisions.record(args.out, args.incident_id, args.decision, args.by, args.comment, args.package)
+        write_report(args.out, decisions.package_folder(args.out, args.incident_id))
+    except decisions.DecisionError as error:
+        print(f"Nothing was recorded: {error}.", file=sys.stderr)
+        return 1
+    print(f"Recorded {entry['decision']} by {entry['decided_by']} for {args.incident_id}. No fix was applied.")
+    return 0
 
 
 if __name__ == "__main__":

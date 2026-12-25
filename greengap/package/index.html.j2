@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GreenGap incidents</title><style>{% include "style.css" %}</style></head>
+<body><main>
+<h1>Incidents</h1>
+<div class="card">
+{% if rows %}
+<table><tr><th>Incident</th><th>Severity</th><th>Confidence</th><th>Summary</th><th>Decision</th></tr>
+{% for r in rows %}<tr><td><a href="/incident/{{ r.id }}/">{{ r.id }}</a></td><td>{{ r.summary.severity }}</td><td>{{ r.confidence }}</td><td><span class="clamp2">{{ r.summary.one_line }}</span></td><td>{{ r.decision|words if r.decision else "waiting for a person" }}</td></tr>
+{% endfor %}</table>
+{% else %}<p>No packages yet. Run <code>greengap run</code> on an incident folder first.</p>{% endif %}
+</div>
+</main></body></html>

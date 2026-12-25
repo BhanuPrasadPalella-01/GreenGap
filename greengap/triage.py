@@ -41,7 +41,7 @@ def _weigh(cards):
                     else f"{hop.name}: {hop.abnormal} records missing or in excess ({', '.join(hop.statuses)})")
             real.append(("ledger", text, [cards.ids["ledger", hop.name]]))
     if ledger.status == "balanced" and all(h.status in ("balanced", "not_applicable") for h in ledger.hops):
-        false.append(("ledger", "every hop with counts balances", [cards.ids["ledger", h.name] for h in ledger.hops]))
+        false.append(("ledger", "every step with counts balances", [cards.ids["ledger", h.name] for h in ledger.hops]))
 
     calendar = calendar_events(cards)
     explained = [e for e in calendar if e["explains"]]

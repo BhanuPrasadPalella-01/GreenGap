@@ -97,3 +97,17 @@ def count_kind(key, table):
     """Which count a key such as 'rowsWritten' stands for, or None."""
     wanted = "".join(words(key))
     return next((kind for kind, names in table.items() for n in names if "".join(words(n)) == wanted), None)
+
+
+def hunks(lines):
+    """The hunks of a unified diff as lists of lines. It counts lines, because a removed SQL comment looks like a file header."""
+    found, left, right = [], 0, 0
+    for line in lines:
+        if left > 0 or right > 0:
+            found[-1].append(line)
+            left -= line[:1] not in ("+", "\\")
+            right -= line[:1] not in ("-", "\\")
+        elif m := re.match(r"@@ -\d+(?:,(\d+))? \+\d+(?:,(\d+))? @@", line):
+            found.append([])
+            left, right = int(m[1] or 1), int(m[2] or 1)
+    return found

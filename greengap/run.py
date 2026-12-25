@@ -9,6 +9,9 @@ from .agent.loop import investigate
 from .bundle.loader import load
 from .config import settings
 from .extractors.cards import build_cards
+from .package.build import build
+from .package.render import write_report
+from .package.schema import Package
 from .security.readonly import hash_bundle
 from .trace import Trace
 from .triage import triage
@@ -43,24 +46,18 @@ def run_incident(folder, out="out", provider=None, replay_from=None, config=None
 
     usage = {**outcome.usage, "wall_clock_s": round(time.monotonic() - started, 1)}
     mode = "replay" if provider == "replay" else "live" if llm else "no_llm"
-    result = bundle.masker.mask_obj(json.loads(json.dumps({
-        "incident_id": bundle.incident_id,
-        "run": {"mode": mode, "provider": provider, "model": llm.model if llm else None, "temperature": config["llm"]["temperature"], "seed": _setting(config, provider, "seed"),
-                "reasoning_effort": _setting(config, provider, "reasoning_effort"), "prompt_versions": outcome.prompt_versions, "decided_by": outcome.decided_by, "note": outcome.model_note,
-                "provider_switches": llm.switches if llm else [], "recorded": getattr(llm, "recorded", None)},
-        "triage": verdict,
-        "diagnosis": {**outcome.diagnosis.model_dump(by_alias=True), "confidence": outcome.confidence["level"], "status": "insufficient_evidence" if outcome.confidence["abstain"] else "confirmed",
-                      "independent_sources": outcome.confidence["sources"], "unexplained_pct": outcome.confidence["unexplained_pct"], "confidence_rule_trace": outcome.confidence["rule_trace"],
-                      "open_questions": outcome.open_questions},
-        "remediation": outcome.remediation.model_dump(),
-        "loopbacks": outcome.loopbacks, "guard_results": outcome.guard_results, "removed_claims": outcome.removed_claims,
-        "ledger": cards.ledger.to_dict(), "security_flags": bundle.security_flags, "masking_summary": bundle.masker.summary(),
-        "readonly_proof": {"bundle_hash_before": bundle.hash_before, "bundle_hash_after": after, "unchanged": after == bundle.hash_before, "attempted_writes": outcome.attempted_writes},
-        "usage": usage, "evidence": [e.model_dump() for e in cards.store.list()]}, default=str)))
+    run = {"mode": mode, "provider": provider, "model": llm.model if llm else None, "temperature": config["llm"]["temperature"], "seed": _setting(config, provider, "seed"),
+           "reasoning_effort": _setting(config, provider, "reasoning_effort"), "prompt_versions": outcome.prompt_versions, "decided_by": outcome.decided_by, "note": outcome.model_note,
+           "provider_switches": llm.switches if llm else [], "recorded": getattr(llm, "recorded", None)}
+    data = build(cards, verdict, outcome, run, usage, after)
+    masked = bundle.masker.mask_obj(json.loads(json.dumps(data, default=str)))
+    masked["masking_summary"] = bundle.masker.summary()         # its keys, such as "secret", would get their own counts masked
+    package = Package.model_validate(masked).model_dump(mode="json", by_alias=True)
     trace.log("run_end", usage=usage, bundle_hash=after, unchanged=after == bundle.hash_before)
-    for name, data in (("diagnosis.json", result), ("usage.json", {"provider": provider, "model": result["run"]["model"], "mode": mode, **usage})):
-        (target / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return result
+    for name, content in (("package.json", package), ("usage.json", {"provider": provider, "model": run["model"], "mode": mode, **usage})):
+        (target / name).write_text(json.dumps(content, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    write_report(out, target)
+    return package                      # the run ends here. A human decides.
 
 
 def _setting(config, provider, key):
