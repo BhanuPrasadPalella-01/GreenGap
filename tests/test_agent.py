@@ -73,6 +73,14 @@ def test_answer_without_reading_is_sent_back():
     assert outcome.loopbacks[0]["what_changed"] == "the conclusion stayed the same" and len(events(trace, "loopback")) == 1
 
 
+def test_model_is_told_which_evidence_it_has_not_read():
+    cards, _, go = start()
+    llm = Scripted([("get_ledger", {})], read_all(cards), good(cards))
+    assert go(llm).loopbacks == []
+    first, second = (s["messages"][-1]["content"] for s in llm.seen[1:3])
+    assert "Not read yet:" in first and "CHANGE (EV-CHANGE-0001" in first and "Not read yet" not in second
+
+
 def test_wrong_component_is_sent_back_and_the_change_is_recorded():
     cards, _, go = start()
     wrong = good(cards)
@@ -204,6 +212,44 @@ def test_provider_errors_become_llm_errors_without_the_key(monkeypatch, response
     with pytest.raises(LLMError) as error:
         client(lambda r: response, monkeypatch=monkeypatch).chat([{"role": "user", "content": "x"}])
     assert "test-key-123" not in str(error.value)
+
+
+def test_timeout_is_not_retried(monkeypatch):
+    calls = []
+
+    def slow(request):
+        calls.append(1)
+        raise httpx.ReadTimeout("slow")
+    with pytest.raises(LLMError, match="time limit"):
+        client(slow, "ollama", monkeypatch).chat([{"role": "user", "content": "x"}])
+    assert len(calls) == 1
+
+
+def test_a_model_stuck_on_tool_calls_is_cut_off(monkeypatch):
+    sent = []
+
+    def lines():
+        for i in range(500):
+            sent.append(i)
+            yield json.dumps({"message": {"content": "", "tool_calls": [{"function": {"name": "list_evidence", "arguments": {"kind": "LOG"}}}]}}).encode() + b"\n"
+    reply = client(lambda r: httpx.Response(200, content=lines()), "ollama", monkeypatch).chat([{"role": "user", "content": "x"}])
+    assert len(reply.calls) == 12 and len(sent) < 20 and reply.tokens_in > 0
+
+
+def test_ollama_stream_is_joined(monkeypatch):
+    parts = [{"message": {"content": "he"}}, {"message": {"content": "llo"}}, {"message": {"content": ""}, "done": True, "prompt_eval_count": 5, "eval_count": 2}]
+    reply = client(lambda r: httpx.Response(200, text="\n".join(map(json.dumps, parts))), "ollama", monkeypatch).chat([{"role": "user", "content": "x"}])
+    assert (reply.text, reply.tokens_in, reply.tokens_out) == ("hello", 5, 2)
+    for bad in ('{"error": "no such model"}', "<html>", "", "[]"):
+        with pytest.raises(LLMError):
+            client(lambda r: httpx.Response(200, text=bad), "ollama", monkeypatch).chat([{"role": "user", "content": "x"}])
+
+
+def test_duplicate_calls_in_one_turn_run_once():
+    cards, _, go = start()
+    llm = Scripted([("get_ledger", {})] * 9 + read_all(cards), good(cards))
+    outcome = go(llm)
+    assert outcome.decided_by == "model" and outcome.usage["tool_calls"] == 4
 
 
 def test_missing_key_is_reported(monkeypatch):

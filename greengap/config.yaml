@@ -73,14 +73,15 @@ agent:
 
 llm:
   temperature: 0
-  max_output_tokens: 3000
+  max_output_tokens: 1500    # a full answer takes about 700. The cap stops a small model that starts to ramble.
+  max_calls_per_turn: 12
   request_timeout_s: 240
   max_attempts: 3
   max_wait_s: 45
   providers:
     ollama: {api: ollama, url: "http://localhost:11434/api/chat", model: "qwen2.5:7b", context_tokens: 16384, seed: 7}
     gemini: {api: openai, url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", model: gemini-3.8-flash, key_env: GEMINI_API_KEY,
-             context_tokens: 200000, reasoning_effort: low, fallback: [ollama]}
+             context_tokens: 200000, reasoning_effort: low, max_output_tokens: 8000, fallback: [ollama]}
 
 confidence:
   max_unexplained_pct_for_high: 5

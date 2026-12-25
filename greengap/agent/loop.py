@@ -109,6 +109,8 @@ class _Run:
                 self.messages.append({"role": "assistant", "content": reply.text, "calls": reply.calls})
                 fresh = [self._tool(call) for call in reply.calls]      # a list, so that every call gets a result
                 repeats = 0 if any(fresh) else repeats + 1
+                if left := self.toolkit.unopened():             # saying it now is cheaper than rejecting a finished answer
+                    self.messages[-1]["content"] += "\nNot read yet: " + "; ".join(f"{k} ({', '.join(ids)})" for k, ids in left.items())
                 continue
             self.messages.append({"role": "assistant", "content": reply.text or "(empty)"})
             try:
@@ -162,6 +164,7 @@ class _Run:
         self.llm_calls += 1
         reply = self.llm.chat(messages, tools, answer_schema, self.deadline)
         reply.text = self.masker.mask(reply.text)
+        reply.calls = list({json.dumps([c["name"], c["args"]], sort_keys=True, default=str): c for c in reversed(reply.calls)}.values())[::-1][:self.config["llm"]["max_calls_per_turn"]]
         reply.calls = [{**c, "name": self.masker.mask(c["name"]), "args": self.masker.mask_obj(c["args"])} for c in reply.calls]
         self.tokens_in += reply.tokens_in
         self.tokens_out += reply.tokens_out

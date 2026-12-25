@@ -52,6 +52,7 @@ class Client:
         settings = config["providers"][name]
         self.name, self.model, self.api = name, settings["model"], settings["api"]
         self.url, self.context, self.settings, self.config = settings["url"], settings["context_tokens"], settings, config
+        self.max_output = settings.get("max_output_tokens", config["max_output_tokens"])
         headers = {}
         if key_name := settings.get("key_env"):
             key = os.environ.get(key_name, "").strip()
@@ -77,9 +78,17 @@ class Client:
                 raise LLMError("no time left")
             wait = 2.0 ** attempt
             try:
-                response = self._http.post(self.url, json=body, timeout=httpx.Timeout(min(left, self.config["request_timeout_s"]), connect=5))
+                limit = min(left, self.config["request_timeout_s"])
+                with self._http.stream("POST", self.url, json=body, timeout=httpx.Timeout(limit, connect=5)) as response:
+                    if response.status_code == 200 and self.api == "ollama":
+                        return self._collect(response, time.monotonic() + limit)
+                    response.read()
             except httpx.ConnectError:
                 raise LLMError(f"{self.name}: cannot connect to {self.url}") from None
+            except httpx.ReadTimeout:          # asking again would produce the same slow reply
+                raise LLMError(f"{self.name}: no reply within the time limit") from None
+            except ValueError:
+                raise LLMError(f"{self.name}: the reply is not JSON") from None
             except httpx.HTTPError as error:
                 problem = f"{self.name}: {type(error).__name__}"
             else:
@@ -98,6 +107,27 @@ class Client:
                 raise LLMError(problem)
             time.sleep(wait)
 
+    def _collect(self, response, end):
+        """Read Ollama's stream. A small model can get stuck asking for the same tools, so stop it early."""
+        text, calls, last, pieces = [], [], {}, 0
+        for line in response.iter_lines():
+            if not line.strip():
+                continue
+            last = json.loads(line)
+            if not isinstance(last, dict) or not isinstance(last.get("message"), dict):
+                return last                 # an error object; the reader turns it into an LLMError
+            pieces += 1
+            text.append(last["message"].get("content") or "")
+            calls += last["message"].get("tool_calls") or []
+            if len(calls) >= self.config["max_calls_per_turn"]:
+                last = {"prompt_eval_count": len(response.request.content) // 4, "eval_count": len(json.dumps(calls)) // 4}     # not reported when cut short, so estimated
+                break
+            if time.monotonic() > end:
+                raise httpx.ReadTimeout("too slow")
+        if not pieces:
+            raise LLMError(f"{self.name}: the reply is empty")
+        return {**last, "message": {"content": "".join(text), "tool_calls": calls}}
+
     def _openai_body(self, messages, tools, schema):
         out = []
         for m in messages:
@@ -109,7 +139,7 @@ class Client:
                 out.append({"role": "assistant", "content": m["content"] or None, "tool_calls": calls})
             else:
                 out.append({"role": m["role"], "content": m["content"]})
-        body = {"model": self.model, "messages": out, "temperature": self.config["temperature"], "max_tokens": self.config["max_output_tokens"]}
+        body = {"model": self.model, "messages": out, "temperature": self.config["temperature"], "max_tokens": self.max_output}
         for key in ("seed", "reasoning_effort"):
             if self.settings.get(key) is not None:
                 body[key] = self.settings[key]
@@ -140,8 +170,8 @@ class Client:
                 item["tool_calls"] = [{"function": {"name": c["name"], "arguments": c["args"] if isinstance(c["args"], dict) else {}}} for c in m["calls"]]
             out.append(item)
         # Ollama silently cuts prompts longer than num_ctx, and only this API can set it
-        body = {"model": self.model, "messages": out, "stream": False, "keep_alive": "10m",
-                "options": {"temperature": self.config["temperature"], "seed": self.settings.get("seed", 0), "num_ctx": self.context, "num_predict": self.config["max_output_tokens"]}}
+        body = {"model": self.model, "messages": out, "stream": True, "keep_alive": "10m",
+                "options": {"temperature": self.config["temperature"], "seed": self.settings.get("seed", 0), "num_ctx": self.context, "num_predict": self.max_output}}
         if tools:
             body["tools"] = [{"type": "function", "function": t} for t in tools]
         if schema:
