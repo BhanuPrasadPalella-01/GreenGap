@@ -114,7 +114,7 @@ def _blame(seed):
 
 
 def hidden(first, last):
-    with ProcessPoolExecutor(4) as pool:
+    with ProcessPoolExecutor(3) as pool:
         rows = [r for part in pool.map(_blame, range(first, last + 1)) for r in part]
     blamed = [r for r in rows if r[1]]
     lines = [f"## The true cause is missing (seeds {first} to {last}), no model", "", "The change that caused the incident is taken out of the bundle, and an innocent change is added at the failing step.", "",
@@ -123,7 +123,7 @@ def hidden(first, last):
 
 
 def sweep(first, last):
-    with ProcessPoolExecutor(4) as pool:
+    with ProcessPoolExecutor(3) as pool:
         rows = [r for part in pool.map(_one_seed, range(first, last + 1)) for r in part]
     by = {}
     for r in rows:

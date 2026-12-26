@@ -92,3 +92,10 @@ def test_logs_without_counts_link_a_change_through_the_run_records(make):
     logs = {"clean.log": "".join(f"2026-03-02T20:0{i}:00Z WARN clean rows rejected: {name}\n" for i, name in enumerate(("field zone_ref is missing", "field zone_ref is missing", "bad value")))}
     cards, _ = make(leak(make, rejected=200), [change(make, "scan", summary="rename zone_ref to zone_key")], logs=logs, lineage=LINEAGE)
     assert cards.changes[0]["verdict"] == "prime_suspect" and "2 of 3 log lines" in cards.changes[0]["reason"]
+
+
+@pytest.mark.parametrize("text,kept", [("AttributeError in geo-lib: 'Client' has no attribute 'write'", True), ("raised by geo-lib: 'x'", True), ("cannot reach geo-lib.internal:5432", True),
+                                       ("geo-lib='x'", False), ("{geo-lib: 'x'}", False), ('"geo-lib": 5', False)])
+def test_names_of_things_are_told_apart_from_field_names(text, kept):
+    from greengap.extractors.changes import FIELD_NAME
+    assert ("geo-lib" in FIELD_NAME.sub(" ", text)) is kept

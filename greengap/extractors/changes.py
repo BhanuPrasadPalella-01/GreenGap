@@ -11,7 +11,7 @@ from .common import hunks, mentions, parse_ts, show
 from .counts import _line_counts
 
 TOKEN = re.compile(r"[A-Za-z][\w\-]{2,}")
-FIELD_NAME = re.compile(r"[\"']?\b(?![\w\-]+(?:\.[\w\-]+)+:\d{2,5}\b)[\w.\-]+[\"']?\s?(?:=|:(?=\s?[\"'\d]))")      # `carrier` in carrier=X says nothing about X, but host.name:5432 is a name
+FIELD_NAME = re.compile(r"(?<!\bin )(?<!\bby )(?<!\bfrom )(?<![\w.\-])[\"']?(?![\w\-]+(?:\.[\w\-]+)+:\d{2,5}\b)[\w.\-]+[\"']?\s?(?:=|:(?=\s?[\"'\d]))")      # `carrier` in carrier=X says nothing about X, but host.name:5432 is a name, and so is X in "error in X: 'text'"
 COMMENT = re.compile(r"\s*(?:#|--|//|/?\*)")
 REVERSIBLE = {"commit", "code", "deploy", "schema", "config", "iam", "infra"}      # an event such as maintenance cannot be undone
 
