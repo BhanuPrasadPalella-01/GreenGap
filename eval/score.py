@@ -3,6 +3,7 @@
     python eval/score.py --run "Practice, no model" incidents out --to eval/results.md
     python eval/score.py --sweep 2-11            # new seeds, no model, in a temporary folder
     python eval/score.py --hidden 2-11           # the same, with the true cause taken out of each bundle
+    python eval/score.py --blame FOLDER OUT      # packages already written for bundles without their true cause
     python eval/score.py --repeat out/repeat     # out/repeat/1, 2, 3 hold the same incidents
 """
 import argparse
@@ -95,6 +96,13 @@ def _one_seed(seed):
         return [{**r, "seed": seed} for r in score(Path(folder) / "in", Path(folder) / "out")[0]]
 
 
+def _named(answer, folder):
+    package = json.loads((folder / "package.json").read_text())
+    cause = package["diagnosis"]["root_cause"] or {}
+    change = next((c for c in package["changes"] if c["id"] == cause.get("change_id")), {})
+    return answer["scenario"], bool(change), package["diagnosis"]["confidence"], change.get("summary")
+
+
 def _blame(seed):
     """How often GreenGap names a change although the true cause is not in the bundle."""
     sys.path[:0] = [str(ROOT / "scripts"), str(ROOT)]
@@ -106,18 +114,23 @@ def _blame(seed):
             answer = json.loads((incident / "answer.json").read_text())
             if answer["is_real_incident"]:
                 run_incident(incident, Path(folder) / "out", "none")
-                package = json.loads((Path(folder) / "out" / incident.name / "package.json").read_text())
-                cause = package["diagnosis"]["root_cause"] or {}
-                change = next((c for c in package["changes"] if c["id"] == cause.get("change_id")), {})
-                rows.append((answer["scenario"], bool(change), package["diagnosis"]["confidence"], change.get("summary")))
+                rows.append(_named(answer, Path(folder) / "out" / incident.name))
     return rows
 
 
 def hidden(first, last):
     with ProcessPoolExecutor(3) as pool:
-        rows = [r for part in pool.map(_blame, range(first, last + 1)) for r in part]
+        return _hidden_section(f"seeds {first} to {last}), no model", [r for part in pool.map(_blame, range(first, last + 1)) for r in part])
+
+
+def blame(incidents, out):
+    answers = [(k.parent.name, json.loads(k.read_text())) for k in sorted(Path(incidents).glob("*/answer.json"))]
+    return _hidden_section(f"{len(answers)} incidents), live model", [_named(a, Path(out) / name) for name, a in answers])
+
+
+def _hidden_section(title, rows):
     blamed = [r for r in rows if r[1]]
-    lines = [f"## The true cause is missing (seeds {first} to {last}), no model", "", "The change that caused the incident is taken out of the bundle, and an innocent change is added at the failing step.", "",
+    lines = [f"## The true cause is missing ({title}", "", "The change that caused the incident is taken out of the bundle, and an innocent change is added at the failing step.", "",
              f"An innocent change was blamed in **{len(blamed)} of {len(rows)}** incidents, {sum(r[2] == 'High' for r in blamed)} of them with High confidence.", ""]
     return lines + [f"- {scenario}, {level}: {summary}" for scenario, _, level, summary in blamed] + [""]
 
@@ -153,6 +166,7 @@ if __name__ == "__main__":
     parser.add_argument("--run", nargs=3, action="append", default=[], metavar=("TITLE", "INCIDENTS", "OUT"))
     parser.add_argument("--sweep", metavar="FIRST-LAST")
     parser.add_argument("--hidden", metavar="FIRST-LAST")
+    parser.add_argument("--blame", nargs=2, metavar=("INCIDENTS", "OUT"))
     parser.add_argument("--repeat", metavar="FOLDER")
     parser.add_argument("--intro", help="a text file to put at the top")
     parser.add_argument("--to", help="write here, or print if left out")
@@ -160,6 +174,8 @@ if __name__ == "__main__":
     page = ["# Results", "", "Written by `eval/score.py`. Do not edit by hand.", ""] + ([Path(args.intro).read_text().strip(), ""] if args.intro else [])
     for title, incidents, out in args.run:
         page += section(title, incidents, out)
+    if args.blame:
+        page += blame(*args.blame)
     if args.repeat:
         page += repeat(args.repeat)
     if args.sweep:
