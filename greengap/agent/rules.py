@@ -1,4 +1,5 @@
 """Diagnosis without a model. It proposes a cause only when a change fits, and otherwise leaves it open."""
+import re
 from textwrap import shorten
 
 from ..extractors.changes import distinctive
@@ -18,8 +19,8 @@ def diagnose(cards, triage, config):
     open_changes = [c for c in cards.changes if c["verdict"] != "cleared"]
     suspects = [c for c in open_changes if c["verdict"] == "prime_suspect"]
     if not suspects:
-        # The size test found a direct link, and only the location is missing from the lineage we have
-        linked = [c for c in open_changes if c["fit"]["size"] == "yes" and c["fit"]["timing"] == "yes"]
+        # A direct link to the loss, but the place, the time or the amount is not certain. Two of these would be a guess.
+        linked = [c for c in open_changes if c["fit"]["size"] == "yes"] or [c for c in open_changes if c["link"]]
         suspects = linked if len(linked) == 1 else []
     suspects.sort(key=lambda c: -c["explained_records"])
     hypotheses, explained, confirmed = [], 0, []
@@ -34,6 +35,14 @@ def diagnose(cards, triage, config):
     for c in [c for c in cards.changes if c["verdict"] == "cleared"][:5]:
         hypotheses.append({"id": f"H{len(hypotheses) + 1}", "status": "rejected", "evidence_for": [], "evidence_against": [cards.ids["change", c["id"]]],
                            "statement": f"Change {c['id']} caused the incident: {_short(c['summary'])}"})
+    outage = _outage(cards, config) if not confirmed and not any(c["fit"]["location"] != "no" and c["fit"]["timing"] == "yes" for c in open_changes) else None
+    if outage:
+        i, error = outage
+        ids = list(dict.fromkeys([cards.ids["error", i], *effect_ids]))
+        text = f"A service that {component} depends on is failing, and no recent change here explains it: {shorten(error['sample'], 250, placeholder='')}"
+        hypotheses.append({"id": f"H{len(hypotheses) + 1}", "status": "confirmed", "evidence_for": ids, "statement": text})
+        return _build(hypotheses, {"component": component, "change_id": None, "mechanism": text, "evidence": ids}, [{"from": "the failing service", "to": effect, "evidence": ids}],
+                      _timeline(cards, []), _symptoms(triage))
     if not confirmed and effect:
         hypotheses.append({"id": f"H{len(hypotheses) + 1}", "status": "open", "evidence_for": effect_ids, "statement": f"The cause is unknown. What is known: {effect}"})
     if not hypotheses:
@@ -55,6 +64,12 @@ def diagnose(cards, triage, config):
                   chain, _timeline(cards, open_changes), _symptoms(triage))
 
 
+def _outage(cards, config):
+    """A new error at the failing step in which another service gives up."""
+    return next(((i, e) for i, e in enumerate(cards.errors) if e["new"] and e["level"] == "ERROR" and e["component"] and e["component"] == cards.fault["component"]
+                 and re.search(config["triage"]["service_failure"], e["sample"], re.I)), None)
+
+
 def _short(text):
     return shorten(text, 300, placeholder="") or "no description"
 
@@ -67,6 +82,9 @@ def _effect(cards, first):
     if found:
         i, e = found[0]
         return f"new error in {e['component'] or 'an unnamed component'}: {shorten(e['sample'], 200, placeholder='')}", [cards.ids["error", i]]
+    stopped = next(((i, x) for i, x in enumerate(cards.freshness["runs"]) if x["problem"] == "missing_run" and x["job"] == cards.fault["component"]), None)
+    if stopped:
+        return f"{stopped[1]['job']} stopped running: {stopped[1]['detail']}", [cards.ids["run", stopped[0]]]
     hop = next((h for h in cards.ledger.hops if h.volume.get("unusual")), None)
     if hop:
         return f"unusual input volume at {hop.name}", [cards.ids["ledger", hop.name]]

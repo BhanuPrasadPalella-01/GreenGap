@@ -526,11 +526,26 @@ def two_causes(w):
     w.answer("schema_contract_change", "validate", "ingest", [a, b], "a renamed field and a shorter lateness limit both lose records", also_domain=["infra_config_change", "data_quality_source_condition"], also_root=["validate", "window"])
 
 
-def generate(seed, out):
+BAIT = ["Correct a comment about the join in {c}", "Rename a variable in the batch filter of {c}", "Document the schedule of {c}", "Describe how {c} appends rows in its README", "Add a log message to {c}"]
+
+
+def hide_cause(w):
+    """Take the true cause out of the change list and put an innocent change at the failing step."""
+    for c in [c for c in w.changes if c["id"] in w.expected["root_cause_changes"]]:
+        w.changes.remove(c)
+        w.files.pop(f"changes/{c['id']}.diff", None)
+    stage = next((s for s, job in w.job.items() if job == w.expected["first_affected_component"]), "publish")
+    kind = w.r.choice(["commit", "config", "deploy"])
+    w.expected["innocent_change"] = w.change(stage, kind, w.r.choice(BAIT).format(c=w.job[stage]))
+
+
+def generate(seed, out, hidden=False):
     roots = []
     for name, build in SCENARIOS.items():
         w = World(seed, name)
         build(w)
+        if hidden:
+            hide_cause(w)
         roots.append(w.save(out))
     return roots
 
@@ -539,9 +554,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Write practice incidents")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--out", default="incidents")
+    parser.add_argument("--hidden", action="store_true", help="leave the true cause out and add an innocent change")
     args = parser.parse_args()
     if Path(args.out).exists():
         if any(p.is_dir() and not (p / "answer.json").is_file() for p in Path(args.out).iterdir()):
             parser.error(f"{args.out} holds folders that this script did not write")
         shutil.rmtree(args.out)
-    print(f"{len(generate(args.seed, args.out))} incidents written to {args.out}")
+    print(f"{len(generate(args.seed, args.out, args.hidden))} incidents written to {args.out}")

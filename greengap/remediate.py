@@ -366,7 +366,7 @@ def _false_alarm(cards, triage, diagnosis):
         type="waiting", change_summary="Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.", diff_note="No file needs to change for this step.",
         risks=["If the triage is wrong, a real problem stays open. Check the signs it lists before you close the alert."], impacted_components=[],
         validation=["The next runs stay within their usual range."], rollback=["Reopen the alert. Nothing was changed, so nothing needs to be undone."], evidence=ids),
-        recover=Recover(needed=False, plan=["Nothing to recover. The evidence shows no lost records."], risks=["None, because no data changes."], validation=["The source and destination counts still match."], rollback=["None needed."], evidence=ids))
+        recover=Recover(needed=False, plan=["Nothing to recover. The evidence shows no unintended loss of records."], risks=["None, because no data changes."], validation=["The source and destination counts still match."], rollback=["None needed."], evidence=ids))
 
 
 def _undecided(cards, triage, diagnosis, config):

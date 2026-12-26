@@ -57,6 +57,7 @@ class Fix(Strict):
 class Playbook(Strict):
     name: str
     version: int
+    symptom_only: bool = False               # its signals describe the effect, so a clear match in another class wins
     signals: Signals
     checklist: Annotated[list[str], Field(min_length=1)]
     typical_evidence: Annotated[list[str], Field(min_length=1)]

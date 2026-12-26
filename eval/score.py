@@ -2,6 +2,7 @@
 
     python eval/score.py --run "Practice, no model" incidents out --to eval/results.md
     python eval/score.py --sweep 2-11            # new seeds, no model, in a temporary folder
+    python eval/score.py --hidden 2-11           # the same, with the true cause taken out of each bundle
     python eval/score.py --repeat out/repeat     # out/repeat/1, 2, 3 hold the same incidents
 """
 import argparse
@@ -94,6 +95,33 @@ def _one_seed(seed):
         return [{**r, "seed": seed} for r in score(Path(folder) / "in", Path(folder) / "out")[0]]
 
 
+def _blame(seed):
+    """How often GreenGap names a change although the true cause is not in the bundle."""
+    sys.path[:0] = [str(ROOT / "scripts"), str(ROOT)]
+    from gen_incidents import generate
+    from greengap.run import run_incident
+    rows = []
+    with tempfile.TemporaryDirectory() as folder:
+        for incident in generate(seed, Path(folder) / "in", hidden=True):
+            answer = json.loads((incident / "answer.json").read_text())
+            if answer["is_real_incident"]:
+                run_incident(incident, Path(folder) / "out", "none")
+                package = json.loads((Path(folder) / "out" / incident.name / "package.json").read_text())
+                cause = package["diagnosis"]["root_cause"] or {}
+                change = next((c for c in package["changes"] if c["id"] == cause.get("change_id")), {})
+                rows.append((answer["scenario"], bool(change), package["diagnosis"]["confidence"], change.get("summary")))
+    return rows
+
+
+def hidden(first, last):
+    with ProcessPoolExecutor(4) as pool:
+        rows = [r for part in pool.map(_blame, range(first, last + 1)) for r in part]
+    blamed = [r for r in rows if r[1]]
+    lines = [f"## The true cause is missing (seeds {first} to {last}), no model", "", "The change that caused the incident is taken out of the bundle, and an innocent change is added at the failing step.", "",
+             f"An innocent change was blamed in **{len(blamed)} of {len(rows)}** incidents, {sum(r[2] == 'High' for r in blamed)} of them with High confidence.", ""]
+    return lines + [f"- {scenario}, {level}: {summary}" for scenario, _, level, summary in blamed] + [""]
+
+
 def sweep(first, last):
     with ProcessPoolExecutor(4) as pool:
         rows = [r for part in pool.map(_one_seed, range(first, last + 1)) for r in part]
@@ -124,6 +152,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--run", nargs=3, action="append", default=[], metavar=("TITLE", "INCIDENTS", "OUT"))
     parser.add_argument("--sweep", metavar="FIRST-LAST")
+    parser.add_argument("--hidden", metavar="FIRST-LAST")
     parser.add_argument("--repeat", metavar="FOLDER")
     parser.add_argument("--intro", help="a text file to put at the top")
     parser.add_argument("--to", help="write here, or print if left out")
@@ -135,6 +164,8 @@ if __name__ == "__main__":
         page += repeat(args.repeat)
     if args.sweep:
         page += sweep(*map(int, args.sweep.split("-")))[0]
+    if args.hidden:
+        page += hidden(*map(int, args.hidden.split("-")))
     if args.to:
         Path(args.to).write_text("\n".join(page), encoding="utf-8")
     else:

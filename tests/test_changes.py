@@ -70,3 +70,25 @@ def test_changes_with_the_same_id_keep_their_own_evidence(make):
     cards, _ = make(leak(make), [change(make, "clean", summary="first"), change(make, "scan", summary="second")], lineage=LINEAGE)
     assert len({c["id"] for c in cards.changes}) == 2
     assert all(c["summary"] in cards.store.get(cards.ids["change", c["id"]]).excerpt_masked for c in cards.changes)
+
+
+def diff(old, new):
+    return {"repo_snapshot/c.diff": f"--- a/clean.sql\n+++ b/clean.sql\n@@ -1 +1 @@\n-{old}\n+{new}\n"}
+
+
+@pytest.mark.parametrize("old,new,summary,linked", [
+    ("LEFT JOIN b", "JOIN b", "tidy up", True),
+    ("-- the LEFT JOIN b", "-- the JOIN b", "tidy up", False),            # only a comment changed
+    ("SELECT x", "SELECT x, y", "tidy up", False),
+    (None, None, "correct a comment about the join and the filter", False)])   # a mention is not an edit
+def test_unlogged_loss_needs_an_edited_line(make, old, new, summary, linked):
+    extra = {"diff_path": "repo_snapshot/c.diff"} if old else {}
+    cards, _ = make(leak(make), [change(make, "clean", summary=summary, **extra)], files=diff(old, new) if old else {}, lineage=LINEAGE)
+    found = cards.changes[0]
+    assert bool(found["link"]) is linked and found["verdict"] == "unknown" and found["fit"]["size"] == "unknown"
+
+
+def test_logs_without_counts_link_a_change_through_the_run_records(make):
+    logs = {"clean.log": "".join(f"2026-03-02T20:0{i}:00Z WARN clean rows rejected: {name}\n" for i, name in enumerate(("field zone_ref is missing", "field zone_ref is missing", "bad value")))}
+    cards, _ = make(leak(make, rejected=200), [change(make, "scan", summary="rename zone_ref to zone_key")], logs=logs, lineage=LINEAGE)
+    assert cards.changes[0]["verdict"] == "prime_suspect" and "2 of 3 log lines" in cards.changes[0]["reason"]

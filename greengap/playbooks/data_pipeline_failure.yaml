@@ -1,12 +1,13 @@
 name: data_pipeline_failure
-version: 2
+version: 3
+symptom_only: true          # other classes also make a job fail, so any clear match elsewhere wins
 signals:
   keywords:
     - '\b(?:task|job|dag|pipeline|stage|worker|scheduler|operator)\b[^\n]{0,40}\b(?:fail\w*|abort\w*|killed|stuck|stall\w*|retr(?:y|ies) exhausted|not started|did not (?:run|start))'
     - upstream_failed
     - '\bcheckpoint\w*'
     - '\b(?:consumer lag|backlog|backpressure)\b'
-    - '\b(?:duplicate\w*|dedup\w*|idempoten\w*|replay\w*|reprocess\w*)\b'
+    - '\b(?:duplicate\w*|dedup\w*|idempoten\w*|replay\w*|reprocess\w*|append\w*|upsert\w*)\b'
   change_types: []
   ledger_statuses:
     - zero_output_job_failed

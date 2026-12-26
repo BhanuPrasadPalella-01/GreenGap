@@ -51,10 +51,14 @@ def rate(diagnosis, cards, guard_results, config):
     else:
         limit(0, f"only {len(sources)} independent source type supports it ({', '.join(sources) or 'none'})")
 
+    if change and change["fit"]["size"] != "yes" and not change["link"]:
+        limit(0, f"no log line, count or edited line connects change {change['id']} to the effect")
     clean = not against and not failed and not rival
     if ledger.status == "divergent":
         if pct <= rules["max_unexplained_pct_for_high"]:
             trace.append(f"The ledger explains the loss: {pct:g}% is unexplained.")
+        elif change and change["link"]:
+            limit(1, f"{pct:g}% of the affected records are unexplained, although change {change['id']} edits a line that can cause this")
         elif pct > rules["max_unexplained_pct_for_medium"]:
             limit(0, f"{pct:g}% of the affected records are unexplained")
         else:

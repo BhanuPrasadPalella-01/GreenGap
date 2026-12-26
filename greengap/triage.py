@@ -3,7 +3,7 @@ Every answer lists the evidence it rests on."""
 import re
 
 from .playbook import playbooks
-from .extractors.common import show, plain
+from .extractors.common import mentions, plain, show
 
 CALENDAR_FILE = re.compile(r"(?i)calendar|schedule|holiday|event|planned|maintenance")
 CALENDAR_WORD = re.compile(r"(?i)\b(?:holiday|closed|closure|planned|scheduled|maintenance|expected|peak|promo\w*|sale|festival|shutdown)\b")
@@ -12,7 +12,7 @@ CHANGE_PCT = re.compile(r"(?i)(\d{1,3})(?:\.\d+)?\s?%\s*(below|under|lower|less|
 
 
 def triage(cards, config):
-    real, false, notes = _weigh(cards)
+    real, false, notes = _weigh(cards, config)
     if real:
         status = "real_incident"
     elif false and any(kind in ("ledger", "metric", "calendar") for kind, _, _ in false):
@@ -32,18 +32,20 @@ def triage(cards, config):
     return result
 
 
-def _weigh(cards):
-    real, false, notes = [], [], []
-    ledger = cards.ledger
+def _weigh(cards, config):
+    real, false, notes, planned = [], [], [], False
+    ledger, calendar = cards.ledger, calendar_events(cards)
     for hop in ledger.hops:
-        if hop.divergent:
+        if plan := _planned(hop, calendar, config):
+            planned = True
+            false.append(("calendar", f"{hop.name} removed more records than usual by its own filter, as planned: {plan['text']}", [plan["evidence"], cards.ids["ledger", hop.name]]))
+        elif hop.divergent:
             text = (f"{hop.name}: job failed with no output" if hop.status == "zero_output_job_failed"
                     else f"{hop.name}: {hop.abnormal} records missing or in excess ({', '.join(hop.statuses)})")
             real.append(("ledger", text, [cards.ids["ledger", hop.name]]))
     if ledger.status == "balanced" and all(h.status in ("balanced", "not_applicable") for h in ledger.hops):
         false.append(("ledger", "every step with counts balances", [cards.ids["ledger", h.name] for h in ledger.hops]))
 
-    calendar = calendar_events(cards)
     explained = [e for e in calendar if e["explains"]]
     for e in calendar:
         if e["explains"]:
@@ -74,7 +76,9 @@ def _weigh(cards):
             real.append(("run", f"{item['job']}: {item['detail']}", [cards.ids["run", i]]))
         else:
             notes.append(f"{item['job']}: {item['detail']}")
-    if cards.freshness["sla"]["status"] == "breached":
+    if planned and not real and re.fullmatch(r"completeness [^;]*", cards.freshness["sla"]["detail"]):
+        notes.append(f"{cards.freshness['sla']['detail']}, but the missing records were removed on purpose")
+    elif cards.freshness["sla"]["status"] == "breached":
         real.append(("sla", cards.freshness["sla"]["detail"], [cards.ids["sla", 0]]))
 
     odd = [i for i, m in enumerate(cards.metrics) if m["status"] == "outside"]
@@ -92,6 +96,19 @@ def _weigh(cards):
         if g["auto_resolved"]:
             false.append(("alert", "the alerts resolved on their own", [cards.ids["alert", i]]))
     return real, false, notes
+
+
+def _planned(hop, calendar, config):
+    """A planned event explains a filter only if it names the step, the filter and about the right share.
+    It never explains rejected, late or vanished records, so a note in a ticket cannot hide a real loss."""
+    if not hop.divergent or set(hop.anomalous) != {"filtered"} or hop.unexplained or hop.not_removed or not hop.n_in:
+        return None
+    share = 100 * hop.logged["filtered"] / hop.n_in
+    for event in calendar:
+        stated = [int(n) for n in re.findall(r"\b(\d{1,3})\s?%", event["text"])]
+        if not event["flagged"] and mentions(event["text"], hop.name) and re.search(config["category_words"]["filtered"], event["text"], re.I) and any(abs(share - n) <= config["triage"]["planned_share_margin"] for n in stated):
+            return event
+    return None
 
 
 def _metric_text(m):
@@ -119,7 +136,7 @@ def calendar_events(cards):
                 span = RANGE.search(re.sub(r"\d{4}[-/]\d\d[-/]\d\d", " ", line))
                 fits = True if not span or left is None else int(span[1]) - 5 <= left <= int(span[2]) + 5
                 item = cards.store.add("calendar", file.path, line.strip(), file.path, (i, i))
-                found.append({"text": line.strip()[:200], "explains": fits, "evidence": item.id})
+                found.append({"text": line.strip()[:200], "flagged": any(f["source"] == file.path and f["line"] == i for f in cards.bundle.security_flags), "explains": fits, "evidence": item.id})
     return found
 
 
@@ -135,7 +152,7 @@ def classify(cards, config, cause=None):
     first = cards.ledger.first
     for e in cards.errors:
         if e["new"] and (e["level"] == "ERROR" or (first and e["component"] == first.name)):
-            texts.append((3 if e["level"] == "ERROR" else 2, e["sample"]))
+            texts.append((4, e["sample"]))      # says what broke, where a change only says what was touched
     texts.append((1, str(cards.bundle.signal.get("message", ""))))
     observed = {r["problem"] for r in cards.freshness["runs"]}
     if any(h.volume.get("unusual") for h in cards.ledger.hops) and not first:
@@ -154,8 +171,11 @@ def classify(cards, config, cause=None):
         score += len(statuses & set(signals.ledger_statuses)) + 2 * len(observed & set(signals.observations))
         if score:
             scores[name] = score
-    ranked = sorted(scores.items(), key=lambda s: -s[1])
     rules = config["triage"]
+    specific = any(s >= rules["min_domain_score"] for name, s in scores.items() if not playbooks()[name].symptom_only)
+    if specific:                                # "the job failed" is also true of a job that lost its permissions
+        scores = {name: s for name, s in scores.items() if not playbooks()[name].symptom_only}
+    ranked = sorted(scores.items(), key=lambda s: -s[1])
     clear = ranked and ranked[0][1] >= rules["min_domain_score"] and (len(ranked) == 1 or ranked[0][1] - ranked[1][1] >= rules["min_domain_margin"])
     return (ranked[0][0] if clear else "unclassified"), dict(ranked)
 
