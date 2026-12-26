@@ -1,14 +1,14 @@
-2026-11-28T00:04:00Z INFO event_quality_check batch started
+2026-11-28T00:04:00Z INFO event_quality_check starting hourly run
 2026-11-28T00:05:00Z INFO event_quality_check batch finished, target scans_valid
 2026-11-28T01:04:00Z INFO event_quality_check batch started
 2026-11-28T01:05:00Z INFO event_quality_check batch finished, target scans_valid
-2026-11-28T02:04:00Z INFO event_quality_check starting hourly run
+2026-11-28T02:04:00Z INFO event_quality_check batch started
 2026-11-28T02:05:00Z INFO event_quality_check batch finished, target scans_valid
 2026-11-28T03:04:00Z INFO event_quality_check batch started
 2026-11-28T03:05:00Z INFO event_quality_check batch finished, target scans_valid
 2026-11-28T04:04:00Z INFO event_quality_check batch started
 2026-11-28T04:05:00Z INFO event_quality_check batch finished, target scans_valid
-2026-11-28T05:04:00Z INFO event_quality_check batch started
+2026-11-28T05:04:00Z INFO event_quality_check starting hourly run
 2026-11-28T05:05:00Z INFO event_quality_check batch finished, target scans_valid
-2026-11-28T06:04:00Z INFO event_quality_check batch started
+2026-11-28T06:04:00Z INFO event_quality_check starting hourly run
 2026-11-28T06:05:00Z INFO event_quality_check batch finished, target scans_valid

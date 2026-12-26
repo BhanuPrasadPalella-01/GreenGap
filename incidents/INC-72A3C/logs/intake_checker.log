@@ -1,18 +1,18 @@
 2026-07-13T13:04:00Z INFO intake_checker starting hourly run
 2026-07-13T13:05:00Z INFO intake_checker batch finished, target scans_valid
-2026-07-13T14:04:00Z INFO intake_checker batch started
+2026-07-13T14:04:00Z INFO intake_checker starting hourly run
 2026-07-13T14:05:00Z INFO intake_checker batch finished, target scans_valid
-2026-07-13T15:04:00Z INFO intake_checker batch started
+2026-07-13T15:04:00Z INFO intake_checker starting hourly run
 2026-07-13T15:05:00Z INFO intake_checker batch finished, target scans_valid
-2026-07-13T16:03:00Z WARN intake_checker 450 rows rejected: malformed parcel_id with garbled characters, device model TC68
+2026-07-13T16:04:00Z WARN intake_checker 1046 rows rejected: malformed parcel_id with garbled characters, device model TC68
 2026-07-13T16:04:00Z INFO intake_checker starting hourly run
 2026-07-13T16:05:00Z INFO intake_checker batch finished, target scans_valid
+2026-07-13T17:03:00Z WARN intake_checker 1082 rows rejected: malformed parcel_id with garbled characters, device model TC68
 2026-07-13T17:04:00Z INFO intake_checker batch started
 2026-07-13T17:05:00Z INFO intake_checker batch finished, target scans_valid
-2026-07-13T17:09:00Z WARN intake_checker 629 rows rejected: malformed parcel_id with garbled characters, device model TC68
 2026-07-13T18:04:00Z INFO intake_checker starting hourly run
 2026-07-13T18:05:00Z INFO intake_checker batch finished, target scans_valid
-2026-07-13T18:07:00Z WARN intake_checker 676 rows rejected: malformed parcel_id with garbled characters, device model TC68
+2026-07-13T18:06:00Z WARN intake_checker 1042 rows rejected: malformed parcel_id with garbled characters, device model TC68
 2026-07-13T19:04:00Z INFO intake_checker starting hourly run
 2026-07-13T19:05:00Z INFO intake_checker batch finished, target scans_valid
-2026-07-13T19:09:00Z WARN intake_checker 468 rows rejected: malformed parcel_id with garbled characters, device model TC68
+2026-07-13T19:09:00Z WARN intake_checker 990 rows rejected: malformed parcel_id with garbled characters, device model TC68

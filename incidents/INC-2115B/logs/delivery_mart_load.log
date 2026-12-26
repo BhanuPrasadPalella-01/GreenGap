@@ -1,6 +1,6 @@
-2026-03-14T13:12:00Z INFO delivery_mart_load starting hourly run
+2026-03-14T13:12:00Z INFO delivery_mart_load batch started
 2026-03-14T13:13:00Z INFO delivery_mart_load batch finished, target delivery_promise
-2026-03-14T14:12:00Z INFO delivery_mart_load starting hourly run
+2026-03-14T14:12:00Z INFO delivery_mart_load batch started
 2026-03-14T14:13:00Z INFO delivery_mart_load batch finished, target delivery_promise
 2026-03-14T15:12:00Z INFO delivery_mart_load starting hourly run
 2026-03-14T15:13:00Z INFO delivery_mart_load batch finished, target delivery_promise

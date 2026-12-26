@@ -1,6 +1,6 @@
 2026-03-14T13:10:00Z INFO zone_mapper starting hourly run
 2026-03-14T13:11:00Z INFO zone_mapper batch finished, target tracking_full
-2026-03-14T14:10:00Z INFO zone_mapper batch started
+2026-03-14T14:10:00Z INFO zone_mapper starting hourly run
 2026-03-14T14:11:00Z INFO zone_mapper batch finished, target tracking_full
 2026-03-14T15:10:00Z INFO zone_mapper batch started
 2026-03-14T15:11:00Z INFO zone_mapper batch finished, target tracking_full

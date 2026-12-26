@@ -12,6 +12,7 @@ import shutil
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+COUNT = "@count@"                 # in a log line: the records that the fault removed in that hour
 HISTORY, WINDOW = 26, 4          # healthy hours, then hours inside the incident window
 STAGES = {                       # job names, output datasets, usual share of input that is removed
     "ingest": (["scan_ingest", "hub_feed_reader", "parcel_event_collector", "tracking_intake"], ["scans_raw", "hub_events", "parcel_events", "tracking_landing"], {}),
@@ -41,6 +42,7 @@ class World:
         self.usual = {s: {k: v * self.r.uniform(0.7, 1.4) for k, v in shares.items()} for s, (_, _, shares) in STAGES.items()}
         self.volume = self.r.randint(3000, 14000)
         self.effects, self.logs, self.changes, self.alerts, self.metrics, self.tickets, self.files, self.past = {}, [], [], [], [], {}, {}, []
+        self.removed = {}
         self.counts, self.run_records, self.log_stages = True, True, list(STAGES)
         self.sla = self.r.choice([{"completeness_pct": 99.0}, {"completeness_pct": 98.0}, {}])
         self.signal = None
@@ -75,7 +77,7 @@ class World:
         return "".join(difflib.unified_diff(before.splitlines(True), self.files[path].splitlines(True), f"a/{path}", f"b/{path}"))
 
     def log(self, stage, hour, level, text, minute=None):
-        self.logs.append((self.at(hour, minute if minute is not None else self.r.randint(3, 9)), stage, level, text))
+        self.logs.append((self.at(hour, minute if minute is not None else self.r.randint(3, 9)), stage, level, text, hour))
 
     def each_hour(self, stage, level, text, first=HISTORY):
         for h in range(first, HISTORY + WINDOW):
@@ -107,7 +109,8 @@ class World:
                 removed = {k: int(n * v * self.r.uniform(0.85, 1.15)) for k, v in self.usual[stage].items()}
                 for k in ("rejected", "late", "filtered", "dedup_removed"):
                     if k in effect:
-                        removed[k] = removed.get(k, 0) + int(n * effect[k])
+                        self.removed[stage, h] = int(n * effect[k])
+                        removed[k] = removed.get(k, 0) + self.removed[stage, h]
                 if effect.get("no_dedup"):
                     removed["dedup_removed"] = 0
                 out = n - sum(removed.values()) - int(n * effect.get("lost", 0)) + int(n * effect.get("extra", 0))
@@ -168,7 +171,7 @@ class World:
         for name, body in self.tickets.items():
             text(f"tickets/{name}", body)
         for stage in self.log_stages:
-            mine = sorted((x for x in self.logs if x[1] == stage), key=lambda x: x[0])
+            mine = sorted(((t, s, level, body.replace(COUNT, str(self.removed.get((s, h))))) for t, s, level, body, h in self.logs if s == stage), key=lambda x: x[0])
             if mine:
                 text(f"logs/{self.job[stage]}.log", "".join(self._line(*x) + "\n" for x in mine))
         text("answer.json", json.dumps(self.expected, indent=2) + "\n")
@@ -233,7 +236,7 @@ def field_renamed(w):
     old, new = w.pick(("hub_code", "depot_code"), ("scan_time", "scanned_at"))
     c = w.change("ingest", "schema", w.pick(f"Producer contract v7: {old} is now called {new}", f"Rename {old} to {new} in the event schema"))
     during(w, "validate", rejected=w.r.uniform(0.15, 0.6))
-    w.each_hour("validate", "WARN", lambda: f"{w.r.randint(400, 900)} rows sent to the reject table: required field {old} is missing, found unknown field {new}")
+    w.each_hour("validate", "WARN", lambda: f"{COUNT} rows sent to the reject table: required field {old} is missing, found unknown field {new}")
     w.alert("validate", "reject rate", f"Reject rate of {w.job['validate']} is far above normal")
     noise(w, "publish")
     w.answer("schema_contract_change", "validate", "ingest", [c], "the producer renamed a field that the validator requires", also_root=["validate"])
@@ -328,7 +331,7 @@ def lateness_cut(w):
     diff = w.edit(path, "allowed_lateness: 45m", "allowed_lateness: 2m")
     c = w.change("window", "config", w.pick("Lower allowed_lateness from 45m to 2m for fresher results", "Close windows sooner: allowed_lateness 45m to 2m"), files=[path], diff=diff)
     during(w, "window", late=w.r.uniform(0.08, 0.35))
-    w.each_hour("window", "WARN", lambda: f"dropped {w.r.randint(300, 900)} late events behind the watermark (max delay {w.r.randint(25, 40)}m)")
+    w.each_hour("window", "WARN", lambda: f"dropped {COUNT} late events behind the watermark (max delay {w.r.randint(25, 40)}m)")
     noise(w, "publish")
     w.answer("infra_config_change", "window", "window", [c], "the allowed lateness is too short for normal delays", also_domain=["data_quality_source_condition"])
 
@@ -370,7 +373,7 @@ def bad_barcodes(w):
     model = f"TC{w.r.randint(20, 79)}"
     c = w.change("ingest", "event", w.pick(f"Firmware 4.2 installed on {model} scanners at two hubs", f"{model} handhelds received a new firmware build"), component=w.data["source"])
     during(w, "validate", rejected=w.r.uniform(0.06, 0.3))
-    w.each_hour("validate", "WARN", lambda: f"{w.r.randint(200, 900)} rows rejected: malformed parcel_id with garbled characters, device model {model}")
+    w.each_hour("validate", "WARN", lambda: f"{COUNT} rows rejected: malformed parcel_id with garbled characters, device model {model}")
     w.alert("validate", "reject rate", f"Reject rate of {w.job['validate']} is above normal")
     noise(w, "enrich")
     w.answer("data_quality_source_condition", "validate", w.data["source"], [c], "new scanner firmware writes corrupted barcodes", also_root=["ingest", "validate"])
@@ -441,7 +444,7 @@ def innocent_bystander(w):
     w.change("enrich", "commit", "Exclude cancelled scans in the WHERE clause", files=[path], diff=w.edit(path, "WHERE s.scan_type <> 'TEST'", "WHERE s.scan_type NOT IN ('TEST', 'CANCELLED')"), minutes=-6)
     c = w.change("ingest", "schema", "Event schema v9: hub_code is optional now")
     during(w, "validate", rejected=w.r.uniform(0.1, 0.4))
-    w.each_hour("validate", "WARN", lambda: f"{w.r.randint(300, 900)} rows rejected: hub_code is null but required")
+    w.each_hour("validate", "WARN", lambda: f"{COUNT} rows rejected: hub_code is null but required")
     w.answer("schema_contract_change", "validate", "ingest", [c], "the producer made a field optional that the validator requires", also_root=["validate"], also_domain=["data_quality_source_condition"])
 
 
@@ -518,8 +521,8 @@ def two_causes(w):
     b = w.change("window", "config", "Lower allowed_lateness from 45m to 1m", files=[path], diff=w.edit(path, "allowed_lateness: 45m", "allowed_lateness: 1m"))
     during(w, "validate", rejected=w.r.uniform(0.15, 0.4))
     during(w, "window", late=w.r.uniform(0.1, 0.3))
-    w.each_hour("validate", "WARN", lambda: f"{w.r.randint(300, 900)} rows rejected: required field hub_code is missing")
-    w.each_hour("window", "WARN", lambda: f"dropped {w.r.randint(300, 900)} late events (max delay {w.r.randint(20, 40)}m)")
+    w.each_hour("validate", "WARN", lambda: f"{COUNT} rows rejected: required field hub_code is missing")
+    w.each_hour("window", "WARN", lambda: f"dropped {COUNT} late events (max delay {w.r.randint(20, 40)}m)")
     w.answer("schema_contract_change", "validate", "ingest", [a, b], "a renamed field and a shorter lateness limit both lose records", also_domain=["infra_config_change", "data_quality_source_condition"], also_root=["validate", "window"])
 
 

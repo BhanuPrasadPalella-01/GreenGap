@@ -1,18 +1,18 @@
-[2026-06-21 17:08:00,535] INFO [event_time_buffer] starting hourly run
-[2026-06-21 17:09:00,951] INFO [event_time_buffer] batch finished, target tracking_windowed
-[2026-06-21 18:08:00,657] INFO [event_time_buffer] batch started
-[2026-06-21 18:09:00,463] INFO [event_time_buffer] batch finished, target tracking_windowed
-[2026-06-21 19:08:00,408] INFO [event_time_buffer] starting hourly run
-[2026-06-21 19:09:00,723] INFO [event_time_buffer] batch finished, target tracking_windowed
-[2026-06-21 20:07:00,943] WARN [event_time_buffer] dropped 308 late events (max delay 38m)
-[2026-06-21 20:08:00,187] INFO [event_time_buffer] starting hourly run
-[2026-06-21 20:09:00,539] INFO [event_time_buffer] batch finished, target tracking_windowed
-[2026-06-21 21:08:00,383] INFO [event_time_buffer] batch started
-[2026-06-21 21:09:00,312] WARN [event_time_buffer] dropped 309 late events (max delay 30m)
-[2026-06-21 21:09:00,141] INFO [event_time_buffer] batch finished, target tracking_windowed
-[2026-06-21 22:08:00,557] INFO [event_time_buffer] batch started
-[2026-06-21 22:09:00,764] WARN [event_time_buffer] dropped 728 late events (max delay 36m)
-[2026-06-21 22:09:00,921] INFO [event_time_buffer] batch finished, target tracking_windowed
-[2026-06-21 23:03:00,583] WARN [event_time_buffer] dropped 308 late events (max delay 29m)
-[2026-06-21 23:08:00,369] INFO [event_time_buffer] starting hourly run
-[2026-06-21 23:09:00,229] INFO [event_time_buffer] batch finished, target tracking_windowed
+[2026-06-21 17:08:00,340] INFO [event_time_buffer] starting hourly run
+[2026-06-21 17:09:00,364] INFO [event_time_buffer] batch finished, target tracking_windowed
+[2026-06-21 18:08:00,671] INFO [event_time_buffer] starting hourly run
+[2026-06-21 18:09:00,896] INFO [event_time_buffer] batch finished, target tracking_windowed
+[2026-06-21 19:08:00,801] INFO [event_time_buffer] batch started
+[2026-06-21 19:09:00,736] INFO [event_time_buffer] batch finished, target tracking_windowed
+[2026-06-21 20:05:00,582] WARN [event_time_buffer] dropped 1887 late events (max delay 21m)
+[2026-06-21 20:08:00,175] INFO [event_time_buffer] starting hourly run
+[2026-06-21 20:09:00,463] INFO [event_time_buffer] batch finished, target tracking_windowed
+[2026-06-21 21:08:00,393] WARN [event_time_buffer] dropped 1803 late events (max delay 28m)
+[2026-06-21 21:08:00,676] INFO [event_time_buffer] batch started
+[2026-06-21 21:09:00,374] INFO [event_time_buffer] batch finished, target tracking_windowed
+[2026-06-21 22:04:00,535] WARN [event_time_buffer] dropped 1855 late events (max delay 36m)
+[2026-06-21 22:08:00,951] INFO [event_time_buffer] batch started
+[2026-06-21 22:09:00,657] INFO [event_time_buffer] batch finished, target tracking_windowed
+[2026-06-21 23:07:00,463] WARN [event_time_buffer] dropped 1908 late events (max delay 20m)
+[2026-06-21 23:08:00,408] INFO [event_time_buffer] starting hourly run
+[2026-06-21 23:09:00,723] INFO [event_time_buffer] batch finished, target tracking_windowed

@@ -1,4 +1,4 @@
 {"id": "904e6d4", "ts": "2026-11-25T14:00:00Z", "type": "commit", "author": "Lena Ortiz", "component": "route_windower", "files": [], "summary": "Fix typo in the route_windower README"}
 {"id": "ced68d9", "ts": "2026-11-25T23:00:00Z", "type": "commit", "author": "Tom Baker", "component": "tracking_intake", "files": [], "summary": "Rename a local variable in tracking_intake"}
-{"id": "ae64261", "ts": "2026-11-28T02:14:00Z", "type": "config", "author": "Jon Weiss", "component": "status_exporter", "files": [], "summary": "Raise log retention of status_exporter to 30 days"}
+{"id": "9fbbf50", "ts": "2026-11-28T02:12:00Z", "type": "commit", "author": "Lena Ortiz", "component": "status_exporter", "files": [], "summary": "Fix typo in the status_exporter README"}
 {"id": "6a0cf9a", "ts": "2026-11-28T02:21:00Z", "type": "config", "author": "Jon Weiss", "component": "route_windower", "files": ["jobs/route_windower.yaml"], "summary": "Lower allowed_lateness from 45m to 2m for fresher results", "diff_path": "repo_snapshot/changes/6a0cf9a.diff"}

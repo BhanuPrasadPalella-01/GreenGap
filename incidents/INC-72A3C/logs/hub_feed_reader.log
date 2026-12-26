@@ -1,4 +1,4 @@
-2026-07-13T13:02:00Z INFO hub_feed_reader starting hourly run
+2026-07-13T13:02:00Z INFO hub_feed_reader batch started
 2026-07-13T13:03:00Z INFO hub_feed_reader batch finished, target hub_events
 2026-07-13T14:02:00Z INFO hub_feed_reader starting hourly run
 2026-07-13T14:03:00Z INFO hub_feed_reader batch finished, target hub_events

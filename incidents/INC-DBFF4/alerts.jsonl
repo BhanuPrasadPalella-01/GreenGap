@@ -1,1 +1,1 @@
-{"id": "AL-86218", "ts": "2026-05-06T05:30:00Z", "source": "monitor", "name": "reject rate", "severity": "high", "component": "parcel_rules", "message": "Reject rate of parcel_rules is far above normal", "status": "open"}
+{"id": "AL-43952", "ts": "2026-05-06T05:24:00Z", "source": "monitor", "name": "reject rate", "severity": "high", "component": "parcel_rules", "message": "Reject rate of parcel_rules is far above normal", "status": "open"}
