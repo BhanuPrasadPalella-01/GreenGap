@@ -1,0 +1,3 @@
+These are practice results. The same author wrote the engine and the practice incidents, and the engine was improved after its first score on them, so the figures show how it does on problems it was built to handle. They do not predict how it does on incidents written by someone else. The held-out set for that has not been run yet, and its result will appear here under its own heading.
+
+"Right" means that the root cause component and the change both match the answer key. For a false alarm it means that GreenGap says so, and for an incident without enough evidence it means that GreenGap stops without naming a cause. "Stopped" means that it named no cause although the key has one. "Wrong" means that it named another cause.
