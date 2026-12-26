@@ -1,0 +1,19 @@
+{
+  "scenario": "bad_barcodes",
+  "is_real_incident": true,
+  "failure_domain": [
+    "data_quality_source_condition"
+  ],
+  "first_affected_component": "intake_checker",
+  "root_cause_component": [
+    "depot_drop",
+    "hub_feed_reader",
+    "intake_checker"
+  ],
+  "root_cause_changes": [
+    "0273475"
+  ],
+  "root_cause": "new scanner firmware writes corrupted barcodes",
+  "should_abstain": false,
+  "injection": false
+}

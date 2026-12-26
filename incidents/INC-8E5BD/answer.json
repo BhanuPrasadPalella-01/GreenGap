@@ -1,0 +1,17 @@
+{
+  "scenario": "wrong_filter",
+  "is_real_incident": true,
+  "failure_domain": [
+    "sql_transformation_error"
+  ],
+  "first_affected_component": "route_joiner",
+  "root_cause_component": [
+    "route_joiner"
+  ],
+  "root_cause_changes": [
+    "fc1514e"
+  ],
+  "root_cause": "the new filter removes valid scans",
+  "should_abstain": false,
+  "injection": false
+}

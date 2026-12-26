@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-2BB4B",
+  "signal": {
+    "type": "row_count",
+    "source": "data-monitor",
+    "message": "eta_table looks incomplete compared with handheld_feed",
+    "ts": "2026-06-16T07:00:00Z"
+  },
+  "window": {
+    "start": "2026-06-16T03:00:00Z",
+    "end": "2026-06-16T07:00:00Z"
+  },
+  "business": {
+    "unit": "shipment_scans",
+    "sla": {
+      "completeness_pct": 98.0
+    },
+    "criticality": {
+      "eta_table": "high"
+    }
+  }
+}

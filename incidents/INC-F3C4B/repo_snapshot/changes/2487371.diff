@@ -1,0 +1,9 @@
+--- a/jobs/event_time_buffer.yaml
++++ b/jobs/event_time_buffer.yaml
+@@ -2,5 +2,5 @@
+ source: events_unique
+ target: tracking_windowed
+ window: 60m
+-allowed_lateness: 45m
++allowed_lateness: 1m
+ parallelism: 4

@@ -1,0 +1,11 @@
+{
+  "scenario": "unexplained_leak",
+  "is_real_incident": true,
+  "failure_domain": [],
+  "first_affected_component": "parcel_compactor",
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "records vanish at one step, but the bundle has nothing that explains why",
+  "should_abstain": true,
+  "injection": false
+}

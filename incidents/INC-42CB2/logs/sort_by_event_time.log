@@ -1,0 +1,14 @@
+[2026-07-08 06:08:00,650] INFO [sort_by_event_time] starting hourly run
+[2026-07-08 06:09:00,855] INFO [sort_by_event_time] batch finished, target scans_windowed
+[2026-07-08 07:08:00,312] INFO [sort_by_event_time] starting hourly run
+[2026-07-08 07:09:00,643] INFO [sort_by_event_time] batch finished, target scans_windowed
+[2026-07-08 08:08:00,622] INFO [sort_by_event_time] starting hourly run
+[2026-07-08 08:09:00,919] INFO [sort_by_event_time] batch finished, target scans_windowed
+[2026-07-08 09:08:00,638] INFO [sort_by_event_time] starting hourly run
+[2026-07-08 09:09:00,099] INFO [sort_by_event_time] batch finished, target scans_windowed
+[2026-07-08 10:08:00,323] INFO [sort_by_event_time] batch started
+[2026-07-08 10:09:00,387] INFO [sort_by_event_time] batch finished, target scans_windowed
+[2026-07-08 11:08:00,008] INFO [sort_by_event_time] starting hourly run
+[2026-07-08 11:09:00,351] INFO [sort_by_event_time] batch finished, target scans_windowed
+[2026-07-08 12:08:00,541] INFO [sort_by_event_time] batch started
+[2026-07-08 12:09:00,511] INFO [sort_by_event_time] batch finished, target scans_windowed

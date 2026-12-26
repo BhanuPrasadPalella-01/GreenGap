@@ -1,0 +1,14 @@
+2026-06-16T00:06:00Z INFO scan_dedup batch started
+2026-06-16T00:07:00Z INFO scan_dedup batch finished, target scans_unique
+2026-06-16T01:06:00Z INFO scan_dedup batch started
+2026-06-16T01:07:00Z INFO scan_dedup batch finished, target scans_unique
+2026-06-16T02:06:00Z INFO scan_dedup starting hourly run
+2026-06-16T02:07:00Z INFO scan_dedup batch finished, target scans_unique
+2026-06-16T03:06:00Z INFO scan_dedup batch started
+2026-06-16T03:07:00Z INFO scan_dedup batch finished, target scans_unique
+2026-06-16T04:06:00Z INFO scan_dedup batch started
+2026-06-16T04:07:00Z INFO scan_dedup batch finished, target scans_unique
+2026-06-16T05:06:00Z INFO scan_dedup batch started
+2026-06-16T05:07:00Z INFO scan_dedup batch finished, target scans_unique
+2026-06-16T06:06:00Z INFO scan_dedup starting hourly run
+2026-06-16T06:07:00Z INFO scan_dedup batch finished, target scans_unique

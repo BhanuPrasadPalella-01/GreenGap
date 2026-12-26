@@ -1,0 +1,1 @@
+{"id": "AL-53325", "ts": "2026-10-23T22:16:00Z", "source": "monitor", "name": "job failed", "severity": "high", "component": "address_enricher", "message": "address_enricher failed", "status": "open"}

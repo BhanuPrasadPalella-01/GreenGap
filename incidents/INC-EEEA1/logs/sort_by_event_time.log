@@ -1,0 +1,14 @@
+2026-10-09T07:08:00Z INFO sort_by_event_time batch started
+2026-10-09T07:09:00Z INFO sort_by_event_time batch finished, target tracking_windowed
+2026-10-09T08:08:00Z INFO sort_by_event_time starting hourly run
+2026-10-09T08:09:00Z INFO sort_by_event_time batch finished, target tracking_windowed
+2026-10-09T09:08:00Z INFO sort_by_event_time batch started
+2026-10-09T09:09:00Z INFO sort_by_event_time batch finished, target tracking_windowed
+2026-10-09T10:08:00Z INFO sort_by_event_time batch started
+2026-10-09T10:09:00Z INFO sort_by_event_time batch finished, target tracking_windowed
+2026-10-09T11:08:00Z INFO sort_by_event_time batch started
+2026-10-09T11:09:00Z INFO sort_by_event_time batch finished, target tracking_windowed
+2026-10-09T12:08:00Z INFO sort_by_event_time batch started
+2026-10-09T12:09:00Z INFO sort_by_event_time batch finished, target tracking_windowed
+2026-10-09T13:08:00Z INFO sort_by_event_time batch started
+2026-10-09T13:09:00Z INFO sort_by_event_time batch finished, target tracking_windowed

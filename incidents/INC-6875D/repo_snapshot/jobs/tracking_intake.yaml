@@ -1,0 +1,5 @@
+job: tracking_intake
+source: scanner_topic
+target: tracking_landing
+batch_size: 500
+retries: 3

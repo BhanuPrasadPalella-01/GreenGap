@@ -1,0 +1,8 @@
+--- a/jobs/zone_mapper.sql
++++ b/jobs/zone_mapper.sql
+@@ -3,4 +3,4 @@
+ SELECT s.*, z.zone_name
+ FROM events_hourly s
+ LEFT JOIN zones z ON z.hub_code = s.hub_code
+-WHERE s.scan_type <> 'TEST'
++WHERE s.scan_type NOT IN ('TEST', 'CANCELLED')

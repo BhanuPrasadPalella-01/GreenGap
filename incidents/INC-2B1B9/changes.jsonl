@@ -1,0 +1,4 @@
+{"id": "f79c92e", "ts": "2026-09-19T10:00:00Z", "type": "config", "author": "Jon Weiss", "component": "parcel_event_collector", "files": [], "summary": "New dashboard colours for parcel_event_collector"}
+{"id": "d374bc9", "ts": "2026-09-19T11:00:00Z", "type": "config", "author": "Lena Ortiz", "component": "hourly_grouper", "files": [], "summary": "Raise log retention of hourly_grouper to 30 days"}
+{"id": "8e6a03b", "ts": "2026-09-22T06:53:00Z", "type": "event", "author": "Sara Iqbal", "component": "depot_drop", "files": [], "summary": "Hub HYD link down for planned work, devices hold scans until it is back"}
+{"id": "f1cac14", "ts": "2026-09-22T07:17:00Z", "type": "config", "author": "Sara Iqbal", "component": "eta_publisher", "files": [], "summary": "Bigger page size for eta_publisher"}

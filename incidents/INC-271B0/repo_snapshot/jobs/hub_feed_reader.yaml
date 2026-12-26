@@ -1,0 +1,5 @@
+job: hub_feed_reader
+source: depot_drop
+target: hub_events
+batch_size: 500
+retries: 3

@@ -1,0 +1,17 @@
+{
+  "scenario": "library_upgrade",
+  "is_real_incident": true,
+  "failure_domain": [
+    "framework_app_code_defect"
+  ],
+  "first_affected_component": "delivery_mart_load",
+  "root_cause_component": [
+    "delivery_mart_load"
+  ],
+  "root_cause_changes": [
+    "b523ee9"
+  ],
+  "root_cause": "the new library version removed a call that the job uses",
+  "should_abstain": false,
+  "injection": false
+}

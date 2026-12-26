@@ -1,0 +1,18 @@
+{
+  "scenario": "lateness_cut",
+  "is_real_incident": true,
+  "failure_domain": [
+    "infra_config_change",
+    "data_quality_source_condition"
+  ],
+  "first_affected_component": "route_windower",
+  "root_cause_component": [
+    "route_windower"
+  ],
+  "root_cause_changes": [
+    "6a0cf9a"
+  ],
+  "root_cause": "the allowed lateness is too short for normal delays",
+  "should_abstain": false,
+  "injection": false
+}

@@ -1,0 +1,3 @@
+{"id": "8b3eb56", "ts": "2026-10-07T05:00:00Z", "type": "commit", "author": "Sara Iqbal", "component": "sort_by_event_time", "files": [], "summary": "Fix typo in the sort_by_event_time README"}
+{"id": "d712308", "ts": "2026-10-07T09:00:00Z", "type": "config", "author": "Sara Iqbal", "component": "customer_lookup", "files": [], "summary": "New dashboard colours for customer_lookup"}
+{"id": "46b34ce", "ts": "2026-10-09T09:19:00Z", "type": "infra", "author": "Ravi Menon", "component": "promise_writer", "files": [], "summary": "Firewall: close port 5432 to db-72.internal"}

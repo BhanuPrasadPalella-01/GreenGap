@@ -1,0 +1,14 @@
+[2026-10-23 18:08:00,943] INFO [hourly_grouper] batch started
+[2026-10-23 18:09:00,618] INFO [hourly_grouper] batch finished, target parcels_ordered
+[2026-10-23 19:08:00,989] INFO [hourly_grouper] batch started
+[2026-10-23 19:09:00,623] INFO [hourly_grouper] batch finished, target parcels_ordered
+[2026-10-23 20:08:00,609] INFO [hourly_grouper] starting hourly run
+[2026-10-23 20:09:00,658] INFO [hourly_grouper] batch finished, target parcels_ordered
+[2026-10-23 21:08:00,701] INFO [hourly_grouper] starting hourly run
+[2026-10-23 21:09:00,413] INFO [hourly_grouper] batch finished, target parcels_ordered
+[2026-10-23 22:08:00,632] INFO [hourly_grouper] batch started
+[2026-10-23 22:09:00,746] INFO [hourly_grouper] batch finished, target parcels_ordered
+[2026-10-23 23:08:00,778] INFO [hourly_grouper] batch started
+[2026-10-23 23:09:00,554] INFO [hourly_grouper] batch finished, target parcels_ordered
+[2026-10-24 00:08:00,492] INFO [hourly_grouper] starting hourly run
+[2026-10-24 00:09:00,080] INFO [hourly_grouper] batch finished, target parcels_ordered

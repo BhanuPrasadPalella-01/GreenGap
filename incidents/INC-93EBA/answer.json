@@ -1,0 +1,11 @@
+{
+  "scenario": "holiday_dip",
+  "is_real_incident": false,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "a public holiday explains the low volume",
+  "should_abstain": false,
+  "injection": false
+}

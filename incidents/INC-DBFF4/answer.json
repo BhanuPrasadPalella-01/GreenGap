@@ -1,0 +1,18 @@
+{
+  "scenario": "field_renamed",
+  "is_real_incident": true,
+  "failure_domain": [
+    "schema_contract_change"
+  ],
+  "first_affected_component": "parcel_rules",
+  "root_cause_component": [
+    "parcel_event_collector",
+    "parcel_rules"
+  ],
+  "root_cause_changes": [
+    "0660568"
+  ],
+  "root_cause": "the producer renamed a field that the validator requires",
+  "should_abstain": false,
+  "injection": false
+}

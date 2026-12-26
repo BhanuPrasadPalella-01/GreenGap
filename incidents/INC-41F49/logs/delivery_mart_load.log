@@ -1,0 +1,14 @@
+{"ts": "2026-06-08T16:12:00Z", "level": "INFO", "component": "delivery_mart_load", "message": "starting hourly run"}
+{"ts": "2026-06-08T16:13:00Z", "level": "INFO", "component": "delivery_mart_load", "message": "batch finished, target eta_table"}
+{"ts": "2026-06-08T17:12:00Z", "level": "INFO", "component": "delivery_mart_load", "message": "starting hourly run"}
+{"ts": "2026-06-08T17:13:00Z", "level": "INFO", "component": "delivery_mart_load", "message": "batch finished, target eta_table"}
+{"ts": "2026-06-08T18:12:00Z", "level": "INFO", "component": "delivery_mart_load", "message": "starting hourly run"}
+{"ts": "2026-06-08T18:13:00Z", "level": "INFO", "component": "delivery_mart_load", "message": "batch finished, target eta_table"}
+{"ts": "2026-06-08T19:05:00Z", "level": "ERROR", "component": "delivery_mart_load", "message": "403 Access Denied: svc-delivery-mart-load does not have permission to write to table eta_table"}
+{"ts": "2026-06-08T19:12:00Z", "level": "INFO", "component": "delivery_mart_load", "message": "starting hourly run"}
+{"ts": "2026-06-08T20:07:00Z", "level": "ERROR", "component": "delivery_mart_load", "message": "403 Access Denied: svc-delivery-mart-load does not have permission to write to table eta_table"}
+{"ts": "2026-06-08T20:12:00Z", "level": "INFO", "component": "delivery_mart_load", "message": "starting hourly run"}
+{"ts": "2026-06-08T21:08:00Z", "level": "ERROR", "component": "delivery_mart_load", "message": "403 Access Denied: svc-delivery-mart-load does not have permission to write to table eta_table"}
+{"ts": "2026-06-08T21:12:00Z", "level": "INFO", "component": "delivery_mart_load", "message": "starting hourly run"}
+{"ts": "2026-06-08T22:08:00Z", "level": "ERROR", "component": "delivery_mart_load", "message": "403 Access Denied: svc-delivery-mart-load does not have permission to write to table eta_table"}
+{"ts": "2026-06-08T22:12:00Z", "level": "INFO", "component": "delivery_mart_load", "message": "batch started"}

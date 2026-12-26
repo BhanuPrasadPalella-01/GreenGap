@@ -1,0 +1,6 @@
+[2026-05-04 16:08:00,989] INFO [hourly_grouper] batch started
+[2026-05-04 16:09:00,084] INFO [hourly_grouper] batch finished, target parcels_ordered
+[2026-05-04 17:08:00,203] INFO [hourly_grouper] starting hourly run
+[2026-05-04 17:09:00,890] INFO [hourly_grouper] batch finished, target parcels_ordered
+[2026-05-04 18:08:00,964] INFO [hourly_grouper] starting hourly run
+[2026-05-04 18:09:00,017] INFO [hourly_grouper] batch finished, target parcels_ordered

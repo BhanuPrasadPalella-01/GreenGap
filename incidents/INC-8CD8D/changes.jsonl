@@ -1,0 +1,4 @@
+{"id": "72dd123", "ts": "2026-06-04T10:00:00Z", "type": "commit", "author": "Lena Ortiz", "component": "status_exporter", "files": [], "summary": "Add unit tests for status_exporter"}
+{"id": "67d2af4", "ts": "2026-06-04T22:00:00Z", "type": "commit", "author": "Mei Chen", "component": "event_uniquer", "files": [], "summary": "Add unit tests for event_uniquer"}
+{"id": "aeeb278", "ts": "2026-06-08T02:17:00Z", "type": "deploy", "author": "Mei Chen", "component": "status_exporter", "files": [], "summary": "Routine weekly rollout of status_exporter, no functional difference"}
+{"id": "edc592f", "ts": "2026-06-08T02:18:00Z", "type": "config", "author": "Lena Ortiz", "component": "parcel_event_collector", "files": [], "summary": "Rotate the credential scanner_topic-reader"}

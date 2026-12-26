@@ -1,0 +1,18 @@
+[2026-07-08 06:10:00,899] INFO [address_enricher] starting hourly run
+[2026-07-08 06:11:00,730] INFO [address_enricher] batch finished, target events_routed
+[2026-07-08 07:10:00,264] INFO [address_enricher] starting hourly run
+[2026-07-08 07:11:00,073] INFO [address_enricher] batch finished, target events_routed
+[2026-07-08 08:10:00,997] INFO [address_enricher] starting hourly run
+[2026-07-08 08:11:00,760] INFO [address_enricher] batch finished, target events_routed
+[2026-07-08 09:05:00,045] ERROR [address_enricher] AddressHub API answered 429 Too Many Requests, rows without coordinates are rejected
+[2026-07-08 09:10:00,234] INFO [address_enricher] batch started
+[2026-07-08 09:11:00,593] INFO [address_enricher] batch finished, target events_routed
+[2026-07-08 10:09:00,995] ERROR [address_enricher] AddressHub API answered 429 Too Many Requests, rows without coordinates are rejected
+[2026-07-08 10:10:00,982] INFO [address_enricher] starting hourly run
+[2026-07-08 10:11:00,599] INFO [address_enricher] batch finished, target events_routed
+[2026-07-08 11:04:00,842] ERROR [address_enricher] AddressHub API answered 429 Too Many Requests, rows without coordinates are rejected
+[2026-07-08 11:10:00,412] INFO [address_enricher] batch started
+[2026-07-08 11:11:00,432] INFO [address_enricher] batch finished, target events_routed
+[2026-07-08 12:04:00,656] ERROR [address_enricher] AddressHub API answered 429 Too Many Requests, rows without coordinates are rejected
+[2026-07-08 12:10:00,380] INFO [address_enricher] starting hourly run
+[2026-07-08 12:11:00,126] INFO [address_enricher] batch finished, target events_routed

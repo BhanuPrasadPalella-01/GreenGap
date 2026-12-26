@@ -1,0 +1,1 @@
+{"id": "AL-49853", "ts": "2026-02-14T13:40:00Z", "source": "monitor", "name": "container restarts", "severity": "high", "component": "scan_dedup", "message": "scan_dedup keeps restarting", "status": "open"}

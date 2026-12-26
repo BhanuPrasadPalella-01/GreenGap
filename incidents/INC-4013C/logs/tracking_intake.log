@@ -1,0 +1,14 @@
+{"ts": "2026-08-07T06:02:00Z", "level": "INFO", "component": "tracking_intake", "message": "starting hourly run"}
+{"ts": "2026-08-07T06:03:00Z", "level": "INFO", "component": "tracking_intake", "message": "batch finished, target tracking_landing"}
+{"ts": "2026-08-07T07:02:00Z", "level": "INFO", "component": "tracking_intake", "message": "starting hourly run"}
+{"ts": "2026-08-07T07:03:00Z", "level": "INFO", "component": "tracking_intake", "message": "batch finished, target tracking_landing"}
+{"ts": "2026-08-07T08:02:00Z", "level": "INFO", "component": "tracking_intake", "message": "starting hourly run"}
+{"ts": "2026-08-07T08:03:00Z", "level": "INFO", "component": "tracking_intake", "message": "batch finished, target tracking_landing"}
+{"ts": "2026-08-07T09:02:00Z", "level": "INFO", "component": "tracking_intake", "message": "batch started"}
+{"ts": "2026-08-07T09:03:00Z", "level": "INFO", "component": "tracking_intake", "message": "batch finished, target tracking_landing"}
+{"ts": "2026-08-07T10:02:00Z", "level": "INFO", "component": "tracking_intake", "message": "batch started"}
+{"ts": "2026-08-07T10:03:00Z", "level": "INFO", "component": "tracking_intake", "message": "batch finished, target tracking_landing"}
+{"ts": "2026-08-07T11:02:00Z", "level": "INFO", "component": "tracking_intake", "message": "batch started"}
+{"ts": "2026-08-07T11:03:00Z", "level": "INFO", "component": "tracking_intake", "message": "batch finished, target tracking_landing"}
+{"ts": "2026-08-07T12:02:00Z", "level": "INFO", "component": "tracking_intake", "message": "starting hourly run"}
+{"ts": "2026-08-07T12:03:00Z", "level": "INFO", "component": "tracking_intake", "message": "batch finished, target tracking_landing"}

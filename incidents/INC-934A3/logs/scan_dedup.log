@@ -1,0 +1,14 @@
+2026-02-14T09:06:00Z INFO scan_dedup starting hourly run
+2026-02-14T09:07:00Z INFO scan_dedup batch finished, target scans_unique
+2026-02-14T10:06:00Z INFO scan_dedup starting hourly run
+2026-02-14T10:07:00Z INFO scan_dedup batch finished, target scans_unique
+2026-02-14T11:06:00Z INFO scan_dedup batch started
+2026-02-14T11:07:00Z INFO scan_dedup batch finished, target scans_unique
+2026-02-14T12:06:00Z INFO scan_dedup starting hourly run
+2026-02-14T12:09:00Z ERROR scan_dedup Container on workers-a5 was killed: out of memory (exit code 137)
+2026-02-14T13:06:00Z ERROR scan_dedup Container on workers-a5 was killed: out of memory (exit code 137)
+2026-02-14T13:06:00Z INFO scan_dedup starting hourly run
+2026-02-14T14:04:00Z ERROR scan_dedup Container on workers-a5 was killed: out of memory (exit code 137)
+2026-02-14T14:06:00Z INFO scan_dedup batch started
+2026-02-14T15:06:00Z ERROR scan_dedup Container on workers-a5 was killed: out of memory (exit code 137)
+2026-02-14T15:06:00Z INFO scan_dedup batch started

@@ -1,0 +1,14 @@
+[2026-01-13 14:06:00,501] INFO [scan_dedup] starting hourly run
+[2026-01-13 14:07:00,057] INFO [scan_dedup] batch finished, target parcels_unique
+[2026-01-13 15:06:00,871] INFO [scan_dedup] starting hourly run
+[2026-01-13 15:07:00,118] INFO [scan_dedup] batch finished, target parcels_unique
+[2026-01-13 16:06:00,269] INFO [scan_dedup] starting hourly run
+[2026-01-13 16:07:00,618] INFO [scan_dedup] batch finished, target parcels_unique
+[2026-01-13 17:06:00,809] INFO [scan_dedup] batch started
+[2026-01-13 17:07:00,475] INFO [scan_dedup] batch finished, target parcels_unique
+[2026-01-13 18:06:00,640] INFO [scan_dedup] starting hourly run
+[2026-01-13 18:07:00,838] INFO [scan_dedup] batch finished, target parcels_unique
+[2026-01-13 19:06:00,190] INFO [scan_dedup] batch started
+[2026-01-13 19:07:00,307] INFO [scan_dedup] batch finished, target parcels_unique
+[2026-01-13 20:06:00,214] INFO [scan_dedup] batch started
+[2026-01-13 20:07:00,121] INFO [scan_dedup] batch finished, target parcels_unique

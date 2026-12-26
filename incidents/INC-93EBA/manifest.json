@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-93EBA",
+  "signal": {
+    "type": "volume",
+    "source": "data-monitor",
+    "message": "delivery_promise received 70% fewer rows than usual",
+    "ts": "2026-06-28T14:00:00Z"
+  },
+  "window": {
+    "start": "2026-06-28T10:00:00Z",
+    "end": "2026-06-28T14:00:00Z"
+  },
+  "business": {
+    "unit": "shipment_scans",
+    "sla": {
+      "completeness_pct": 99.0
+    },
+    "criticality": {
+      "delivery_promise": "high"
+    }
+  }
+}

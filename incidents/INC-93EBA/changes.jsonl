@@ -1,0 +1,3 @@
+{"id": "fe0c4bc", "ts": "2026-06-25T23:00:00Z", "type": "commit", "author": "Tom Baker", "component": "address_enricher", "files": [], "summary": "Add unit tests for address_enricher"}
+{"id": "73135a1", "ts": "2026-06-26T06:00:00Z", "type": "config", "author": "Jon Weiss", "component": "parcel_compactor", "files": [], "summary": "Raise log retention of parcel_compactor to 30 days"}
+{"id": "53d2074", "ts": "2026-06-28T09:18:00Z", "type": "config", "author": "Jon Weiss", "component": "address_enricher", "files": [], "summary": "Raise log retention of address_enricher to 30 days"}

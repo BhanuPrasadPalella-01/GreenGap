@@ -1,0 +1,4 @@
+{"id": "98e4caa", "ts": "2026-06-19T18:00:00Z", "type": "commit", "author": "Jon Weiss", "component": "parcel_rules", "files": [], "summary": "Rename a local variable in parcel_rules"}
+{"id": "7ee293f", "ts": "2026-06-20T10:00:00Z", "type": "commit", "author": "Mei Chen", "component": "promise_writer", "files": [], "summary": "Rename a local variable in promise_writer"}
+{"id": "36761d2", "ts": "2026-06-21T19:32:00Z", "type": "schema", "author": "Sara Iqbal", "component": "tracking_intake", "files": [], "summary": "Rename hub_code to depot_code in the event schema"}
+{"id": "2487371", "ts": "2026-06-21T19:33:00Z", "type": "config", "author": "Tom Baker", "component": "event_time_buffer", "files": ["jobs/event_time_buffer.yaml"], "summary": "Lower allowed_lateness from 45m to 1m", "diff_path": "repo_snapshot/changes/2487371.diff"}

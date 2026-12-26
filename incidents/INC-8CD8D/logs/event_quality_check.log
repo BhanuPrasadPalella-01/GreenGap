@@ -1,0 +1,6 @@
+2026-06-08T00:04:00Z INFO event_quality_check batch started
+2026-06-08T00:05:00Z INFO event_quality_check batch finished, target parcels_ok
+2026-06-08T01:04:00Z INFO event_quality_check starting hourly run
+2026-06-08T01:05:00Z INFO event_quality_check batch finished, target parcels_ok
+2026-06-08T02:04:00Z INFO event_quality_check batch started
+2026-06-08T02:05:00Z INFO event_quality_check batch finished, target parcels_ok

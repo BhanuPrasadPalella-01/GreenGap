@@ -1,0 +1,14 @@
+[2026-01-13 14:02:00,893] INFO [parcel_event_collector] starting hourly run
+[2026-01-13 14:03:00,953] INFO [parcel_event_collector] batch finished, target parcel_events
+[2026-01-13 15:02:00,398] INFO [parcel_event_collector] batch started
+[2026-01-13 15:03:00,631] INFO [parcel_event_collector] batch finished, target parcel_events
+[2026-01-13 16:02:00,662] INFO [parcel_event_collector] batch started
+[2026-01-13 16:03:00,149] INFO [parcel_event_collector] batch finished, target parcel_events
+[2026-01-13 17:02:00,913] INFO [parcel_event_collector] batch started
+[2026-01-13 17:03:00,771] INFO [parcel_event_collector] batch finished, target parcel_events
+[2026-01-13 18:02:00,046] INFO [parcel_event_collector] starting hourly run
+[2026-01-13 18:03:00,972] INFO [parcel_event_collector] batch finished, target parcel_events
+[2026-01-13 19:02:00,411] INFO [parcel_event_collector] batch started
+[2026-01-13 19:03:00,694] INFO [parcel_event_collector] batch finished, target parcel_events
+[2026-01-13 20:02:00,760] INFO [parcel_event_collector] starting hourly run
+[2026-01-13 20:03:00,320] INFO [parcel_event_collector] batch finished, target parcel_events

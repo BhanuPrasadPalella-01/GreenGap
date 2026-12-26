@@ -1,0 +1,19 @@
+{
+  "scenario": "double_load",
+  "is_real_incident": true,
+  "failure_domain": [
+    "data_pipeline_failure",
+    "framework_app_code_defect",
+    "sql_transformation_error"
+  ],
+  "first_affected_component": "status_exporter",
+  "root_cause_component": [
+    "status_exporter"
+  ],
+  "root_cause_changes": [
+    "c6f937d"
+  ],
+  "root_cause": "the writer appends, so a retry loads the same rows twice",
+  "should_abstain": false,
+  "injection": false
+}

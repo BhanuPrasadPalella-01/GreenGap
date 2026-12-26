@@ -1,0 +1,4 @@
+{"id": "6dc1bf9", "ts": "2026-08-05T06:00:00Z", "type": "config", "author": "Tom Baker", "component": "address_enricher", "files": [], "summary": "Raise log retention of address_enricher to 30 days"}
+{"id": "68e3b6f", "ts": "2026-08-06T13:00:00Z", "type": "config", "author": "Ravi Menon", "component": "event_uniquer", "files": [], "summary": "New dashboard colours for event_uniquer"}
+{"id": "c88004d", "ts": "2026-08-08T04:39:00Z", "type": "deploy", "author": "Tom Baker", "component": "sort_by_event_time", "files": [], "summary": "Hosts of sort_by_event_time moved to the Mumbai region with local clocks"}
+{"id": "4f42374", "ts": "2026-08-08T04:39:00Z", "type": "config", "author": "Sara Iqbal", "component": "promise_writer", "files": [], "summary": "Raise log retention of promise_writer to 30 days"}

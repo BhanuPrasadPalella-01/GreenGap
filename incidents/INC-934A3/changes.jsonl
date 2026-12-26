@@ -1,0 +1,4 @@
+{"id": "6fc805b", "ts": "2026-02-12T12:00:00Z", "type": "config", "author": "Sara Iqbal", "component": "scan_dedup", "files": [], "summary": "New dashboard colours for scan_dedup"}
+{"id": "96cfe0b", "ts": "2026-02-13T05:00:00Z", "type": "config", "author": "Mei Chen", "component": "route_windower", "files": [], "summary": "New dashboard colours for route_windower"}
+{"id": "44c7746", "ts": "2026-02-14T11:22:00Z", "type": "infra", "author": "Tom Baker", "component": "scan_dedup", "files": [], "summary": "Resize node pool workers-a5 from 16 GB to 4 GB"}
+{"id": "276b1be", "ts": "2026-02-14T11:40:00Z", "type": "commit", "author": "Sara Iqbal", "component": "delivery_mart_load", "files": [], "summary": "Rename a local variable in delivery_mart_load"}

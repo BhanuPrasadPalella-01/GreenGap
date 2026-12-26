@@ -1,0 +1,6 @@
+[2026-05-04 16:10:00,525] INFO [customer_lookup] batch started
+[2026-05-04 16:11:00,160] INFO [customer_lookup] batch finished, target tracking_full
+[2026-05-04 17:10:00,665] INFO [customer_lookup] starting hourly run
+[2026-05-04 17:11:00,923] INFO [customer_lookup] batch finished, target tracking_full
+[2026-05-04 18:10:00,009] INFO [customer_lookup] starting hourly run
+[2026-05-04 18:11:00,401] INFO [customer_lookup] batch finished, target tracking_full

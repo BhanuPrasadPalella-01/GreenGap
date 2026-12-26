@@ -1,0 +1,6 @@
+job: route_windower
+source: scans_unique
+target: scans_windowed
+window: 60m
+allowed_lateness: 2m
+parallelism: 4

@@ -1,0 +1,6 @@
+2026-06-08T00:12:00Z INFO status_exporter batch started
+2026-06-08T00:13:00Z INFO status_exporter batch finished, target status_board
+2026-06-08T01:12:00Z INFO status_exporter starting hourly run
+2026-06-08T01:13:00Z INFO status_exporter batch finished, target status_board
+2026-06-08T02:12:00Z INFO status_exporter starting hourly run
+2026-06-08T02:13:00Z INFO status_exporter batch finished, target status_board

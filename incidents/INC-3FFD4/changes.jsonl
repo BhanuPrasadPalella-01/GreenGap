@@ -1,0 +1,4 @@
+{"id": "0c0426e", "ts": "2026-03-03T20:00:00Z", "type": "deploy", "author": "Lena Ortiz", "component": "address_enricher", "files": [], "summary": "Routine weekly rollout of address_enricher, no functional difference"}
+{"id": "a85a10d", "ts": "2026-03-06T03:00:00Z", "type": "config", "author": "Lena Ortiz", "component": "route_windower", "files": [], "summary": "Raise log retention of route_windower to 30 days"}
+{"id": "1166f33", "ts": "2026-03-07T13:32:00Z", "type": "schema", "author": "Tom Baker", "component": "address_enricher", "files": [], "summary": "weight_kg in parcels_zoned changes from FLOAT64 to STRING"}
+{"id": "182c132", "ts": "2026-03-07T13:50:00Z", "type": "deploy", "author": "Ravi Menon", "component": "hub_feed_reader", "files": [], "summary": "Routine weekly rollout of hub_feed_reader, no functional difference"}

@@ -1,0 +1,18 @@
+{
+  "scenario": "worker_failure",
+  "is_real_incident": true,
+  "failure_domain": [
+    "data_pipeline_failure",
+    "infra_config_change"
+  ],
+  "first_affected_component": "event_time_buffer",
+  "root_cause_component": [
+    "event_time_buffer"
+  ],
+  "root_cause_changes": [
+    "4a8c822"
+  ],
+  "root_cause": "the state store was moved without its checkpoints, so the job cannot restart",
+  "should_abstain": false,
+  "injection": false
+}

@@ -1,0 +1,11 @@
+{
+  "scenario": "missing_logs",
+  "is_real_incident": true,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "the bundle has no counts, no relevant logs and no changes",
+  "should_abstain": true,
+  "injection": false
+}

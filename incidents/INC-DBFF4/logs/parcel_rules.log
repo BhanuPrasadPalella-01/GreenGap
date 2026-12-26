@@ -1,0 +1,18 @@
+2026-05-06T01:04:00Z INFO parcel_rules starting hourly run
+2026-05-06T01:05:00Z INFO parcel_rules batch finished, target tracking_checked
+2026-05-06T02:04:00Z INFO parcel_rules batch started
+2026-05-06T02:05:00Z INFO parcel_rules batch finished, target tracking_checked
+2026-05-06T03:04:00Z INFO parcel_rules starting hourly run
+2026-05-06T03:05:00Z INFO parcel_rules batch finished, target tracking_checked
+2026-05-06T04:04:00Z INFO parcel_rules batch started
+2026-05-06T04:05:00Z INFO parcel_rules batch finished, target tracking_checked
+2026-05-06T04:09:00Z WARN parcel_rules 596 rows sent to the reject table: required field hub_code is missing, found unknown field depot_code
+2026-05-06T05:04:00Z INFO parcel_rules batch started
+2026-05-06T05:05:00Z INFO parcel_rules batch finished, target tracking_checked
+2026-05-06T05:08:00Z WARN parcel_rules 687 rows sent to the reject table: required field hub_code is missing, found unknown field depot_code
+2026-05-06T06:04:00Z INFO parcel_rules batch started
+2026-05-06T06:05:00Z WARN parcel_rules 571 rows sent to the reject table: required field hub_code is missing, found unknown field depot_code
+2026-05-06T06:05:00Z INFO parcel_rules batch finished, target tracking_checked
+2026-05-06T07:04:00Z WARN parcel_rules 800 rows sent to the reject table: required field hub_code is missing, found unknown field depot_code
+2026-05-06T07:04:00Z INFO parcel_rules starting hourly run
+2026-05-06T07:05:00Z INFO parcel_rules batch finished, target tracking_checked

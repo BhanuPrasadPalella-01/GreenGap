@@ -1,0 +1,6 @@
+job: event_time_buffer
+source: events_unique
+target: tracking_windowed
+window: 60m
+allowed_lateness: 1m
+parallelism: 4

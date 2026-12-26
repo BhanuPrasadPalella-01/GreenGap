@@ -1,0 +1,4 @@
+{"id": "dba2885", "ts": "2026-11-20T03:00:00Z", "type": "config", "author": "Sara Iqbal", "component": "scan_ingest", "files": [], "summary": "Raise log retention of scan_ingest to 30 days"}
+{"id": "d3c0cac", "ts": "2026-11-20T04:00:00Z", "type": "deploy", "author": "Sara Iqbal", "component": "hourly_grouper", "files": [], "summary": "Routine weekly rollout of hourly_grouper, no functional difference"}
+{"id": "c3bb2a0", "ts": "2026-11-23T01:27:00Z", "type": "commit", "author": "Sara Iqbal", "component": "delivery_mart_load", "files": ["jobs/delivery_mart_load.py"], "summary": "Refactor the writer to use full batches of 500", "diff_path": "repo_snapshot/changes/c3bb2a0.diff"}
+{"id": "083e414", "ts": "2026-11-23T01:49:00Z", "type": "config", "author": "Mei Chen", "component": "scan_ingest", "files": [], "summary": "New dashboard colours for scan_ingest"}

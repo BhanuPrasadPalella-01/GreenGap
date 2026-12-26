@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-2115B",
+  "signal": {
+    "type": "row_count",
+    "source": "data-monitor",
+    "message": "delivery_promise looks incomplete compared with depot_drop",
+    "ts": "2026-03-14T20:00:00Z"
+  },
+  "window": {
+    "start": "2026-03-14T16:00:00Z",
+    "end": "2026-03-14T20:00:00Z"
+  },
+  "business": {
+    "unit": "shipment_scans",
+    "sla": {
+      "completeness_pct": 98.0
+    },
+    "criticality": {
+      "delivery_promise": "high"
+    }
+  }
+}

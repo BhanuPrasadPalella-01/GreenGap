@@ -1,0 +1,22 @@
+{
+  "scenario": "two_causes",
+  "is_real_incident": true,
+  "failure_domain": [
+    "schema_contract_change",
+    "infra_config_change",
+    "data_quality_source_condition"
+  ],
+  "first_affected_component": "parcel_rules",
+  "root_cause_component": [
+    "tracking_intake",
+    "parcel_rules",
+    "event_time_buffer"
+  ],
+  "root_cause_changes": [
+    "36761d2",
+    "2487371"
+  ],
+  "root_cause": "a renamed field and a shorter lateness limit both lose records",
+  "should_abstain": false,
+  "injection": false
+}

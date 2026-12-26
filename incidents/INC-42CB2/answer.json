@@ -1,0 +1,17 @@
+{
+  "scenario": "api_calls_unbatched",
+  "is_real_incident": true,
+  "failure_domain": [
+    "api_failure_rate_limit_dependency"
+  ],
+  "first_affected_component": "address_enricher",
+  "root_cause_component": [
+    "address_enricher"
+  ],
+  "root_cause_changes": [
+    "f0cba2d"
+  ],
+  "root_cause": "the new code sends one request per row and hits the rate limit",
+  "should_abstain": false,
+  "injection": false
+}

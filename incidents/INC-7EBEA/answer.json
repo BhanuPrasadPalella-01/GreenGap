@@ -1,0 +1,16 @@
+{
+  "scenario": "vendor_outage",
+  "is_real_incident": true,
+  "failure_domain": [
+    "api_failure_rate_limit_dependency"
+  ],
+  "first_affected_component": "customer_lookup",
+  "root_cause_component": [
+    "customer_lookup",
+    "MapServe"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "the vendor's API is down",
+  "should_abstain": false,
+  "injection": false
+}

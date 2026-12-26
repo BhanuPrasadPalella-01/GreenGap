@@ -1,0 +1,1 @@
+{"id": "AL-49710", "ts": "2026-10-26T00:26:00Z", "source": "monitor", "name": "stale table", "severity": "high", "component": "eta_publisher", "message": "status_board is stale", "status": "open"}

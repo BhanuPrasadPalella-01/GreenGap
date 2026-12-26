@@ -1,0 +1,17 @@
+{
+  "scenario": "secret_rotated",
+  "is_real_incident": true,
+  "failure_domain": [
+    "auth_permissions_connectivity"
+  ],
+  "first_affected_component": "parcel_event_collector",
+  "root_cause_component": [
+    "parcel_event_collector"
+  ],
+  "root_cause_changes": [
+    "edc592f"
+  ],
+  "root_cause": "the job still uses the old credential",
+  "should_abstain": false,
+  "injection": false
+}

@@ -1,0 +1,1 @@
+{"id": "AL-78887", "ts": "2026-06-28T11:28:00Z", "source": "monitor", "name": "low volume", "severity": "medium", "component": "status_exporter", "message": "delivery_promise volume is low", "status": "open"}

@@ -1,0 +1,4 @@
+{"id": "cc538cb", "ts": "2026-06-07T01:00:00Z", "type": "commit", "author": "Mei Chen", "component": "delivery_mart_load", "files": [], "summary": "Add unit tests for delivery_mart_load"}
+{"id": "daf985b", "ts": "2026-06-07T06:00:00Z", "type": "config", "author": "Tom Baker", "component": "event_uniquer", "files": [], "summary": "New dashboard colours for event_uniquer"}
+{"id": "8bf5cf7", "ts": "2026-06-08T18:23:00Z", "type": "commit", "author": "Mei Chen", "component": "intake_checker", "files": [], "summary": "Add unit tests for intake_checker"}
+{"id": "0aa7b02", "ts": "2026-06-08T18:26:00Z", "type": "iam", "author": "Sara Iqbal", "component": "delivery_mart_load", "files": [], "summary": "Remove dataEditor from svc-delivery-mart-load during access review"}

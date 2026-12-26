@@ -1,0 +1,4 @@
+{"id": "47cb08e", "ts": "2026-03-05T22:00:00Z", "type": "config", "author": "Jon Weiss", "component": "zone_mapper", "files": [], "summary": "New dashboard colours for zone_mapper"}
+{"id": "dfdd0e4", "ts": "2026-03-07T16:00:00Z", "type": "deploy", "author": "Lena Ortiz", "component": "scan_ingest", "files": [], "summary": "Routine weekly rollout of scan_ingest, no functional difference"}
+{"id": "086d185", "ts": "2026-03-09T13:37:00Z", "type": "commit", "author": "Tom Baker", "component": "event_quality_check", "files": [], "summary": "Fix typo in the event_quality_check README"}
+{"id": "c6f937d", "ts": "2026-03-09T13:51:00Z", "type": "commit", "author": "Mei Chen", "component": "status_exporter", "files": ["jobs/status_exporter.py"], "summary": "Switch the writer to append mode for speed", "diff_path": "repo_snapshot/changes/c6f937d.diff"}

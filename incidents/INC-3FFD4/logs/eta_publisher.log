@@ -1,0 +1,18 @@
+2026-03-07T11:12:00Z INFO eta_publisher starting hourly run
+2026-03-07T11:13:00Z INFO eta_publisher batch finished, target status_board
+2026-03-07T12:12:00Z INFO eta_publisher starting hourly run
+2026-03-07T12:13:00Z INFO eta_publisher batch finished, target status_board
+2026-03-07T13:12:00Z INFO eta_publisher starting hourly run
+2026-03-07T13:13:00Z INFO eta_publisher batch finished, target status_board
+2026-03-07T14:04:00Z ERROR eta_publisher type mismatch for weight_kg (expected FLOAT64, got STRING); rows rejected
+2026-03-07T14:12:00Z INFO eta_publisher starting hourly run
+2026-03-07T14:13:00Z INFO eta_publisher batch finished, target status_board
+2026-03-07T15:05:00Z ERROR eta_publisher type mismatch for weight_kg (expected FLOAT64, got STRING); rows rejected
+2026-03-07T15:12:00Z INFO eta_publisher batch started
+2026-03-07T15:13:00Z INFO eta_publisher batch finished, target status_board
+2026-03-07T16:04:00Z ERROR eta_publisher type mismatch for weight_kg (expected FLOAT64, got STRING); rows rejected
+2026-03-07T16:12:00Z INFO eta_publisher starting hourly run
+2026-03-07T16:13:00Z INFO eta_publisher batch finished, target status_board
+2026-03-07T17:03:00Z ERROR eta_publisher type mismatch for weight_kg (expected FLOAT64, got STRING); rows rejected
+2026-03-07T17:12:00Z INFO eta_publisher starting hourly run
+2026-03-07T17:13:00Z INFO eta_publisher batch finished, target status_board

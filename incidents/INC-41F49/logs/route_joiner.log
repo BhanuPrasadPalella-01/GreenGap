@@ -1,0 +1,14 @@
+{"ts": "2026-06-08T16:10:00Z", "level": "INFO", "component": "route_joiner", "message": "batch started"}
+{"ts": "2026-06-08T16:11:00Z", "level": "INFO", "component": "route_joiner", "message": "batch finished, target scans_enriched"}
+{"ts": "2026-06-08T17:10:00Z", "level": "INFO", "component": "route_joiner", "message": "batch started"}
+{"ts": "2026-06-08T17:11:00Z", "level": "INFO", "component": "route_joiner", "message": "batch finished, target scans_enriched"}
+{"ts": "2026-06-08T18:10:00Z", "level": "INFO", "component": "route_joiner", "message": "batch started"}
+{"ts": "2026-06-08T18:11:00Z", "level": "INFO", "component": "route_joiner", "message": "batch finished, target scans_enriched"}
+{"ts": "2026-06-08T19:10:00Z", "level": "INFO", "component": "route_joiner", "message": "starting hourly run"}
+{"ts": "2026-06-08T19:11:00Z", "level": "INFO", "component": "route_joiner", "message": "batch finished, target scans_enriched"}
+{"ts": "2026-06-08T20:10:00Z", "level": "INFO", "component": "route_joiner", "message": "batch started"}
+{"ts": "2026-06-08T20:11:00Z", "level": "INFO", "component": "route_joiner", "message": "batch finished, target scans_enriched"}
+{"ts": "2026-06-08T21:10:00Z", "level": "INFO", "component": "route_joiner", "message": "batch started"}
+{"ts": "2026-06-08T21:11:00Z", "level": "INFO", "component": "route_joiner", "message": "batch finished, target scans_enriched"}
+{"ts": "2026-06-08T22:10:00Z", "level": "INFO", "component": "route_joiner", "message": "starting hourly run"}
+{"ts": "2026-06-08T22:11:00Z", "level": "INFO", "component": "route_joiner", "message": "batch finished, target scans_enriched"}

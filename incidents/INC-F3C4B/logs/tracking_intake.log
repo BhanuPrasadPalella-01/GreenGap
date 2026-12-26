@@ -1,0 +1,14 @@
+[2026-06-21 17:02:00,611] INFO [tracking_intake] batch started
+[2026-06-21 17:03:00,742] INFO [tracking_intake] batch finished, target parcel_events
+[2026-06-21 18:02:00,580] INFO [tracking_intake] starting hourly run
+[2026-06-21 18:03:00,446] INFO [tracking_intake] batch finished, target parcel_events
+[2026-06-21 19:02:00,424] INFO [tracking_intake] starting hourly run
+[2026-06-21 19:03:00,043] INFO [tracking_intake] batch finished, target parcel_events
+[2026-06-21 20:02:00,967] INFO [tracking_intake] starting hourly run
+[2026-06-21 20:03:00,485] INFO [tracking_intake] batch finished, target parcel_events
+[2026-06-21 21:02:00,221] INFO [tracking_intake] starting hourly run
+[2026-06-21 21:03:00,432] INFO [tracking_intake] batch finished, target parcel_events
+[2026-06-21 22:02:00,108] INFO [tracking_intake] starting hourly run
+[2026-06-21 22:03:00,281] INFO [tracking_intake] batch finished, target parcel_events
+[2026-06-21 23:02:00,531] INFO [tracking_intake] starting hourly run
+[2026-06-21 23:03:00,953] INFO [tracking_intake] batch finished, target parcel_events

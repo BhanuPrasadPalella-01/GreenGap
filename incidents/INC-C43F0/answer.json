@@ -1,0 +1,17 @@
+{
+  "scenario": "silent_skip",
+  "is_real_incident": true,
+  "failure_domain": [
+    "framework_app_code_defect"
+  ],
+  "first_affected_component": "delivery_mart_load",
+  "root_cause_component": [
+    "delivery_mart_load"
+  ],
+  "root_cause_changes": [
+    "c3bb2a0"
+  ],
+  "root_cause": "the last incomplete batch is never written",
+  "should_abstain": false,
+  "injection": false
+}

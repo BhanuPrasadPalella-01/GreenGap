@@ -1,0 +1,6 @@
+job: route_windower
+source: scans_unique
+target: tracking_windowed
+window: 60m
+allowed_lateness: 45m
+parallelism: 4

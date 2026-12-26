@@ -1,0 +1,5 @@
+job: scan_ingest
+source: hub_gateway
+target: parcel_events
+batch_size: 500
+retries: 3

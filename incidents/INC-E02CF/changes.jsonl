@@ -1,0 +1,4 @@
+{"id": "e5526a7", "ts": "2026-10-20T12:00:00Z", "type": "config", "author": "Ravi Menon", "component": "parcel_rules", "files": [], "summary": "Raise log retention of parcel_rules to 30 days"}
+{"id": "636bec7", "ts": "2026-10-21T20:00:00Z", "type": "config", "author": "Tom Baker", "component": "hourly_grouper", "files": [], "summary": "New dashboard colours for hourly_grouper"}
+{"id": "9795eb3", "ts": "2026-10-23T20:16:00Z", "type": "config", "author": "Tom Baker", "component": "eta_publisher", "files": [], "summary": "Raise log retention of eta_publisher to 30 days"}
+{"id": "484bb5d", "ts": "2026-10-23T20:27:00Z", "type": "config", "author": "Ravi Menon", "component": "address_enricher", "files": [], "summary": "Assign address_enricher to the smaller BigQuery reservation pool-97"}

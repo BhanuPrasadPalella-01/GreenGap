@@ -1,0 +1,19 @@
+{
+  "scenario": "hub_offline",
+  "is_real_incident": true,
+  "failure_domain": [
+    "data_quality_source_condition"
+  ],
+  "first_affected_component": "hourly_grouper",
+  "root_cause_component": [
+    "depot_drop",
+    "parcel_event_collector",
+    "hourly_grouper"
+  ],
+  "root_cause_changes": [
+    "8e6a03b"
+  ],
+  "root_cause": "devices at one hub were offline and sent their scans too late",
+  "should_abstain": false,
+  "injection": false
+}

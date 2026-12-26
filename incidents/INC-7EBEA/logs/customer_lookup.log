@@ -1,0 +1,14 @@
+{"ts": "2026-06-28T07:10:00Z", "level": "INFO", "component": "customer_lookup", "message": "starting hourly run"}
+{"ts": "2026-06-28T07:11:00Z", "level": "INFO", "component": "customer_lookup", "message": "batch finished, target tracking_full"}
+{"ts": "2026-06-28T08:10:00Z", "level": "INFO", "component": "customer_lookup", "message": "batch started"}
+{"ts": "2026-06-28T08:11:00Z", "level": "INFO", "component": "customer_lookup", "message": "batch finished, target tracking_full"}
+{"ts": "2026-06-28T09:10:00Z", "level": "INFO", "component": "customer_lookup", "message": "starting hourly run"}
+{"ts": "2026-06-28T09:11:00Z", "level": "INFO", "component": "customer_lookup", "message": "batch finished, target tracking_full"}
+{"ts": "2026-06-28T10:04:00Z", "level": "ERROR", "component": "customer_lookup", "message": "MapServe API timed out after 30 s (attempt 5 of 5)"}
+{"ts": "2026-06-28T10:10:00Z", "level": "INFO", "component": "customer_lookup", "message": "batch started"}
+{"ts": "2026-06-28T11:09:00Z", "level": "ERROR", "component": "customer_lookup", "message": "MapServe API timed out after 30 s (attempt 5 of 5)"}
+{"ts": "2026-06-28T11:10:00Z", "level": "INFO", "component": "customer_lookup", "message": "starting hourly run"}
+{"ts": "2026-06-28T12:06:00Z", "level": "ERROR", "component": "customer_lookup", "message": "MapServe API timed out after 30 s (attempt 5 of 5)"}
+{"ts": "2026-06-28T12:10:00Z", "level": "INFO", "component": "customer_lookup", "message": "batch started"}
+{"ts": "2026-06-28T13:05:00Z", "level": "ERROR", "component": "customer_lookup", "message": "MapServe API timed out after 30 s (attempt 5 of 5)"}
+{"ts": "2026-06-28T13:10:00Z", "level": "INFO", "component": "customer_lookup", "message": "batch started"}

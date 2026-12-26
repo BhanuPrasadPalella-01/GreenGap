@@ -1,0 +1,4 @@
+{"id": "a27d05a", "ts": "2026-06-12T19:00:00Z", "type": "deploy", "author": "Lena Ortiz", "component": "intake_checker", "files": [], "summary": "Routine weekly rollout of intake_checker, no functional difference"}
+{"id": "fea464b", "ts": "2026-06-13T01:00:00Z", "type": "commit", "author": "Ravi Menon", "component": "promise_writer", "files": [], "summary": "Rename a local variable in promise_writer"}
+{"id": "0481dd1", "ts": "2026-06-16T02:29:00Z", "type": "commit", "author": "Ravi Menon", "component": "tracking_intake", "files": [], "summary": "Add unit tests for tracking_intake"}
+{"id": "43f4b1a", "ts": "2026-06-16T02:43:00Z", "type": "commit", "author": "Lena Ortiz", "component": "customer_lookup", "files": ["jobs/customer_lookup.sql"], "summary": "Tidy up the zone lookup", "diff_path": "repo_snapshot/changes/43f4b1a.diff"}

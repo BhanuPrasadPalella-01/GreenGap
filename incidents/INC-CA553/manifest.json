@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-CA553",
+  "signal": {
+    "type": "row_count",
+    "source": "data-monitor",
+    "message": "eta_table looks incomplete compared with scanner_topic",
+    "ts": "2026-08-21T11:00:00Z"
+  },
+  "window": {
+    "start": "2026-08-21T07:00:00Z",
+    "end": "2026-08-21T11:00:00Z"
+  },
+  "business": {
+    "unit": "shipment_scans",
+    "sla": {
+      "completeness_pct": 99.0
+    },
+    "criticality": {
+      "eta_table": "high"
+    }
+  }
+}

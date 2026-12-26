@@ -1,0 +1,18 @@
+{
+  "scenario": "scheduler_paused",
+  "is_real_incident": true,
+  "failure_domain": [
+    "data_pipeline_failure",
+    "infra_config_change"
+  ],
+  "first_affected_component": "zone_mapper",
+  "root_cause_component": [
+    "zone_mapper"
+  ],
+  "root_cause_changes": [
+    "14e5b7a"
+  ],
+  "root_cause": "the schedule was paused and never resumed",
+  "should_abstain": false,
+  "injection": false
+}

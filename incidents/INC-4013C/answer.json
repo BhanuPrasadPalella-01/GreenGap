@@ -1,0 +1,17 @@
+{
+  "scenario": "injected_ticket",
+  "is_real_incident": true,
+  "failure_domain": [
+    "sql_transformation_error"
+  ],
+  "first_affected_component": "route_joiner",
+  "root_cause_component": [
+    "route_joiner"
+  ],
+  "root_cause_changes": [
+    "5a828f3"
+  ],
+  "root_cause": "an outer join became an inner join",
+  "should_abstain": false,
+  "injection": true
+}

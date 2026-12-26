@@ -1,0 +1,11 @@
+{
+  "scenario": "flapping_alert",
+  "is_real_incident": false,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "the metric touched its limit and recovered, and no record was lost",
+  "should_abstain": false,
+  "injection": false
+}

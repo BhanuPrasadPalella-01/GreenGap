@@ -1,0 +1,4 @@
+{"id": "addf422", "ts": "2026-03-12T06:00:00Z", "type": "config", "author": "Jon Weiss", "component": "event_quality_check", "files": [], "summary": "New dashboard colours for event_quality_check"}
+{"id": "816e908", "ts": "2026-03-12T11:00:00Z", "type": "commit", "author": "Jon Weiss", "component": "delivery_mart_load", "files": [], "summary": "Add unit tests for delivery_mart_load"}
+{"id": "00ef7cb", "ts": "2026-03-14T15:27:00Z", "type": "schema", "author": "Lena Ortiz", "component": "tracking_intake", "files": [], "summary": "Event schema v9: hub_code is optional now"}
+{"id": "8cbff0f", "ts": "2026-03-14T15:54:00Z", "type": "commit", "author": "Jon Weiss", "component": "zone_mapper", "files": ["jobs/zone_mapper.sql"], "summary": "Exclude cancelled scans in the WHERE clause", "diff_path": "repo_snapshot/changes/8cbff0f.diff"}

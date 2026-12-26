@@ -1,0 +1,17 @@
+{
+  "scenario": "memory_cut",
+  "is_real_incident": true,
+  "failure_domain": [
+    "infra_config_change"
+  ],
+  "first_affected_component": "scan_dedup",
+  "root_cause_component": [
+    "scan_dedup"
+  ],
+  "root_cause_changes": [
+    "44c7746"
+  ],
+  "root_cause": "the workers have too little memory",
+  "should_abstain": false,
+  "injection": false
+}

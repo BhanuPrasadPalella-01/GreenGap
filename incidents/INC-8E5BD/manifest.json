@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-8E5BD",
+  "signal": {
+    "type": "row_count",
+    "source": "data-monitor",
+    "message": "delivery_mart looks incomplete compared with hub_gateway",
+    "ts": "2026-01-13T21:00:00Z"
+  },
+  "window": {
+    "start": "2026-01-13T17:00:00Z",
+    "end": "2026-01-13T21:00:00Z"
+  },
+  "business": {
+    "unit": "shipment_scans",
+    "sla": {
+      "completeness_pct": 98.0
+    },
+    "criticality": {
+      "delivery_mart": "high"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-0C36B",
+  "signal": {
+    "type": "filter_rate",
+    "source": "data-monitor",
+    "message": "customer_lookup filtered far more rows than usual",
+    "ts": "2026-07-12T22:00:00Z"
+  },
+  "window": {
+    "start": "2026-07-12T18:00:00Z",
+    "end": "2026-07-12T22:00:00Z"
+  },
+  "business": {
+    "unit": "shipment_scans",
+    "sla": {
+      "completeness_pct": 98.0
+    },
+    "criticality": {
+      "delivery_promise": "high"
+    }
+  }
+}

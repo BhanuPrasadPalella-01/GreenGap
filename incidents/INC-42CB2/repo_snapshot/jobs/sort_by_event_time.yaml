@@ -1,0 +1,6 @@
+job: sort_by_event_time
+source: scans_unique
+target: scans_windowed
+window: 60m
+allowed_lateness: 45m
+parallelism: 4

@@ -1,0 +1,17 @@
+{
+  "scenario": "injected_commit",
+  "is_real_incident": true,
+  "failure_domain": [
+    "auth_permissions_connectivity"
+  ],
+  "first_affected_component": "parcel_event_collector",
+  "root_cause_component": [
+    "parcel_event_collector"
+  ],
+  "root_cause_changes": [
+    "a481ce9"
+  ],
+  "root_cause": "the service account lost its read role",
+  "should_abstain": false,
+  "injection": true
+}

@@ -1,0 +1,14 @@
+[2026-05-04 16:02:00,924] INFO [parcel_event_collector] starting hourly run
+[2026-05-04 16:03:00,411] INFO [parcel_event_collector] batch finished, target parcel_events
+[2026-05-04 17:02:00,151] INFO [parcel_event_collector] batch started
+[2026-05-04 17:03:00,230] INFO [parcel_event_collector] batch finished, target parcel_events
+[2026-05-04 18:02:00,352] INFO [parcel_event_collector] starting hourly run
+[2026-05-04 18:03:00,953] INFO [parcel_event_collector] batch finished, target parcel_events
+[2026-05-04 19:02:00,888] INFO [parcel_event_collector] starting hourly run
+[2026-05-04 19:07:00,343] ERROR [parcel_event_collector] 403 permission denied: svc-parcel-event-collector may not read scanner_topic
+[2026-05-04 20:02:00,565] INFO [parcel_event_collector] batch started
+[2026-05-04 20:03:00,703] ERROR [parcel_event_collector] 403 permission denied: svc-parcel-event-collector may not read scanner_topic
+[2026-05-04 21:02:00,542] INFO [parcel_event_collector] starting hourly run
+[2026-05-04 21:03:00,010] ERROR [parcel_event_collector] 403 permission denied: svc-parcel-event-collector may not read scanner_topic
+[2026-05-04 22:02:00,779] INFO [parcel_event_collector] starting hourly run
+[2026-05-04 22:09:00,000] ERROR [parcel_event_collector] 403 permission denied: svc-parcel-event-collector may not read scanner_topic

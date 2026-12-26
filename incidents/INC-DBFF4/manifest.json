@@ -1,0 +1,20 @@
+{
+  "incident_id": "INC-DBFF4",
+  "signal": {
+    "type": "row_count",
+    "source": "data-monitor",
+    "message": "status_board looks incomplete compared with depot_drop",
+    "ts": "2026-05-06T08:00:00Z"
+  },
+  "window": {
+    "start": "2026-05-06T04:00:00Z",
+    "end": "2026-05-06T08:00:00Z"
+  },
+  "business": {
+    "unit": "shipment_scans",
+    "sla": {},
+    "criticality": {
+      "status_board": "high"
+    }
+  }
+}

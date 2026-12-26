@@ -1,0 +1,14 @@
+2026-08-21T04:08:00Z INFO event_time_buffer batch started
+2026-08-21T04:09:00Z INFO event_time_buffer batch finished, target parcels_ordered
+2026-08-21T05:08:00Z INFO event_time_buffer batch started
+2026-08-21T05:09:00Z INFO event_time_buffer batch finished, target parcels_ordered
+2026-08-21T06:08:00Z INFO event_time_buffer batch started
+2026-08-21T06:09:00Z INFO event_time_buffer batch finished, target parcels_ordered
+2026-08-21T07:08:00Z ERROR event_time_buffer Task failed: cannot restore checkpoint, parcels_ordered-state-v2 is empty. Giving up
+2026-08-21T07:08:00Z INFO event_time_buffer batch started
+2026-08-21T08:07:00Z ERROR event_time_buffer Task failed: cannot restore checkpoint, parcels_ordered-state-v2 is empty. Giving up
+2026-08-21T08:08:00Z INFO event_time_buffer batch started
+2026-08-21T09:07:00Z ERROR event_time_buffer Task failed: cannot restore checkpoint, parcels_ordered-state-v2 is empty. Giving up
+2026-08-21T09:08:00Z INFO event_time_buffer starting hourly run
+2026-08-21T10:03:00Z ERROR event_time_buffer Task failed: cannot restore checkpoint, parcels_ordered-state-v2 is empty. Giving up
+2026-08-21T10:08:00Z INFO event_time_buffer batch started

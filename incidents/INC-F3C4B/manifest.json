@@ -1,0 +1,20 @@
+{
+  "incident_id": "INC-F3C4B",
+  "signal": {
+    "type": "row_count",
+    "source": "data-monitor",
+    "message": "delivery_mart looks incomplete compared with scanner_topic",
+    "ts": "2026-06-22T00:00:00Z"
+  },
+  "window": {
+    "start": "2026-06-21T20:00:00Z",
+    "end": "2026-06-22T00:00:00Z"
+  },
+  "business": {
+    "unit": "shipment_scans",
+    "sla": {},
+    "criticality": {
+      "delivery_mart": "high"
+    }
+  }
+}

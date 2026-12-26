@@ -1,0 +1,18 @@
+2026-11-28T00:08:00Z INFO route_windower batch started
+2026-11-28T00:09:00Z INFO route_windower batch finished, target scans_windowed
+2026-11-28T01:08:00Z INFO route_windower batch started
+2026-11-28T01:09:00Z INFO route_windower batch finished, target scans_windowed
+2026-11-28T02:08:00Z INFO route_windower starting hourly run
+2026-11-28T02:09:00Z INFO route_windower batch finished, target scans_windowed
+2026-11-28T03:08:00Z INFO route_windower batch started
+2026-11-28T03:09:00Z WARN route_windower dropped 499 late events behind the watermark (max delay 40m)
+2026-11-28T03:09:00Z INFO route_windower batch finished, target scans_windowed
+2026-11-28T04:04:00Z WARN route_windower dropped 608 late events behind the watermark (max delay 35m)
+2026-11-28T04:08:00Z INFO route_windower batch started
+2026-11-28T04:09:00Z INFO route_windower batch finished, target scans_windowed
+2026-11-28T05:05:00Z WARN route_windower dropped 849 late events behind the watermark (max delay 30m)
+2026-11-28T05:08:00Z INFO route_windower batch started
+2026-11-28T05:09:00Z INFO route_windower batch finished, target scans_windowed
+2026-11-28T06:08:00Z WARN route_windower dropped 422 late events behind the watermark (max delay 34m)
+2026-11-28T06:08:00Z INFO route_windower starting hourly run
+2026-11-28T06:09:00Z INFO route_windower batch finished, target scans_windowed

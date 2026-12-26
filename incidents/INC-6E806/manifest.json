@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-6E806",
+  "signal": {
+    "type": "latency",
+    "source": "data-monitor",
+    "message": "lag of promise_writer crossed the alert limit for one minute",
+    "ts": "2026-07-29T05:00:00Z"
+  },
+  "window": {
+    "start": "2026-07-29T01:00:00Z",
+    "end": "2026-07-29T05:00:00Z"
+  },
+  "business": {
+    "unit": "shipment_scans",
+    "sla": {
+      "completeness_pct": 99.0
+    },
+    "criticality": {
+      "delivery_mart": "high"
+    }
+  }
+}

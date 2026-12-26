@@ -1,0 +1,6 @@
+job: hourly_grouper
+source: scans_unique
+target: scans_windowed
+window: 60m
+allowed_lateness: 45m
+parallelism: 4

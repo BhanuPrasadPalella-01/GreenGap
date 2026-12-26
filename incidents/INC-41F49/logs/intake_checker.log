@@ -1,0 +1,14 @@
+{"ts": "2026-06-08T16:04:00Z", "level": "INFO", "component": "intake_checker", "message": "starting hourly run"}
+{"ts": "2026-06-08T16:05:00Z", "level": "INFO", "component": "intake_checker", "message": "batch finished, target parcels_ok"}
+{"ts": "2026-06-08T17:04:00Z", "level": "INFO", "component": "intake_checker", "message": "batch started"}
+{"ts": "2026-06-08T17:05:00Z", "level": "INFO", "component": "intake_checker", "message": "batch finished, target parcels_ok"}
+{"ts": "2026-06-08T18:04:00Z", "level": "INFO", "component": "intake_checker", "message": "starting hourly run"}
+{"ts": "2026-06-08T18:05:00Z", "level": "INFO", "component": "intake_checker", "message": "batch finished, target parcels_ok"}
+{"ts": "2026-06-08T19:04:00Z", "level": "INFO", "component": "intake_checker", "message": "starting hourly run"}
+{"ts": "2026-06-08T19:05:00Z", "level": "INFO", "component": "intake_checker", "message": "batch finished, target parcels_ok"}
+{"ts": "2026-06-08T20:04:00Z", "level": "INFO", "component": "intake_checker", "message": "starting hourly run"}
+{"ts": "2026-06-08T20:05:00Z", "level": "INFO", "component": "intake_checker", "message": "batch finished, target parcels_ok"}
+{"ts": "2026-06-08T21:04:00Z", "level": "INFO", "component": "intake_checker", "message": "starting hourly run"}
+{"ts": "2026-06-08T21:05:00Z", "level": "INFO", "component": "intake_checker", "message": "batch finished, target parcels_ok"}
+{"ts": "2026-06-08T22:04:00Z", "level": "INFO", "component": "intake_checker", "message": "starting hourly run"}
+{"ts": "2026-06-08T22:05:00Z", "level": "INFO", "component": "intake_checker", "message": "batch finished, target parcels_ok"}

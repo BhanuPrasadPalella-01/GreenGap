@@ -1,0 +1,4 @@
+{"id": "ea8c221", "ts": "2026-07-04T23:00:00Z", "type": "config", "author": "Jon Weiss", "component": "parcel_compactor", "files": [], "summary": "New dashboard colours for parcel_compactor"}
+{"id": "b325bef", "ts": "2026-07-05T08:00:00Z", "type": "config", "author": "Sara Iqbal", "component": "intake_checker", "files": [], "summary": "New dashboard colours for intake_checker"}
+{"id": "8edb53a", "ts": "2026-07-08T08:21:00Z", "type": "config", "author": "Lena Ortiz", "component": "scan_ingest", "files": [], "summary": "Raise log retention of scan_ingest to 30 days"}
+{"id": "f0cba2d", "ts": "2026-07-08T08:42:00Z", "type": "commit", "author": "Mei Chen", "component": "address_enricher", "files": ["jobs/address_enricher.sql"], "summary": "Fetch coordinates live from AddressHub and drop the cache"}

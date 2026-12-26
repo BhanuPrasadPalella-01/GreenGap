@@ -1,0 +1,14 @@
+[2026-07-28 22:08:00,237] INFO [sort_by_event_time] starting hourly run
+[2026-07-28 22:09:00,508] INFO [sort_by_event_time] batch finished, target events_hourly
+[2026-07-28 23:08:00,982] INFO [sort_by_event_time] batch started
+[2026-07-28 23:09:00,848] INFO [sort_by_event_time] batch finished, target events_hourly
+[2026-07-29 00:08:00,414] INFO [sort_by_event_time] starting hourly run
+[2026-07-29 00:09:00,268] INFO [sort_by_event_time] batch finished, target events_hourly
+[2026-07-29 01:08:00,114] INFO [sort_by_event_time] starting hourly run
+[2026-07-29 01:09:00,912] INFO [sort_by_event_time] batch finished, target events_hourly
+[2026-07-29 02:08:00,354] INFO [sort_by_event_time] batch started
+[2026-07-29 02:09:00,046] INFO [sort_by_event_time] batch finished, target events_hourly
+[2026-07-29 03:08:00,617] INFO [sort_by_event_time] starting hourly run
+[2026-07-29 03:09:00,996] INFO [sort_by_event_time] batch finished, target events_hourly
+[2026-07-29 04:08:00,308] INFO [sort_by_event_time] starting hourly run
+[2026-07-29 04:09:00,537] INFO [sort_by_event_time] batch finished, target events_hourly

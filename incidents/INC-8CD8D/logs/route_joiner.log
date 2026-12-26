@@ -1,0 +1,6 @@
+2026-06-08T00:10:00Z INFO route_joiner batch started
+2026-06-08T00:11:00Z INFO route_joiner batch finished, target scans_enriched
+2026-06-08T01:10:00Z INFO route_joiner batch started
+2026-06-08T01:11:00Z INFO route_joiner batch finished, target scans_enriched
+2026-06-08T02:10:00Z INFO route_joiner starting hourly run
+2026-06-08T02:11:00Z INFO route_joiner batch finished, target scans_enriched

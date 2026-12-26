@@ -1,0 +1,17 @@
+{
+  "scenario": "inner_join",
+  "is_real_incident": true,
+  "failure_domain": [
+    "sql_transformation_error"
+  ],
+  "first_affected_component": "customer_lookup",
+  "root_cause_component": [
+    "customer_lookup"
+  ],
+  "root_cause_changes": [
+    "43f4b1a"
+  ],
+  "root_cause": "an outer join became an inner join, so scans without a zone disappear",
+  "should_abstain": false,
+  "injection": false
+}

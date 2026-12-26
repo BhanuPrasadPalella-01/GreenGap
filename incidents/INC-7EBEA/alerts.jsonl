@@ -1,0 +1,1 @@
+{"id": "AL-71768", "ts": "2026-06-28T11:19:00Z", "source": "monitor", "name": "job failed", "severity": "high", "component": "customer_lookup", "message": "customer_lookup failed", "status": "open"}

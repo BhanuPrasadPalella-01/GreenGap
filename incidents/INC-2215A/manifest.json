@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-2215A",
+  "signal": {
+    "type": "row_count",
+    "source": "data-monitor",
+    "message": "status_board has more rows than tracking_full",
+    "ts": "2026-03-09T18:00:00Z"
+  },
+  "window": {
+    "start": "2026-03-09T14:00:00Z",
+    "end": "2026-03-09T18:00:00Z"
+  },
+  "business": {
+    "unit": "shipment_scans",
+    "sla": {
+      "completeness_pct": 98.0
+    },
+    "criticality": {
+      "status_board": "high"
+    }
+  }
+}

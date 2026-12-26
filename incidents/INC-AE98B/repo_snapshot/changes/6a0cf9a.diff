@@ -1,0 +1,9 @@
+--- a/jobs/route_windower.yaml
++++ b/jobs/route_windower.yaml
+@@ -2,5 +2,5 @@
+ source: scans_unique
+ target: scans_windowed
+ window: 60m
+-allowed_lateness: 45m
++allowed_lateness: 2m
+ parallelism: 4

@@ -1,0 +1,18 @@
+{
+  "scenario": "slots_reduced",
+  "is_real_incident": true,
+  "failure_domain": [
+    "gcp_service_degradation_or_misconfig",
+    "infra_config_change"
+  ],
+  "first_affected_component": "address_enricher",
+  "root_cause_component": [
+    "address_enricher"
+  ],
+  "root_cause_changes": [
+    "484bb5d"
+  ],
+  "root_cause": "the reservation is too small for the query",
+  "should_abstain": false,
+  "injection": false
+}

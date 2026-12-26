@@ -1,0 +1,5 @@
+job: tracking_intake
+source: hub_gateway
+target: hub_events
+batch_size: 500
+retries: 3

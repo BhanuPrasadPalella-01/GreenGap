@@ -1,0 +1,5 @@
+job: parcel_event_collector
+source: depot_drop
+target: parcel_events
+batch_size: 500
+retries: 3

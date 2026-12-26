@@ -1,0 +1,6 @@
+job: hourly_grouper
+source: tracking_unique
+target: events_hourly
+window: 60m
+allowed_lateness: 45m
+parallelism: 4

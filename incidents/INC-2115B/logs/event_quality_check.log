@@ -1,0 +1,18 @@
+2026-03-14T13:04:00Z INFO event_quality_check batch started
+2026-03-14T13:05:00Z INFO event_quality_check batch finished, target tracking_checked
+2026-03-14T14:04:00Z INFO event_quality_check starting hourly run
+2026-03-14T14:05:00Z INFO event_quality_check batch finished, target tracking_checked
+2026-03-14T15:04:00Z INFO event_quality_check starting hourly run
+2026-03-14T15:05:00Z INFO event_quality_check batch finished, target tracking_checked
+2026-03-14T16:04:00Z INFO event_quality_check batch started
+2026-03-14T16:05:00Z INFO event_quality_check batch finished, target tracking_checked
+2026-03-14T16:06:00Z WARN event_quality_check 428 rows rejected: hub_code is null but required
+2026-03-14T17:04:00Z INFO event_quality_check starting hourly run
+2026-03-14T17:05:00Z WARN event_quality_check 464 rows rejected: hub_code is null but required
+2026-03-14T17:05:00Z INFO event_quality_check batch finished, target tracking_checked
+2026-03-14T18:04:00Z INFO event_quality_check batch started
+2026-03-14T18:05:00Z INFO event_quality_check batch finished, target tracking_checked
+2026-03-14T18:09:00Z WARN event_quality_check 560 rows rejected: hub_code is null but required
+2026-03-14T19:04:00Z INFO event_quality_check batch started
+2026-03-14T19:05:00Z INFO event_quality_check batch finished, target tracking_checked
+2026-03-14T19:09:00Z WARN event_quality_check 575 rows rejected: hub_code is null but required

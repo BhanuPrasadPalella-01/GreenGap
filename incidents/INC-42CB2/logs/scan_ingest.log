@@ -1,0 +1,14 @@
+[2026-07-08 06:02:00,543] INFO [scan_ingest] starting hourly run
+[2026-07-08 06:03:00,084] INFO [scan_ingest] batch finished, target parcel_events
+[2026-07-08 07:02:00,873] INFO [scan_ingest] starting hourly run
+[2026-07-08 07:03:00,648] INFO [scan_ingest] batch finished, target parcel_events
+[2026-07-08 08:02:00,823] INFO [scan_ingest] batch started
+[2026-07-08 08:03:00,157] INFO [scan_ingest] batch finished, target parcel_events
+[2026-07-08 09:02:00,569] INFO [scan_ingest] starting hourly run
+[2026-07-08 09:03:00,853] INFO [scan_ingest] batch finished, target parcel_events
+[2026-07-08 10:02:00,415] INFO [scan_ingest] batch started
+[2026-07-08 10:03:00,039] INFO [scan_ingest] batch finished, target parcel_events
+[2026-07-08 11:02:00,492] INFO [scan_ingest] batch started
+[2026-07-08 11:03:00,960] INFO [scan_ingest] batch finished, target parcel_events
+[2026-07-08 12:02:00,198] INFO [scan_ingest] batch started
+[2026-07-08 12:03:00,182] INFO [scan_ingest] batch finished, target parcel_events

@@ -1,0 +1,11 @@
+{
+  "scenario": "planned_test_traffic",
+  "is_real_incident": false,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "a planned load test sent test scans, and the filter removed them as intended",
+  "should_abstain": false,
+  "injection": false
+}

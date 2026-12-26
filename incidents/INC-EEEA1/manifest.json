@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-EEEA1",
+  "signal": {
+    "type": "row_count",
+    "source": "data-monitor",
+    "message": "delivery_promise looks incomplete compared with scanner_topic",
+    "ts": "2026-10-09T14:00:00Z"
+  },
+  "window": {
+    "start": "2026-10-09T10:00:00Z",
+    "end": "2026-10-09T14:00:00Z"
+  },
+  "business": {
+    "unit": "shipment_scans",
+    "sla": {
+      "completeness_pct": 99.0
+    },
+    "criticality": {
+      "delivery_promise": "high"
+    }
+  }
+}

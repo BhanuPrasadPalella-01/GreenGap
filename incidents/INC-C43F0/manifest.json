@@ -1,0 +1,20 @@
+{
+  "incident_id": "INC-C43F0",
+  "signal": {
+    "type": "row_count",
+    "source": "data-monitor",
+    "message": "status_board looks incomplete compared with hub_gateway",
+    "ts": "2026-11-23T06:00:00Z"
+  },
+  "window": {
+    "start": "2026-11-23T02:00:00Z",
+    "end": "2026-11-23T06:00:00Z"
+  },
+  "business": {
+    "unit": "shipment_scans",
+    "sla": {},
+    "criticality": {
+      "status_board": "high"
+    }
+  }
+}

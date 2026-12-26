@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-54C7E",
+  "signal": {
+    "type": "complaint",
+    "source": "data-monitor",
+    "message": "customers report parcels without a delivery date",
+    "ts": "2026-08-09T05:00:00Z"
+  },
+  "window": {
+    "start": "2026-08-09T01:00:00Z",
+    "end": "2026-08-09T05:00:00Z"
+  },
+  "business": {
+    "unit": "shipment_scans",
+    "sla": {
+      "completeness_pct": 99.0
+    },
+    "criticality": {
+      "status_board": "high"
+    }
+  }
+}

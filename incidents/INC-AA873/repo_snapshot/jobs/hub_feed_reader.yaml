@@ -1,0 +1,5 @@
+job: hub_feed_reader
+source: scanner_topic
+target: parcel_events
+batch_size: 500
+retries: 3

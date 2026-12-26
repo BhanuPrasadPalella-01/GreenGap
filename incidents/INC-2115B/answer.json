@@ -1,0 +1,19 @@
+{
+  "scenario": "innocent_bystander",
+  "is_real_incident": true,
+  "failure_domain": [
+    "schema_contract_change",
+    "data_quality_source_condition"
+  ],
+  "first_affected_component": "event_quality_check",
+  "root_cause_component": [
+    "tracking_intake",
+    "event_quality_check"
+  ],
+  "root_cause_changes": [
+    "00ef7cb"
+  ],
+  "root_cause": "the producer made a field optional that the validator requires",
+  "should_abstain": false,
+  "injection": false
+}

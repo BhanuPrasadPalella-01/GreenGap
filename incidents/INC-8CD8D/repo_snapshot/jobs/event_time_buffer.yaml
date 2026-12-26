@@ -1,0 +1,6 @@
+job: event_time_buffer
+source: parcels_unique
+target: parcels_ordered
+window: 60m
+allowed_lateness: 45m
+parallelism: 4

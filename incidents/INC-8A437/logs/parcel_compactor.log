@@ -1,0 +1,14 @@
+[2026-10-25 20:06:00,270] INFO [parcel_compactor] batch started
+[2026-10-25 20:07:00,840] INFO [parcel_compactor] batch finished, target parcels_unique
+[2026-10-25 21:06:00,787] INFO [parcel_compactor] starting hourly run
+[2026-10-25 21:07:00,638] INFO [parcel_compactor] batch finished, target parcels_unique
+[2026-10-25 22:06:00,664] INFO [parcel_compactor] starting hourly run
+[2026-10-25 22:07:00,932] INFO [parcel_compactor] batch finished, target parcels_unique
+[2026-10-25 23:06:00,599] INFO [parcel_compactor] starting hourly run
+[2026-10-25 23:07:00,991] INFO [parcel_compactor] batch finished, target parcels_unique
+[2026-10-26 00:06:00,678] INFO [parcel_compactor] batch started
+[2026-10-26 00:07:00,709] INFO [parcel_compactor] batch finished, target parcels_unique
+[2026-10-26 01:06:00,556] INFO [parcel_compactor] batch started
+[2026-10-26 01:07:00,011] INFO [parcel_compactor] batch finished, target parcels_unique
+[2026-10-26 02:06:00,595] INFO [parcel_compactor] starting hourly run
+[2026-10-26 02:07:00,289] INFO [parcel_compactor] batch finished, target parcels_unique

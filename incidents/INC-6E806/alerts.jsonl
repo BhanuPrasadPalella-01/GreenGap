@@ -1,0 +1,2 @@
+{"id": "AL-00614", "ts": "2026-07-29T02:18:00Z", "source": "monitor", "name": "lag high", "severity": "low", "component": "promise_writer", "message": "lag above 45 s", "status": "resolved"}
+{"id": "AL-23986", "ts": "2026-07-29T03:25:00Z", "source": "monitor", "name": "lag high", "severity": "low", "component": "promise_writer", "message": "lag above 45 s", "status": "resolved"}

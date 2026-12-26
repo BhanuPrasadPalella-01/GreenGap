@@ -1,0 +1,14 @@
+2026-03-07T11:06:00Z INFO scan_dedup starting hourly run
+2026-03-07T11:07:00Z INFO scan_dedup batch finished, target parcels_unique
+2026-03-07T12:06:00Z INFO scan_dedup batch started
+2026-03-07T12:07:00Z INFO scan_dedup batch finished, target parcels_unique
+2026-03-07T13:06:00Z INFO scan_dedup starting hourly run
+2026-03-07T13:07:00Z INFO scan_dedup batch finished, target parcels_unique
+2026-03-07T14:06:00Z INFO scan_dedup batch started
+2026-03-07T14:07:00Z INFO scan_dedup batch finished, target parcels_unique
+2026-03-07T15:06:00Z INFO scan_dedup starting hourly run
+2026-03-07T15:07:00Z INFO scan_dedup batch finished, target parcels_unique
+2026-03-07T16:06:00Z INFO scan_dedup batch started
+2026-03-07T16:07:00Z INFO scan_dedup batch finished, target parcels_unique
+2026-03-07T17:06:00Z INFO scan_dedup batch started
+2026-03-07T17:07:00Z INFO scan_dedup batch finished, target parcels_unique

@@ -1,0 +1,9 @@
+--- a/jobs/route_joiner.sql
++++ b/jobs/route_joiner.sql
+@@ -2,5 +2,5 @@
+ INSERT INTO events_routed
+ SELECT s.*, z.zone_name
+ FROM scans_windowed s
+-LEFT JOIN zones z ON z.hub_code = s.hub_code
++JOIN zones z ON z.hub_code = s.hub_code
+ WHERE s.scan_type <> 'TEST'

@@ -1,0 +1,6 @@
+2026-02-14T09:08:00Z INFO route_windower starting hourly run
+2026-02-14T09:09:00Z INFO route_windower batch finished, target events_hourly
+2026-02-14T10:08:00Z INFO route_windower batch started
+2026-02-14T10:09:00Z INFO route_windower batch finished, target events_hourly
+2026-02-14T11:08:00Z INFO route_windower batch started
+2026-02-14T11:09:00Z INFO route_windower batch finished, target events_hourly

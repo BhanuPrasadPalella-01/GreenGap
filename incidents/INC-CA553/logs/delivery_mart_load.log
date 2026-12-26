@@ -1,0 +1,6 @@
+2026-08-21T04:12:00Z INFO delivery_mart_load batch started
+2026-08-21T04:13:00Z INFO delivery_mart_load batch finished, target eta_table
+2026-08-21T05:12:00Z INFO delivery_mart_load starting hourly run
+2026-08-21T05:13:00Z INFO delivery_mart_load batch finished, target eta_table
+2026-08-21T06:12:00Z INFO delivery_mart_load starting hourly run
+2026-08-21T06:13:00Z INFO delivery_mart_load batch finished, target eta_table

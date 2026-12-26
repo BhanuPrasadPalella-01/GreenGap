@@ -1,0 +1,18 @@
+{
+  "scenario": "logs_only",
+  "is_real_incident": true,
+  "failure_domain": [
+    "auth_permissions_connectivity",
+    "infra_config_change"
+  ],
+  "first_affected_component": "promise_writer",
+  "root_cause_component": [
+    "promise_writer"
+  ],
+  "root_cause_changes": [
+    "46b34ce"
+  ],
+  "root_cause": "a firewall rule blocks the database",
+  "should_abstain": false,
+  "injection": false
+}

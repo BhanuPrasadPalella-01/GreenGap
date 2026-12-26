@@ -1,0 +1,14 @@
+2026-06-08T00:02:00Z INFO parcel_event_collector starting hourly run
+2026-06-08T00:03:00Z INFO parcel_event_collector batch finished, target hub_events
+2026-06-08T01:02:00Z INFO parcel_event_collector batch started
+2026-06-08T01:03:00Z INFO parcel_event_collector batch finished, target hub_events
+2026-06-08T02:02:00Z INFO parcel_event_collector starting hourly run
+2026-06-08T02:03:00Z INFO parcel_event_collector batch finished, target hub_events
+2026-06-08T03:02:00Z INFO parcel_event_collector batch started
+2026-06-08T03:08:00Z ERROR parcel_event_collector 401 Unauthorized from scanner_topic: the key of scanner_topic-reader was revoked
+2026-06-08T04:02:00Z INFO parcel_event_collector batch started
+2026-06-08T04:07:00Z ERROR parcel_event_collector 401 Unauthorized from scanner_topic: the key of scanner_topic-reader was revoked
+2026-06-08T05:02:00Z INFO parcel_event_collector batch started
+2026-06-08T05:09:00Z ERROR parcel_event_collector 401 Unauthorized from scanner_topic: the key of scanner_topic-reader was revoked
+2026-06-08T06:02:00Z INFO parcel_event_collector batch started
+2026-06-08T06:09:00Z ERROR parcel_event_collector 401 Unauthorized from scanner_topic: the key of scanner_topic-reader was revoked

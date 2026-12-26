@@ -1,0 +1,4 @@
+{"id": "a0cfcc4", "ts": "2026-10-23T15:00:00Z", "type": "commit", "author": "Jon Weiss", "component": "intake_checker", "files": [], "summary": "Rename a local variable in intake_checker"}
+{"id": "a1fcd2b", "ts": "2026-10-24T00:00:00Z", "type": "config", "author": "Ravi Menon", "component": "parcel_compactor", "files": [], "summary": "New dashboard colours for parcel_compactor"}
+{"id": "14e5b7a", "ts": "2026-10-25T22:18:00Z", "type": "config", "author": "Ravi Menon", "component": "zone_mapper", "files": [], "summary": "Turn off the hourly trigger of zone_mapper for maintenance"}
+{"id": "ee12bc5", "ts": "2026-10-25T22:33:00Z", "type": "config", "author": "Lena Ortiz", "component": "intake_checker", "files": [], "summary": "Raise log retention of intake_checker to 30 days"}

@@ -1,0 +1,7 @@
+--- a/jobs/delivery_mart_load.py
++++ b/jobs/delivery_mart_load.py
+@@ -1,3 +1,4 @@
+ # job: delivery_mart_load
+ def run(client, rows):
++    rows = rows[:len(rows) // 500 * 500]
+     client.write('status_board', rows, mode='merge', key='parcel_id')

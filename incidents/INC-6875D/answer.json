@@ -1,0 +1,17 @@
+{
+  "scenario": "clock_error",
+  "is_real_incident": true,
+  "failure_domain": [
+    "unclassified"
+  ],
+  "first_affected_component": "sort_by_event_time",
+  "root_cause_component": [
+    "sort_by_event_time"
+  ],
+  "root_cause_changes": [
+    "c88004d"
+  ],
+  "root_cause": "the host clock changed from UTC to local time",
+  "should_abstain": false,
+  "injection": false
+}

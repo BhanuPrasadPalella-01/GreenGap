@@ -1,0 +1,22 @@
+{
+  "incident_id": "INC-7EBEA",
+  "signal": {
+    "type": "row_count",
+    "source": "data-monitor",
+    "message": "delivery_mart looks incomplete compared with depot_drop",
+    "ts": "2026-06-28T14:00:00Z"
+  },
+  "window": {
+    "start": "2026-06-28T10:00:00Z",
+    "end": "2026-06-28T14:00:00Z"
+  },
+  "business": {
+    "unit": "shipment_scans",
+    "sla": {
+      "completeness_pct": 98.0
+    },
+    "criticality": {
+      "delivery_mart": "high"
+    }
+  }
+}

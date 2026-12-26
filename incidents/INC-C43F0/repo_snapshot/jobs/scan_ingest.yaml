@@ -1,0 +1,5 @@
+job: scan_ingest
+source: hub_gateway
+target: tracking_landing
+batch_size: 500
+retries: 3

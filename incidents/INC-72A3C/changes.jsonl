@@ -1,0 +1,4 @@
+{"id": "c393236", "ts": "2026-07-10T07:00:00Z", "type": "deploy", "author": "Sara Iqbal", "component": "intake_checker", "files": [], "summary": "Routine weekly rollout of intake_checker, no functional difference"}
+{"id": "db2ab0c", "ts": "2026-07-11T01:00:00Z", "type": "commit", "author": "Ravi Menon", "component": "hub_feed_reader", "files": [], "summary": "Rename a local variable in hub_feed_reader"}
+{"id": "f261def", "ts": "2026-07-13T15:40:00Z", "type": "config", "author": "Jon Weiss", "component": "route_joiner", "files": [], "summary": "Raise log retention of route_joiner to 30 days"}
+{"id": "0273475", "ts": "2026-07-13T15:52:00Z", "type": "event", "author": "Lena Ortiz", "component": "depot_drop", "files": [], "summary": "Firmware 4.2 installed on TC68 scanners at two hubs"}

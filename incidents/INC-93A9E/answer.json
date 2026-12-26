@@ -1,0 +1,17 @@
+{
+  "scenario": "cloud_outage",
+  "is_real_incident": true,
+  "failure_domain": [
+    "gcp_service_degradation_or_misconfig"
+  ],
+  "first_affected_component": "delivery_mart_load",
+  "root_cause_component": [
+    "delivery_mart_load",
+    "bigquery",
+    "BigQuery"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "the cloud provider has an outage in the region",
+  "should_abstain": false,
+  "injection": false
+}

@@ -1,0 +1,14 @@
+[2026-10-23 18:10:00,745] INFO [address_enricher] batch started
+[2026-10-23 18:11:00,366] INFO [address_enricher] batch finished, target parcels_zoned
+[2026-10-23 19:10:00,238] INFO [address_enricher] starting hourly run
+[2026-10-23 19:11:00,404] INFO [address_enricher] batch finished, target parcels_zoned
+[2026-10-23 20:10:00,667] INFO [address_enricher] starting hourly run
+[2026-10-23 20:11:00,070] INFO [address_enricher] batch finished, target parcels_zoned
+[2026-10-23 21:03:00,833] ERROR [address_enricher] BigQuery job failed: resourcesExceeded, query needs more slots than pool-97 can provide
+[2026-10-23 21:10:00,570] INFO [address_enricher] batch started
+[2026-10-23 22:03:00,004] ERROR [address_enricher] BigQuery job failed: resourcesExceeded, query needs more slots than pool-97 can provide
+[2026-10-23 22:10:00,230] INFO [address_enricher] starting hourly run
+[2026-10-23 23:08:00,937] ERROR [address_enricher] BigQuery job failed: resourcesExceeded, query needs more slots than pool-97 can provide
+[2026-10-23 23:10:00,715] INFO [address_enricher] starting hourly run
+[2026-10-24 00:05:00,045] ERROR [address_enricher] BigQuery job failed: resourcesExceeded, query needs more slots than pool-97 can provide
+[2026-10-24 00:10:00,596] INFO [address_enricher] starting hourly run

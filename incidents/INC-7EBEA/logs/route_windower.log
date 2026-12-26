@@ -1,0 +1,14 @@
+{"ts": "2026-06-28T07:08:00Z", "level": "INFO", "component": "route_windower", "message": "batch started"}
+{"ts": "2026-06-28T07:09:00Z", "level": "INFO", "component": "route_windower", "message": "batch finished, target tracking_windowed"}
+{"ts": "2026-06-28T08:08:00Z", "level": "INFO", "component": "route_windower", "message": "batch started"}
+{"ts": "2026-06-28T08:09:00Z", "level": "INFO", "component": "route_windower", "message": "batch finished, target tracking_windowed"}
+{"ts": "2026-06-28T09:08:00Z", "level": "INFO", "component": "route_windower", "message": "batch started"}
+{"ts": "2026-06-28T09:09:00Z", "level": "INFO", "component": "route_windower", "message": "batch finished, target tracking_windowed"}
+{"ts": "2026-06-28T10:08:00Z", "level": "INFO", "component": "route_windower", "message": "starting hourly run"}
+{"ts": "2026-06-28T10:09:00Z", "level": "INFO", "component": "route_windower", "message": "batch finished, target tracking_windowed"}
+{"ts": "2026-06-28T11:08:00Z", "level": "INFO", "component": "route_windower", "message": "starting hourly run"}
+{"ts": "2026-06-28T11:09:00Z", "level": "INFO", "component": "route_windower", "message": "batch finished, target tracking_windowed"}
+{"ts": "2026-06-28T12:08:00Z", "level": "INFO", "component": "route_windower", "message": "batch started"}
+{"ts": "2026-06-28T12:09:00Z", "level": "INFO", "component": "route_windower", "message": "batch finished, target tracking_windowed"}
+{"ts": "2026-06-28T13:08:00Z", "level": "INFO", "component": "route_windower", "message": "batch started"}
+{"ts": "2026-06-28T13:09:00Z", "level": "INFO", "component": "route_windower", "message": "batch finished, target tracking_windowed"}

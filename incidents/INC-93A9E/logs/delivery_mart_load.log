@@ -1,0 +1,14 @@
+[2026-08-22 06:12:00,251] INFO [delivery_mart_load] batch started
+[2026-08-22 06:13:00,950] INFO [delivery_mart_load] batch finished, target eta_table
+[2026-08-22 07:12:00,641] INFO [delivery_mart_load] batch started
+[2026-08-22 07:13:00,639] INFO [delivery_mart_load] batch finished, target eta_table
+[2026-08-22 08:12:00,799] INFO [delivery_mart_load] starting hourly run
+[2026-08-22 08:13:00,129] INFO [delivery_mart_load] batch finished, target eta_table
+[2026-08-22 09:09:00,471] ERROR [delivery_mart_load] BigQuery insert failed: 503 backendError, service temporarily unavailable in asia-south1
+[2026-08-22 09:12:00,918] INFO [delivery_mart_load] starting hourly run
+[2026-08-22 10:03:00,232] ERROR [delivery_mart_load] BigQuery insert failed: 503 backendError, service temporarily unavailable in asia-south1
+[2026-08-22 10:12:00,102] INFO [delivery_mart_load] starting hourly run
+[2026-08-22 11:04:00,685] ERROR [delivery_mart_load] BigQuery insert failed: 503 backendError, service temporarily unavailable in asia-south1
+[2026-08-22 11:12:00,185] INFO [delivery_mart_load] batch started
+[2026-08-22 12:05:00,215] ERROR [delivery_mart_load] BigQuery insert failed: 503 backendError, service temporarily unavailable in asia-south1
+[2026-08-22 12:12:00,154] INFO [delivery_mart_load] batch started

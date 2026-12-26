@@ -1,0 +1,18 @@
+{
+  "scenario": "type_changed",
+  "is_real_incident": true,
+  "failure_domain": [
+    "schema_contract_change"
+  ],
+  "first_affected_component": "eta_publisher",
+  "root_cause_component": [
+    "address_enricher",
+    "eta_publisher"
+  ],
+  "root_cause_changes": [
+    "1166f33"
+  ],
+  "root_cause": "a column type changed and the writer still expects the old type",
+  "should_abstain": false,
+  "injection": false
+}

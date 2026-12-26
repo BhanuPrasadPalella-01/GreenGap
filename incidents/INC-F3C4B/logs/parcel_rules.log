@@ -1,0 +1,18 @@
+[2026-06-21 17:04:00,866] INFO [parcel_rules] starting hourly run
+[2026-06-21 17:05:00,665] INFO [parcel_rules] batch finished, target events_checked
+[2026-06-21 18:04:00,679] INFO [parcel_rules] starting hourly run
+[2026-06-21 18:05:00,335] INFO [parcel_rules] batch finished, target events_checked
+[2026-06-21 19:04:00,601] INFO [parcel_rules] batch started
+[2026-06-21 19:05:00,052] INFO [parcel_rules] batch finished, target events_checked
+[2026-06-21 20:04:00,832] INFO [parcel_rules] starting hourly run
+[2026-06-21 20:05:00,586] WARN [parcel_rules] 392 rows rejected: required field hub_code is missing
+[2026-06-21 20:05:00,777] INFO [parcel_rules] batch finished, target events_checked
+[2026-06-21 21:03:00,532] WARN [parcel_rules] 567 rows rejected: required field hub_code is missing
+[2026-06-21 21:04:00,909] INFO [parcel_rules] starting hourly run
+[2026-06-21 21:05:00,005] INFO [parcel_rules] batch finished, target events_checked
+[2026-06-21 22:04:00,277] INFO [parcel_rules] starting hourly run
+[2026-06-21 22:05:00,440] WARN [parcel_rules] 566 rows rejected: required field hub_code is missing
+[2026-06-21 22:05:00,817] INFO [parcel_rules] batch finished, target events_checked
+[2026-06-21 23:04:00,877] WARN [parcel_rules] 843 rows rejected: required field hub_code is missing
+[2026-06-21 23:04:00,629] INFO [parcel_rules] starting hourly run
+[2026-06-21 23:05:00,624] INFO [parcel_rules] batch finished, target events_checked

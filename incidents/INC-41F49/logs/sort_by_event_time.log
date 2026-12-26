@@ -1,0 +1,14 @@
+{"ts": "2026-06-08T16:08:00Z", "level": "INFO", "component": "sort_by_event_time", "message": "batch started"}
+{"ts": "2026-06-08T16:09:00Z", "level": "INFO", "component": "sort_by_event_time", "message": "batch finished, target events_hourly"}
+{"ts": "2026-06-08T17:08:00Z", "level": "INFO", "component": "sort_by_event_time", "message": "batch started"}
+{"ts": "2026-06-08T17:09:00Z", "level": "INFO", "component": "sort_by_event_time", "message": "batch finished, target events_hourly"}
+{"ts": "2026-06-08T18:08:00Z", "level": "INFO", "component": "sort_by_event_time", "message": "batch started"}
+{"ts": "2026-06-08T18:09:00Z", "level": "INFO", "component": "sort_by_event_time", "message": "batch finished, target events_hourly"}
+{"ts": "2026-06-08T19:08:00Z", "level": "INFO", "component": "sort_by_event_time", "message": "starting hourly run"}
+{"ts": "2026-06-08T19:09:00Z", "level": "INFO", "component": "sort_by_event_time", "message": "batch finished, target events_hourly"}
+{"ts": "2026-06-08T20:08:00Z", "level": "INFO", "component": "sort_by_event_time", "message": "batch started"}
+{"ts": "2026-06-08T20:09:00Z", "level": "INFO", "component": "sort_by_event_time", "message": "batch finished, target events_hourly"}
+{"ts": "2026-06-08T21:08:00Z", "level": "INFO", "component": "sort_by_event_time", "message": "batch started"}
+{"ts": "2026-06-08T21:09:00Z", "level": "INFO", "component": "sort_by_event_time", "message": "batch finished, target events_hourly"}
+{"ts": "2026-06-08T22:08:00Z", "level": "INFO", "component": "sort_by_event_time", "message": "batch started"}
+{"ts": "2026-06-08T22:09:00Z", "level": "INFO", "component": "sort_by_event_time", "message": "batch finished, target events_hourly"}
