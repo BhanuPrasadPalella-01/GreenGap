@@ -230,14 +230,16 @@ class Fixer:
             self.prompts.append(text)
             return Reply(self.answer if isinstance(self.answer, str) else json.dumps(self.answer))
         if len(messages) == 2:
-            return Reply(calls=[{"id": f"c{i}", "name": n, "args": a} for i, (n, a) in enumerate([("get_ledger", {}), ("get_changes", {}), ("get_lineage", {}), ("get_evidence", {"id": "EV-SIGNAL-0001,EV-SLA-0001"})])])
+            return Reply(calls=[{"id": f"c{i}", "name": n, "args": a} for i, (n, a) in enumerate([("get_ledger", {}), ("get_changes", {}), ("get_lineage", {}), ("get_evidence", {"id": "EV-SIGNAL-0001,EV-SLA-0001,EV-ERROR-0001,EV-LOG-0001"})])])
         return Reply(json.dumps({"hypotheses": [{"id": "H1", "statement": "the join drops rows", "status": "confirmed", "evidence_for": self.ids}],
                                  "root_cause": {"component": "clean", "change_id": "C1", "mechanism": "the join drops rows", "evidence": self.ids}}))
 
 
 def with_model(make, answer, content=NEW):
     llm = Fixer(["EV-LEDGER-0001", "EV-CHANGE-0001"], answer)
-    return llm, solve(make, llm, runs=runs(make, 800), files={"repo_snapshot/jobs/clean.sql": content}, changes=[change(make, "simplify the lookup", files=["jobs/clean.sql"])])
+    logs = {"clean.log": "".join(f"2026-03-02T20:0{i}:00Z WARN clean rows rejected: field zone_ref is missing\n" for i in range(3))}
+    return llm, solve(make, llm, runs=runs(make, 800, rejected=200), logs=logs, files={"repo_snapshot/jobs/clean.sql": content},
+                      changes=[change(make, "rename zone_ref to zone_key", files=["jobs/clean.sql"])])
 
 
 def test_model_edit_becomes_a_checked_diff(make, tmp_path):
@@ -245,7 +247,6 @@ def test_model_edit_becomes_a_checked_diff(make, tmp_path):
     stop = outcome.remediation.stop_the_leak
     assert outcome.decided_by == "model" and stop.file == "jobs/clean.sql" and "A model drafted this edit" in stop.diff_note
     assert "left join b" in applies(tmp_path, "jobs/clean.sql", NEW, stop.proposed_diff)
-    assert outcome.remediation.caution and outcome.remediation.recommended_decision == "REQUEST_MORE_INVESTIGATION"      # nothing explains the loss, so confidence is Low
     assert "<untrusted_data" in llm.prompts[0]
 
 
@@ -253,6 +254,11 @@ def test_model_edit_becomes_a_checked_diff(make, tmp_path):
 def test_useless_model_edits_leave_a_draft_without_a_diff(make, answer):
     stop = with_model(make, answer)[1][2].remediation.stop_the_leak
     assert stop.proposed_diff is None and stop.diff_note.startswith("No diff: ") and stop.change_summary
+
+
+def test_low_confidence_asks_for_more_investigation(make):
+    _, _, outcome = solve(make, runs=runs(make, 800), changes=[change(make, "simplify the lookup")])
+    assert outcome.confidence["level"] == "Low" and outcome.remediation.recommended_decision == "REQUEST_MORE_INVESTIGATION"
 
 
 def test_secrets_never_reach_the_diff(make):

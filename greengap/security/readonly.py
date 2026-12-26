@@ -7,8 +7,11 @@ from pathlib import Path
 ANSWER_FILES = {"answer.json"}
 
 
-def hash_bundle(folder):
-    """SHA-256 over every path, file mode and file content, in sorted order."""
+def hash_bundle(folder, portable=False):
+    """SHA-256 over every path, file mode and file content, in sorted order.
+
+    The portable form leaves out modes and scoring keys, so that a copy of the bundle on another machine gets the same hash.
+    """
     root = Path(folder)
     digest = hashlib.sha256()
 
@@ -19,7 +22,9 @@ def hash_bundle(folder):
 
     for path in sorted(root.rglob("*"), key=lambda p: p.relative_to(root).as_posix()):
         info = path.lstat()
-        add(path.relative_to(root).as_posix(), oct(info.st_mode))
+        if portable and path.name.lower() in ANSWER_FILES:
+            continue
+        add(path.relative_to(root).as_posix(), "" if portable else oct(info.st_mode))
         if path.is_symlink():
             add("link", os.readlink(path))
         elif path.name.lower() in ANSWER_FILES:

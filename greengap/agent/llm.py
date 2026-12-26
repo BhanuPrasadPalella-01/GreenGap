@@ -219,7 +219,7 @@ class Replay:
             events = [json.loads(line) for line in lines if line.strip()]
             start = next(e for e in events if e["event"] == "run_start")
             self._replies = [Reply(e["text"], e["calls"], e["tokens_in"], e["tokens_out"]) for e in events if e["event"] == "llm_reply"]
-            self.bundle_hash, self.recorded = start["bundle_hash"], {"provider": start["provider"], "model": start["model"], "at": start["ts"]}
+            self.content_hash, self.recorded = start["content_hash"], {"provider": start["provider"], "model": start["model"], "at": start["ts"]}
         except (OSError, TypeError, ValueError, KeyError, StopIteration) as error:
             raise LLMError(f"cannot replay {path}: {type(error).__name__}") from None
         if not self._replies:

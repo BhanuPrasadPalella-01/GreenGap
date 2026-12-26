@@ -309,7 +309,12 @@ def test_replay_gives_the_same_diagnosis(tmp_path, monkeypatch):
     monkeypatch.undo()
     recording = tmp_path / "misleading_change" / "trace.jsonl"
     before = recording.read_bytes()
-    replay = run_incident(LEVEL1 / "misleading_change", tmp_path, replay_from=recording)
+    copy = tmp_path / "clone" / "misleading_change"                       # a clone has other file modes, and may have a scoring key
+    shutil.copytree(LEVEL1 / "misleading_change", copy)
+    (copy / "answer.json").write_text("{}")
+    copy.chmod(0o700)
+    next(p for p in copy.iterdir() if p.is_file()).chmod(0o600)
+    replay = run_incident(copy, tmp_path, replay_from=recording)
     assert replay["run"]["mode"] == "replay" and replay["diagnosis"] == live["diagnosis"] and replay["loopbacks"] == live["loopbacks"] and recording.read_bytes() == before
     with pytest.raises(LLMError, match="different version"):
         run_incident(LEVEL1 / "false_alarm", tmp_path, replay_from=recording)

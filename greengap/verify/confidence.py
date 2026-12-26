@@ -1,4 +1,5 @@
 """Confidence from fixed rules. The model's own rating is never read."""
+from ..extractors.changes import connected
 from ..security.injection import scan
 from .claims import main_hypothesis, support
 
@@ -51,7 +52,7 @@ def rate(diagnosis, cards, guard_results, config):
     else:
         limit(0, f"only {len(sources)} independent source type supports it ({', '.join(sources) or 'none'})")
 
-    if change and change["fit"]["size"] != "yes" and not change["link"]:
+    if change and not connected(change):
         limit(0, f"no log line, count or edited line connects change {change['id']} to the effect")
     clean = not against and not failed and not rival
     if ledger.status == "divergent":

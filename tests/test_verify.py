@@ -134,8 +134,37 @@ def test_consistency_guard():
     real, real_verdict = case("missing_records")
     only_hypothesis = {"hypotheses": answer("load", ids_of(real, "LEDGER"))["hypotheses"]}
     assert "consistency" in judge(real, real_verdict, only_hypothesis)[3]
-    honest = {"hypotheses": [{"id": "H1", "statement": "unclear", "status": "open", "evidence_for": ids_of(real, "LEDGER")}]}
+    against = [{"id": "H2", "statement": "a change did it", "status": "rejected", "evidence_against": ids_of(real, "CHANGE")}]
+    honest = {"hypotheses": [{"id": "H1", "statement": "unclear", "status": "open", "evidence_for": ids_of(real, "LEDGER")}, *against]}
     assert not judge(real, real_verdict, honest)[3]
+    assert "suspect" in judge(real, real_verdict, {"hypotheses": honest["hypotheses"][:1]})[3]      # the only linked change was left open
+
+
+def test_a_root_cause_needs_more_than_the_alert_and_the_sla():
+    cards, verdict = case("missing_records")
+    assert "grounding" in judge(cards, verdict, answer("load", ids_of(cards, "SLA", "SIGNAL")))[3]
+
+
+def leaking(make, edited):
+    """200 of 1000 records go missing at `clean`, just after a change there."""
+    runs = [make.run("clean", h, 1000, 1000) for h in range(10, 20)] + [make.run("clean", 20, 1000, 800)]
+    change = {"id": "C1", "ts": make.hour(19), "type": "commit", "component": "clean", "summary": "tidy up", **({"diff_path": "repo_snapshot/c.diff"} if edited else {})}
+    diff = {"repo_snapshot/c.diff": "--- a/clean.sql\n+++ b/clean.sql\n@@ -1 +1 @@\n-LEFT JOIN b\n+JOIN b\n"} if edited else {}
+    cards, verdict = make(runs, [change], files=diff, lineage=[["scan", "clean"], ["clean", "publish"]])
+    return cards, verdict, [cards.ids["ledger", "clean"], cards.ids["change", "C1"]]
+
+
+def test_a_change_that_nothing_connects_to_the_loss_cannot_be_blamed(make):
+    cards, verdict, ids = leaking(make, edited=False)
+    assert "change" in judge(cards, verdict, answer("clean", ids, change_id="C1"))[3]
+    assert "change" in judge(cards, verdict, answer("clean", ids))[3]           # nor hinted at
+    assert not judge(cards, verdict, answer("clean", ids[:1]))[3]
+
+
+def test_the_component_must_be_one_that_the_change_touches(make):
+    cards, verdict, ids = leaking(make, edited=True)
+    assert not judge(cards, verdict, answer("clean", ids, change_id="C1"))[3]
+    assert "upstream" in judge(cards, verdict, answer("scan", ids, change_id="C1"))[3]
 
 
 # --- confidence

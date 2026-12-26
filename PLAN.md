@@ -121,6 +121,16 @@ Added while building P5:
 25. **No JavaScript.** Every value in a report is escaped, and characters that are invisible or reorder text are shown as codes. The static report shows the command for each decision, because a file cannot save one.
 26. **Wording at Low confidence.** The headline says "Suspected cause" and not "Cause".
 
+Added in Phase 6:
+
+27. **Direct links.** When no change fits on place, time and size, a change can still be linked to the loss by an edited line that can cause it, such as a join, a filter or a write mode. Default 14 now accepts such a change too, but only when it is the single linked one. Confidence is then at most Medium.
+28. **Outages.** A new error in which another service gives up is reported as an outage of that service, with no change named, if no change fits the place and time.
+29. **Unconnected changes.** The model may not name a change that only its place or time ties to the incident. A count, a log line or an edited line must connect it. This also rejects some correct guesses, such as the clock error in the practice set.
+30. **Component and change must match.** The root cause component must be one that the named change touches, or the step where the fault first shows.
+31. **A single strong suspect needs a verdict.** If one change is clearly the strongest suspect, the model must confirm it or reject it with evidence. If it does neither, the rules decide.
+32. **Two fingerprints.** The read-only proof covers file modes and the scoring key's size and time. Replay uses a second hash of paths and contents, without scoring keys, so that a recording also plays on a fresh clone.
+33. **Scoring.** The first scores stay in `eval/first/`. The practice set, new seeds and bundles without their true cause are reported apart from the held-out set.
+
 Section 6 adds five more items that come from the problem statement.
 
 The research papers cited in the Level 2 report will be checked at their source before `DESIGN.md` quotes any figure from them.

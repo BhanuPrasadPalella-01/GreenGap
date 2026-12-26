@@ -53,6 +53,19 @@ def fit_changes(bundle, graph, ledger, errors, fault, window, config):
     return sorted(result, key=lambda c: (rank[c["verdict"]], -sum(v == "yes" for v in c["fit"].values()), -(c["ts"].timestamp() if c["ts"] else 0)))
 
 
+def connected(change):
+    """True if an amount or an edited line ties the change to the loss, not only its place and time."""
+    return change["fit"]["size"] == "yes" or bool(change["link"])
+
+
+def suspects(changes):
+    """Changes that fit in full. Without one, the only change with a direct link: two of those would be a guess."""
+    still_open = [c for c in changes if c["verdict"] != "cleared"]
+    prime = [c for c in still_open if c["verdict"] == "prime_suspect"]
+    linked = [c for c in still_open if c["fit"]["size"] == "yes"] or [c for c in still_open if c["link"]]
+    return prime or (linked if len(linked) == 1 else [])
+
+
 def _text(bundle, change):
     parts = [str(change.get(k) or "") for k in ("summary", "message", "description", "component")] + change.get("files", [])
     return " ".join(parts + change_lines(bundle, change.get("diff_path")))

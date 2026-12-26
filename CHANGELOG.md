@@ -1,5 +1,18 @@
 # Changelog
 
+## Checks on the model's answers after the first live score (27 Dec 2026)
+
+First live score with qwen2.5:7b on the 30 practice incidents: 25 right, 1 stopped without a cause, 4 wrong, one of them with High confidence. The rules alone get 29 right, 1 stopped and 0 wrong. With the true cause removed from 8 bundles, the model blamed an innocent change in 3. The tables are in `eval/first/live.md`. The changes apply to every answer, from the model or the rules:
+
+- A root cause may not name, or cite as its only change, a change that nothing connects to the effect.
+- The component must be one that the named change touches, or the step where the fault first shows. Before, the model could name a table.
+- A root cause that rests only on the alert, the SLA or the lineage is rejected.
+- If one change is clearly the strongest suspect, the answer must confirm or reject it.
+
+We played the recorded model answers through the new checks. The four wrong answers and the stop were rejected, and the rules then gave the right result. All three wrong blames were rejected too. One correct answer was lost: the model had named the clock error without evidence that connects it. A replay cannot show how the model would respond to the new objections, so this is not a new live score.
+
+Replay also failed on a copy of the practice set, because the fingerprint included the modification time of the scoring key. Replay now uses a hash that is the same on every machine.
+
 ## Engine changes after the first practice score (26 Dec 2026)
 
 First score without a model, on the 30 practice incidents: 16 right, 14 stopped without a cause, 0 wrong. The tables are in `eval/first/`. An earlier run had given the same totals, but the counts in some generated log lines did not match the run records, so the generator was corrected and the score taken again. Nothing in the answer keys changed afterwards. The changes below are rules about kinds of evidence, and `tests/test_no_hardcoding.py` checks that no text from the practice incidents is in the engine.

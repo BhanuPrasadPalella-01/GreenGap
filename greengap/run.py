@@ -28,12 +28,12 @@ def run_incident(folder, out="out", provider=None, replay_from=None, config=None
             raise
         problem = str(error)
 
-    bundle = load(folder)
-    if provider == "replay" and llm.bundle_hash != bundle.hash_before:
+    bundle, content_hash = load(folder), hash_bundle(folder, portable=True)
+    if provider == "replay" and llm.content_hash != content_hash:
         raise LLMError("the recording belongs to a different version of this incident")
     target = Path(out) / bundle.incident_id / ("replay" if provider == "replay" else "")      # a replay never overwrites its recording
     trace = Trace(bundle.masker, target)
-    trace.log("run_start", incident_id=bundle.incident_id, bundle_hash=bundle.hash_before, provider=provider, model=llm.model if llm else None, version=__version__)
+    trace.log("run_start", incident_id=bundle.incident_id, bundle_hash=bundle.hash_before, content_hash=content_hash, provider=provider, model=llm.model if llm else None, version=__version__)
     if problem:
         trace.log("llm_error", error=problem)
     cards = build_cards(bundle, config)

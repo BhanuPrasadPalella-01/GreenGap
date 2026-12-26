@@ -2,7 +2,7 @@
 import re
 from textwrap import shorten
 
-from ..extractors.changes import distinctive
+from ..extractors.changes import distinctive, suspects as find_suspects
 from ..extractors.common import show
 from .diagnosis import Diagnosis
 
@@ -17,12 +17,7 @@ def diagnose(cards, triage, config):
     first, component = cards.ledger.first, cards.fault["component"]
     effect, effect_ids = _effect(cards, first)
     open_changes = [c for c in cards.changes if c["verdict"] != "cleared"]
-    suspects = [c for c in open_changes if c["verdict"] == "prime_suspect"]
-    if not suspects:
-        # A direct link to the loss, but the place, the time or the amount is not certain. Two of these would be a guess.
-        linked = [c for c in open_changes if c["fit"]["size"] == "yes"] or [c for c in open_changes if c["link"]]
-        suspects = linked if len(linked) == 1 else []
-    suspects.sort(key=lambda c: -c["explained_records"])
+    suspects = sorted(find_suspects(cards.changes), key=lambda c: -c["explained_records"])
     hypotheses, explained, confirmed = [], 0, []
     for c in [*suspects, *(c for c in open_changes if c not in suspects)][:6]:
         ids = [cards.ids["change", c["id"]], *c.get("proof_ids", [])]
