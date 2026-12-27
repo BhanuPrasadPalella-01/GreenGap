@@ -4,38 +4,38 @@ A failure class is one YAML file in `greengap/playbooks/`. GreenGap loads every 
 
 ## Example
 
-Save this as `greengap/playbooks/clock_skew.yaml`:
+Save this as `greengap/playbooks/storage_full.yaml`:
 
 ```yaml
-name: clock_skew
+name: storage_full
 version: 1
 signals:
   keywords:                       # regular expressions, case is ignored
-    - '\bclocks?\b'
-    - '\b(?:ntp|time ?zone|utc offset)\b'
-    - '\bfuture (?:timestamp|date|record)s?\b'
+    - '\bno space left\b'
+    - '\bdisk (?:is )?full\b'
+    - '\bstorage (?:quota|limit)\b'
   change_types: []                # types from changes.jsonl, such as commit, config, schema, iam, infra
   ledger_statuses: []             # such as logged_loss, unlogged_leak, excess, zero_output_job_failed
   observations: []                # missing_run, slow_run or volume
 checklist:                        # questions that the model gets at the start
-  - Do both sides write times in the same zone?
-  - Did a clock or its time source change before the first bad record?
+  - Which volume is full, and what filled it?
+  - Did its size, or how long files are kept, change before the first error?
 typical_evidence:
-  - log lines with a time in the future
+  - log lines about disk space
 fixes:                            # the first one whose conditions hold is used
   - when_change: true
-    type: configuration
-    summary: Revert change {change} in {component}, then compare its clock with a trusted source.
+    type: infrastructure
+    summary: Revert change {change} in {component}, then plan the space that it needs.
     risks:
-      - Records written with the wrong time stay wrong until they are corrected.
+      - The volume can fill up again if the amount of data keeps growing.
   - type: escalation
-    summary: Ask the team that owns {component} to check its clock.
+    summary: Ask the team that owns {component} to add space or remove old files.
     risks:
-      - More records get a wrong time until the clock is corrected.
+      - The job keeps failing until there is space.
 validation:
-  - New records at {step} carry a time close to the time of arrival.
+  - A run of {step} finishes with free space left on the volume.
 rollback:
-  - Return {component} to its earlier time setting.
+  - Return {component} to its earlier storage setting.
 ```
 
 Then run an incident:
