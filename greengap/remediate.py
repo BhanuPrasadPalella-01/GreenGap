@@ -22,6 +22,7 @@ NOT_APPLIED = Literal["NOT APPLIED"]
 Lines = Annotated[list[str], Field(min_length=1)]
 CHANGE_TYPE_TO_FIX = {"commit": "code", "code": "code", "deploy": "code", "schema": "code", "config": "configuration", "iam": "permission", "infra": "infrastructure"}
 SNAPSHOT = "repo_snapshot/"
+MODEL_EDIT = "A model drafted this edit."
 
 
 class StopTheLeak(BaseModel):
@@ -76,9 +77,12 @@ def draft(cards, triage, diagnosis, confidence, config, ask=None):
     below.sort(key=lambda n: cards.graph.order.get(n, -1))
     if "{lateness" in fix.summary:
         evidence = [*evidence, cards.ids["late", 0]]
+    cautions = ["Confidence is Low. Confirm the cause before anyone acts on this draft."] if confidence["level"] == "Low" else []
+    if note.startswith(MODEL_EDIT):
+        cautions.append("A model wrote the proposed edit, and such edits are often wrong. Do not apply it as it stands. An engineer must check or rewrite it first.")
     return Remediation(
-        playbook=book.name, caution="Confidence is Low. Confirm the cause before anyone acts on this draft." if confidence["level"] == "Low" else None,
-        recommended_decision="REQUEST_MORE_INVESTIGATION" if confidence["level"] == "Low" else "APPROVE",
+        playbook=book.name, caution=" ".join(cautions) or None,
+        recommended_decision="REQUEST_MORE_INVESTIGATION" if cautions else "APPROVE",
         stop_the_leak=StopTheLeak(type=kind, repo=_repo(cards, change), file=file, change_summary=summary, proposed_diff=diff, diff_note=note, risks=fill(fix.risks), impacted_components=below,
                                   validation=["Try the fix on a copy of the affected input, away from production.", *fill(book.validation), _balance(cards, config)],
                                   rollback=fill(book.rollback), evidence=list(dict.fromkeys([*support(diagnosis), *evidence]))),
@@ -158,7 +162,7 @@ def _diff(cards, cause, change, fix, summary, kind, values, config, ask):
             start = "\n".join(file.lines).index(edit["find"])
             line = "\n".join(file.lines)[:start].count("\n") + 1
             item = cards.store.add("code", file.path, edit["find"], file.path, (line, line + edit["find"].count("\n")))
-            return _repo_path(file.path), diff, _masked("A model drafted this edit. Code checked that it matches the current file. Nobody has tested it, so review its logic.", diff), [item.id]
+            return _repo_path(file.path), diff, _masked(f"{MODEL_EDIT} Code checked that it matches the current file. Nobody has tested it, so review its logic.", diff), [item.id]
     return named, None, f"No diff: {reason}.", []
 
 

@@ -250,6 +250,17 @@ def test_model_edit_becomes_a_checked_diff(make, tmp_path):
     assert "<untrusted_data" in llm.prompts[0]
 
 
+def test_model_edit_is_never_recommended_for_approval(make):
+    draft = with_model(make, edit("\njoin b on", "\nleft join b on", "jobs/clean.sql"))[1][2].remediation
+    assert draft.stop_the_leak.proposed_diff and draft.recommended_decision == "REQUEST_MORE_INVESTIGATION"
+    assert "A model wrote the proposed edit" in draft.caution
+
+
+def test_refused_model_edit_does_not_block_approval(make):
+    draft = with_model(make, edit(path="/etc/passwd"))[1][2].remediation
+    assert draft.stop_the_leak.proposed_diff is None and draft.recommended_decision == "APPROVE" and draft.caution is None
+
+
 @pytest.mark.parametrize("answer", ["", "sure!", "[]", "null", '{"path": 1}', '{"path": "x", "find": null, "replace": ""}', edit("", "", ""), edit(path="/etc/passwd"), edit("join b", "join b; truncate table a", "jobs/clean.sql")])
 def test_useless_model_edits_leave_a_draft_without_a_diff(make, answer):
     stop = with_model(make, answer)[1][2].remediation.stop_the_leak
