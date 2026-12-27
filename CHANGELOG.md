@@ -1,5 +1,11 @@
 # Changelog
 
+## Live score after the new checks (27 Dec 2026)
+
+Second live score with qwen2.5:7b on the same 30 practice incidents: 29 right, 1 stopped without a cause (the clock error), 0 wrong. All 13 answers with High confidence were right. With the true cause removed from 8 bundles, no innocent change was blamed. Three incidents run three times each gave the same conclusion every time. The rules alone also get 29 of 30. The engine did not change for this score.
+
+Reading the drafted edits by hand showed a fault that the score does not measure: six of the seven edits written by the model are useless or harmful. The tables and details are in `eval/results.md`.
+
 ## Checks on the model's answers after the first live score (27 Dec 2026)
 
 First live score with qwen2.5:7b on the 30 practice incidents: 25 right, 1 stopped without a cause, 4 wrong, one of them with High confidence. The rules alone get 29 right, 1 stopped and 0 wrong. With the true cause removed from 8 bundles, the model blamed an innocent change in 3. The tables are in `eval/first/live.md`. The changes apply to every answer, from the model or the rules:
