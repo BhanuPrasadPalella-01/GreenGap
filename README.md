@@ -1,100 +1,115 @@
 # GreenGap
 
-**A read-only AI agent that investigates data platform incidents and cites its evidence.**
+GreenGap investigates incidents in data platforms. It reads an incident folder, finds where records went missing and what caused it, cites the evidence, and drafts a fix for a human to approve. It never applies anything.
 
-IITM FedEx SMART Center Hackathon, Level 1: detection and root-cause diagnosis.
+Built for Level 2 of the IITM FedEx SMART Center Hackathon.
 
-## Problem
-A pipeline can report success while records never reach the destination. An alert shows a symptom, not the cause. Engineers search logs, configuration and recent changes by hand. Some recent changes are harmless, and some alerts are false alarms.
+## Quick start
 
-## Why it matters
-In logistics, lost shipment scans can leave tracking history incomplete and reports wrong.
-
-## What GreenGap does
-It takes one abnormal signal and returns:
-
-- Verdict: `real_incident`, `false_alarm` or `insufficient_evidence`
-- Failure domain and severity
-- Root cause, causal chain and timeline
-- Confidence (the model’s own low, medium or high rating, not calibrated)
-- Claims with evidence IDs, rejected hypotheses and missing evidence
-
-## How the agent investigates
-1. Reads the signal (evidence `E0`).
-2. The LLM chooses read-only tools: `list_files`, `read_file`, `search`.
-3. Each result gets an evidence ID and is saved in a trace.
-4. Code requires every incident file to be read before a final answer.
-5. Code rejects claims that cite unknown evidence IDs.
-6. After 10 steps without an accepted answer, it returns `insufficient_evidence`.
-
-## What is different
-The agent is asked to list missing evidence, claims are tied to retrieved evidence IDs, and each step can be replayed by reading the trace. These ideas are not new on their own.
-
-## Safety
-- The agent has no tool that changes anything in the systems it investigates. It only saves its own trace.
-- Secrets and email addresses are masked with basic pattern matching.
-- The prompt tells the model to treat tool output as data, never as instructions. This has not been attack-tested.
-
-## Technologies
-Python 3 (standard library only) and an OpenAI-compatible LLM API. Tested with Groq.
-
-## Setup and run
-Get an API key from your LLM provider. Never commit it.
-
-macOS or Linux:
+You need Docker, or Python 3.11 or newer. On Windows, use WSL or Git Bash.
 
 ```bash
-export LLM_API_KEY="your key"
-export LLM_MODEL="qwen/qwen3.8-27b"
-export LLM_BASE_URL="https://api.groq.com/openai/v1"
-python agent.py incidents/missing_records
+git clone https://github.com/Abhiram-ch7/Green-Gap_AI-
+cd Green-Gap_AI-
+./run.sh incidents/ --provider none
 ```
 
-Windows PowerShell:
+This investigates the 30 practice incidents in a few seconds without a model. Then open the reports and record a decision:
 
-```powershell
-$env:LLM_API_KEY="your key"
-$env:LLM_MODEL="qwen/qwen3.8-27b"
-$env:LLM_BASE_URL="https://api.groq.com/openai/v1"
-python agent.py incidents/missing_records
+```bash
+./run.sh serve
 ```
 
-Also try `incidents/permissions` and `incidents/false_alarm`. Reports are saved in `traces/`, replacing any earlier one for the same incident.
+The address is http://127.0.0.1:8080/. You can also open `out/<incident>/report.html` directly.
 
-## Project layout
-```text
-agent.py        agent loop, tools and checks
-incidents/      one folder per sample incident (signal.txt plus evidence files)
-traces/         saved reports and tool traces
+The Docker image has not been built or tested yet, because Docker was not available on our machine. The Python path was tested from a fresh clone on macOS.
+
+## Use a language model
+
+The default is `qwen2.5:7b` in [Ollama](https://ollama.com), which runs on your own computer. Nothing leaves the machine.
+
+```bash
+ollama pull qwen2.5:7b
+./run.sh incidents/INC-934A3
 ```
 
-To add an incident, create a folder with `signal.txt` and any text evidence files.
+An incident takes about 2.5 minutes on an Apple M4 with 16 GB. If GreenGap cannot reach the model, the rules decide and the package says so.
+
+| Mode | How | Status |
+|---|---|---|
+| Local model | default | Measured below |
+| No model | `--provider none` | Measured below |
+| Replay of a recorded run | `--replay out/practice/<ID>/trace.jsonl`, Python only | Tested |
+| Gemini | `--provider gemini`, with `GEMINI_API_KEY` in `.env` | Code only. Never run with a real key |
+
+## Run it on your own incident
+
+```bash
+./run.sh path/to/incident
+```
+
+Pass one incident folder, or a folder of them. `manifest.json` names the incident, and these files are read if they exist: `runs.jsonl`, `changes.jsonl`, `alerts.jsonl`, `metrics.csv`, `lineage.json`, `past_incidents.jsonl`, `logs/`, `repo_snapshot/`, `tickets/`. The folders in `incidents/` show the format. Missing files are listed as gaps in the package. For any other layout, GreenGap guesses the role of each file from its name.
+
+Each run writes four files to `out/<incident>/`:
+
+| File | Contents |
+|---|---|
+| `package.json` | The approval package. Its schema is `greengap/package/schema.json` |
+| `report.html` | The same content for people, with a one-screen summary first |
+| `trace.jsonl` | Every step: tool calls, evidence, hypotheses, blocked calls |
+| `usage.json` | Model, tokens, calls and time |
+
+To decide from the command line, use `.venv/bin/greengap decide <ID> APPROVE --by "Your name"`. The report shows the exact command. A decision is saved in `out/decisions/` and changes nothing else.
 
 ## Results
 
-| Sample incident | Verdict | Tool calls | Tokens |
+30 practice incidents, scored against an answer key that the engine never opens. Details are in [eval/results.md](eval/results.md).
+
+| | Right | Stopped without a cause | Wrong |
 |---|---|---|---|
-| missing_records | real_incident | 4 | 3752 |
-| permissions | real_incident | 4 | 2791 |
-| false_alarm | false_alarm | 4 | 2793 |
-| misleading_change | real_incident, late scans| 5 | 4529 |
+| First live run | 25 | 1 | 4 |
+| Final live run | 29 | 1 | 0 |
+| Rules only, no model | 29 | 1 | 0 |
 
-## Limitations
-- Synthetic local files only; no live platform connection.
-- Three samples written by the team with AI help. This is not a measure of accuracy on hidden incidents.
-- Citation IDs are checked, not whether the evidence truly supports the claim.
-- File reads are cut at 6,000 characters.
+In the final live run, all 13 answers with High confidence were right, every planted instruction was flagged, no incident file changed, and the longest incident took 10.8 minutes.
 
-## Next steps
-1. Dependency tracing and metrics tools.
-2. Hidden incidents written by someone who did not build the agent.
-3. Better evidence checking and masking.
-4. Level 2: remediation, risks, impact, validation, rollback and a human approval gate.
+Read these figures with care:
 
-## Usage declaration
-- Models: `qwen/qwen3.8-27b` (successful runs),
-- External service: Groq API
-- Successful runs: 9336 tokens, 12 tool calls in total
+- The same author wrote the engine and the practice incidents, and the engine was improved after its first scores. The figures do not predict results on other incidents.
+- A held-out set written by someone else has not been run yet.
+- The local model has not made the diagnosis more accurate than the rules.
+- The score does not cover the drafted fixes. We read all 13 drafted edits. The six exact reversals of a change were good. Of the seven written by the model, six were useless or harmful. GreenGap now warns about such edits and does not recommend approval. The scored packages in `out/practice/` still show the old recommendation, and `out/updated/` holds the new versions.
 
-## MIT license 
--This is under MIT license 
+## Safety
+
+- The agent has read tools only. Any other call is blocked and logged.
+- Each package holds a hash of the incident folder before and after the run.
+- Secrets and personal data are masked before anything reaches a model, a trace or a report.
+- Text in logs, tickets and commits that looks like an instruction to an AI is flagged and not followed.
+- A run ends at the package. Only a person can record a decision.
+
+[docs/SECURITY.md](docs/SECURITY.md) explains each point and its limits.
+
+## Limits
+
+- It reads files. There is no connection to live platforms such as BigQuery or Airflow, and no connection to Git hosting.
+- It has only seen synthetic incidents.
+- Clock errors are not diagnosed: GreenGap stops and asks for more investigation.
+- Masking and instruction flags use patterns, so unusual forms can slip through.
+- The reviewer's name is typed and not verified. There is no login.
+- Nobody has tested the drafted fixes by running them.
+
+## More
+
+- [docs/DESIGN.md](docs/DESIGN.md): how it works and why
+- [docs/ADDING_A_CLASS.md](docs/ADDING_A_CLASS.md): add a failure class with one YAML file
+- [USAGE_DECLARATION.md](USAGE_DECLARATION.md): models, tokens, time and AI tools used
+- [eval/README.md](eval/README.md): how to repeat the evaluation
+- [CHANGELOG.md](CHANGELOG.md) and [PLAN.md](PLAN.md): what changed and which choices we made
+- `out/`: packages and traces from all scored runs. See one set with `./run.sh serve --out out/practice`
+
+Run the tests with `.venv/bin/pip install -e ".[dev]"` and then `.venv/bin/python -m pytest`.
+
+`greengap_round1/` and `misleading_change/` hold the Level 1 submission. The Level 1 documents said that code forces the agent to read every file, but the submitted `agent.py` has no such check. Level 2 does check that every type of evidence was read.
+
+MIT licence.

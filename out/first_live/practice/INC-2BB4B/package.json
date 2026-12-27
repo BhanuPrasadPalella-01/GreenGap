@@ -1,0 +1,1192 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-2BB4B",
+  "generated_at": "2026-12-26T16:00:16+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "model",
+    "note": "",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "9316 of 55026 shipment scans went missing at customer_lookup. Cause: change 43f4b1a, Tidy up the zone lookup",
+    "is_real_incident": true,
+    "failure_domain": "sql_transformation_error",
+    "severity": "SEV1",
+    "severity_justification": "9316 shipment scans affected (records missing or in excess, 16.9% of input); SLA breached: completeness is 83.07%, target 98% (breached); 5 downstream component(s): events_routed, promise_writer, eta_table, customer_tracking_page, hub_planning_sheet; critical: eta_table=high. Score 8.",
+    "first_affected_component": "customer_lookup",
+    "onset": "2026-06-16 03:10:00Z",
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "customer_lookup: 9316 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "text": "completeness is 83.07%, target 98% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "sql_transformation_error": 3,
+      "framework_app_code_defect": 2
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "AL-31765"
+      ],
+      "components": [
+        "promise_writer"
+      ],
+      "messages": [
+        "eta_table has fewer rows than expected"
+      ],
+      "first": "2026-06-16 04:21:00Z",
+      "last": "2026-06-16 04:21:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "customer_lookup",
+    "abnormal_records": 9316,
+    "unexplained_pct_before_attribution": 100.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "tracking_intake",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 55938,
+        "n_out": 55938,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 13993.0,
+          "median_out": 13993.0
+        },
+        "volume": {
+          "median_in": 13984.0,
+          "baseline_median_in": 13993.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            157,
+            157
+          ],
+          [
+            163,
+            163
+          ],
+          [
+            169,
+            169
+          ],
+          [
+            175,
+            175
+          ]
+        ]
+      },
+      {
+        "name": "intake_checker",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 55938,
+        "n_out": 55750,
+        "logged": {
+          "rejected": 188
+        },
+        "missing": 188,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 188
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 13993.0,
+          "median_out": 13941.5
+        },
+        "volume": {
+          "median_in": 13984.0,
+          "baseline_median_in": 13993.0,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is inside its baseline",
+          "rejected is inside its baseline",
+          "rejected is inside its baseline",
+          "rejected is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            158,
+            158
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            170,
+            170
+          ],
+          [
+            176,
+            176
+          ]
+        ]
+      },
+      {
+        "name": "scan_dedup",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 55750,
+        "n_out": 55087,
+        "logged": {
+          "dedup_removed": 663
+        },
+        "missing": 663,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "dedup_removed": 663
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 13941.5,
+          "median_out": 13770.0
+        },
+        "volume": {
+          "median_in": 13938.0,
+          "baseline_median_in": 13941.5,
+          "unusual": false
+        },
+        "notes": [
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            159,
+            159
+          ],
+          [
+            165,
+            165
+          ],
+          [
+            171,
+            171
+          ],
+          [
+            177,
+            177
+          ]
+        ]
+      },
+      {
+        "name": "route_windower",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 55087,
+        "n_out": 55026,
+        "logged": {
+          "late": 61
+        },
+        "missing": 61,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "late": 61
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 13770.0,
+          "median_out": 13754.5
+        },
+        "volume": {
+          "median_in": 13772.5,
+          "baseline_median_in": 13770.0,
+          "unusual": false
+        },
+        "notes": [
+          "late is inside its baseline",
+          "late is inside its baseline",
+          "late is inside its baseline",
+          "late is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            160,
+            160
+          ],
+          [
+            166,
+            166
+          ],
+          [
+            172,
+            172
+          ],
+          [
+            178,
+            178
+          ]
+        ]
+      },
+      {
+        "name": "customer_lookup",
+        "kind": "job",
+        "status": "unlogged_leak",
+        "statuses": [
+          "unlogged_leak"
+        ],
+        "n_in": 55026,
+        "n_out": 44855,
+        "logged": {
+          "filtered": 855
+        },
+        "missing": 10171,
+        "unexplained": 9316,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "filtered": 855
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 4,
+        "onset": "2026-06-16 03:10:00Z",
+        "onset_end": null,
+        "last_healthy": "2026-06-16 02:10:00Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 13754.5,
+          "median_out": 13521.5
+        },
+        "volume": {
+          "median_in": 13757.5,
+          "baseline_median_in": 13754.5,
+          "unusual": false
+        },
+        "notes": [
+          "filtered is inside its baseline",
+          "filtered is inside its baseline",
+          "filtered is inside its baseline",
+          "filtered is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            161,
+            161
+          ],
+          [
+            167,
+            167
+          ],
+          [
+            173,
+            173
+          ],
+          [
+            179,
+            179
+          ]
+        ]
+      },
+      {
+        "name": "promise_writer",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 44855,
+        "n_out": 44855,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 13521.5,
+          "median_out": 13521.5
+        },
+        "volume": {
+          "median_in": 11220.0,
+          "baseline_median_in": 13521.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            162,
+            162
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            174,
+            174
+          ],
+          [
+            180,
+            180
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "43f4b1a",
+      "ts": "2026-06-16 02:43:00Z",
+      "type": "commit",
+      "components": [
+        "customer_lookup"
+      ],
+      "summary": "Tidy up the zone lookup",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches customer_lookup, where the fault first shows; it was made 27 minutes before the onset at 2026-06-16 03:10:00Z; nothing we have links this change to a number of records; it edits \"JOIN\" in customer_lookup, which can remove rows without a log entry; the amount is not proven",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "0481dd1",
+      "ts": "2026-06-16 02:29:00Z",
+      "type": "commit",
+      "components": [
+        "tracking_intake"
+      ],
+      "summary": "Add unit tests for tracking_intake",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches tracking_intake, upstream of customer_lookup; it was made 41 minutes before the onset at 2026-06-16 03:10:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "a27d05a",
+      "ts": "2026-06-12 19:00:00Z",
+      "type": "deploy",
+      "components": [
+        "intake_checker"
+      ],
+      "summary": "Routine weekly rollout of intake_checker, no functional difference",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches intake_checker, upstream of customer_lookup; it was made at 2026-06-12 19:00:00Z, but a healthy run started later, at 2026-06-16 02:10:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "fea464b",
+      "ts": "2026-06-13 01:00:00Z",
+      "type": "commit",
+      "components": [
+        "promise_writer"
+      ],
+      "summary": "Rename a local variable in promise_writer",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches promise_writer, which is not customer_lookup or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "The change 43f4b1a at 2026-06-16 02:43:00Z caused the issue.",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0005"
+      ],
+      "evidence_against": [
+        "EV-RUN-0001",
+        "EV-RUN-0002",
+        "EV-RUN-0003",
+        "EV-RUN-0004",
+        "EV-RUN-0005",
+        "EV-RUN-0006",
+        "EV-RUN-0007",
+        "EV-RUN-0008",
+        "EV-RUN-0009",
+        "EV-RUN-0010",
+        "EV-RUN-0011",
+        "EV-RUN-0012"
+      ]
+    },
+    {
+      "id": "H2",
+      "statement": "The change 0481dd1 at 2026-06-16 02:29:00Z caused the issue.",
+      "status": "rejected",
+      "evidence_for": [
+        "EV-CHANGE-0002",
+        "EV-LEDGER-0005"
+      ],
+      "evidence_against": [
+        "EV-RUN-0001",
+        "EV-RUN-0002",
+        "EV-RUN-0003",
+        "EV-RUN-0004",
+        "EV-RUN-0005",
+        "EV-RUN-0006",
+        "EV-RUN-0007",
+        "EV-RUN-0008",
+        "EV-RUN-0009",
+        "EV-RUN-0010",
+        "EV-RUN-0011",
+        "EV-RUN-0012"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "The issue is a false alarm.",
+      "status": "open",
+      "evidence_for": [
+        "EV-SIGNAL-0001",
+        "EV-ALERT-0001",
+        "EV-SLA-0001"
+      ],
+      "evidence_against": [
+        "EV-CHANGE-0001",
+        "EV-CHANGE-0002",
+        "EV-LEDGER-0005",
+        "EV-RUN-0001",
+        "EV-RUN-0002",
+        "EV-RUN-0003",
+        "EV-RUN-0004",
+        "EV-RUN-0005",
+        "EV-RUN-0006",
+        "EV-RUN-0007",
+        "EV-RUN-0008",
+        "EV-RUN-0009",
+        "EV-RUN-0010",
+        "EV-RUN-0011",
+        "EV-RUN-0012"
+      ]
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": {
+      "component": "customer_lookup",
+      "change_id": "43f4b1a",
+      "mechanism": "Tidy up the zone lookup",
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0005"
+      ]
+    },
+    "symptoms": [
+      {
+        "text": "Customer_lookup: 9316 records missing or in excess (unlogged_leak).",
+        "evidence": [
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "text": "Completeness is 83.07%, target 98% (breached).",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "from": "tracking_intake",
+        "to": "intake_checker",
+        "evidence": [
+          "EV-RUN-0001",
+          "EV-RUN-0003"
+        ]
+      },
+      {
+        "from": "intake_checker",
+        "to": "scan_dedup",
+        "evidence": [
+          "EV-RUN-0003",
+          "EV-RUN-0009"
+        ]
+      },
+      {
+        "from": "scan_dedup",
+        "to": "route_windower",
+        "evidence": [
+          "EV-RUN-0009",
+          "EV-RUN-0010"
+        ]
+      },
+      {
+        "from": "route_windower",
+        "to": "customer_lookup",
+        "evidence": [
+          "EV-RUN-0010",
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "from": "customer_lookup",
+        "to": "promise_writer",
+        "evidence": [
+          "EV-LEDGER-0005",
+          "EV-LEDGER-0006"
+        ]
+      }
+    ],
+    "confidence": "Medium",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 2 independent source types agree (changes, run records).",
+      "Limit Medium: 100% of the affected records are unexplained, although change 43f4b1a edits a line that can cause this.",
+      "Limit Medium: nothing shows that a change is large enough to explain the loss.",
+      "Limit Medium: some evidence speaks against it (EV-RUN-0001, EV-RUN-0002, EV-RUN-0003, EV-RUN-0004).",
+      "Result: Medium."
+    ],
+    "independent_sources": [
+      "changes",
+      "run records"
+    ],
+    "unexplained_pct": 100.0,
+    "uncertainties": [
+      "Not settled: The issue is a false alarm.",
+      "100% of the affected records have no explanation yet."
+    ],
+    "could_not_check": [
+      "no metrics provided",
+      "Change 43f4b1a could not be cleared or confirmed: it touches customer_lookup, where the fault first shows; it was made 27 minutes before the onset at 2026-06-16 03:10:00Z; nothing we have links this change to a number of records; it edits \"JOIN\" in customer_lookup, which can remove rows without a log entry; the amount is not proven",
+      "Change 0481dd1 could not be cleared or confirmed: it touches tracking_intake, upstream of customer_lookup; it was made 41 minutes before the onset at 2026-06-16 03:10:00Z; nothing we have links this change to a number of records",
+      "Change a27d05a could not be cleared or confirmed: it touches intake_checker, upstream of customer_lookup; it was made at 2026-06-12 19:00:00Z, but a healthy run started later, at 2026-06-16 02:10:00Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "sql_transformation_error",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "code",
+      "repo": null,
+      "file": "jobs/customer_lookup.sql",
+      "change_summary": "Revert change 43f4b1a in customer_lookup, then roll it forward again once the problem is corrected.",
+      "proposed_diff": "--- a/jobs/customer_lookup.sql\n+++ b/jobs/customer_lookup.sql\n@@ -2,5 +2,5 @@\n INSERT INTO events_routed\n SELECT s.*, z.zone_name\n FROM scans_windowed s\n-JOIN zones z ON z.hub_code = s.hub_code\n+LEFT JOIN zones z ON z.hub_code = s.hub_code\n WHERE s.scan_type <> 'TEST'\n",
+      "diff_note": "This is the exact reverse of the recorded change. It was not tested.",
+      "risks": [
+        "Reverting also removes any other improvement that was part of the same change."
+      ],
+      "impacted_components": [
+        "customer_lookup",
+        "events_routed",
+        "promise_writer",
+        "eta_table",
+        "customer_tracking_page",
+        "hub_planning_sheet"
+      ],
+      "validation": [
+        "Try the fix on a copy of the affected input, away from production.",
+        "Run the old and the corrected query on the same input and compare row counts and key totals.",
+        "A row-count test on customer_lookup fails with the faulty query and passes with the corrected one.",
+        "The ledger balances at customer_lookup on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "Deploy the previous version of the query in customer_lookup."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0005",
+        "EV-CODE-0007"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-06-16 03:10:00Z until the fix is live.",
+        "Recover 9316 records that disappeared at customer_lookup without a log entry. Read the affected time again from scans_windowed into a staging table, and compare keys to find them.",
+        "Merge the recovered records of customer_lookup into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: events_routed, promise_writer, eta_table, customer_tracking_page, hub_planning_sheet."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that customer_lookup can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 9316 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at customer_lookup on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0005"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "change",
+      "passed": true,
+      "detail": "the change it names is real and was not cleared"
+    },
+    {
+      "guard": "upstream",
+      "passed": true,
+      "detail": "the root cause is at or upstream of the place where the fault first shows"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no prime suspect was ignored"
+    }
+  ],
+  "removed_claims": [
+    {
+      "claim": "timeline",
+      "text": "2026-06-15 01:00:00Z Healthy runs of tracking_intake, intake_checker, scan_dedup, route_windower, and customer_lookup.",
+      "reason": "it cites no evidence"
+    },
+    {
+      "claim": "timeline",
+      "text": "2026-06-16 02:43:00Z Change 43f4b1a made.",
+      "reason": "it cites no evidence"
+    },
+    {
+      "claim": "timeline",
+      "text": "2026-06-16 03:10:00Z Onset of the issue.",
+      "reason": "it cites no evidence"
+    },
+    {
+      "claim": "timeline",
+      "text": "2026-06-16 06:00:00Z Healthy runs of tracking_intake, intake_checker, scan_dedup, route_windower, and customer_lookup.",
+      "reason": "it cites no evidence"
+    }
+  ],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "31f851f1d0c67f9c442fd211c3bc1d12faf6eb9186031d297da60d717c0c39ba",
+    "bundle_hash_after": "31f851f1d0c67f9c442fd211c3bc1d12faf6eb9186031d297da60d717c0c39ba",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 5,
+    "tool_calls": 30,
+    "tokens_in": 29567,
+    "tokens_out": 3598,
+    "agent_seconds": 350.8,
+    "wall_clock_s": 351.0
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "data-monitor",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-06-16T07:00:00Z row_count: eta_table looks incomplete compared with handheld_feed [signal time 2026-06-16 07:00:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        157,
+        175
+      ],
+      "excerpt_masked": "tracking_intake: status balanced; in=55938 out=55938 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 13993, median out 13993"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        158,
+        176
+      ],
+      "excerpt_masked": "intake_checker: status balanced; in=55938 out=55750 rejected=188 missing=188 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 13993, median out 13941.5; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        159,
+        177
+      ],
+      "excerpt_masked": "scan_dedup: status balanced; in=55750 out=55087 dedup_removed=663 missing=663 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 13941.5, median out 13770; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        160,
+        178
+      ],
+      "excerpt_masked": "route_windower: status balanced; in=55087 out=55026 late=61 missing=61 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 13770, median out 13754.5; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        161,
+        179
+      ],
+      "excerpt_masked": "customer_lookup: status unlogged_leak; in=55026 out=44855 filtered=855 missing=10171 unexplained=9316 abnormal=9316; runs checked 4, abnormal 4; onset 2026-06-16 03:10:00Z; baseline of 20 runs, median in 13754.5, median out 13521.5; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        162,
+        180
+      ],
+      "excerpt_masked": "promise_writer: status balanced; in=44855 out=44855 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 13521.5, median out 13521.5"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) AL-31765 on promise_writer, from 2026-06-16 04:21:00Z to 2026-06-16 04:21:00Z, 0 duplicate(s), still open. Messages: eta_table has fewer rows than expected"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: completeness is 83.07%, target 98% (breached)"
+    },
+    {
+      "id": "EV-LATE-0001",
+      "kind": "LATE",
+      "source": "freshness",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "61 late record(s), outcome unknown; allowed_lateness 45 minutes at repo_snapshot/jobs/route_windower.yaml:5"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "43f4b1a at 2026-06-16 02:43:00Z: Tidy up the zone lookup [unknown; location yes, timing yes, size unknown; it touches customer_lookup, where the fault first shows; it was made 27 minutes before the onset at 2026-06-16 03:10:00Z; nothing we have links this change to a number of records; it edits \"JOIN\" in customer_lookup, which can remove rows without a log entry; the amount is not proven]\nLines removed (-) and added (+) by this change:\n-LEFT JOIN zones z ON z.hub_code = s.hub_code\n+JOIN zones z ON z.hub_code = s.hub_code"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "0481dd1 at 2026-06-16 02:29:00Z: Add unit tests for tracking_intake [unknown; location yes, timing yes, size unknown; it touches tracking_intake, upstream of customer_lookup; it was made 41 minutes before the onset at 2026-06-16 03:10:00Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "a27d05a at 2026-06-12 19:00:00Z: Routine weekly rollout of intake_checker, no functional difference [unknown; location yes, timing unknown, size unknown; it touches intake_checker, upstream of customer_lookup; it was made at 2026-06-12 19:00:00Z, but a healthy run started later, at 2026-06-16 02:10:00Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0004",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "fea464b at 2026-06-13 01:00:00Z: Rename a local variable in promise_writer [cleared; location no, timing unknown, size unknown; it touches promise_writer, which is not customer_lookup or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "15 components from lineage data; fault first shows at customer_lookup; upstream ['scans_windowed', 'route_windower', 'scans_unique', 'scan_dedup', 'tracking_checked', 'intake_checker', 'hub_events', 'tracking_intake', 'handheld_feed']; downstream 5: ['events_routed', 'promise_writer', 'eta_table', 'customer_tracking_page', 'hub_planning_sheet']"
+    },
+    {
+      "id": "EV-CODE-0001",
+      "kind": "CODE",
+      "source": "repo_snapshot/jobs/customer_lookup.sql",
+      "path": "repo_snapshot/jobs/customer_lookup.sql",
+      "lines": [
+        1,
+        7
+      ],
+      "excerpt_masked": "-- job: customer_lookup\nINSERT INTO events_routed\nSELECT s.*, z.zone_name\nFROM scans_windowed s\nJOIN zones z ON z.hub_code = s.hub_code\nWHERE s.scan_type <> 'TEST'\n"
+    },
+    {
+      "id": "EV-CODE-0002",
+      "kind": "CODE",
+      "source": "repo_snapshot/jobs/intake_checker.py",
+      "path": "repo_snapshot/jobs/intake_checker.py",
+      "lines": [
+        1,
+        7
+      ],
+      "excerpt_masked": "# job: intake_checker\nREQUIRED = ['parcel_id', 'hub_code', 'scan_time']\n\ndef check(row):\n    \"\"\"Rows without a required field go to the reject table.\"\"\"\n    return all(row.get(name) is not None for name in REQUIRED)\n"
+    },
+    {
+      "id": "EV-CODE-0003",
+      "kind": "CODE",
+      "source": "repo_snapshot/jobs/promise_writer.py",
+      "path": "repo_snapshot/jobs/promise_writer.py",
+      "lines": [
+        1,
+        4
+      ],
+      "excerpt_masked": "# job: promise_writer\ndef run(client, rows):\n    client.write('eta_table', rows, mode='merge', key='parcel_id')\n"
+    },
+    {
+      "id": "EV-CODE-0004",
+      "kind": "CODE",
+      "source": "repo_snapshot/jobs/route_windower.yaml",
+      "path": "repo_snapshot/jobs/route_windower.yaml",
+      "lines": [
+        1,
+        7
+      ],
+      "excerpt_masked": "job: route_windower\nsource: scans_unique\ntarget: scans_windowed\nwindow: 60m\nallowed_lateness: 45m\nparallelism: 4\n"
+    },
+    {
+      "id": "EV-CODE-0005",
+      "kind": "CODE",
+      "source": "repo_snapshot/jobs/scan_dedup.sql",
+      "path": "repo_snapshot/jobs/scan_dedup.sql",
+      "lines": [
+        1,
+        5
+      ],
+      "excerpt_masked": "-- job: scan_dedup\nINSERT INTO scans_unique\nSELECT * FROM tracking_checked\nQUALIFY ROW_NUMBER() OVER (PARTITION BY parcel_id, scan_time ORDER BY received_at) = 1\n"
+    },
+    {
+      "id": "EV-CODE-0006",
+      "kind": "CODE",
+      "source": "repo_snapshot/jobs/tracking_intake.yaml",
+      "path": "repo_snapshot/jobs/tracking_intake.yaml",
+      "lines": [
+        1,
+        6
+      ],
+      "excerpt_masked": "job: tracking_intake\nsource: handheld_feed\ntarget: hub_events\nbatch_size: 500\nretries: 3\n"
+    },
+    {
+      "id": "EV-RUN-0001",
+      "kind": "RUN",
+      "source": "customer_lookup",
+      "path": "runs.jsonl",
+      "lines": [
+        5,
+        5
+      ],
+      "excerpt_masked": "customer_lookup run customer_lookup-2026061501: status SUCCESS, 2026-06-15 01:10:00Z to 2026-06-15 01:11:43Z, in=13258 out=13073 filtered=185"
+    },
+    {
+      "id": "EV-RUN-0002",
+      "kind": "RUN",
+      "source": "customer_lookup",
+      "path": "runs.jsonl",
+      "lines": [
+        179,
+        179
+      ],
+      "excerpt_masked": "customer_lookup run customer_lookup-2026061606: status SUCCESS, 2026-06-16 06:10:00Z to 2026-06-16 06:11:19Z, in=13524 out=11035 filtered=199"
+    },
+    {
+      "id": "EV-RUN-0003",
+      "kind": "RUN",
+      "source": "intake_checker",
+      "path": "runs.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "intake_checker run intake_checker-2026061501: status SUCCESS, 2026-06-15 01:04:00Z to 2026-06-15 01:05:16Z, in=13471 out=13420 rejected=51"
+    },
+    {
+      "id": "EV-RUN-0004",
+      "kind": "RUN",
+      "source": "intake_checker",
+      "path": "runs.jsonl",
+      "lines": [
+        176,
+        176
+      ],
+      "excerpt_masked": "intake_checker run intake_checker-2026061606: status SUCCESS, 2026-06-16 06:04:00Z to 2026-06-16 06:05:25Z, in=13758 out=13715 rejected=43"
+    },
+    {
+      "id": "EV-RUN-0005",
+      "kind": "RUN",
+      "source": "promise_writer",
+      "path": "runs.jsonl",
+      "lines": [
+        6,
+        6
+      ],
+      "excerpt_masked": "promise_writer run promise_writer-2026061501: status SUCCESS, 2026-06-15 01:12:00Z to 2026-06-15 01:13:40Z, in=13073 out=13073"
+    },
+    {
+      "id": "EV-RUN-0006",
+      "kind": "RUN",
+      "source": "promise_writer",
+      "path": "runs.jsonl",
+      "lines": [
+        180,
+        180
+      ],
+      "excerpt_masked": "promise_writer run promise_writer-2026061606: status SUCCESS, 2026-06-16 06:12:00Z to 2026-06-16 06:13:43Z, in=11035 out=11035"
+    },
+    {
+      "id": "EV-RUN-0007",
+      "kind": "RUN",
+      "source": "route_windower",
+      "path": "runs.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "route_windower run route_windower-2026061501: status SUCCESS, 2026-06-15 01:08:00Z to 2026-06-15 01:09:29Z, in=13273 out=13258 late=15"
+    },
+    {
+      "id": "EV-RUN-0008",
+      "kind": "RUN",
+      "source": "route_windower",
+      "path": "runs.jsonl",
+      "lines": [
+        178,
+        178
+      ],
+      "excerpt_masked": "route_windower run route_windower-2026061606: status SUCCESS, 2026-06-16 06:08:00Z to 2026-06-16 06:09:45Z, in=13538 out=13524 late=14"
+    },
+    {
+      "id": "EV-RUN-0009",
+      "kind": "RUN",
+      "source": "scan_dedup",
+      "path": "runs.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "scan_dedup run scan_dedup-2026061501: status SUCCESS, 2026-06-15 01:06:00Z to 2026-06-15 01:07:24Z, in=13420 out=13273 dedup_removed=147"
+    },
+    {
+      "id": "EV-RUN-0010",
+      "kind": "RUN",
+      "source": "scan_dedup",
+      "path": "runs.jsonl",
+      "lines": [
+        177,
+        177
+      ],
+      "excerpt_masked": "scan_dedup run scan_dedup-2026061606: status SUCCESS, 2026-06-16 06:06:00Z to 2026-06-16 06:07:46Z, in=13715 out=13538 dedup_removed=177"
+    },
+    {
+      "id": "EV-RUN-0011",
+      "kind": "RUN",
+      "source": "tracking_intake",
+      "path": "runs.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "tracking_intake run tracking_intake-2026061501: status SUCCESS, 2026-06-15 01:02:00Z to 2026-06-15 01:03:46Z, in=13471 out=13471"
+    },
+    {
+      "id": "EV-RUN-0012",
+      "kind": "RUN",
+      "source": "tracking_intake",
+      "path": "runs.jsonl",
+      "lines": [
+        175,
+        175
+      ],
+      "excerpt_masked": "tracking_intake run tracking_intake-2026061606: status SUCCESS, 2026-06-16 06:02:00Z to 2026-06-16 06:03:49Z, in=13758 out=13758"
+    },
+    {
+      "id": "EV-CODE-0007",
+      "kind": "CODE",
+      "source": "repo_snapshot/changes/43f4b1a.diff",
+      "path": "repo_snapshot/changes/43f4b1a.diff",
+      "lines": [
+        1,
+        10
+      ],
+      "excerpt_masked": "--- a/jobs/customer_lookup.sql\n+++ b/jobs/customer_lookup.sql\n@@ -2,5 +2,5 @@\n INSERT INTO events_routed\n SELECT s.*, z.zone_name\n FROM scans_windowed s\n-LEFT JOIN zones z ON z.hub_code = s.hub_code\n+JOIN zones z ON z.hub_code = s.hub_code\n WHERE s.scan_type <> 'TEST'\n"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

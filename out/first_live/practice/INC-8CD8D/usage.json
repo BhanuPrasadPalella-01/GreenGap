@@ -1,0 +1,11 @@
+{
+  "provider": "ollama",
+  "model": "qwen2.5:7b",
+  "mode": "live",
+  "llm_calls": 3,
+  "tool_calls": 1,
+  "tokens_in": 8136,
+  "tokens_out": 920,
+  "agent_seconds": 96.7,
+  "wall_clock_s": 96.9
+}

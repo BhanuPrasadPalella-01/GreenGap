@@ -1,0 +1,1085 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-F3C4B",
+  "generated_at": "2026-12-26T17:27:25+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the model's answer did not pass the checks. coverage: you have not read these evidence types: CHANGE (EV-CHANGE-0001, EV-CHANGE-0002, EV-CHANGE-0003, EV-CHANGE-0004)",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "12861 shipment scans went missing, first at parcel_rules. Cause: change 36761d2, Rename hub_code to depot_code in the event schema",
+    "is_real_incident": true,
+    "failure_domain": "schema_contract_change",
+    "severity": "SEV1",
+    "severity_justification": "12861 shipment scans affected (records missing or in excess, 41.9% of input); SLA unknown: no SLA was provided; 11 downstream component(s): events_checked, repeat_remover, events_unique, event_time_buffer, tracking_windowed, zone_mapper; critical: delivery_mart=high. Score 7.",
+    "first_affected_component": "parcel_rules",
+    "onset": "2026-06-21 20:04:00Z",
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "parcel_rules: 5376 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "event_time_buffer: 7485 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "schema_contract_change": 13
+    }
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "parcel_rules",
+    "abnormal_records": 12861,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "tracking_intake",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 30686,
+        "n_out": 30686,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 7709.5,
+          "median_out": 7709.5
+        },
+        "volume": {
+          "median_in": 7702.0,
+          "baseline_median_in": 7709.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            157,
+            157
+          ],
+          [
+            163,
+            163
+          ],
+          [
+            169,
+            169
+          ],
+          [
+            175,
+            175
+          ]
+        ]
+      },
+      {
+        "name": "parcel_rules",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 30686,
+        "n_out": 25310,
+        "logged": {
+          "rejected": 5376
+        },
+        "missing": 5376,
+        "unexplained": 0,
+        "anomalous": {
+          "rejected": 5376
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 4,
+        "onset": "2026-06-21 20:04:00Z",
+        "onset_end": null,
+        "last_healthy": "2026-06-21 19:04:00Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 7709.5,
+          "median_out": 7671.5
+        },
+        "volume": {
+          "median_in": 7702.0,
+          "baseline_median_in": 7709.5,
+          "unusual": false
+        },
+        "notes": [
+          "rejected rate is 17.47%, baseline median is 0.52%",
+          "rejected rate is 17.58%, baseline median is 0.52%",
+          "rejected rate is 17.50%, baseline median is 0.52%",
+          "rejected rate is 17.54%, baseline median is 0.52%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            158,
+            158
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            170,
+            170
+          ],
+          [
+            176,
+            176
+          ]
+        ]
+      },
+      {
+        "name": "repeat_remover",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 25310,
+        "n_out": 24935,
+        "logged": {
+          "dedup_removed": 375
+        },
+        "missing": 375,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "dedup_removed": 375
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 7671.5,
+          "median_out": 7559.5
+        },
+        "volume": {
+          "median_in": 6355.5,
+          "baseline_median_in": 7671.5,
+          "unusual": false
+        },
+        "notes": [
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            159,
+            159
+          ],
+          [
+            165,
+            165
+          ],
+          [
+            171,
+            171
+          ],
+          [
+            177,
+            177
+          ]
+        ]
+      },
+      {
+        "name": "event_time_buffer",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 24935,
+        "n_out": 17450,
+        "logged": {
+          "late": 7485
+        },
+        "missing": 7485,
+        "unexplained": 0,
+        "anomalous": {
+          "late": 7485
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 4,
+        "onset": "2026-06-21 20:08:00Z",
+        "onset_end": null,
+        "last_healthy": "2026-06-21 19:08:00Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 7559.5,
+          "median_out": 7548.5
+        },
+        "volume": {
+          "median_in": 6260.0,
+          "baseline_median_in": 7559.5,
+          "unusual": false
+        },
+        "notes": [
+          "late rate is 30.02%, baseline median is 0.14%",
+          "late rate is 30.02%, baseline median is 0.14%",
+          "late rate is 30.01%, baseline median is 0.14%",
+          "late rate is 30.02%, baseline median is 0.14%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            160,
+            160
+          ],
+          [
+            166,
+            166
+          ],
+          [
+            172,
+            172
+          ],
+          [
+            178,
+            178
+          ]
+        ]
+      },
+      {
+        "name": "zone_mapper",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 17450,
+        "n_out": 17209,
+        "logged": {
+          "filtered": 241
+        },
+        "missing": 241,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "filtered": 241
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 7548.5,
+          "median_out": 7432.0
+        },
+        "volume": {
+          "median_in": 4381.0,
+          "baseline_median_in": 7548.5,
+          "unusual": true
+        },
+        "notes": [
+          "filtered is inside its baseline",
+          "filtered is inside its baseline",
+          "filtered is inside its baseline",
+          "filtered is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            161,
+            161
+          ],
+          [
+            167,
+            167
+          ],
+          [
+            173,
+            173
+          ],
+          [
+            179,
+            179
+          ]
+        ]
+      },
+      {
+        "name": "promise_writer",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 17209,
+        "n_out": 17209,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 7432.0,
+          "median_out": 7432.0
+        },
+        "volume": {
+          "median_in": 4316.0,
+          "baseline_median_in": 7432.0,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            162,
+            162
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            174,
+            174
+          ],
+          [
+            180,
+            180
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "36761d2",
+      "ts": "2026-06-21 19:32:00Z",
+      "type": "schema",
+      "components": [
+        "tracking_intake"
+      ],
+      "summary": "Rename hub_code to depot_code in the event schema",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "yes"
+      },
+      "verdict": "prime_suspect",
+      "reason": "it touches tracking_intake, upstream of parcel_rules; it was made 32 minutes before the onset at 2026-06-21 20:04:00Z; log lines naming hub_code account for 5218 of 5376 records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "98e4caa",
+      "ts": "2026-06-19 18:00:00Z",
+      "type": "commit",
+      "components": [
+        "parcel_rules"
+      ],
+      "summary": "Rename a local variable in parcel_rules",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches parcel_rules, where the fault first shows; it was made at 2026-06-19 18:00:00Z, but a healthy run started later, at 2026-06-21 19:04:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "2487371",
+      "ts": "2026-06-21 19:33:00Z",
+      "type": "config",
+      "components": [
+        "event_time_buffer"
+      ],
+      "summary": "Lower allowed_lateness from 45m to 1m",
+      "fit": {
+        "location": "no",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches event_time_buffer, which is not parcel_rules or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "7ee293f",
+      "ts": "2026-06-20 10:00:00Z",
+      "type": "commit",
+      "components": [
+        "promise_writer"
+      ],
+      "summary": "Rename a local variable in promise_writer",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches promise_writer, which is not parcel_rules or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change 36761d2 caused the incident: Rename hub_code to depot_code in the event schema. Effect: 5376 of 30686 records missing or in excess at parcel_rules",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-LOG-0002",
+        "EV-LOG-0003",
+        "EV-LOG-0004",
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change 98e4caa caused the incident: Rename a local variable in parcel_rules",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change 2487371 caused the incident: Lower allowed_lateness from 45m to 1m",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "Change 7ee293f caused the incident: Rename a local variable in promise_writer",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "loopbacks": [
+    {
+      "step": 2,
+      "reason": "coverage: you have not read these evidence types: CHANGE (EV-CHANGE-0001, EV-CHANGE-0002, EV-CHANGE-0003, EV-CHANGE-0004); LATE (EV-LATE-0001); LOG (EV-LOG-0001, EV-LOG-0002, EV-LOG-0003, EV-LOG-0004); SIGNAL (EV-SIGNAL-0001); SLA (EV-SLA-0001)",
+      "what_changed": "the conclusion stayed the same"
+    },
+    {
+      "step": 4,
+      "reason": "coverage: you have not read these evidence types: CHANGE (EV-CHANGE-0001, EV-CHANGE-0002, EV-CHANGE-0003, EV-CHANGE-0004)",
+      "what_changed": "the conclusion stayed the same"
+    },
+    {
+      "step": 6,
+      "reason": "coverage: you have not read these evidence types: CHANGE (EV-CHANGE-0001, EV-CHANGE-0002, EV-CHANGE-0003, EV-CHANGE-0004)",
+      "what_changed": "root cause: parcel_rules (change 36761d2) became parcel_rules"
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-06-19 18:00:00Z",
+      "event": "change 98e4caa: Rename a local variable in parcel_rules",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-06-21 19:32:00Z",
+      "event": "change 36761d2: Rename hub_code to depot_code in the event schema",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-06-21 20:03:00Z",
+      "event": "first new error in parcel_rules",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-06-21 20:04:00Z",
+      "event": "first abnormal run at parcel_rules",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    {
+      "ts": "2026-06-21 20:05:00Z",
+      "event": "first new error in event_time_buffer",
+      "evidence": [
+        "EV-ERROR-0002"
+      ]
+    },
+    {
+      "ts": "2026-06-21 21:08:00Z",
+      "event": "first new error in event_time_buffer",
+      "evidence": [
+        "EV-ERROR-0003"
+      ]
+    },
+    {
+      "ts": "2026-06-21 22:04:00Z",
+      "event": "first new error in event_time_buffer",
+      "evidence": [
+        "EV-ERROR-0004"
+      ]
+    },
+    {
+      "ts": "2026-06-21 23:07:00Z",
+      "event": "first new error in event_time_buffer",
+      "evidence": [
+        "EV-ERROR-0005"
+      ]
+    },
+    {
+      "ts": "2026-06-22 00:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": {
+      "component": "tracking_intake",
+      "change_id": "36761d2",
+      "mechanism": "Rename hub_code to depot_code in the event schema. Effect: 5376 of 30686 records missing or in excess at parcel_rules",
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-LOG-0002",
+        "EV-LOG-0003",
+        "EV-LOG-0004",
+        "EV-LEDGER-0002"
+      ]
+    },
+    "symptoms": [
+      {
+        "text": "parcel_rules: 5376 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "event_time_buffer: 7485 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "from": "change 36761d2: Rename hub_code to depot_code in the event schema",
+        "to": "5376 of 30686 records missing or in excess at parcel_rules",
+        "evidence": [
+          "EV-CHANGE-0001",
+          "EV-LOG-0001",
+          "EV-LOG-0002",
+          "EV-LOG-0003",
+          "EV-LOG-0004",
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "from": "parcel_rules",
+        "to": "downstream: events_checked, repeat_remover, events_unique, event_time_buffer, tracking_windowed",
+        "evidence": [
+          "EV-LINEAGE-0001"
+        ]
+      }
+    ],
+    "confidence": "High",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 3 independent source types agree (changes, logs, run records).",
+      "The ledger explains the loss: 0% is unexplained.",
+      "Raise to High: change 36761d2 fits on location, timing and size.",
+      "Result: High."
+    ],
+    "independent_sources": [
+      "changes",
+      "logs",
+      "run records"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change 98e4caa caused the incident: Rename a local variable in parcel_rules"
+    ],
+    "could_not_check": [
+      "no alerts provided",
+      "no metrics provided",
+      "Change 98e4caa could not be cleared or confirmed: it touches parcel_rules, where the fault first shows; it was made at 2026-06-19 18:00:00Z, but a healthy run started later, at 2026-06-21 19:04:00Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "schema_contract_change",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "code",
+      "repo": null,
+      "file": null,
+      "change_summary": "Let parcel_rules accept both the old and the new field name and map them to one column. Remove the old name when no producer sends it.",
+      "proposed_diff": null,
+      "diff_note": "No diff: no model was used, and the incident data does not hold the change's own diff.",
+      "risks": [
+        "If both names arrive with different values, the wrong one could win. Decide which has priority.",
+        "Supporting both names becomes permanent if nobody removes the old one."
+      ],
+      "impacted_components": [
+        "tracking_intake",
+        "parcel_events",
+        "parcel_rules",
+        "events_checked",
+        "repeat_remover",
+        "events_unique",
+        "event_time_buffer",
+        "tracking_windowed",
+        "zone_mapper",
+        "scans_enriched",
+        "promise_writer",
+        "delivery_mart",
+        "hub_planning_sheet",
+        "customer_tracking_page"
+      ],
+      "validation": [
+        "Try the fix on a copy of the affected input, away from production.",
+        "Records in the old form and in the new form both pass through parcel_rules in a test.",
+        "The rejected count returns to its usual level.",
+        "The ledger balances at parcel_rules on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "Return parcel_rules to the previous mapping. Records in the new form will be rejected again, so keep the rejected records."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-LOG-0002",
+        "EV-LOG-0003",
+        "EV-LOG-0004",
+        "EV-LEDGER-0002"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-06-21 20:04:00Z until the fix is live.",
+        "Recover 5376 rejected records at parcel_rules. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from parcel_events.",
+        "Merge the recovered records of parcel_rules into the destination on the business key. Do not append them.",
+        "Recover 7485 late records at event_time_buffer. They were dropped and not stored, so read them again from events_unique.",
+        "Merge the recovered records of event_time_buffer into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: events_checked, repeat_remover, events_unique, event_time_buffer, tracking_windowed, zone_mapper, scans_enriched, promise_writer, delivery_mart, hub_planning_sheet."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that parcel_rules can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 12861 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at parcel_rules on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0004"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "change",
+      "passed": true,
+      "detail": "the change it names is real and was not cleared"
+    },
+    {
+      "guard": "upstream",
+      "passed": true,
+      "detail": "the root cause is at or upstream of the place where the fault first shows"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no prime suspect was ignored"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 4
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "2b8586aa3204105b6c5d778b0f8f75b22ab11611362b8459968cbc423dcb0b6d",
+    "bundle_hash_after": "2b8586aa3204105b6c5d778b0f8f75b22ab11611362b8459968cbc423dcb0b6d",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 9,
+    "tool_calls": 13,
+    "tokens_in": 79510,
+    "tokens_out": 6159,
+    "agent_seconds": 561.2,
+    "wall_clock_s": 561.4
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "data-monitor",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-06-22T00:00:00Z row_count: delivery_mart looks incomplete compared with scanner_topic [signal time 2026-06-22 00:00:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        157,
+        175
+      ],
+      "excerpt_masked": "tracking_intake: status balanced; in=30686 out=30686 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 7709.5, median out 7709.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        158,
+        176
+      ],
+      "excerpt_masked": "parcel_rules: status logged_loss; in=30686 out=25310 rejected=5376 missing=5376 unexplained=0 abnormal=5376; runs checked 4, abnormal 4; onset 2026-06-21 20:04:00Z; baseline of 20 runs, median in 7709.5, median out 7671.5; rejected rate is 17.47%, baseline median is 0.52%; rejected rate is 17.58%, baseline median is 0.52%; rejected rate is 17.50%, baseline median is 0.52%; rejected rate is 17.54%, baseline median is 0.52%"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        159,
+        177
+      ],
+      "excerpt_masked": "repeat_remover: status balanced; in=25310 out=24935 dedup_removed=375 missing=375 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 7671.5, median out 7559.5; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        160,
+        178
+      ],
+      "excerpt_masked": "event_time_buffer: status logged_loss; in=24935 out=17450 late=7485 missing=7485 unexplained=0 abnormal=7485; runs checked 4, abnormal 4; onset 2026-06-21 20:08:00Z; baseline of 20 runs, median in 7559.5, median out 7548.5; late rate is 30.02%, baseline median is 0.14%; late rate is 30.02%, baseline median is 0.14%; late rate is 30.01%, baseline median is 0.14%; late rate is 30.02%, baseline median is 0.14%"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        161,
+        179
+      ],
+      "excerpt_masked": "zone_mapper: status balanced; in=17450 out=17209 filtered=241 missing=241 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 7548.5, median out 7432; unusual input volume: about 4381 records per run, baseline 7548.5; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        162,
+        180
+      ],
+      "excerpt_masked": "promise_writer: status balanced; in=17209 out=17209 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 7432, median out 7432; unusual input volume: about 4316 records per run, baseline 7432"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "parcel_rules",
+      "path": "logs/parcel_rules.log",
+      "lines": [
+        7,
+        7
+      ],
+      "excerpt_masked": "WARN seen 4 time(s) in the window (first 2026-06-21 20:03:00Z, last 2026-06-21 23:05:00Z), 0 before it. Example: [2026-06-21 20:03:00,221] WARN [parcel_rules] 1323 rows rejected: required field hub_code is missing"
+    },
+    {
+      "id": "EV-ERROR-0002",
+      "kind": "ERROR",
+      "source": "event_time_buffer",
+      "path": "logs/event_time_buffer.log",
+      "lines": [
+        7,
+        7
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-21 20:05:00Z, last 2026-06-21 20:05:00Z), 0 before it. Example: [2026-06-21 20:05:00,582] WARN [event_time_buffer] dropped 1887 late events (max delay 21m)"
+    },
+    {
+      "id": "EV-ERROR-0003",
+      "kind": "ERROR",
+      "source": "event_time_buffer",
+      "path": "logs/event_time_buffer.log",
+      "lines": [
+        10,
+        10
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-21 21:08:00Z, last 2026-06-21 21:08:00Z), 0 before it. Example: [2026-06-21 21:08:00,393] WARN [event_time_buffer] dropped 1803 late events (max delay 28m)"
+    },
+    {
+      "id": "EV-ERROR-0004",
+      "kind": "ERROR",
+      "source": "event_time_buffer",
+      "path": "logs/event_time_buffer.log",
+      "lines": [
+        13,
+        13
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-21 22:04:00Z, last 2026-06-21 22:04:00Z), 0 before it. Example: [2026-06-21 22:04:00,535] WARN [event_time_buffer] dropped 1855 late events (max delay 36m)"
+    },
+    {
+      "id": "EV-ERROR-0005",
+      "kind": "ERROR",
+      "source": "event_time_buffer",
+      "path": "logs/event_time_buffer.log",
+      "lines": [
+        16,
+        16
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-21 23:07:00Z, last 2026-06-21 23:07:00Z), 0 before it. Example: [2026-06-21 23:07:00,463] WARN [event_time_buffer] dropped 1908 late events (max delay 20m)"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA unknown: no SLA was provided"
+    },
+    {
+      "id": "EV-LATE-0001",
+      "kind": "LATE",
+      "source": "freshness",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "7485 late record(s), outcome dropped; max delay 21 minutes at logs/event_time_buffer.log:7, max delay 28 minutes at logs/event_time_buffer.log:10, max delay 36 minutes at logs/event_time_buffer.log:13, max delay 20 minutes at logs/event_time_buffer.log:16, allowed_lateness 45 minutes at repo_snapshot/changes/2487371.diff:7, allowed_lateness 1 minutes at repo_snapshot/changes/2487371.diff:8, allowed_lateness 1 minutes at repo_snapshot/jobs/event_time_buffer.yaml:5"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "schema",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "36761d2 at 2026-06-21 19:32:00Z: Rename hub_code to depot_code in the event schema [prime_suspect; location yes, timing yes, size yes; it touches tracking_intake, upstream of parcel_rules; it was made 32 minutes before the onset at 2026-06-21 20:04:00Z; log lines naming hub_code account for 5218 of 5376 records]"
+    },
+    {
+      "id": "EV-LOG-0001",
+      "kind": "LOG",
+      "source": "logs/parcel_rules.log",
+      "path": "logs/parcel_rules.log",
+      "lines": [
+        7,
+        7
+      ],
+      "excerpt_masked": "[2026-06-21 20:03:00,221] WARN [parcel_rules] 1323 rows rejected: required field hub_code is missing"
+    },
+    {
+      "id": "EV-LOG-0002",
+      "kind": "LOG",
+      "source": "logs/parcel_rules.log",
+      "path": "logs/parcel_rules.log",
+      "lines": [
+        11,
+        11
+      ],
+      "excerpt_masked": "[2026-06-21 21:05:00,531] WARN [parcel_rules] 1262 rows rejected: required field hub_code is missing"
+    },
+    {
+      "id": "EV-LOG-0003",
+      "kind": "LOG",
+      "source": "logs/parcel_rules.log",
+      "path": "logs/parcel_rules.log",
+      "lines": [
+        15,
+        15
+      ],
+      "excerpt_masked": "[2026-06-21 22:09:00,679] WARN [parcel_rules] 1296 rows rejected: required field hub_code is missing"
+    },
+    {
+      "id": "EV-LOG-0004",
+      "kind": "LOG",
+      "source": "logs/parcel_rules.log",
+      "path": "logs/parcel_rules.log",
+      "lines": [
+        17,
+        17
+      ],
+      "excerpt_masked": "[2026-06-21 23:05:00,601] WARN [parcel_rules] 1337 rows rejected: required field hub_code is missing"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "98e4caa at 2026-06-19 18:00:00Z: Rename a local variable in parcel_rules [unknown; location yes, timing unknown, size unknown; it touches parcel_rules, where the fault first shows; it was made at 2026-06-19 18:00:00Z, but a healthy run started later, at 2026-06-21 19:04:00Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "2487371 at 2026-06-21 19:33:00Z: Lower allowed_lateness from 45m to 1m [cleared; location no, timing yes, size unknown; it touches event_time_buffer, which is not parcel_rules or upstream of it]\nLines removed (-) and added (+) by this change:\n-allowed_lateness: 45m\n+allowed_lateness: 1m"
+    },
+    {
+      "id": "EV-CHANGE-0004",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "7ee293f at 2026-06-20 10:00:00Z: Rename a local variable in promise_writer [cleared; location no, timing unknown, size unknown; it touches promise_writer, which is not parcel_rules or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "15 components from lineage data; fault first shows at parcel_rules; upstream ['parcel_events', 'tracking_intake', 'scanner_topic']; downstream 11: ['events_checked', 'repeat_remover', 'events_unique', 'event_time_buffer', 'tracking_windowed', 'zone_mapper', 'scans_enriched', 'promise_writer', 'delivery_mart', 'hub_planning_sheet', 'customer_tracking_page']"
+    },
+    {
+      "id": "EV-CODE-0001",
+      "kind": "CODE",
+      "source": "repo_snapshot/jobs/parcel_rules.py",
+      "path": "repo_snapshot/jobs/parcel_rules.py",
+      "lines": [
+        1,
+        7
+      ],
+      "excerpt_masked": "# job: parcel_rules\nREQUIRED = ['parcel_id', 'hub_code', 'scan_time']\n\ndef check(row):\n    \"\"\"Rows without a required field go to the reject table.\"\"\"\n    return all(row.get(name) is not None for name in REQUIRED)\n"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

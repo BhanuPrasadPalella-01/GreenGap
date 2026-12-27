@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-54C7E",
+  "generated_at": "2026-12-26T19:52:22+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "model",
+    "note": "",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "The data does not show whether this is a real incident.",
+    "is_real_incident": null,
+    "failure_domain": "unclassified",
+    "severity": "none",
+    "severity_justification": "no impact was found",
+    "first_affected_component": null,
+    "onset": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {}
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "unavailable",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [
+      "no record counts in run records or logs"
+    ],
+    "hops": []
+  },
+  "changes": [],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "The root cause is an unknown SLA that was not checked, leading to a lack of visibility into the service level agreement.",
+      "status": "open",
+      "evidence_for": [
+        "EV-SLA-0001"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [
+    {
+      "step": 5,
+      "reason": "grounding: the root cause rests only on the alert, the SLA or the lineage. These describe the effect and prove no cause. Cite other evidence, or set root_cause to null",
+      "what_changed": "root cause: unknown became none; H1: confirmed became open"
+    }
+  ],
+  "timeline": [],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "customers report parcels without a delivery date",
+        "evidence": [
+          "EV-SIGNAL-0001"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: The root cause is an unknown SLA that was not checked, leading to a lack of visibility into the service level agreement."
+    ],
+    "could_not_check": [
+      "no alerts provided",
+      "no metrics provided",
+      "no changes provided"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established.",
+      "proposed_diff": null,
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence."
+      ],
+      "impacted_components": [],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The next run finishes, and the source and destination counts match."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-SLA-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": null,
+      "plan": [
+        "Count the records at the source and at the destination for the affected time. The incident data does not hold these counts, so the loss is unknown.",
+        "If records are missing, rerun the failed job for that time after the fix, writing to a staging table first."
+      ],
+      "risks": [
+        "A rerun can add records twice if part of the output was already written."
+      ],
+      "validation": [
+        "The two counts match after the rerun."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {},
+  "readonly_proof": {
+    "bundle_hash_before": "0be0f1e9434817c8eed742da5ef4bf863c46d5859a0924c0881645fe698463ec",
+    "bundle_hash_after": "0be0f1e9434817c8eed742da5ef4bf863c46d5859a0924c0881645fe698463ec",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 6,
+    "tool_calls": 3,
+    "tokens_in": 12121,
+    "tokens_out": 602,
+    "agent_seconds": 56.5,
+    "wall_clock_s": 56.6
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "data-monitor",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-08-09T05:00:00Z complaint: customers report parcels without a delivery date [signal time 2026-08-09 05:00:00Z]"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA unknown: an SLA was provided but the data to check it was not"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "15 components from lineage data; fault first shows at unknown; upstream none; downstream 0: none"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

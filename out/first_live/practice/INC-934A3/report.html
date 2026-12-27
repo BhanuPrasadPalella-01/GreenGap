@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INC-934A3: incident package</title>
+<style>:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); scroll-margin-top: 8px; } .evidence:target { background: var(--warn); }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
+</head>
+<body>
+<main>
+<section id="top">
+<div class="facts">
+<b>INC-934A3</b>
+<span class="status real">&#9650; Real incident</span>
+<span>Severity <b>SEV1</b></span>
+<span>Failure domain <b>infra config change</b></span>
+<span>First affected <b>scan_dedup</b></span>
+<span>Confidence <b>High</b> <a href="#confidence">why</a></span>
+</div>
+<h1 class="clamp2">Job scan_dedup failed and delivered nothing. Cause: change 44c7746, Resize node pool workers-a5 from 16 GB to 4 GB</h1>
+<div class="grid">
+<div class="card">
+<h2>Records through scan_dedup, 4 affected run(s)</h2>
+<div class="fall">
+<span class="clamp1">In</span><span class="track" title="In: 36,353"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">36,353</span><span class="soft clamp1"></span>
+<span class="clamp1">unexplained</span><span class="track" title="unexplained: 0"></span><span class="n">0</span><span class="soft clamp1"></span>
+<span class="clamp1">Out</span><span class="track" title="Out: 0"></span><span class="n">0</span><span class="soft clamp1"></span>
+</div>
+<p class="hops clamp1"><span class="soft">tracking_intake &#10003;</span> → <span class="soft">event_quality_check &#10003;</span> → <b>scan_dedup &#10007;</b> <a href="#ledger">All counts</a></p>
+</div>
+<div class="card">
+<h2>Recent changes</h2>
+<div class="change prime_suspect">
+<span class="tag bad-ink">Named as the cause</span>
+<span class="clamp1"><b>44c7746</b>: Resize node pool workers-a5 from 16 GB to 4 GB</span>
+</div>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>6fc805b</b>: New dashboard colours for scan_dedup</span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>276b1be: Rename a local variable in delivery_mart_load</s></span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>96cfe0b: New dashboard colours for route_windower</s></span>
+</div>
+<p><a href="#changes">Reasons</a></p></div>
+<div class="card">
+<h2>Impact</h2>
+<p class="clamp3">36353 shipment scans affected (records not delivered by the failed job, 100.0% of input); SLA unknown: an SLA was provided but the data to check it was not; 9 downstream component(s): scans_unique, route_windower, events_hourly, route_joiner, parcels_zoned, delivery_mart_load; critical: status_board=high. Score 8.</p>
+<p class="clamp1"><b>Still open:</b> Change 6fc805b could not be cleared or confirmed: it touches scan_dedup, where the fault first shows; it was made at 2026-02-12 12:00:00Z, but a healthy run started later, at 2026-02-14 11:06:00Z; there is no record loss to compare it with</p><p><a href="#open">1 open point(s)</a></p></div>
+<div class="card">
+<h2><span class="na">NOT APPLIED</span> Proposed fix (infrastructure)</h2>
+<p class="clamp2">Revert change 44c7746 in scan_dedup, then roll it forward again once the problem is corrected.</p>
+<p class="clamp1"><b>Recovery:</b> Rerun scan_dedup from scans_valid for the failed runs, writing to a staging table first.</p>
+<p><a href="#fix">Diff, risks, validation and rollback</a></p>
+</div>
+</div>
+<div class="card decide">
+<div class="row">
+<input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
+<input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
+<input class="pick" type="radio" name="pick" id="c2"><label class="button" for="c2">Investigate more</label>
+<span class="soft">Pick one to see the command that records it, or run <code>greengap serve</code> to decide on the page.</span>
+<pre class="command k0">greengap decide INC-934A3 APPROVE --by &#39;YOUR NAME&#39; --package 68008eeee8ac --out out/first_live/practice</pre>
+<pre class="command k1">greengap decide INC-934A3 REJECT --by &#39;YOUR NAME&#39; --package 68008eeee8ac --out out/first_live/practice</pre>
+<pre class="command k2">greengap decide INC-934A3 REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 68008eeee8ac --out out/first_live/practice</pre>
+</div>
+<p class="soft" style="margin:4px 0 0">A decision is only recorded. GreenGap applies nothing, whatever you choose.</p>
+</div>
+</section>
+
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED</summary>
+<h3>Stop the leak: NOT APPLIED</h3>
+<p>Revert change 44c7746 in scan_dedup, then roll it forward again once the problem is corrected.</p>
+<p>Type: infrastructure. Repository: not known. File: jobs/scan_dedup.sql.</p>
+<p>A model drafted this edit. Code checked that it matches the current file. Nobody has tested it, so review its logic.</p>
+<pre>--- a/jobs/scan_dedup.sql
++++ b/jobs/scan_dedup.sql
+@@ -2,3 +2,4 @@
+ INSERT INTO scans_unique
+ SELECT * FROM scans_valid
+ QUALIFY ROW_NUMBER() OVER (PARTITION BY parcel_id, scan_time ORDER BY received_at) = 1
++LIMIT 16
+</pre><p>Affected components: scan_dedup, scans_unique, route_windower, events_hourly, route_joiner, parcels_zoned, delivery_mart_load, status_board, sla_report, customer_tracking_page</p>
+<div class="grid"><div><h3>Risks</h3><ul><li>Reverting also removes any other improvement that was part of the same change.</li></ul></div><div><h3>Validation</h3><ul><li>Try the fix on a copy of the affected input, away from production.</li><li>scan_dedup runs at its usual load without restarts, evictions or loss.</li><li>The running value matches the value in the repository.</li><li>scan_dedup finishes its next run, and its output count matches its input count.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Return the setting of scan_dedup to the value it has now.</li></ul>
+<p>Evidence: <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-ERROR-0001">EV-ERROR-0001</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a> <a href="#EV-METRIC-0001">EV-METRIC-0001</a> <a href="#EV-CODE-0001">EV-CODE-0001</a></p>
+<h3>Recover the data: NOT APPLIED</h3>
+<ol><li>Wait until the fix is live and confirmed. The affected time runs from 2026-02-14 12:06:00Z until the fix is live.</li><li>Rerun scan_dedup from scans_valid for the failed runs, writing to a staging table first.</li><li>Rerun what depends on it, in this order: scans_unique, route_windower, events_hourly, route_joiner, parcels_zoned, delivery_mart_load, status_board, sla_report, customer_tracking_page.</li></ol>
+<div class="grid"><div><h3>Risks</h3><ul><li>Nothing in the incident data shows that scan_dedup can be rerun safely, so a rerun could add records twice.</li><li>Reports built from the affected time will change. Tell the people who use them.</li></ul></div><div><h3>Validation</h3><ul><li>scan_dedup finishes its next run, and its output count matches its input count.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Keep a copy of the affected destination data before the first write.</li><li>If the counts do not match, restore that copy and delete the staging data.</li></ul>
+<p>Evidence: <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></p>
+</details>
+
+<details id="confidence" open><summary>Confidence: High</summary>
+<p>Fixed rules set this level. The model does not rate itself.</p>
+<ol><li>Start at Low.</li><li>Raise to Medium: 4 independent source types agree (changes, logs, metrics, run records).</li><li>Raise to High: no records are missing from the ledger, three independent source types agree, and nothing contradicts them.</li><li>Result: High.</li></ol>
+</details>
+
+<details id="open" open><summary>Open points and what could not be checked</summary>
+<h3>Could not check</h3><ul><li>Change 6fc805b could not be cleared or confirmed: it touches scan_dedup, where the fault first shows; it was made at 2026-02-12 12:00:00Z, but a healthy run started later, at 2026-02-14 11:06:00Z; there is no record loss to compare it with</li></ul></details>
+
+<details id="hypotheses" open><summary>Hypotheses</summary>
+<table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
+<tr><td>H1</td><td>confirmed</td><td>The reduction in the node pool size from 16 GB to 4 GB caused the scan_dedup job to fail due to insufficient memory.</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-ERROR-0001">EV-ERROR-0001</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a> <a href="#EV-METRIC-0001">EV-METRIC-0001</a></td><td></td></tr>
+<tr><td>H2</td><td>rejected</td><td>The new dashboard colours for scan_dedup did not contribute to the failure.</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-ERROR-0001">EV-ERROR-0001</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a> <a href="#EV-METRIC-0001">EV-METRIC-0001</a></td></tr>
+</table>
+<p><b>Sent back at step 2:</b> coverage: you have not read these evidence types: SLA (EV-SLA-0001) <b>Result:</b> the conclusion stayed the same</p></details>
+
+<details id="chain" open><summary>Causal chain and symptoms</summary>
+<p><b>Root cause</b> in scan_dedup (change 44c7746): Insufficient memory due to node pool size reduction <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-ERROR-0001">EV-ERROR-0001</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a> <a href="#EV-METRIC-0001">EV-METRIC-0001</a></p><ol><li>tracking_intake → scan_dedup <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></li><li>scan_dedup → route_windower <a href="#EV-RUN-0001">EV-RUN-0001</a></li><li>scan_dedup → route_joiner <a href="#EV-RUN-0002">EV-RUN-0002</a></li><li>scan_dedup → delivery_mart_load <a href="#EV-RUN-0003">EV-RUN-0003</a></li></ol>
+<h3>Symptoms</h3>
+<ul><li>scan_dedup job failed with no output <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></li><li>scan_dedup container killed: out of memory <a href="#EV-ERROR-0001">EV-ERROR-0001</a></li><li>route_windower, route_joiner, and delivery_mart_load jobs did not start as expected <a href="#EV-RUN-0001">EV-RUN-0001</a> <a href="#EV-RUN-0002">EV-RUN-0002</a> <a href="#EV-RUN-0003">EV-RUN-0003</a></li></ul>
+</details>
+
+<details id="timeline" open><summary>Timeline</summary>
+<table><tr><td>2026-02-14 11:22:00Z</td><td>Node pool workers-a5 resized from 16 GB to 4 GB</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td>2026-02-14 12:06:00Z</td><td>scan_dedup job failed with no output</td><td><a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></td></tr>
+<tr><td>2026-02-14 12:09:00Z</td><td>scan_dedup container killed: out of memory</td><td><a href="#EV-ERROR-0001">EV-ERROR-0001</a></td></tr>
+<tr><td>2026-02-14 12:10:00Z</td><td>scan_dedup memory_used_pct reached 102.62, outside normal range</td><td><a href="#EV-METRIC-0001">EV-METRIC-0001</a></td></tr>
+</table>
+</details>
+
+<details id="changes" open><summary>Changes</summary>
+<table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>44c7746</b> (infra, 2026-02-14 11:22:00Z)<br>Resize node pool workers-a5 from 16 GB to 4 GB</td><td>prime suspect</td><td>yes</td><td>yes</td><td>yes</td><td>it touches scan_dedup, where the fault first shows; it was made 44 minutes before the onset at 2026-02-14 12:06:00Z; no records were lost, but the change and the error share workers-a5</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td><b>6fc805b</b> (config, 2026-02-12 12:00:00Z)<br>New dashboard colours for scan_dedup</td><td>unknown</td><td>yes</td><td>unknown</td><td>unknown</td><td>it touches scan_dedup, where the fault first shows; it was made at 2026-02-12 12:00:00Z, but a healthy run started later, at 2026-02-14 11:06:00Z; there is no record loss to compare it with</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td><b>276b1be</b> (commit, 2026-02-14 11:40:00Z)<br>Rename a local variable in delivery_mart_load</td><td>cleared</td><td>no</td><td>yes</td><td>unknown</td><td>it touches delivery_mart_load, which is not scan_dedup or upstream of it</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+<tr><td><b>96cfe0b</b> (config, 2026-02-13 05:00:00Z)<br>New dashboard colours for route_windower</td><td>cleared</td><td>no</td><td>unknown</td><td>unknown</td><td>it touches route_windower, which is not scan_dedup or upstream of it</td><td><a href="#EV-CHANGE-0004">EV-CHANGE-0004</a></td></tr>
+</table>
+</details>
+
+<details id="ledger" open><summary>Record counts at every step</summary>
+<p>job failed. route_windower: no run inside the incident window; route_joiner: no run inside the incident window; delivery_mart_load: no run inside the incident window</p>
+<table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
+<tr><td>tracking_intake</td><td>balanced</td><td>36,498</td><td>36,498</td><td></td><td>0</td><td></td></tr>
+<tr><td>event_quality_check</td><td>balanced</td><td>36,498</td><td>36,353</td><td>rejected 145</td><td>0</td><td>rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</td></tr>
+<tr><td>scan_dedup</td><td>zero output job failed</td><td>36,353</td><td>0</td><td></td><td>unknown</td><td>the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost</td></tr>
+</table>
+</details>
+
+<details id="alerts"><summary>Triage signs and alerts</summary>
+<h3>Signs of a real incident</h3><ul><li>scan_dedup: job failed with no output <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></li><li>new error in scan_dedup, 4 time(s): 2026-02-14T12:09:00Z ERROR scan_dedup Container on workers-a5 was killed: out of memory (exit code 137) <a href="#EV-ERROR-0001">EV-ERROR-0001</a></li><li>route_windower: no run started after 2026-02-14 11:08:00Z; it normally starts every 60 minutes <a href="#EV-RUN-0001">EV-RUN-0001</a></li><li>route_joiner: no run started after 2026-02-14 11:10:00Z; it normally starts every 60 minutes <a href="#EV-RUN-0002">EV-RUN-0002</a></li><li>delivery_mart_load: no run started after 2026-02-14 11:12:00Z; it normally starts every 60 minutes <a href="#EV-RUN-0003">EV-RUN-0003</a></li><li>scan_dedup memory_used_pct reached 102.62, usual range 45.8256 to 63.3944 <a href="#EV-METRIC-0001">EV-METRIC-0001</a></li></ul>
+<h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
+<h3>Alert groups</h3><ul><li>1 alert(s) on scan_dedup, 2026-02-14 13:40:00Z to 2026-02-14 13:40:00Z, 0 duplicate(s): scan_dedup keeps restarting <a href="#EV-ALERT-0001">EV-ALERT-0001</a></li></ul>
+</details>
+
+
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked</summary>
+<div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-monitor</span><pre>2026-02-14T16:00:00Z row_count: status_board looks incomplete compared with depot_drop [signal time 2026-02-14 16:00:00Z]</pre></div>
+<div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 157 to 166</span><pre>tracking_intake: status balanced; in=36498 out=36498 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 9325, median out 9325</pre></div>
+<div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 158 to 167</span><pre>event_quality_check: status balanced; in=36498 out=36353 rejected=145 missing=145 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 9325, median out 9283.5; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0003"><b>EV-LEDGER-0003</b> <span class="soft">runs.jsonl, line 159 to 168</span><pre>scan_dedup: status zero_output_job_failed; in=36353 out=0 missing=36353 unexplained=None abnormal=0; runs checked 4, abnormal 4; onset 2026-02-14 12:06:00Z; baseline of 20 runs, median in 9283.5, median out 9176; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost</pre></div>
+<div class="evidence" id="EV-ERROR-0001"><b>EV-ERROR-0001</b> <span class="soft">logs/scan_dedup.log, line 8</span><pre>ERROR seen 4 time(s) in the window (first 2026-02-14 12:09:00Z, last 2026-02-14 15:06:00Z), 0 before it. Example: 2026-02-14T12:09:00Z ERROR scan_dedup Container on workers-a5 was killed: out of memory (exit code 137)</pre></div>
+<div class="evidence" id="EV-ALERT-0001"><b>EV-ALERT-0001</b> <span class="soft">alerts.jsonl, line 1</span><pre>1 alert(s) AL-49853 on scan_dedup, from 2026-02-14 13:40:00Z to 2026-02-14 13:40:00Z, 0 duplicate(s), still open. Messages: scan_dedup keeps restarting</pre></div>
+<div class="evidence" id="EV-METRIC-0001"><b>EV-METRIC-0001</b> <span class="soft">metrics.csv, line 29</span><pre>scan_dedup memory_used_pct: furthest value 102.62, normal range 45.8256 to 63.3944 from 26 earlier point(s), outside the range, first outside at 2026-02-14 12:10:00Z</pre></div>
+<div class="evidence" id="EV-RUN-0001"><b>EV-RUN-0001</b> <span class="soft">route_windower</span><pre>route_windower: no run started after 2026-02-14 11:08:00Z; it normally starts every 60 minutes</pre></div>
+<div class="evidence" id="EV-RUN-0002"><b>EV-RUN-0002</b> <span class="soft">route_joiner</span><pre>route_joiner: no run started after 2026-02-14 11:10:00Z; it normally starts every 60 minutes</pre></div>
+<div class="evidence" id="EV-RUN-0003"><b>EV-RUN-0003</b> <span class="soft">delivery_mart_load</span><pre>delivery_mart_load: no run started after 2026-02-14 11:12:00Z; it normally starts every 60 minutes</pre></div>
+<div class="evidence" id="EV-SLA-0001"><b>EV-SLA-0001</b> <span class="soft">sla</span><pre>SLA unknown: an SLA was provided but the data to check it was not</pre></div>
+<div class="evidence" id="EV-LATE-0001"><b>EV-LATE-0001</b> <span class="soft">freshness</span><pre>0 late record(s), outcome none; allowed_lateness 45 minutes at repo_snapshot/jobs/route_windower.yaml:5</pre></div>
+<div class="evidence" id="EV-CHANGE-0001"><b>EV-CHANGE-0001</b> <span class="soft">changes.jsonl, line 3</span><pre>44c7746 at 2026-02-14 11:22:00Z: Resize node pool workers-a5 from 16 GB to 4 GB [prime_suspect; location yes, timing yes, size yes; it touches scan_dedup, where the fault first shows; it was made 44 minutes before the onset at 2026-02-14 12:06:00Z; no records were lost, but the change and the error share workers-a5]</pre></div>
+<div class="evidence" id="EV-LOG-0001"><b>EV-LOG-0001</b> <span class="soft">logs/scan_dedup.log, line 8</span><pre>2026-02-14T12:09:00Z ERROR scan_dedup Container on workers-a5 was killed: out of memory (exit code 137)</pre></div>
+<div class="evidence" id="EV-CHANGE-0002"><b>EV-CHANGE-0002</b> <span class="soft">changes.jsonl, line 1</span><pre>6fc805b at 2026-02-12 12:00:00Z: New dashboard colours for scan_dedup [unknown; location yes, timing unknown, size unknown; it touches scan_dedup, where the fault first shows; it was made at 2026-02-12 12:00:00Z, but a healthy run started later, at 2026-02-14 11:06:00Z; there is no record loss to compare it with]</pre></div>
+<div class="evidence" id="EV-CHANGE-0003"><b>EV-CHANGE-0003</b> <span class="soft">changes.jsonl, line 4</span><pre>276b1be at 2026-02-14 11:40:00Z: Rename a local variable in delivery_mart_load [cleared; location no, timing yes, size unknown; it touches delivery_mart_load, which is not scan_dedup or upstream of it]</pre></div>
+<div class="evidence" id="EV-CHANGE-0004"><b>EV-CHANGE-0004</b> <span class="soft">changes.jsonl, line 2</span><pre>96cfe0b at 2026-02-13 05:00:00Z: New dashboard colours for route_windower [cleared; location no, timing unknown, size unknown; it touches route_windower, which is not scan_dedup or upstream of it]</pre></div>
+<div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>15 components from lineage data; fault first shows at scan_dedup; upstream [&#39;scans_valid&#39;, &#39;event_quality_check&#39;, &#39;parcel_events&#39;, &#39;tracking_intake&#39;, &#39;depot_drop&#39;]; downstream 9: [&#39;scans_unique&#39;, &#39;route_windower&#39;, &#39;events_hourly&#39;, &#39;route_joiner&#39;, &#39;parcels_zoned&#39;, &#39;delivery_mart_load&#39;, &#39;status_board&#39;, &#39;sla_report&#39;, &#39;customer_tracking_page&#39;]</pre></div>
+<div class="evidence" id="EV-CODE-0001"><b>EV-CODE-0001</b> <span class="soft">repo_snapshot/jobs/scan_dedup.sql, line 2 to 4</span><pre>INSERT INTO scans_unique
+SELECT * FROM scans_valid
+QUALIFY ROW_NUMBER() OVER (PARTITION BY parcel_id, scan_time ORDER BY received_at) = 1</pre></div>
+</details>
+
+<details id="trace"><summary>Trace: 23 steps</summary>
+<table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;INC-934A3&#34;, &#34;bundle_hash&#34;: &#34;a32fde98dc43597eb9dd586bac6908953c1f86594e8140b76f2e54100400d47d&#34;, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;version&#34;: &#34;0.2.0&#34;}</code></td></tr>
+<tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;scan_dedup: job failed with no output&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0003&#34;]}, {&#34;text&#34;: &#34;new error in scan_dedup, 4 time(s): 2026-02-14T12:09:00Z ERROR scan_dedup Container on workers-a5 was killed: out of memory (exit code 137)&#34;, &#34;evidence&#34;: [&#34;EV-ERROR-0001&#34;]}, {&#34;text&#34;: &#34;route_windower: no run started after 2026-02-14 11:08:00Z; it normally starts ev [cut]</code></td></tr>
+<tr><td>3</td><td>llm request</td><td><code>{&#34;call&#34;: 1, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>4</td><td>llm reply</td><td><code>{&#34;call&#34;: 1, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;&#34;, &#34;calls&#34;: [{&#34;id&#34;: &#34;call-1&#34;, &#34;name&#34;: &#34;get_evidence&#34;, &#34;args&#34;: {&#34;id&#34;: &#34;EV-ALERT-0001,EV-CHANGE-0001,EV-ERROR-0001,EV-LATE-0001,EV-LEDGER-0003,EV-LINEAGE-0001,EV-LOG-0001,EV-METRIC-0001,EV-RUN-0001,EV-SIGNAL-0001&#34;}}, {&#34;id&#34;: &#34;call-2&#34;, &#34;name&#34;: &#34;get_changes&#34;, &#34;args&#34;: {&#34;component&#34;: &#34;scan_dedup&#34;}}], &#34;tokens_in&#34;: 3346, &#34;tokens_out&#34;: 136, &#34;s [cut]</code></td></tr>
+<tr><td>5</td><td>tool call</td><td><code>{&#34;tool&#34;: &#34;get_evidence&#34;, &#34;args&#34;: {&#34;id&#34;: &#34;EV-ALERT-0001,EV-CHANGE-0001,EV-ERROR-0001,EV-LATE-0001,EV-LEDGER-0003,EV-LINEAGE-0001,EV-LOG-0001,EV-METRIC-0001,EV-RUN-0001,EV-SIGNAL-0001&#34;}}</code></td></tr>
+<tr><td>6</td><td>tool call</td><td><code>{&#34;tool&#34;: &#34;get_changes&#34;, &#34;args&#34;: {&#34;component&#34;: &#34;scan_dedup&#34;}}</code></td></tr>
+<tr><td>7</td><td>llm request</td><td><code>{&#34;call&#34;: 2, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>8</td><td>llm reply</td><td><code>{&#34;call&#34;: 2, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;{\n  \&#34;hypotheses\&#34;: [\n    {\n      \&#34;id\&#34;: \&#34;H1\&#34;,\n      \&#34;statement\&#34;: \&#34;The reduction in the node pool size from 16 GB to 4 GB caused the scan_dedup job to fail due to insufficient memory.\&#34;,\n      \&#34;status\&#34;: \&#34;confirmed\&#34;,\n      \&#34;evidence_for\&#34;: [\&#34;EV-CHANGE-0001\&#34;, \&#34;EV-ERROR-0001\&#34;, \&#34;EV-LEDGER-0003\&#34;, \&#34;EV-METRIC-0001\&#34; [cut]</code></td></tr>
+<tr><td>9</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;statement&#34;: &#34;The reduction in the node pool size from 16 GB to 4 GB caused the scan_dedup job to fail due to insufficient memory.&#34;}</code></td></tr>
+<tr><td>10</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;status&#34;: &#34;confirmed&#34;, &#34;evidence_for&#34;: [&#34;EV-CHANGE-0001&#34;, &#34;EV-ERROR-0001&#34;, &#34;EV-LEDGER-0003&#34;, &#34;EV-METRIC-0001&#34;], &#34;evidence_against&#34;: []}</code></td></tr>
+<tr><td>11</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;statement&#34;: &#34;The new dashboard colours for scan_dedup did not contribute to the failure.&#34;}</code></td></tr>
+<tr><td>12</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [&#34;EV-CHANGE-0002&#34;], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0001&#34;, &#34;EV-ERROR-0001&#34;, &#34;EV-LEDGER-0003&#34;, &#34;EV-METRIC-0001&#34;]}</code></td></tr>
+<tr><td>13</td><td>loopback</td><td><code>{&#34;step_in_run&#34;: 2, &#34;reason&#34;: &#34;coverage: you have not read these evidence types: SLA (EV-SLA-0001)&#34;}</code></td></tr>
+<tr><td>14</td><td>llm request</td><td><code>{&#34;call&#34;: 3, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>15</td><td>llm reply</td><td><code>{&#34;call&#34;: 3, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;&#34;, &#34;calls&#34;: [{&#34;id&#34;: &#34;call-3&#34;, &#34;name&#34;: &#34;get_evidence&#34;, &#34;args&#34;: {&#34;id&#34;: &#34;EV-SLA-0001&#34;}}], &#34;tokens_in&#34;: 6136, &#34;tokens_out&#34;: 27, &#34;seconds&#34;: 2.3}</code></td></tr>
+<tr><td>16</td><td>tool call</td><td><code>{&#34;tool&#34;: &#34;get_evidence&#34;, &#34;args&#34;: {&#34;id&#34;: &#34;EV-SLA-0001&#34;}}</code></td></tr>
+<tr><td>17</td><td>llm request</td><td><code>{&#34;call&#34;: 4, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>18</td><td>llm reply</td><td><code>{&#34;call&#34;: 4, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;{\n  \&#34;hypotheses\&#34;: [\n    {\n      \&#34;id\&#34;: \&#34;H1\&#34;,\n      \&#34;statement\&#34;: \&#34;The reduction in the node pool size from 16 GB to 4 GB caused the scan_dedup job to fail due to insufficient memory.\&#34;,\n      \&#34;status\&#34;: \&#34;confirmed\&#34;,\n      \&#34;evidence_for\&#34;: [\&#34;EV-CHANGE-0001\&#34;, \&#34;EV-ERROR-0001\&#34;, \&#34;EV-LEDGER-0003\&#34;, \&#34;EV-METRIC-0001\&#34; [cut]</code></td></tr>
+<tr><td>19</td><td>diagnosis</td><td><code>{&#34;decided_by&#34;: &#34;model&#34;, &#34;confidence&#34;: &#34;High&#34;, &#34;abstain&#34;: false, &#34;rule_trace&#34;: [&#34;Start at Low.&#34;, &#34;Raise to Medium: 4 independent source types agree (changes, logs, metrics, run records).&#34;, &#34;Raise to High: no records are missing from the ledger, three independent source types agree, and nothing contradicts them.&#34;, &#34;Result: High.&#34;], &#34;guards&#34;: [{&#34;guard&#34;: &#34;coverage&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;every ty [cut]</code></td></tr>
+<tr><td>20</td><td>llm request</td><td><code>{&#34;call&#34;: 5, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: false}</code></td></tr>
+<tr><td>21</td><td>llm reply</td><td><code>{&#34;call&#34;: 5, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;{\&#34;path\&#34;: \&#34;repo_snapshot/jobs/scan_dedup.sql\&#34;, \&#34;find\&#34;: \&#34;INSERT INTO scans_unique\\nSELECT * FROM scans_valid\\nQUALIFY ROW_NUMBER() OVER (PARTITION BY parcel_id, scan_time ORDER BY received_at) = 1\&#34;, \&#34;replace\&#34;: \&#34;INSERT INTO scans_unique\\nSELECT * FROM scans_valid\\nQUALIFY ROW_NUMBER() OVER (PARTITION BY parcel_id, scan_t [cut]</code></td></tr>
+<tr><td>22</td><td>remediation</td><td><code>{&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;playbook&#34;: &#34;infra_config_change&#34;, &#34;caution&#34;: null, &#34;recommended_decision&#34;: &#34;APPROVE&#34;, &#34;stop_the_leak&#34;: {&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;type&#34;: &#34;infrastructure&#34;, &#34;repo&#34;: null, &#34;file&#34;: &#34;jobs/scan_dedup.sql&#34;, &#34;change_summary&#34;: &#34;Revert change 44c7746 in scan_dedup, then roll it forward again once the problem is corrected.&#34;, &#34;proposed_diff&#34;: &#34;--- a/jobs/scan_dedup.sql\n+++ b/jobs/s [cut]</code></td></tr>
+<tr><td>23</td><td>run end</td><td><code>{&#34;usage&#34;: {&#34;llm_calls&#34;: 5, &#34;tool_calls&#34;: 3, &#34;tokens_in&#34;: 21752, &#34;tokens_out&#34;: 2052, &#34;agent_seconds&#34;: 157.9, &#34;wall_clock_s&#34;: 158.0}, &#34;bundle_hash&#34;: &#34;a32fde98dc43597eb9dd586bac6908953c1f86594e8140b76f2e54100400d47d&#34;, &#34;unchanged&#34;: true}</code></td></tr>
+</table>
+<p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
+</details>
+
+<details id="proof" open><summary>Run details and read-only proof</summary>
+<p>Decided by the model qwen2.5:7b. Mode: live. Provider: ollama.</p>
+<p>5 model calls, 3 tool calls, 21,752 tokens in, 2,052 tokens out, 158.0 seconds.</p>
+<p>Incident files unchanged. Hash before: <code>a32fde98dc43597eb9dd586bac6908953c1f86594e8140b76f2e54100400d47d</code>. After: <code>a32fde98dc43597eb9dd586bac6908953c1f86594e8140b76f2e54100400d47d</code>.</p>
+<p>Blocked actions: 0.</p>
+<h3>Checks on the diagnosis</h3>
+<ul><li>coverage: passed, every type of evidence was read</li><li>grounding: passed, the conclusion cites real evidence, and its numbers appear there</li><li>consistency: passed, the verdict, the hypotheses and the root cause agree</li><li>change: passed, the change it names is real and was not cleared</li><li>upstream: passed, the root cause is at or upstream of the place where the fault first shows</li><li>suspect: passed, no prime suspect was ignored</li></ul>
+<p>Masked values: name 3.</p>
+<p>GreenGap 0.2.0, 2026-12-26T16:43:54+00:00. Package <code>68008eeee8ac0d2832987f611a50cb60e2fd6591dd7b3f87bc24c958df002b2a</code>. <a href="package.json">package.json</a></p>
+</details>
+</main>
+</body>
+</html>

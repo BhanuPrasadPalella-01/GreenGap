@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INC-2215A: incident package</title>
+<style>:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); scroll-margin-top: 8px; } .evidence:target { background: var(--warn); }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
+</head>
+<body>
+<main>
+<section id="top">
+<div class="facts">
+<b>INC-2215A</b>
+<span class="status real">&#9650; Real incident</span>
+<span>Severity <b>SEV1</b></span>
+<span>Failure domain <b>data pipeline failure</b></span>
+<span>First affected <b>status_exporter</b></span>
+<span>Confidence <b>Medium</b> <a href="#confidence">why</a></span>
+</div>
+<h1 class="clamp2">10443 extra shipment scans appeared at status_exporter. Cause: change c6f937d, Switch the writer to append mode for speed</h1>
+<div class="grid">
+<div class="card">
+<h2>Records through status_exporter, 4 affected run(s)</h2>
+<div class="fall">
+<span class="clamp1">In</span><span class="track" title="In: 19,232"><i class="total" style="left:0.00%;width:64.81%"></i></span><span class="n">19,232</span><span class="soft clamp1"></span>
+<span class="clamp1">unexplained</span><span class="track" title="unexplained: 10,443"><i class="bad" style="left:64.81%;width:35.19%"></i></span><span class="n">10,443</span><span class="soft clamp1">surplus</span>
+<span class="clamp1">Out</span><span class="track" title="Out: 29,675"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">29,675</span><span class="soft clamp1"></span>
+</div>
+<p class="hops clamp1"><span class="soft">event_quality_check &#10003;</span> → <span class="soft">scan_dedup &#10003;</span> → <span class="soft">sort_by_event_time &#10003;</span> → <span class="soft">zone_mapper &#10003;</span> → <b>status_exporter &#10007;</b> <span class="soft">and 1 more</span> <a href="#ledger">All counts</a></p>
+</div>
+<div class="card">
+<h2>Recent changes</h2>
+<div class="change unknown">
+<span class="tag bad-ink">Named as the cause</span>
+<span class="clamp1"><b>c6f937d</b>: Switch the writer to append mode for speed</span>
+</div>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>086d185</b>: Fix typo in the event_quality_check README</span>
+</div>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>dfdd0e4</b>: Routine weekly rollout of scan_ingest, no functional difference</span>
+</div>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>47cb08e</b>: New dashboard colours for zone_mapper</span>
+</div>
+<p><a href="#changes">Reasons</a></p></div>
+<div class="card">
+<h2>Impact</h2>
+<p class="clamp3">10443 shipment scans affected (records missing or in excess, 54.3% of input); SLA met: completeness is 100.00%, target 98% (met); 3 downstream component(s): status_board, customer_tracking_page, sla_report; critical: status_board=high. Score 7.</p>
+<p class="clamp1"><b>Still open:</b> Not settled: Change 086d185 caused the incident: Fix typo in the event_quality_check README</p><p><a href="#open">10 open point(s)</a></p></div>
+<div class="card">
+<h2><span class="na">NOT APPLIED</span> Proposed fix (code)</h2>
+<p class="clamp2">Revert change c6f937d in status_exporter, then roll it forward again once the problem is corrected.</p>
+<p class="clamp1"><b>Recovery:</b> Remove 10443 surplus records at status_exporter. List them by business key in a staging table, have someone check the list, and only then delete them.</p>
+<p><a href="#fix">Diff, risks, validation and rollback</a></p>
+</div>
+</div>
+<div class="card decide">
+<div class="row">
+<input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
+<input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
+<input class="pick" type="radio" name="pick" id="c2"><label class="button" for="c2">Investigate more</label>
+<span class="soft">Pick one to see the command that records it, or run <code>greengap serve</code> to decide on the page.</span>
+<pre class="command k0">greengap decide INC-2215A APPROVE --by &#39;YOUR NAME&#39; --package 7a36f6b3ee36 --out out/no_model</pre>
+<pre class="command k1">greengap decide INC-2215A REJECT --by &#39;YOUR NAME&#39; --package 7a36f6b3ee36 --out out/no_model</pre>
+<pre class="command k2">greengap decide INC-2215A REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 7a36f6b3ee36 --out out/no_model</pre>
+</div>
+<p class="soft" style="margin:4px 0 0">A decision is only recorded. GreenGap applies nothing, whatever you choose.</p>
+</div>
+</section>
+
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED</summary>
+<h3>Stop the leak: NOT APPLIED</h3>
+<p>Revert change c6f937d in status_exporter, then roll it forward again once the problem is corrected.</p>
+<p>Type: code. Repository: not known. File: jobs/status_exporter.py.</p>
+<p>This is the exact reverse of the recorded change. It was not tested.</p>
+<pre>--- a/jobs/status_exporter.py
++++ b/jobs/status_exporter.py
+@@ -1,3 +1,3 @@
+ # job: status_exporter
+ def run(client, rows):
+-    client.write(&#39;status_board&#39;, rows, mode=&#39;append&#39;)
++    client.write(&#39;status_board&#39;, rows, mode=&#39;merge&#39;, key=&#39;parcel_id&#39;)
+</pre><p>Affected components: status_exporter, status_board, customer_tracking_page, sla_report</p>
+<div class="grid"><div><h3>Risks</h3><ul><li>Reverting also removes any other improvement that was part of the same change.</li></ul></div><div><h3>Validation</h3><ul><li>Try the fix on a copy of the affected input, away from production.</li><li>The next scheduled run of status_exporter succeeds without a manual step.</li><li>A second run on the same input leaves the number of output records unchanged.</li><li>The ledger balances at status_exporter on the next run, with less than 0.5% of its input unexplained.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Pause the schedule of status_exporter and return to the previous job version.</li></ul>
+<p>Evidence: <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a> <a href="#EV-CODE-0001">EV-CODE-0001</a></p>
+<h3>Recover the data: NOT APPLIED</h3>
+<ol><li>Wait until the fix is live and confirmed. The affected time runs from 2026-03-09 14:12:00Z until the fix is live.</li><li>Remove 10443 surplus records at status_exporter. List them by business key in a staging table, have someone check the list, and only then delete them.</li><li>Rerun what depends on it, in this order: status_board, customer_tracking_page, sla_report.</li></ol>
+<div class="grid"><div><h3>Risks</h3><ul><li>Nothing in the incident data shows that status_exporter can be rerun safely, so a rerun could add records twice.</li><li>Reports built from the affected time will change. Tell the people who use them.</li><li>Deleting by the wrong key would remove real records.</li></ul></div><div><h3>Validation</h3><ul><li>The recovery accounts for all 10443 affected records found so far, plus any from runs after this analysis.</li><li>The ledger balances at status_exporter on the next run, with less than 0.5% of its input unexplained.</li><li>No business key appears twice in the destination for the affected time.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Keep a copy of the affected destination data before the first write.</li><li>If the counts do not match, restore that copy and delete the staging data.</li></ul>
+<p>Evidence: <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></p>
+</details>
+
+<details id="confidence" open><summary>Confidence: Medium</summary>
+<p>Fixed rules set this level. The model does not rate itself.</p>
+<ol><li>Start at Low.</li><li>Raise to Medium: 2 independent source types agree (changes, run records).</li><li>Limit Medium: 100% of the affected records are unexplained, although change c6f937d edits a line that can cause this.</li><li>Limit Medium: nothing shows that a change is large enough to explain the loss.</li><li>Result: Medium.</li></ol>
+</details>
+
+<details id="open" open><summary>Open points and what could not be checked</summary>
+<h3>Open points</h3><ul><li>Not settled: Change 086d185 caused the incident: Fix typo in the event_quality_check README</li><li>Not settled: Change dfdd0e4 caused the incident: Routine weekly rollout of scan_ingest, no functional difference</li><li>Not settled: Change 47cb08e caused the incident: New dashboard colours for zone_mapper</li><li>100% of the affected records have no explanation yet.</li></ul><h3>Could not check</h3><ul><li>no alerts provided</li><li>no metrics provided</li><li>Change c6f937d could not be cleared or confirmed: it touches status_exporter, where the fault first shows; it was made 21 minutes before the onset at 2026-03-09 14:12:00Z; nothing we have links this change to a number of records; it edits &#34;merge&#34; in status_exporter, which can write rows more than once; the amount is not proven</li><li>Change 086d185 could not be cleared or confirmed: it touches event_quality_check, upstream of status_exporter; it was made 35 minutes before the onset at 2026-03-09 14:12:00Z; nothing we have links this change to a number of records</li><li>Change dfdd0e4 could not be cleared or confirmed: it touches scan_ingest, upstream of status_exporter; it was made at 2026-03-07 16:00:00Z, but a healthy run started later, at 2026-03-09 13:12:00Z; nothing we have links this change to a number of records</li><li>Change 47cb08e could not be cleared or confirmed: it touches zone_mapper, upstream of status_exporter; it was made at 2026-03-05 22:00:00Z, but a healthy run started later, at 2026-03-09 13:12:00Z; nothing we have links this change to a number of records</li></ul></details>
+
+<details id="hypotheses" open><summary>Hypotheses</summary>
+<table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
+<tr><td>H1</td><td>confirmed</td><td>Change c6f937d caused the incident: Switch the writer to append mode for speed. Effect: 10443 of 19232 records missing or in excess at status_exporter</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></td><td></td></tr>
+<tr><td>H2</td><td>open</td><td>Change 086d185 caused the incident: Fix typo in the event_quality_check README</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td><td></td></tr>
+<tr><td>H3</td><td>open</td><td>Change dfdd0e4 caused the incident: Routine weekly rollout of scan_ingest, no functional difference</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td><td></td></tr>
+<tr><td>H4</td><td>open</td><td>Change 47cb08e caused the incident: New dashboard colours for zone_mapper</td><td><a href="#EV-CHANGE-0004">EV-CHANGE-0004</a></td><td></td></tr>
+</table>
+</details>
+
+<details id="chain" open><summary>Causal chain and symptoms</summary>
+<p><b>Root cause</b> in status_exporter (change c6f937d): Switch the writer to append mode for speed. Effect: 10443 of 19232 records missing or in excess at status_exporter <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></p><ol><li>change c6f937d: Switch the writer to append mode for speed → 10443 of 19232 records missing or in excess at status_exporter <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></li><li>status_exporter → downstream: status_board, customer_tracking_page, sla_report <a href="#EV-LINEAGE-0001">EV-LINEAGE-0001</a></li></ol>
+<h3>Symptoms</h3>
+<ul><li>status_exporter: 10443 records missing or in excess (excess) <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></li></ul>
+</details>
+
+<details id="timeline" open><summary>Timeline</summary>
+<table><tr><td>2026-03-05 22:00:00Z</td><td>change 47cb08e: New dashboard colours for zone_mapper</td><td><a href="#EV-CHANGE-0004">EV-CHANGE-0004</a></td></tr>
+<tr><td>2026-03-07 16:00:00Z</td><td>change dfdd0e4: Routine weekly rollout of scan_ingest, no functional difference</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+<tr><td>2026-03-09 13:37:00Z</td><td>change 086d185: Fix typo in the event_quality_check README</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td>2026-03-09 13:51:00Z</td><td>change c6f937d: Switch the writer to append mode for speed</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td>2026-03-09 14:12:00Z</td><td>first abnormal run at status_exporter</td><td><a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></td></tr>
+<tr><td>2026-03-09 18:00:00Z</td><td>signal raised</td><td><a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></td></tr>
+</table>
+</details>
+
+<details id="changes" open><summary>Changes</summary>
+<table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>c6f937d</b> (commit, 2026-03-09 13:51:00Z)<br>Switch the writer to append mode for speed</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches status_exporter, where the fault first shows; it was made 21 minutes before the onset at 2026-03-09 14:12:00Z; nothing we have links this change to a number of records; it edits &#34;merge&#34; in status_exporter, which can write rows more than once; the amount is not proven</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td><b>086d185</b> (commit, 2026-03-09 13:37:00Z)<br>Fix typo in the event_quality_check README</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches event_quality_check, upstream of status_exporter; it was made 35 minutes before the onset at 2026-03-09 14:12:00Z; nothing we have links this change to a number of records</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td><b>dfdd0e4</b> (deploy, 2026-03-07 16:00:00Z)<br>Routine weekly rollout of scan_ingest, no functional difference</td><td>unknown</td><td>yes</td><td>unknown</td><td>unknown</td><td>it touches scan_ingest, upstream of status_exporter; it was made at 2026-03-07 16:00:00Z, but a healthy run started later, at 2026-03-09 13:12:00Z; nothing we have links this change to a number of records</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+<tr><td><b>47cb08e</b> (config, 2026-03-05 22:00:00Z)<br>New dashboard colours for zone_mapper</td><td>unknown</td><td>yes</td><td>unknown</td><td>unknown</td><td>it touches zone_mapper, upstream of status_exporter; it was made at 2026-03-05 22:00:00Z, but a healthy run started later, at 2026-03-09 13:12:00Z; nothing we have links this change to a number of records</td><td><a href="#EV-CHANGE-0004">EV-CHANGE-0004</a></td></tr>
+</table>
+</details>
+
+<details id="ledger" open><summary>Record counts at every step</summary>
+<p>divergent. </p>
+<table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
+<tr><td>scan_ingest</td><td>balanced</td><td>19,904</td><td>19,904</td><td></td><td>0</td><td></td></tr>
+<tr><td>event_quality_check</td><td>balanced</td><td>19,904</td><td>19,821</td><td>rejected 83</td><td>0</td><td>rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</td></tr>
+<tr><td>scan_dedup</td><td>balanced</td><td>19,821</td><td>19,636</td><td>dedup removed 185</td><td>0</td><td>dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline</td></tr>
+<tr><td>sort_by_event_time</td><td>balanced</td><td>19,636</td><td>19,618</td><td>late 18</td><td>0</td><td>late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline</td></tr>
+<tr><td>zone_mapper</td><td>balanced</td><td>19,618</td><td>19,232</td><td>filtered 386</td><td>0</td><td>filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline</td></tr>
+<tr><td>status_exporter</td><td>excess</td><td>19,232</td><td>29,675</td><td></td><td>-10,443</td><td></td></tr>
+</table>
+</details>
+
+<details id="alerts"><summary>Triage signs and alerts</summary>
+<h3>Signs of a real incident</h3><ul><li>status_exporter: 10443 records missing or in excess (excess) <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></li></ul>
+<h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
+<h3>Alert groups</h3><ul><li>No alerts were provided.</li></ul>
+</details>
+
+
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked</summary>
+<div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-monitor</span><pre>2026-03-09T18:00:00Z row_count: status_board has more rows than tracking_full [signal time 2026-03-09 18:00:00Z]</pre></div>
+<div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 157 to 175</span><pre>scan_ingest: status balanced; in=19904 out=19904 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 4992, median out 4992</pre></div>
+<div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 158 to 176</span><pre>event_quality_check: status balanced; in=19904 out=19821 rejected=83 missing=83 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 4992, median out 4970.5; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0003"><b>EV-LEDGER-0003</b> <span class="soft">runs.jsonl, line 159 to 177</span><pre>scan_dedup: status balanced; in=19821 out=19636 dedup_removed=185 missing=185 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 4970.5, median out 4925; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0004"><b>EV-LEDGER-0004</b> <span class="soft">runs.jsonl, line 160 to 178</span><pre>sort_by_event_time: status balanced; in=19636 out=19618 late=18 missing=18 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 4925, median out 4921; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0005"><b>EV-LEDGER-0005</b> <span class="soft">runs.jsonl, line 161 to 179</span><pre>zone_mapper: status balanced; in=19618 out=19232 filtered=386 missing=386 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 4921, median out 4837.5; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0006"><b>EV-LEDGER-0006</b> <span class="soft">runs.jsonl, line 162 to 180</span><pre>status_exporter: status excess; in=19232 out=29675 missing=-10443 unexplained=-10443 abnormal=10443; runs checked 4, abnormal 4; onset 2026-03-09 14:12:00Z; baseline of 20 runs, median in 4837.5, median out 4837.5</pre></div>
+<div class="evidence" id="EV-SLA-0001"><b>EV-SLA-0001</b> <span class="soft">sla</span><pre>SLA met: completeness is 100.00%, target 98% (met)</pre></div>
+<div class="evidence" id="EV-LATE-0001"><b>EV-LATE-0001</b> <span class="soft">freshness</span><pre>18 late record(s), outcome unknown; allowed_lateness 45 minutes at repo_snapshot/jobs/sort_by_event_time.yaml:5</pre></div>
+<div class="evidence" id="EV-CHANGE-0001"><b>EV-CHANGE-0001</b> <span class="soft">changes.jsonl, line 4</span><pre>c6f937d at 2026-03-09 13:51:00Z: Switch the writer to append mode for speed [unknown; location yes, timing yes, size unknown; it touches status_exporter, where the fault first shows; it was made 21 minutes before the onset at 2026-03-09 14:12:00Z; nothing we have links this change to a number of records; it edits &#34;merge&#34; in status_exporter, which can write rows more than once; the amount is not proven]
+Lines removed (-) and added (+) by this change:
+-    client.write(&#39;status_board&#39;, rows, mode=&#39;merge&#39;, key=&#39;parcel_id&#39;)
++    client.write(&#39;status_board&#39;, rows, mode=&#39;append&#39;)</pre></div>
+<div class="evidence" id="EV-CHANGE-0002"><b>EV-CHANGE-0002</b> <span class="soft">changes.jsonl, line 3</span><pre>086d185 at 2026-03-09 13:37:00Z: Fix typo in the event_quality_check README [unknown; location yes, timing yes, size unknown; it touches event_quality_check, upstream of status_exporter; it was made 35 minutes before the onset at 2026-03-09 14:12:00Z; nothing we have links this change to a number of records]</pre></div>
+<div class="evidence" id="EV-CHANGE-0003"><b>EV-CHANGE-0003</b> <span class="soft">changes.jsonl, line 2</span><pre>dfdd0e4 at 2026-03-07 16:00:00Z: Routine weekly rollout of scan_ingest, no functional difference [unknown; location yes, timing unknown, size unknown; it touches scan_ingest, upstream of status_exporter; it was made at 2026-03-07 16:00:00Z, but a healthy run started later, at 2026-03-09 13:12:00Z; nothing we have links this change to a number of records]</pre></div>
+<div class="evidence" id="EV-CHANGE-0004"><b>EV-CHANGE-0004</b> <span class="soft">changes.jsonl, line 1</span><pre>47cb08e at 2026-03-05 22:00:00Z: New dashboard colours for zone_mapper [unknown; location yes, timing unknown, size unknown; it touches zone_mapper, upstream of status_exporter; it was made at 2026-03-05 22:00:00Z, but a healthy run started later, at 2026-03-09 13:12:00Z; nothing we have links this change to a number of records]</pre></div>
+<div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>15 components from lineage data; fault first shows at status_exporter; upstream [&#39;tracking_full&#39;, &#39;zone_mapper&#39;, &#39;events_hourly&#39;, &#39;sort_by_event_time&#39;, &#39;tracking_unique&#39;, &#39;scan_dedup&#39;, &#39;tracking_checked&#39;, &#39;event_quality_check&#39;, &#39;parcel_events&#39;, &#39;scan_ingest&#39;, &#39;hub_gateway&#39;]; downstream 3: [&#39;status_board&#39;, &#39;customer_tracking_page&#39;, &#39;sla_report&#39;]</pre></div>
+<div class="evidence" id="EV-CODE-0001"><b>EV-CODE-0001</b> <span class="soft">repo_snapshot/changes/c6f937d.diff, line 1 to 8</span><pre>--- a/jobs/status_exporter.py
++++ b/jobs/status_exporter.py
+@@ -1,3 +1,3 @@
+ # job: status_exporter
+ def run(client, rows):
+-    client.write(&#39;status_board&#39;, rows, mode=&#39;merge&#39;, key=&#39;parcel_id&#39;)
++    client.write(&#39;status_board&#39;, rows, mode=&#39;append&#39;)
+</pre></div>
+</details>
+
+<details id="trace"><summary>Trace: 11 steps</summary>
+<table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;INC-2215A&#34;, &#34;bundle_hash&#34;: &#34;70ca23f3ba302b69fdcd004e9e85201620885a06b46973d7134b01e9fa02a4d8&#34;, &#34;content_hash&#34;: &#34;4d8215001af95f6d57eb956ec09af386ff895fcb83f2b36bf56e8cda99daf125&#34;, &#34;provider&#34;: &#34;none&#34;, &#34;model&#34;: null, &#34;version&#34;: &#34;0.2.0&#34;}</code></td></tr>
+<tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;status_exporter: 10443 records missing or in excess (excess)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0006&#34;]}], &#34;false_alarm_signs&#34;: [], &#34;notes&#34;: [], &#34;first_affected_component&#34;: &#34;status_exporter&#34;, &#34;onset&#34;: &#34;2026-03-09 14:12:00Z&#34;, &#34;domain&#34;: &#34;data_pipeline_failure&#34;, &#34;domain_scores&#34;: {&#34;data_pipeline_failure&#34;: 3, &#34;framework_app_code_defect&#34;: 1}, &#34;severity&#34;: &#34;SEV1&#34; [cut]</code></td></tr>
+<tr><td>3</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the model is switched off&#34;}</code></td></tr>
+<tr><td>4</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;statement&#34;: &#34;Change c6f937d caused the incident: Switch the writer to append mode for speed. Effect: 10443 of 19232 records missing or in excess at status_exporter&#34;}</code></td></tr>
+<tr><td>5</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;status&#34;: &#34;confirmed&#34;, &#34;evidence_for&#34;: [&#34;EV-CHANGE-0001&#34;, &#34;EV-LEDGER-0006&#34;], &#34;evidence_against&#34;: []}</code></td></tr>
+<tr><td>6</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;statement&#34;: &#34;Change 086d185 caused the incident: Fix typo in the event_quality_check README&#34;}</code></td></tr>
+<tr><td>7</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;statement&#34;: &#34;Change dfdd0e4 caused the incident: Routine weekly rollout of scan_ingest, no functional difference&#34;}</code></td></tr>
+<tr><td>8</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H4&#34;, &#34;statement&#34;: &#34;Change 47cb08e caused the incident: New dashboard colours for zone_mapper&#34;}</code></td></tr>
+<tr><td>9</td><td>diagnosis</td><td><code>{&#34;decided_by&#34;: &#34;rules&#34;, &#34;confidence&#34;: &#34;Medium&#34;, &#34;abstain&#34;: false, &#34;rule_trace&#34;: [&#34;Start at Low.&#34;, &#34;Raise to Medium: 2 independent source types agree (changes, run records).&#34;, &#34;Limit Medium: 100% of the affected records are unexplained, although change c6f937d edits a line that can cause this.&#34;, &#34;Limit Medium: nothing shows that a change is large enough to explain the loss.&#34;, &#34;Result: Medium.&#34;], &#34;g [cut]</code></td></tr>
+<tr><td>10</td><td>remediation</td><td><code>{&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;playbook&#34;: &#34;data_pipeline_failure&#34;, &#34;caution&#34;: null, &#34;recommended_decision&#34;: &#34;APPROVE&#34;, &#34;stop_the_leak&#34;: {&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;type&#34;: &#34;code&#34;, &#34;repo&#34;: null, &#34;file&#34;: &#34;jobs/status_exporter.py&#34;, &#34;change_summary&#34;: &#34;Revert change c6f937d in status_exporter, then roll it forward again once the problem is corrected.&#34;, &#34;proposed_diff&#34;: &#34;--- a/jobs/status_exporter.py\n+++ b/j [cut]</code></td></tr>
+<tr><td>11</td><td>run end</td><td><code>{&#34;usage&#34;: {&#34;llm_calls&#34;: 0, &#34;tool_calls&#34;: 0, &#34;tokens_in&#34;: 0, &#34;tokens_out&#34;: 0, &#34;agent_seconds&#34;: 0.0, &#34;wall_clock_s&#34;: 0.2}, &#34;bundle_hash&#34;: &#34;70ca23f3ba302b69fdcd004e9e85201620885a06b46973d7134b01e9fa02a4d8&#34;, &#34;unchanged&#34;: true}</code></td></tr>
+</table>
+<p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
+</details>
+
+<details id="proof" open><summary>Run details and read-only proof</summary>
+<p>Decided by fixed rules, because the model is switched off. Mode: no llm. Provider: none.</p>
+<p>0 model calls, 0 tool calls, 0 tokens in, 0 tokens out, 0.2 seconds.</p>
+<p>Incident files unchanged. Hash before: <code>70ca23f3ba302b69fdcd004e9e85201620885a06b46973d7134b01e9fa02a4d8</code>. After: <code>70ca23f3ba302b69fdcd004e9e85201620885a06b46973d7134b01e9fa02a4d8</code>.</p>
+<p>Blocked actions: 0.</p>
+<h3>Checks on the diagnosis</h3>
+<ul><li>coverage: passed, every type of evidence was read</li><li>grounding: passed, the conclusion cites real evidence, and its numbers appear there</li><li>consistency: passed, the verdict, the hypotheses and the root cause agree</li><li>change: passed, the change it names is real, was not cleared and is connected to the effect</li><li>upstream: passed, the root cause is at or upstream of the place where the fault first shows</li><li>suspect: passed, no strong suspect was ignored or left undecided</li></ul>
+<p>Masked values: name 4.</p>
+<p>GreenGap 0.2.0, 2026-12-27T10:48:35+00:00. Package <code>7a36f6b3ee36a55aeeaf0e0402f6289edd02021b4f98400db7e9c2d4827c9f13</code>. <a href="package.json">package.json</a></p>
+</details>
+</main>
+</body>
+</html>

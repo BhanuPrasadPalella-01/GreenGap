@@ -1,0 +1,124 @@
+# GreenGap design
+
+## Problem
+
+A pipeline can report success while records go missing. An alert shows a symptom, and engineers then search logs, configuration and recent changes by hand. GreenGap does that search read-only and hands a human one package: what broke, why, how sure it is, and what to change.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  B[Incident folder] --> L[Load, mask, flag, hash]
+  L --> E[Evidence cards: ledger, changes, errors, lineage, freshness]
+  E --> T[Triage: real or false alarm, class, severity]
+  T --> A[Model investigates with read tools]
+  A --> G{Claim checks and guards}
+  G -- rejected, up to 3 times --> A
+  G -- still rejected --> R[Rules decide, same checks]
+  G -- passed --> C[Confidence from fixed rules]
+  R --> C
+  C --> F[Draft fix and recovery: NOT APPLIED]
+  F --> P[JSON, HTML, trace]
+  P --> H((Human decides))
+```
+
+It is plain Python without an agent framework. Code does the counting and the checking. The model chooses what to read and proposes an explanation.
+
+## Why this shape
+
+Published studies of AI agents for root cause analysis shaped the design:
+
+| Finding | What we did |
+|---|---|
+| In 1,675 runs over five models, the most common failures, such as invented readings of data and incomplete exploration, appeared in every model. Prompt changes alone did not fix them [1]. | Checks run in code, after the model answers. |
+| Extracting evidence with fixed code before the model reasons raised the correct rate on the OpenRCA benchmark to 40.6 to 43.9%, from at most 15.2%, with 15 to 26 times fewer tokens [2]. | Evidence cards are built before the first model call. |
+| Simple harnesses that let the model choose its calls beat agents with fixed procedures, 65 to 77% against 16 to 53% on three mid-tier models [3]. | Playbooks are checklists. The model picks its own tool calls within a budget. |
+
+These figures come from other systems and data. They say nothing about how accurate GreenGap is.
+
+## Evidence cards
+
+Each card has an ID, a source file and line numbers. The main one is the **conservation ledger**. For every job it compares records in, records out, and records that were rejected, late, deduplicated or filtered, with the job's own healthy runs as a baseline. The first step where the numbers stop adding up is where the fault first shows.
+
+The **change fit test** asks three questions about every recent change. Is it at or upstream of the fault? Did it happen before the fault began? Is it large enough to explain the loss? A clear "no" on place or time clears the change. Three times "yes" makes it a prime suspect. This is how a harmless recent change avoids the blame.
+
+The other cards cover log errors, lineage, freshness, alerts, metrics, planned events and past incidents.
+
+## Tools
+
+The model can call `list_evidence`, `get_evidence`, `read_file`, `search`, `get_lineage`, `get_ledger`, `get_changes`, `get_metric`, `compare_runs` and `search_past_incidents`. All calls pass through a proxy that accepts only names starting with a read verb. It logs anything else as an attempted write.
+
+## Guards
+
+Claims that cite unknown evidence, or numbers that are not in the evidence they cite, are removed. The answer must then pass these checks:
+
+| Guard | Rejects |
+|---|---|
+| Coverage | An answer given before every type of evidence was opened |
+| Grounding | A root cause whose evidence was removed, or that rests only on the alert, the SLA or the lineage |
+| Consistency | A verdict, hypotheses and root cause that disagree |
+| Change | A change that does not exist, was cleared, or has nothing that connects it to the effect |
+| Upstream | A cause that lies downstream of the place where records first go missing |
+| Suspect | An answer that ignores a strong suspect |
+
+A rejected answer goes back to the model with the reason. After three rejections the rule-based diagnosis is used, and it must pass the same checks. The package states who decided.
+
+## Confidence
+
+The model's own rating is never read. Fixed rules set the level:
+
+- **Low** is the start. If nothing is confirmed, GreenGap names no cause and asks for more investigation.
+- **Medium** needs two independent sources, such as run records and logs. A ledger built from a log counts as a log.
+- **High** needs a change that fits on place, time and size with at most 5% of the affected records unexplained, or three independent sources when no records are missing.
+- Contradicting evidence, another suspect that fits, or evidence that contains planted instructions limits the level to Medium.
+
+The package lists each rule that was applied.
+
+## Playbooks and fixes
+
+Each of the nine failure classes is one YAML file with signals, a checklist, fixes, risks, validation and rollback. A tenth file handles unknown classes. A new class needs no code change (see `ADDING_A_CLASS.md`).
+
+A proposed edit comes from the exact reversal of the recorded change, from a corrected lateness limit, or from the model. Code accepts a model's edit only if it matches the current file, stays small, still parses and adds nothing unsafe. That is not enough: in a review by hand, six of seven model edits were useless or harmful. A package that holds one therefore recommends more investigation and tells the engineer to check or rewrite it.
+
+Every fix and recovery plan is marked NOT APPLIED. The run ends when the package is written, and a person approves, rejects or asks for more investigation.
+
+## Security
+
+Text is masked while it is loaded, so the model, the trace and the report only see masked text. Incident text is wrapped as untrusted data, and lines that look like instructions to an AI are flagged. The main defence against such text is structural, in line with published advice to rely on design patterns [4]: there is no tool that writes, and the model has no part in the approval. `SECURITY.md` has the details.
+
+## Efficiency
+
+The final live run used a median of 142 seconds and about 20,000 tokens per incident on a laptop, with `qwen2.5:7b`. The longest took 645 seconds. The caps are 25 model calls, 40 tool calls, 250,000 tokens and 10 minutes for the investigation. Rules alone take about 0.1 seconds.
+
+## Evaluation
+
+The generator writes 30 scenarios: all nine classes, false alarms, planted instructions, innocent changes, missing data and an unexplained leak. A test checks that no incident ID, component, root cause or log message from them appears in the engine.
+
+| Practice, 30 incidents | Right | Stopped | Wrong |
+|---|---|---|---|
+| Rules, first score | 16 | 14 | 0 |
+| Rules, final | 29 | 1 | 0 |
+| Live model, first score | 25 | 1 | 4 |
+| Live model, final | 29 | 1 | 0 |
+
+- All 13 High-confidence answers in the final live run were right.
+- With the true cause removed, the final model run blamed an innocent change in 0 of 8 incidents. The first run did so in 3 of 8.
+- Three incidents run three times each gave the same conclusion every time.
+- On 300 more generated incidents, the rules got 290 right, stopped on 10 and got none wrong.
+
+The engine was improved between the first and final scores, on incidents by the same author. These are results on known problems. The held-out set, written by someone else, has not been run.
+
+## Known limits
+
+- The model adds explanation but has not improved accuracy over the rules. A stronger model might, and we have not tested one.
+- Clock errors are not diagnosed. With the final code, all 11 cases ended in a stop.
+- GreenGap reads files only and has no connection to live platforms. All incidents so far are synthetic.
+- Two independent sources can still be wrong together.
+- Masking and flagging rely on patterns.
+
+## References
+
+1. Kim et al., *Why Do AI Agents Systematically Fail at Cloud Root Cause Analysis?*, arXiv 2602.09937, 2026.
+2. Wang et al., *EviRCA: Decoupling Evidence Extraction from Reasoning for Microservice Root-Cause Analysis*, arXiv 2609.19825, 2026.
+3. Bi et al., *Free to Look, Free to Reason: Simple LLM Harnesses Outdiagnose Hand-Crafted Root Cause Analysis Agents*, arXiv 2610.35767, 2026.
+4. Beurer-Kellner et al., *Design Patterns for Securing LLM Agents against Prompt Injections*, arXiv 2506.08837, 2025.

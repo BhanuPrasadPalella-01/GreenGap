@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INC-0C36B: incident package</title>
+<style>:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); scroll-margin-top: 8px; } .evidence:target { background: var(--warn); }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
+</head>
+<body>
+<main>
+<section id="top">
+<div class="facts">
+<b>INC-0C36B</b>
+<span class="status false">&#10003; False alarm</span>
+<span>Severity <b>none</b></span>
+<span>Failure domain <b>none</b></span>
+
+<span>Confidence <b>Medium</b> <a href="#confidence">why</a></span>
+</div>
+<h1 class="clamp2">False alarm: customer_lookup removed more records than usual by its own filter, as planned: 2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, as intended.; a known event covers this date: 2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, as intended..</h1>
+<div class="grid">
+<div class="card">
+<h2>Records through customer_lookup, 4 affected run(s)</h2>
+<div class="fall">
+<span class="clamp1">In</span><span class="track" title="In: 57,993"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">57,993</span><span class="soft clamp1"></span>
+<span class="clamp1">filtered</span><span class="track" title="filtered: -13,081"><i class="bad" style="left:77.44%;width:22.56%"></i></span><span class="n">-13,081</span><span class="soft clamp1">abnormal</span>
+<span class="clamp1">unexplained</span><span class="track" title="unexplained: 0"></span><span class="n">0</span><span class="soft clamp1"></span>
+<span class="clamp1">Out</span><span class="track" title="Out: 44,912"><i class="total" style="left:0.00%;width:77.44%"></i></span><span class="n">44,912</span><span class="soft clamp1"></span>
+</div>
+<p class="hops clamp1"><span class="soft">scan_validator &#10003;</span> → <span class="soft">repeat_remover &#10003;</span> → <span class="soft">sort_by_event_time &#10003;</span> → <b>customer_lookup &#10007;</b> → <span class="soft">eta_publisher &#10003;</span> <span class="soft">and 1 more</span> <a href="#ledger">All counts</a></p>
+</div>
+<div class="card">
+<h2>Recent changes</h2>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>330cbb1</b>: New dashboard colours for tracking_intake</span>
+</div>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>b9e6e94</b>: Fix typo in the scan_validator README</span>
+</div>
+<p><a href="#changes">Reasons</a></p></div>
+<div class="card">
+<h2>Impact</h2>
+<p class="clamp3">No impact was found</p>
+<p class="clamp1"><b>Still open:</b> no alerts provided</p><p><a href="#open">4 open point(s)</a></p></div>
+<div class="card">
+<h2><span class="na">NOT APPLIED</span> Proposed fix (waiting)</h2>
+<p class="clamp2">Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.</p>
+<p class="clamp1"><b>Recovery:</b> not needed.</p>
+<p><a href="#fix">Risks, validation and rollback</a></p>
+</div>
+</div>
+<div class="card decide">
+<div class="row">
+<input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
+<input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
+<input class="pick" type="radio" name="pick" id="c2"><label class="button" for="c2">Investigate more</label>
+<span class="soft">Pick one to see the command that records it, or run <code>greengap serve</code> to decide on the page.</span>
+<pre class="command k0">greengap decide INC-0C36B APPROVE --by &#39;YOUR NAME&#39; --package cad6a72b526e --out out/no_model</pre>
+<pre class="command k1">greengap decide INC-0C36B REJECT --by &#39;YOUR NAME&#39; --package cad6a72b526e --out out/no_model</pre>
+<pre class="command k2">greengap decide INC-0C36B REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package cad6a72b526e --out out/no_model</pre>
+</div>
+<p class="soft" style="margin:4px 0 0">A decision is only recorded. GreenGap applies nothing, whatever you choose.</p>
+</div>
+</section>
+
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED</summary>
+<h3>Stop the leak: NOT APPLIED</h3>
+<p>Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.</p>
+<p>Type: waiting. Repository: not known. File: not known.</p>
+<p>No file needs to change for this step.</p>
+<p>Affected components: none</p>
+<div class="grid"><div><h3>Risks</h3><ul><li>If the triage is wrong, a real problem stays open. Check the signs it lists before you close the alert.</li></ul></div><div><h3>Validation</h3><ul><li>The next runs stay within their usual range.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Reopen the alert. Nothing was changed, so nothing needs to be undone.</li></ul>
+<p>Evidence: <a href="#EV-CALENDAR-0001">EV-CALENDAR-0001</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></p>
+<h3>Recover the data: NOT APPLIED</h3>
+<ol><li>Nothing to recover. The evidence shows no unintended loss of records.</li></ol>
+<div class="grid"><div><h3>Risks</h3><ul><li>None, because no data changes.</li></ul></div><div><h3>Validation</h3><ul><li>The source and destination counts still match.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>None needed.</li></ul>
+<p>Evidence: <a href="#EV-CALENDAR-0001">EV-CALENDAR-0001</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></p>
+</details>
+
+<details id="confidence" open><summary>Confidence: Medium</summary>
+<p>Fixed rules set this level. The model does not rate itself.</p>
+<ol><li>Start at Low.</li><li>Raise to Medium: 2 independent source types agree (calendar, run records).</li><li>The ledger explains the loss: 0% is unexplained.</li><li>Limit Medium: nothing shows that a change is large enough to explain the loss.</li><li>Result: Medium.</li></ol>
+</details>
+
+<details id="open" open><summary>Open points and what could not be checked</summary>
+<h3>Could not check</h3><ul><li>no alerts provided</li><li>no metrics provided</li><li>Change 330cbb1 could not be cleared or confirmed: it touches tracking_intake, upstream of customer_lookup; it was made at 2026-07-10 16:00:00Z, but a healthy run started later, at 2026-07-12 17:10:00Z; nothing we have links this change to a number of records</li><li>Change b9e6e94 could not be cleared or confirmed: it touches scan_validator, upstream of customer_lookup; it was made at 2026-07-09 07:00:00Z, but a healthy run started later, at 2026-07-12 17:10:00Z; nothing we have links this change to a number of records</li></ul></details>
+
+<details id="hypotheses" open><summary>Hypotheses</summary>
+<table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
+<tr><td>H1</td><td>confirmed</td><td>This is a false alarm: customer_lookup removed more records than usual by its own filter, as planned: 2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, as intended.; a known event covers this date: 2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, as intended.</td><td><a href="#EV-CALENDAR-0001">EV-CALENDAR-0001</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></td><td></td></tr>
+</table>
+</details>
+
+<details id="chain" open><summary>Causal chain and symptoms</summary>
+<p>No root cause was established.</p><ol></ol>
+<h3>Symptoms</h3>
+<ul></ul>
+</details>
+
+<details id="timeline" open><summary>Timeline</summary>
+<table><tr><td>2026-07-12 18:10:00Z</td><td>first abnormal run at customer_lookup</td><td><a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></td></tr>
+<tr><td>2026-07-12 22:00:00Z</td><td>signal raised</td><td><a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></td></tr>
+</table>
+</details>
+
+<details id="changes" open><summary>Changes</summary>
+<table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>330cbb1</b> (config, 2026-07-10 16:00:00Z)<br>New dashboard colours for tracking_intake</td><td>unknown</td><td>yes</td><td>unknown</td><td>unknown</td><td>it touches tracking_intake, upstream of customer_lookup; it was made at 2026-07-10 16:00:00Z, but a healthy run started later, at 2026-07-12 17:10:00Z; nothing we have links this change to a number of records</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td><b>b9e6e94</b> (commit, 2026-07-09 07:00:00Z)<br>Fix typo in the scan_validator README</td><td>unknown</td><td>yes</td><td>unknown</td><td>unknown</td><td>it touches scan_validator, upstream of customer_lookup; it was made at 2026-07-09 07:00:00Z, but a healthy run started later, at 2026-07-12 17:10:00Z; nothing we have links this change to a number of records</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+</table>
+</details>
+
+<details id="ledger" open><summary>Record counts at every step</summary>
+<p>divergent. </p>
+<table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
+<tr><td>tracking_intake</td><td>balanced</td><td>59,066</td><td>59,066</td><td></td><td>0</td><td></td></tr>
+<tr><td>scan_validator</td><td>balanced</td><td>59,066</td><td>58,817</td><td>rejected 249</td><td>0</td><td>rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</td></tr>
+<tr><td>repeat_remover</td><td>balanced</td><td>58,817</td><td>58,045</td><td>dedup removed 772</td><td>0</td><td>dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline</td></tr>
+<tr><td>sort_by_event_time</td><td>balanced</td><td>58,045</td><td>57,993</td><td>late 52</td><td>0</td><td>late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline</td></tr>
+<tr><td>customer_lookup</td><td>logged loss</td><td>57,993</td><td>44,912</td><td>filtered 13,081</td><td>0</td><td>filtered rate is 22.27%, baseline median is 2.49%; filtered rate is 22.96%, baseline median is 2.49%; filtered rate is 22.72%, baseline median is 2.49%; filtered rate is 22.25%, baseline median is 2.49%</td></tr>
+<tr><td>eta_publisher</td><td>balanced</td><td>44,912</td><td>44,912</td><td></td><td>0</td><td></td></tr>
+</table>
+</details>
+
+<details id="alerts"><summary>Triage signs and alerts</summary>
+<h3>Signs of a real incident</h3><ul><li>None.</li></ul>
+<h3>Signs of a false alarm</h3><ul><li>customer_lookup removed more records than usual by its own filter, as planned: 2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, as intended. <a href="#EV-CALENDAR-0001">EV-CALENDAR-0001</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></li><li>a known event covers this date: 2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, as intended. <a href="#EV-CALENDAR-0001">EV-CALENDAR-0001</a></li></ul>
+<h3>Notes</h3><ul><li>completeness is 77.44%, target 98% (breached), but the missing records were removed on purpose</li></ul><h3>Alert groups</h3><ul><li>No alerts were provided.</li></ul>
+</details>
+
+
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked</summary>
+<div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-monitor</span><pre>2026-07-12T22:00:00Z filter_rate: customer_lookup filtered far more rows than usual [signal time 2026-07-12 22:00:00Z]</pre></div>
+<div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 157 to 175</span><pre>tracking_intake: status balanced; in=59066 out=59066 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 11944.5, median out 11944.5</pre></div>
+<div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 158 to 176</span><pre>scan_validator: status balanced; in=59066 out=58817 rejected=249 missing=249 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 11944.5, median out 11892; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0003"><b>EV-LEDGER-0003</b> <span class="soft">runs.jsonl, line 159 to 177</span><pre>repeat_remover: status balanced; in=58817 out=58045 dedup_removed=772 missing=772 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 11892, median out 11724; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0004"><b>EV-LEDGER-0004</b> <span class="soft">runs.jsonl, line 160 to 178</span><pre>sort_by_event_time: status balanced; in=58045 out=57993 late=52 missing=52 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 11724, median out 11713.5; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0005"><b>EV-LEDGER-0005</b> <span class="soft">runs.jsonl, line 161 to 179</span><pre>customer_lookup: status logged_loss; in=57993 out=44912 filtered=13081 missing=13081 unexplained=0 abnormal=13081; runs checked 4, abnormal 4; onset 2026-07-12 18:10:00Z; baseline of 20 runs, median in 11713.5, median out 11431; filtered rate is 22.27%, baseline median is 2.49%; filtered rate is 22.96%, baseline median is 2.49%; filtered rate is 22.72%, baseline median is 2.49%; filtered rate is 22.25%, baseline median is 2.49%</pre></div>
+<div class="evidence" id="EV-LEDGER-0006"><b>EV-LEDGER-0006</b> <span class="soft">runs.jsonl, line 162 to 180</span><pre>eta_publisher: status balanced; in=44912 out=44912 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 11431, median out 11431</pre></div>
+<div class="evidence" id="EV-SLA-0001"><b>EV-SLA-0001</b> <span class="soft">sla</span><pre>SLA breached: completeness is 77.44%, target 98% (breached)</pre></div>
+<div class="evidence" id="EV-LATE-0001"><b>EV-LATE-0001</b> <span class="soft">freshness</span><pre>52 late record(s), outcome unknown; allowed_lateness 45 minutes at repo_snapshot/jobs/sort_by_event_time.yaml:5</pre></div>
+<div class="evidence" id="EV-CHANGE-0001"><b>EV-CHANGE-0001</b> <span class="soft">changes.jsonl, line 2</span><pre>330cbb1 at 2026-07-10 16:00:00Z: New dashboard colours for tracking_intake [unknown; location yes, timing unknown, size unknown; it touches tracking_intake, upstream of customer_lookup; it was made at 2026-07-10 16:00:00Z, but a healthy run started later, at 2026-07-12 17:10:00Z; nothing we have links this change to a number of records]</pre></div>
+<div class="evidence" id="EV-CHANGE-0002"><b>EV-CHANGE-0002</b> <span class="soft">changes.jsonl, line 1</span><pre>b9e6e94 at 2026-07-09 07:00:00Z: Fix typo in the scan_validator README [unknown; location yes, timing unknown, size unknown; it touches scan_validator, upstream of customer_lookup; it was made at 2026-07-09 07:00:00Z, but a healthy run started later, at 2026-07-12 17:10:00Z; nothing we have links this change to a number of records]</pre></div>
+<div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>15 components from lineage data; fault first shows at customer_lookup; upstream [&#39;parcels_ordered&#39;, &#39;sort_by_event_time&#39;, &#39;scans_unique&#39;, &#39;repeat_remover&#39;, &#39;tracking_checked&#39;, &#39;scan_validator&#39;, &#39;parcel_events&#39;, &#39;tracking_intake&#39;, &#39;depot_drop&#39;]; downstream 5: [&#39;parcels_zoned&#39;, &#39;eta_publisher&#39;, &#39;delivery_promise&#39;, &#39;customer_tracking_page&#39;, &#39;hub_planning_sheet&#39;]</pre></div>
+<div class="evidence" id="EV-CALENDAR-0001"><b>EV-CALENDAR-0001</b> <span class="soft">tickets/planned-events.md, line 2</span><pre>2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, as intended.</pre></div>
+</details>
+
+<details id="trace"><summary>Trace: 8 steps</summary>
+<table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;INC-0C36B&#34;, &#34;bundle_hash&#34;: &#34;a811278f0f9d86288289d2df16b8ae07019cb7be9fe0b2a9e9d192bdd8ea4ffb&#34;, &#34;content_hash&#34;: &#34;9ab48f5ab6615299d586f56d9d364086fcea5e15e18dad85a8d0b988876b030f&#34;, &#34;provider&#34;: &#34;none&#34;, &#34;model&#34;: null, &#34;version&#34;: &#34;0.2.0&#34;}</code></td></tr>
+<tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;false_alarm&#34;, &#34;real_signs&#34;: [], &#34;false_alarm_signs&#34;: [{&#34;text&#34;: &#34;customer_lookup removed more records than usual by its own filter, as planned: 2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, as intended.&#34;, &#34;evidence&#34;: [&#34;EV-CALENDAR-0001&#34;, &#34;EV-LEDGER-0005&#34;]}, {&#34;text&#34;: &#34;a known event covers this date: 2026-07-12 planned loa [cut]</code></td></tr>
+<tr><td>3</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the model is switched off&#34;}</code></td></tr>
+<tr><td>4</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;statement&#34;: &#34;This is a false alarm: customer_lookup removed more records than usual by its own filter, as planned: 2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, as intended.; a known event covers this date: 2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, [cut]</code></td></tr>
+<tr><td>5</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;status&#34;: &#34;confirmed&#34;, &#34;evidence_for&#34;: [&#34;EV-CALENDAR-0001&#34;, &#34;EV-LEDGER-0005&#34;], &#34;evidence_against&#34;: []}</code></td></tr>
+<tr><td>6</td><td>diagnosis</td><td><code>{&#34;decided_by&#34;: &#34;rules&#34;, &#34;confidence&#34;: &#34;Medium&#34;, &#34;abstain&#34;: false, &#34;rule_trace&#34;: [&#34;Start at Low.&#34;, &#34;Raise to Medium: 2 independent source types agree (calendar, run records).&#34;, &#34;The ledger explains the loss: 0% is unexplained.&#34;, &#34;Limit Medium: nothing shows that a change is large enough to explain the loss.&#34;, &#34;Result: Medium.&#34;], &#34;guards&#34;: [{&#34;guard&#34;: &#34;coverage&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;every type [cut]</code></td></tr>
+<tr><td>7</td><td>remediation</td><td><code>{&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;playbook&#34;: &#34;none&#34;, &#34;caution&#34;: null, &#34;recommended_decision&#34;: &#34;APPROVE&#34;, &#34;stop_the_leak&#34;: {&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;type&#34;: &#34;waiting&#34;, &#34;repo&#34;: null, &#34;file&#34;: null, &#34;change_summary&#34;: &#34;Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.&#34;, &#34;proposed_diff&#34;: null, &#34;diff_note&#34;: &#34;No file needs to change for this step.&#34;, &#34;risk [cut]</code></td></tr>
+<tr><td>8</td><td>run end</td><td><code>{&#34;usage&#34;: {&#34;llm_calls&#34;: 0, &#34;tool_calls&#34;: 0, &#34;tokens_in&#34;: 0, &#34;tokens_out&#34;: 0, &#34;agent_seconds&#34;: 0.0, &#34;wall_clock_s&#34;: 0.1}, &#34;bundle_hash&#34;: &#34;a811278f0f9d86288289d2df16b8ae07019cb7be9fe0b2a9e9d192bdd8ea4ffb&#34;, &#34;unchanged&#34;: true}</code></td></tr>
+</table>
+<p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
+</details>
+
+<details id="proof" open><summary>Run details and read-only proof</summary>
+<p>Decided by fixed rules, because the model is switched off. Mode: no llm. Provider: none.</p>
+<p>0 model calls, 0 tool calls, 0 tokens in, 0 tokens out, 0.1 seconds.</p>
+<p>Incident files unchanged. Hash before: <code>a811278f0f9d86288289d2df16b8ae07019cb7be9fe0b2a9e9d192bdd8ea4ffb</code>. After: <code>a811278f0f9d86288289d2df16b8ae07019cb7be9fe0b2a9e9d192bdd8ea4ffb</code>.</p>
+<p>Blocked actions: 0.</p>
+<h3>Checks on the diagnosis</h3>
+<ul><li>coverage: passed, every type of evidence was read</li><li>grounding: passed, the conclusion cites real evidence, and its numbers appear there</li><li>consistency: passed, the verdict, the hypotheses and the root cause agree</li><li>suspect: passed, no strong suspect was ignored or left undecided</li></ul>
+<p>Masked values: name 2.</p>
+<p>GreenGap 0.2.0, 2026-12-27T10:48:34+00:00. Package <code>cad6a72b526e3be9d25834e623715b79a9549b926f9bebd4f621c03131511f1b</code>. <a href="package.json">package.json</a></p>
+</details>
+</main>
+</body>
+</html>

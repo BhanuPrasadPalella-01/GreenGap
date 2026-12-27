@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INC-EEEA1: incident package</title>
+<style>:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); scroll-margin-top: 8px; } .evidence:target { background: var(--warn); }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
+</head>
+<body>
+<main>
+<section id="top">
+<div class="facts">
+<b>INC-EEEA1</b>
+<span class="status real">&#9650; Real incident</span>
+<span>Severity <b>SEV3</b></span>
+<span>Failure domain <b>auth permissions connectivity</b></span>
+<span>First affected <b>promise_writer</b></span>
+<span>Confidence <b>Medium</b> <a href="#confidence">why</a></span>
+</div>
+<h1 class="clamp2">New error in promise_writer, 4 time(s): 2026-10-09T10:06:00Z ERROR promise_writer could not connect to db-72.internal:5432, connection timed out. Cause: change 46b34ce, Firewall: close port 5432 to db-72.internal</h1>
+<div class="grid">
+<div class="card">
+<h2>Record counts</h2>
+<p>The incident data holds no record counts, so a loss of records can neither be shown nor ruled out.</p>
+</div>
+<div class="card">
+<h2>Recent changes</h2>
+<div class="change prime_suspect">
+<span class="tag bad-ink">Named as the cause</span>
+<span class="clamp1"><b>46b34ce</b>: Firewall: close port 5432 to db-72.internal</span>
+</div>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>d712308</b>: New dashboard colours for customer_lookup</span>
+</div>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>8b3eb56</b>: Fix typo in the sort_by_event_time README</span>
+</div>
+<p><a href="#changes">Reasons</a></p></div>
+<div class="card">
+<h2>Impact</h2>
+<p class="clamp3">The number of shipment scans affected is unknown; SLA unknown: an SLA was provided but the data to check it was not; 3 downstream component(s): delivery_promise, customer_tracking_page, ops_dashboard; critical: delivery_promise=high. Score 2.</p>
+<p class="clamp1"><b>Still open:</b> Not settled: The promise_writer failure is a false alarm and the error is benign.</p><p><a href="#open">5 open point(s)</a></p></div>
+<div class="card">
+<h2><span class="na">NOT APPLIED</span> Proposed fix (infrastructure)</h2>
+<p class="clamp2">Restore the network path that promise_writer needs, limited to its own source, target and port.</p>
+<p class="clamp1"><b>Recovery:</b> not known if needed. Count the records at the source and at the destination for the affected time. The incident data does not hold these counts, so the loss is unknown.</p>
+<p><a href="#fix">Risks, validation and rollback</a></p>
+</div>
+</div>
+<div class="card decide">
+<div class="row">
+<input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
+<input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
+<input class="pick" type="radio" name="pick" id="c2"><label class="button" for="c2">Investigate more</label>
+<span class="soft">Pick one to see the command that records it, or run <code>greengap serve</code> to decide on the page.</span>
+<pre class="command k0">greengap decide INC-EEEA1 APPROVE --by &#39;YOUR NAME&#39; --package 1c1ab35fc836 --out out/first_live/practice</pre>
+<pre class="command k1">greengap decide INC-EEEA1 REJECT --by &#39;YOUR NAME&#39; --package 1c1ab35fc836 --out out/first_live/practice</pre>
+<pre class="command k2">greengap decide INC-EEEA1 REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 1c1ab35fc836 --out out/first_live/practice</pre>
+</div>
+<p class="soft" style="margin:4px 0 0">A decision is only recorded. GreenGap applies nothing, whatever you choose.</p>
+</div>
+</section>
+
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED</summary>
+<h3>Stop the leak: NOT APPLIED</h3>
+<p>Restore the network path that promise_writer needs, limited to its own source, target and port.</p>
+<p>Type: infrastructure. Repository: not known. File: not known.</p>
+<p>No diff: the model named a file that it was not shown.</p>
+<p>Affected components: promise_writer, delivery_promise, customer_tracking_page, ops_dashboard</p>
+<div class="grid"><div><h3>Risks</h3><ul><li>A rule that is too wide exposes the service to other networks.</li></ul></div><div><h3>Validation</h3><ul><li>Try the fix on a copy of the affected input, away from production.</li><li>promise_writer completes a run with its own identity and without a refusal.</li><li>The identity has no permission that it does not need.</li><li>promise_writer finishes its next run, and its output count matches its input count.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Remove the restored permission or rule again.</li></ul>
+<p>Evidence: <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-ERROR-0001">EV-ERROR-0001</a></p>
+<h3>Recover the data: NOT APPLIED</h3>
+<ol><li>Count the records at the source and at the destination for the affected time. The incident data does not hold these counts, so the loss is unknown.</li><li>If records are missing, rerun the failed job for that time after the fix, writing to a staging table first.</li></ol>
+<div class="grid"><div><h3>Risks</h3><ul><li>A rerun can add records twice if part of the output was already written.</li></ul></div><div><h3>Validation</h3><ul><li>The two counts match after the rerun.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Keep a copy of the affected destination data before the first write.</li><li>If the counts do not match, restore that copy and delete the staging data.</li></ul>
+<p>Evidence: <a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></p>
+</details>
+
+<details id="confidence" open><summary>Confidence: Medium</summary>
+<p>Fixed rules set this level. The model does not rate itself.</p>
+<ol><li>Start at Low.</li><li>Raise to Medium: 2 independent source types agree (changes, logs).</li><li>Limit Medium: there are not enough record counts to build a ledger.</li><li>Result: Medium.</li></ol>
+</details>
+
+<details id="open" open><summary>Open points and what could not be checked</summary>
+<h3>Open points</h3><ul><li>Not settled: The promise_writer failure is a false alarm and the error is benign.</li></ul><h3>Could not check</h3><ul><li>no metrics provided</li><li>no runs provided</li><li>Change d712308 could not be cleared or confirmed: it touches customer_lookup, upstream of promise_writer; it was made 49.1 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with</li><li>Change 8b3eb56 could not be cleared or confirmed: it touches sort_by_event_time, upstream of promise_writer; it was made 53.1 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with</li></ul></details>
+
+<details id="hypotheses" open><summary>Hypotheses</summary>
+<table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
+<tr><td>H1</td><td>confirmed</td><td>The firewall change (46b34ce) caused the promise_writer to fail by closing port 5432 to db-72.internal.</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-ERROR-0001">EV-ERROR-0001</a></td><td></td></tr>
+<tr><td>H2</td><td>open</td><td>The promise_writer failure is a false alarm and the error is benign.</td><td></td><td><a href="#EV-ERROR-0001">EV-ERROR-0001</a></td></tr>
+</table>
+<p><b>Sent back at step 2:</b> coverage: you have not read these evidence types: LATE (EV-LATE-0001); SLA (EV-SLA-0001) <b>Result:</b> the conclusion stayed the same</p><p><b>Sent back at step 3:</b> coverage: you have not read these evidence types: LATE (EV-LATE-0001); SLA (EV-SLA-0001) <b>Result:</b> the conclusion stayed the same</p></details>
+
+<details id="chain" open><summary>Causal chain and symptoms</summary>
+<p><b>Root cause</b> in promise_writer (change 46b34ce): Firewall change closed port 5432 to db-72.internal <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-ERROR-0001">EV-ERROR-0001</a></p><ol><li>46b34ce → promise_writer <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-ERROR-0001">EV-ERROR-0001</a></li></ol>
+<h3>Symptoms</h3>
+<ul><li>2026-10-09T10:06:00Z ERROR promise_writer could not connect to db-72.internal:5432, connection timed out <a href="#EV-ERROR-0001">EV-ERROR-0001</a></li><li>2026-10-09T14:00:00Z row_count: delivery_promise looks incomplete compared with scanner_topic <a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></li><li>0 late record(s), outcome none; allowed_lateness 45 minutes at repo_snapshot/jobs/sort_by_event_time.yaml:5 <a href="#EV-LATE-0001">EV-LATE-0001</a></li><li>SLA unknown: an SLA was provided but the data to check it was not <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
+</details>
+
+<details id="timeline" open><summary>Timeline</summary>
+<table><tr><td>2026-10-09 09:19:00Z</td><td>Firewall change (46b34ce) closed port 5432 to db-72.internal</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td>2026-10-09 10:06:00Z</td><td>promise_writer failed to connect to db-72.internal:5432</td><td><a href="#EV-ERROR-0001">EV-ERROR-0001</a></td></tr>
+</table>
+</details>
+
+<details id="changes" open><summary>Changes</summary>
+<table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>46b34ce</b> (infra, 2026-10-09 09:19:00Z)<br>Firewall: close port 5432 to db-72.internal</td><td>prime suspect</td><td>yes</td><td>yes</td><td>yes</td><td>it touches promise_writer, where the fault first shows; it was made 47 minutes before the onset at 2026-10-09 10:06:00Z; no records were lost, but the change and the error share db-72, internal</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td><b>d712308</b> (config, 2026-10-07 09:00:00Z)<br>New dashboard colours for customer_lookup</td><td>unknown</td><td>yes</td><td>unknown</td><td>unknown</td><td>it touches customer_lookup, upstream of promise_writer; it was made 49.1 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td><b>8b3eb56</b> (commit, 2026-10-07 05:00:00Z)<br>Fix typo in the sort_by_event_time README</td><td>unknown</td><td>yes</td><td>unknown</td><td>unknown</td><td>it touches sort_by_event_time, upstream of promise_writer; it was made 53.1 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+</table>
+</details>
+
+<details id="ledger" open><summary>Record counts at every step</summary>
+<p>unavailable. no record counts in run records or logs</p>
+<table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
+</table>
+</details>
+
+<details id="alerts"><summary>Triage signs and alerts</summary>
+<h3>Signs of a real incident</h3><ul><li>new error in promise_writer, 4 time(s): 2026-10-09T10:06:00Z ERROR promise_writer could not connect to db-72.internal:5432, connection timed out <a href="#EV-ERROR-0001">EV-ERROR-0001</a></li></ul>
+<h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
+<h3>Alert groups</h3><ul><li>1 alert(s) on promise_writer, 2026-10-09 11:36:00Z to 2026-10-09 11:36:00Z, 0 duplicate(s): promise_writer failed <a href="#EV-ALERT-0001">EV-ALERT-0001</a></li></ul>
+</details>
+
+
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked</summary>
+<div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-monitor</span><pre>2026-10-09T14:00:00Z row_count: delivery_promise looks incomplete compared with scanner_topic [signal time 2026-10-09 14:00:00Z]</pre></div>
+<div class="evidence" id="EV-ERROR-0001"><b>EV-ERROR-0001</b> <span class="soft">logs/promise_writer.log, line 7</span><pre>ERROR seen 4 time(s) in the window (first 2026-10-09 10:06:00Z, last 2026-10-09 13:03:00Z), 0 before it. Example: 2026-10-09T10:06:00Z ERROR promise_writer could not connect to db-72.internal:5432, connection timed out</pre></div>
+<div class="evidence" id="EV-ALERT-0001"><b>EV-ALERT-0001</b> <span class="soft">alerts.jsonl, line 1</span><pre>1 alert(s) AL-29614 on promise_writer, from 2026-10-09 11:36:00Z to 2026-10-09 11:36:00Z, 0 duplicate(s), still open. Messages: promise_writer failed</pre></div>
+<div class="evidence" id="EV-SLA-0001"><b>EV-SLA-0001</b> <span class="soft">sla</span><pre>SLA unknown: an SLA was provided but the data to check it was not</pre></div>
+<div class="evidence" id="EV-LATE-0001"><b>EV-LATE-0001</b> <span class="soft">freshness</span><pre>0 late record(s), outcome none; allowed_lateness 45 minutes at repo_snapshot/jobs/sort_by_event_time.yaml:5</pre></div>
+<div class="evidence" id="EV-CHANGE-0001"><b>EV-CHANGE-0001</b> <span class="soft">changes.jsonl, line 3</span><pre>46b34ce at 2026-10-09 09:19:00Z: Firewall: close port 5432 to db-72.internal [prime_suspect; location yes, timing yes, size yes; it touches promise_writer, where the fault first shows; it was made 47 minutes before the onset at 2026-10-09 10:06:00Z; no records were lost, but the change and the error share db-72, internal]</pre></div>
+<div class="evidence" id="EV-LOG-0001"><b>EV-LOG-0001</b> <span class="soft">logs/promise_writer.log, line 7</span><pre>2026-10-09T10:06:00Z ERROR promise_writer could not connect to db-72.internal:5432, connection timed out</pre></div>
+<div class="evidence" id="EV-CHANGE-0002"><b>EV-CHANGE-0002</b> <span class="soft">changes.jsonl, line 2</span><pre>d712308 at 2026-10-07 09:00:00Z: New dashboard colours for customer_lookup [unknown; location yes, timing unknown, size unknown; it touches customer_lookup, upstream of promise_writer; it was made 49.1 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with]</pre></div>
+<div class="evidence" id="EV-CHANGE-0003"><b>EV-CHANGE-0003</b> <span class="soft">changes.jsonl, line 1</span><pre>8b3eb56 at 2026-10-07 05:00:00Z: Fix typo in the sort_by_event_time README [unknown; location yes, timing unknown, size unknown; it touches sort_by_event_time, upstream of promise_writer; it was made 53.1 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with]</pre></div>
+<div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>15 components from lineage data; fault first shows at promise_writer; upstream [&#39;tracking_full&#39;, &#39;customer_lookup&#39;, &#39;tracking_windowed&#39;, &#39;sort_by_event_time&#39;, &#39;scans_unique&#39;, &#39;parcel_compactor&#39;, &#39;events_checked&#39;, &#39;parcel_rules&#39;, &#39;scans_raw&#39;, &#39;scan_ingest&#39;, &#39;scanner_topic&#39;]; downstream 3: [&#39;delivery_promise&#39;, &#39;customer_tracking_page&#39;, &#39;ops_dashboard&#39;]</pre></div>
+</details>
+
+<details id="trace"><summary>Trace: 24 steps</summary>
+<table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;INC-EEEA1&#34;, &#34;bundle_hash&#34;: &#34;f35d22dd626458e937dc0376b841f01ba4d5639b576bcadf8511b555cfe58bcf&#34;, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;version&#34;: &#34;0.2.0&#34;}</code></td></tr>
+<tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;new error in promise_writer, 4 time(s): 2026-10-09T10:06:00Z ERROR promise_writer could not connect to db-72.internal:5432, connection timed out&#34;, &#34;evidence&#34;: [&#34;EV-ERROR-0001&#34;]}], &#34;false_alarm_signs&#34;: [], &#34;notes&#34;: [], &#34;first_affected_component&#34;: &#34;promise_writer&#34;, &#34;onset&#34;: &#34;2026-10-09 10:06:00Z&#34;, &#34;domain&#34;: &#34;auth_permissions_connectivity&#34;, &#34;domain [cut]</code></td></tr>
+<tr><td>3</td><td>llm request</td><td><code>{&#34;call&#34;: 1, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>4</td><td>llm reply</td><td><code>{&#34;call&#34;: 1, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;&#34;, &#34;calls&#34;: [{&#34;id&#34;: &#34;call-1&#34;, &#34;name&#34;: &#34;get_evidence&#34;, &#34;args&#34;: {&#34;id&#34;: &#34;EV-SIGNAL-0001,EV-ERROR-0001,EV-ALERT-0001,EV-CHANGE-0001,EV-LOG-0001,EV-LINEAGE-0001&#34;}}], &#34;tokens_in&#34;: 2471, &#34;tokens_out&#34;: 75, &#34;seconds&#34;: 22.6}</code></td></tr>
+<tr><td>5</td><td>tool call</td><td><code>{&#34;tool&#34;: &#34;get_evidence&#34;, &#34;args&#34;: {&#34;id&#34;: &#34;EV-SIGNAL-0001,EV-ERROR-0001,EV-ALERT-0001,EV-CHANGE-0001,EV-LOG-0001,EV-LINEAGE-0001&#34;}}</code></td></tr>
+<tr><td>6</td><td>llm request</td><td><code>{&#34;call&#34;: 2, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>7</td><td>llm reply</td><td><code>{&#34;call&#34;: 2, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;{\n  \&#34;hypotheses\&#34;: [\n    {\n      \&#34;id\&#34;: \&#34;H1\&#34;,\n      \&#34;statement\&#34;: \&#34;The firewall change (46b34ce) caused the promise_writer to fail by closing port 5432 to db-72.internal.\&#34;,\n      \&#34;status\&#34;: \&#34;confirmed\&#34;,\n      \&#34;evidence_for\&#34;: [\&#34;EV-CHANGE-0001\&#34;, \&#34;EV-ERROR-0001\&#34;],\n      \&#34;evidence_against\&#34;: []\n    },\n    {\n   [cut]</code></td></tr>
+<tr><td>8</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;statement&#34;: &#34;The firewall change (46b34ce) caused the promise_writer to fail by closing port 5432 to db-72.internal.&#34;}</code></td></tr>
+<tr><td>9</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;status&#34;: &#34;confirmed&#34;, &#34;evidence_for&#34;: [&#34;EV-CHANGE-0001&#34;, &#34;EV-ERROR-0001&#34;], &#34;evidence_against&#34;: []}</code></td></tr>
+<tr><td>10</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;statement&#34;: &#34;The promise_writer failure is a false alarm and the error is benign.&#34;}</code></td></tr>
+<tr><td>11</td><td>loopback</td><td><code>{&#34;step_in_run&#34;: 2, &#34;reason&#34;: &#34;coverage: you have not read these evidence types: LATE (EV-LATE-0001); SLA (EV-SLA-0001)&#34;}</code></td></tr>
+<tr><td>12</td><td>llm request</td><td><code>{&#34;call&#34;: 3, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>13</td><td>llm reply</td><td><code>{&#34;call&#34;: 3, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;{\n  \&#34;hypotheses\&#34;: [\n    {\n      \&#34;id\&#34;: \&#34;H1\&#34;,\n      \&#34;statement\&#34;: \&#34;The firewall change (46b34ce) caused the promise_writer to fail by closing port 5432 to db-72.internal.\&#34;,\n      \&#34;status\&#34;: \&#34;confirmed\&#34;,\n      \&#34;evidence_for\&#34;: [\&#34;EV-CHANGE-0001\&#34;, \&#34;EV-ERROR-0001\&#34;],\n      \&#34;evidence_against\&#34;: []\n    },\n    {\n   [cut]</code></td></tr>
+<tr><td>14</td><td>loopback</td><td><code>{&#34;step_in_run&#34;: 3, &#34;reason&#34;: &#34;coverage: you have not read these evidence types: LATE (EV-LATE-0001); SLA (EV-SLA-0001)&#34;}</code></td></tr>
+<tr><td>15</td><td>llm request</td><td><code>{&#34;call&#34;: 4, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>16</td><td>llm reply</td><td><code>{&#34;call&#34;: 4, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;&#34;, &#34;calls&#34;: [{&#34;id&#34;: &#34;call-2&#34;, &#34;name&#34;: &#34;get_evidence&#34;, &#34;args&#34;: {&#34;id&#34;: &#34;EV-LATE-0001,EV-SLA-0001&#34;}}], &#34;tokens_in&#34;: 4715, &#34;tokens_out&#34;: 36, &#34;seconds&#34;: 2.6}</code></td></tr>
+<tr><td>17</td><td>tool call</td><td><code>{&#34;tool&#34;: &#34;get_evidence&#34;, &#34;args&#34;: {&#34;id&#34;: &#34;EV-LATE-0001,EV-SLA-0001&#34;}}</code></td></tr>
+<tr><td>18</td><td>llm request</td><td><code>{&#34;call&#34;: 5, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>19</td><td>llm reply</td><td><code>{&#34;call&#34;: 5, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;{\n  \&#34;hypotheses\&#34;: [\n    {\n      \&#34;id\&#34;: \&#34;H1\&#34;,\n      \&#34;statement\&#34;: \&#34;The firewall change (46b34ce) caused the promise_writer to fail by closing port 5432 to db-72.internal.\&#34;,\n      \&#34;status\&#34;: \&#34;confirmed\&#34;,\n      \&#34;evidence_for\&#34;: [\&#34;EV-CHANGE-0001\&#34;, \&#34;EV-ERROR-0001\&#34;],\n      \&#34;evidence_against\&#34;: []\n    },\n    {\n   [cut]</code></td></tr>
+<tr><td>20</td><td>diagnosis</td><td><code>{&#34;decided_by&#34;: &#34;model&#34;, &#34;confidence&#34;: &#34;Medium&#34;, &#34;abstain&#34;: false, &#34;rule_trace&#34;: [&#34;Start at Low.&#34;, &#34;Raise to Medium: 2 independent source types agree (changes, logs).&#34;, &#34;Limit Medium: there are not enough record counts to build a ledger.&#34;, &#34;Result: Medium.&#34;], &#34;guards&#34;: [{&#34;guard&#34;: &#34;coverage&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;every type of evidence was read&#34;}, {&#34;guard&#34;: &#34;grounding&#34;, &#34;passed&#34;: true, &#34;detail [cut]</code></td></tr>
+<tr><td>21</td><td>llm request</td><td><code>{&#34;call&#34;: 6, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: false}</code></td></tr>
+<tr><td>22</td><td>llm reply</td><td><code>{&#34;call&#34;: 6, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;{\&#34;path\&#34;: \&#34;path of the repo_snapshot/jobs/promise_writer.py\&#34;, \&#34;find\&#34;: \&#34;def run(client, rows):\\n    client.write(&#39;delivery_promise&#39;, rows, mode=&#39;merge&#39;, key=&#39;parcel_id&#39;)\&#34;, \&#34;replace\&#34;: \&#34;def run(client, rows):\\n    client.write(&#39;delivery_promise&#39;, rows, mode=&#39;merge&#39;, key=&#39;parcel_id&#39;, port=5432)\&#34;}&#34;, &#34;calls&#34;: [], &#34;tokens_in&#34;: [cut]</code></td></tr>
+<tr><td>23</td><td>remediation</td><td><code>{&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;playbook&#34;: &#34;auth_permissions_connectivity&#34;, &#34;caution&#34;: null, &#34;recommended_decision&#34;: &#34;APPROVE&#34;, &#34;stop_the_leak&#34;: {&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;type&#34;: &#34;infrastructure&#34;, &#34;repo&#34;: null, &#34;file&#34;: null, &#34;change_summary&#34;: &#34;Restore the network path that promise_writer needs, limited to its own source, target and port.&#34;, &#34;proposed_diff&#34;: null, &#34;diff_note&#34;: &#34;No diff: the model named a [cut]</code></td></tr>
+<tr><td>24</td><td>run end</td><td><code>{&#34;usage&#34;: {&#34;llm_calls&#34;: 6, &#34;tool_calls&#34;: 2, &#34;tokens_in&#34;: 20068, &#34;tokens_out&#34;: 2036, &#34;agent_seconds&#34;: 130.8, &#34;wall_clock_s&#34;: 130.9}, &#34;bundle_hash&#34;: &#34;f35d22dd626458e937dc0376b841f01ba4d5639b576bcadf8511b555cfe58bcf&#34;, &#34;unchanged&#34;: true}</code></td></tr>
+</table>
+<p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
+</details>
+
+<details id="proof" open><summary>Run details and read-only proof</summary>
+<p>Decided by the model qwen2.5:7b. Mode: live. Provider: ollama.</p>
+<p>6 model calls, 2 tool calls, 20,068 tokens in, 2,036 tokens out, 130.9 seconds.</p>
+<p>Incident files unchanged. Hash before: <code>f35d22dd626458e937dc0376b841f01ba4d5639b576bcadf8511b555cfe58bcf</code>. After: <code>f35d22dd626458e937dc0376b841f01ba4d5639b576bcadf8511b555cfe58bcf</code>.</p>
+<p>Blocked actions: 0.</p>
+<h3>Checks on the diagnosis</h3>
+<ul><li>coverage: passed, every type of evidence was read</li><li>grounding: passed, the conclusion cites real evidence, and its numbers appear there</li><li>consistency: passed, the verdict, the hypotheses and the root cause agree</li><li>change: passed, the change it names is real and was not cleared</li><li>upstream: passed, the position of the component could not be checked against the ledger</li><li>suspect: passed, no prime suspect was ignored</li></ul>
+<p>Masked values: name 2.</p>
+<p>GreenGap 0.2.0, 2026-12-26T17:18:04+00:00. Package <code>1c1ab35fc836cf29182796d3981f52e1424695d46192c6a9147e59d3f2c947d4</code>. <a href="package.json">package.json</a></p>
+</details>
+</main>
+</body>
+</html>

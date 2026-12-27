@@ -1,0 +1,11 @@
+{
+  "provider": "replay",
+  "model": "qwen2.5:7b",
+  "mode": "replay",
+  "llm_calls": 5,
+  "tool_calls": 2,
+  "tokens_in": 21456,
+  "tokens_out": 2610,
+  "agent_seconds": 0.0,
+  "wall_clock_s": 0.2
+}

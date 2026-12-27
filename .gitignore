@@ -7,4 +7,11 @@ __pycache__/
 organiser/
 heldout/
 .DS_Store
-out/
+out/*
+!out/practice/
+!out/updated/
+!out/hidden_cause/
+!out/repeat/
+!out/no_model/
+!out/first_live/
+!out/interrupted/
