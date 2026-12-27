@@ -51,7 +51,7 @@ class Client:
     def __init__(self, name, config, transport=None):
         settings = config["providers"][name]
         self.name, self.model, self.api = name, settings["model"], settings["api"]
-        self.url, self.context, self.settings, self.config = settings["url"], settings["context_tokens"], settings, config
+        self.url, self.context, self.settings, self.config = os.environ.get(settings.get("url_env", "")) or settings["url"], settings["context_tokens"], settings, config
         self.max_output = settings.get("max_output_tokens", config["max_output_tokens"])
         headers = {}
         if key_name := settings.get("key_env"):

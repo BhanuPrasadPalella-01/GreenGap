@@ -1,0 +1,5 @@
+*
+!pyproject.toml
+!LICENSE
+!greengap
+**/__pycache__

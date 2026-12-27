@@ -90,7 +90,7 @@ llm:
   max_attempts: 3
   max_wait_s: 45
   providers:
-    ollama: {api: ollama, url: "http://localhost:11434/api/chat", model: "qwen2.5:7b", context_tokens: 16384, seed: 7}
+    ollama: {api: ollama, url: "http://localhost:11434/api/chat", url_env: OLLAMA_URL, model: "qwen2.5:7b", context_tokens: 16384, seed: 7}
     gemini: {api: openai, url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", model: gemini-3.8-flash, key_env: GEMINI_API_KEY,
              context_tokens: 200000, reasoning_effort: low, max_output_tokens: 8000, fallback: [ollama]}
 
