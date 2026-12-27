@@ -12,6 +12,9 @@
 <body>
 <main>
 <section id="top">
+{% if p.run.mode == "replay" %}
+<div class="flags clamp1" role="status"><b>RECORDED REPLAY.</b> The model's replies were recorded{% if p.run.recorded %} on {{ p.run.recorded["at"][:10] }} with {{ p.run.recorded["model"] }}{% endif %}. The checks and rules ran again.</div>
+{% endif %}
 {% if p.security_flags %}
 <div class="flags clamp1" role="alert"><b>Warning:</b> {{ p.security_flags|length }} line(s) in the incident data try to give instructions to an AI. They were treated as data and not followed. <a href="#flags">See them</a></div>
 {% endif %}

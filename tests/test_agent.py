@@ -316,6 +316,8 @@ def test_replay_gives_the_same_diagnosis(tmp_path, monkeypatch):
     next(p for p in copy.iterdir() if p.is_file()).chmod(0o600)
     replay = run_incident(copy, tmp_path, replay_from=recording)
     assert replay["run"]["mode"] == "replay" and replay["diagnosis"] == live["diagnosis"] and replay["loopbacks"] == live["loopbacks"] and recording.read_bytes() == before
+    pages = {p.parent.name: p.read_text() for p in tmp_path.rglob("report.html")}
+    assert "RECORDED REPLAY" in pages.pop("replay") and not any("RECORDED REPLAY" in page for page in pages.values())
     with pytest.raises(LLMError, match="different version"):
         run_incident(LEVEL1 / "false_alarm", tmp_path, replay_from=recording)
 

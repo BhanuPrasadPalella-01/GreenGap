@@ -1,6 +1,6 @@
 # Adding a failure class
 
-A failure class is one YAML file in `greengap/playbooks/`. GreenGap loads every file in that folder, so you do not change any code. Until you add a class, incidents of that kind are handled as `unclassified` by `generic.yaml`.
+A failure class is one YAML file in `greengap/playbooks/`. GreenGap loads every file in that folder, so you do not change any code. Until you add a class, an incident of that kind gets the closest existing class, or `unclassified`, which `generic.yaml` handles.
 
 ## Example
 

@@ -4,6 +4,8 @@
 
 A package with an edit that a model wrote now recommends more investigation and says that an engineer must check or rewrite the edit. Before, it recommended approval. Exact reversals built by code keep their recommendation. This came after the final live score and does not touch the diagnosis: a replay of the 30 recorded runs gave the same diagnoses and drafts, with a new recommendation in the seven packages that hold such an edit.
 
+Reports of a replayed run now say RECORDED REPLAY at the top.
+
 ## Live score after the new checks (27 Dec 2026)
 
 Second live score with qwen2.5:7b on the same 30 practice incidents: 29 right, 1 stopped without a cause (the clock error), 0 wrong. All 13 answers with High confidence were right. With the true cause removed from 8 bundles, no innocent change was blamed. Three incidents run three times each gave the same conclusion every time. The rules alone also get 29 of 30. The engine did not change for this score.
