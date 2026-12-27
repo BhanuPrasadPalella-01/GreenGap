@@ -9,8 +9,8 @@ Built for Level 2 of the IITM FedEx SMART Center Hackathon.
 You need Docker, or Python 3.11 or newer. On Windows, use WSL or Git Bash.
 
 ```bash
-git clone https://github.com/Abhiram-ch7/Green-Gap_AI-
-cd Green-Gap_AI-
+git clone https://github.com/BhanuPrasadPalella-01/GreenGap
+cd GreenGap
 ./run.sh incidents/ --provider none
 ```
 
@@ -110,6 +110,6 @@ Read these figures with care:
 
 Run the tests with `.venv/bin/pip install -e ".[dev]"` and then `.venv/bin/python -m pytest`.
 
-`greengap_round1/` and `misleading_change/` hold the Level 1 submission. The Level 1 documents said that code forces the agent to read every file, but the submitted `agent.py` has no such check. Level 2 does check that every type of evidence was read.
+`greengap_round1/` and `misleading_change/` hold the Level 1 submission, which was developed in [Abhiram-ch7/Green-Gap_AI-](https://github.com/Abhiram-ch7/Green-Gap_AI-). The Level 1 documents said that code forces the agent to read every file, but the submitted `agent.py` has no such check. Level 2 does check that every type of evidence was read.
 
 MIT licence.
