@@ -49,10 +49,26 @@ pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px
 details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
 summary { font-weight: 600; cursor: pointer; }
 table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
-.evidence { padding: 6px 0; border-top: 1px solid var(--line); scroll-margin-top: 8px; } .evidence:target { background: var(--warn); }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
 </head>
 <body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
 <main>
 <section id="top">
 <div class="facts">
@@ -66,7 +82,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <h1 class="clamp2">9316 of 55026 shipment scans went missing at customer_lookup. Cause: change 43f4b1a, Tidy up the zone lookup</h1>
 <div class="grid">
 <div class="card">
-<h2>Records through customer_lookup, 4 affected run(s)</h2>
+<h2><i class="num">1</i> Records through customer_lookup, 4 affected run(s)</h2>
 <div class="fall">
 <span class="clamp1">In</span><span class="track" title="In: 55,026"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">55,026</span><span class="soft clamp1"></span>
 <span class="clamp1">filtered</span><span class="track" title="filtered: -855"><i class="normal" style="left:98.45%;width:1.55%"></i></span><span class="n">-855</span><span class="soft clamp1">normal</span>
@@ -76,7 +92,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p class="hops clamp1"><span class="soft">intake_checker &#10003;</span> → <span class="soft">scan_dedup &#10003;</span> → <span class="soft">route_windower &#10003;</span> → <b>customer_lookup &#10007;</b> → <span class="soft">promise_writer &#10003;</span> <span class="soft">and 1 more</span> <a href="#ledger">All counts</a></p>
 </div>
 <div class="card">
-<h2>Recent changes</h2>
+<h2><i class="num">2</i> Recent changes</h2>
 <div class="change unknown">
 <span class="tag bad-ink">Named as the cause</span>
 <span class="clamp1"><b>43f4b1a</b>: Tidy up the zone lookup</span>
@@ -95,17 +111,18 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </div>
 <p><a href="#changes">Reasons</a></p></div>
 <div class="card">
-<h2>Impact</h2>
+<h2><i class="num">3</i> Impact</h2>
 <p class="clamp3">9316 shipment scans affected (records missing or in excess, 16.9% of input); SLA breached: completeness is 83.07%, target 98% (breached); 5 downstream component(s): events_routed, promise_writer, eta_table, customer_tracking_page, hub_planning_sheet; critical: eta_table=high. Score 8.</p>
 <p class="clamp1"><b>Still open:</b> Not settled: The issue is a false alarm.</p><p><a href="#open">6 open point(s)</a></p></div>
 <div class="card">
-<h2><span class="na">NOT APPLIED</span> Proposed fix (code)</h2>
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (code)</h2>
 <p class="clamp2">Revert change 43f4b1a in customer_lookup, then roll it forward again once the problem is corrected.</p>
 <p class="clamp1"><b>Recovery:</b> Recover 9316 records that disappeared at customer_lookup without a log entry. Read the affected time again from scans_windowed into a staging table, and compare keys to find them.</p>
 <p><a href="#fix">Diff, risks, validation and rollback</a></p>
 </div>
 </div>
 <div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
 <div class="row">
 <input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
 <input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
@@ -115,11 +132,10 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <pre class="command k1">greengap decide INC-2BB4B REJECT --by &#39;YOUR NAME&#39; --package eb835de1e263 --out out/repeat/2</pre>
 <pre class="command k2">greengap decide INC-2BB4B REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package eb835de1e263 --out out/repeat/2</pre>
 </div>
-<p class="soft" style="margin:4px 0 0">A decision is only recorded. GreenGap applies nothing, whatever you choose.</p>
 </div>
 </section>
 
-<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED</summary>
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
 <h3>Stop the leak: NOT APPLIED</h3>
 <p>Revert change 43f4b1a in customer_lookup, then roll it forward again once the problem is corrected.</p>
 <p>Type: code. Repository: not known. File: jobs/customer_lookup.sql.</p>
@@ -144,15 +160,15 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p>Evidence: <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></p>
 </details>
 
-<details id="confidence" open><summary>Confidence: Medium</summary>
+<details id="confidence" open><summary>Confidence: Medium <span class="about">Why it is this sure</span></summary>
 <p>Fixed rules set this level. The model does not rate itself.</p>
 <ol><li>Start at Low.</li><li>Raise to Medium: 2 independent source types agree (changes, run records).</li><li>Limit Medium: 100% of the affected records are unexplained, although change 43f4b1a edits a line that can cause this.</li><li>Limit Medium: nothing shows that a change is large enough to explain the loss.</li><li>Limit Medium: some evidence speaks against it (EV-RUN-0001, EV-RUN-0002, EV-RUN-0003, EV-RUN-0004).</li><li>Result: Medium.</li></ol>
 </details>
 
-<details id="open" open><summary>Open points and what could not be checked</summary>
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
 <h3>Open points</h3><ul><li>Not settled: The issue is a false alarm.</li><li>100% of the affected records have no explanation yet.</li></ul><h3>Could not check</h3><ul><li>no metrics provided</li><li>Change 43f4b1a could not be cleared or confirmed: it touches customer_lookup, where the fault first shows; it was made 27 minutes before the onset at 2026-06-16 03:10:00Z; nothing we have links this change to a number of records; it edits &#34;JOIN&#34; in customer_lookup, which can remove rows without a log entry; the amount is not proven</li><li>Change 0481dd1 could not be cleared or confirmed: it touches tracking_intake, upstream of customer_lookup; it was made 41 minutes before the onset at 2026-06-16 03:10:00Z; nothing we have links this change to a number of records</li><li>Change a27d05a could not be cleared or confirmed: it touches intake_checker, upstream of customer_lookup; it was made at 2026-06-12 19:00:00Z, but a healthy run started later, at 2026-06-16 02:10:00Z; nothing we have links this change to a number of records</li></ul></details>
 
-<details id="hypotheses" open><summary>Hypotheses</summary>
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
 <table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
 <tr><td>H1</td><td>confirmed</td><td>The change 43f4b1a at 2026-06-16 02:43:00Z caused the issue.</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></td><td><a href="#EV-RUN-0001">EV-RUN-0001</a> <a href="#EV-RUN-0002">EV-RUN-0002</a> <a href="#EV-RUN-0003">EV-RUN-0003</a> <a href="#EV-RUN-0004">EV-RUN-0004</a> <a href="#EV-RUN-0005">EV-RUN-0005</a> <a href="#EV-RUN-0006">EV-RUN-0006</a> <a href="#EV-RUN-0007">EV-RUN-0007</a> <a href="#EV-RUN-0008">EV-RUN-0008</a> <a href="#EV-RUN-0009">EV-RUN-0009</a> <a href="#EV-RUN-0010">EV-RUN-0010</a> <a href="#EV-RUN-0011">EV-RUN-0011</a> <a href="#EV-RUN-0012">EV-RUN-0012</a></td></tr>
 <tr><td>H2</td><td>rejected</td><td>The change 0481dd1 at 2026-06-16 02:29:00Z caused the issue.</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></td><td><a href="#EV-RUN-0001">EV-RUN-0001</a> <a href="#EV-RUN-0002">EV-RUN-0002</a> <a href="#EV-RUN-0003">EV-RUN-0003</a> <a href="#EV-RUN-0004">EV-RUN-0004</a> <a href="#EV-RUN-0005">EV-RUN-0005</a> <a href="#EV-RUN-0006">EV-RUN-0006</a> <a href="#EV-RUN-0007">EV-RUN-0007</a> <a href="#EV-RUN-0008">EV-RUN-0008</a> <a href="#EV-RUN-0009">EV-RUN-0009</a> <a href="#EV-RUN-0010">EV-RUN-0010</a> <a href="#EV-RUN-0011">EV-RUN-0011</a> <a href="#EV-RUN-0012">EV-RUN-0012</a></td></tr>
@@ -160,17 +176,17 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="chain" open><summary>Causal chain and symptoms</summary>
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
 <p><b>Root cause</b> in customer_lookup (change 43f4b1a): Tidy up the zone lookup <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></p><ol><li>tracking_intake → intake_checker <a href="#EV-RUN-0001">EV-RUN-0001</a> <a href="#EV-RUN-0003">EV-RUN-0003</a></li><li>intake_checker → scan_dedup <a href="#EV-RUN-0003">EV-RUN-0003</a> <a href="#EV-RUN-0009">EV-RUN-0009</a></li><li>scan_dedup → route_windower <a href="#EV-RUN-0009">EV-RUN-0009</a> <a href="#EV-RUN-0010">EV-RUN-0010</a></li><li>route_windower → customer_lookup <a href="#EV-RUN-0010">EV-RUN-0010</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></li><li>customer_lookup → promise_writer <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></li></ol>
 <h3>Symptoms</h3>
 <ul><li>Customer_lookup: 9316 records missing or in excess (unlogged_leak). <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></li><li>Completeness is 83.07%, target 98% (breached). <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
 </details>
 
-<details id="timeline" open><summary>Timeline</summary>
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
 <table></table>
 </details>
 
-<details id="changes" open><summary>Changes</summary>
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
 <table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
 <tr><td><b>43f4b1a</b> (commit, 2026-06-16 02:43:00Z)<br>Tidy up the zone lookup</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches customer_lookup, where the fault first shows; it was made 27 minutes before the onset at 2026-06-16 03:10:00Z; nothing we have links this change to a number of records; it edits &#34;JOIN&#34; in customer_lookup, which can remove rows without a log entry; the amount is not proven</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
 <tr><td><b>0481dd1</b> (commit, 2026-06-16 02:29:00Z)<br>Add unit tests for tracking_intake</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches tracking_intake, upstream of customer_lookup; it was made 41 minutes before the onset at 2026-06-16 03:10:00Z; nothing we have links this change to a number of records</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
@@ -179,7 +195,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="ledger" open><summary>Record counts at every step</summary>
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
 <p>divergent. </p>
 <table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
 <tr><td>tracking_intake</td><td>balanced</td><td>55,938</td><td>55,938</td><td></td><td>0</td><td></td></tr>
@@ -191,14 +207,14 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="alerts"><summary>Triage signs and alerts</summary>
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
 <h3>Signs of a real incident</h3><ul><li>customer_lookup: 9316 records missing or in excess (unlogged_leak) <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></li><li>completeness is 83.07%, target 98% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
 <h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
 <h3>Alert groups</h3><ul><li>1 alert(s) on promise_writer, 2026-06-16 04:21:00Z to 2026-06-16 04:21:00Z, 0 duplicate(s): eta_table has fewer rows than expected <a href="#EV-ALERT-0001">EV-ALERT-0001</a></li></ul>
 </details>
 
 
-<details id="evidence" open><summary>Evidence, with secrets and personal data masked</summary>
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
 <div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-monitor</span><pre>2026-06-16T07:00:00Z row_count: eta_table looks incomplete compared with handheld_feed [signal time 2026-06-16 07:00:00Z]</pre></div>
 <div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 157 to 175</span><pre>tracking_intake: status balanced; in=55938 out=55938 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 13993, median out 13993</pre></div>
 <div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 158 to 176</span><pre>intake_checker: status balanced; in=55938 out=55750 rejected=188 missing=188 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 13993, median out 13941.5; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</pre></div>
@@ -277,7 +293,7 @@ retries: 3
 </pre></div>
 </details>
 
-<details id="trace"><summary>Trace: 52 steps</summary>
+<details id="trace"><summary>Trace: 52 steps <span class="about">Each step GreenGap took</span></summary>
 <table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;INC-2BB4B&#34;, &#34;bundle_hash&#34;: &#34;31f851f1d0c67f9c442fd211c3bc1d12faf6eb9186031d297da60d717c0c39ba&#34;, &#34;content_hash&#34;: &#34;7472b99178412560c7a5f007035717c02880ea8fa774c562d42721a038ea97b5&#34;, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;version&#34;: &#34;0.2.0&#34;}</code></td></tr>
 <tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;customer_lookup: 9316 records missing or in excess (unlogged_leak)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0005&#34;]}, {&#34;text&#34;: &#34;completeness is 83.07%, target 98% (breached)&#34;, &#34;evidence&#34;: [&#34;EV-SLA-0001&#34;]}], &#34;false_alarm_signs&#34;: [], &#34;notes&#34;: [], &#34;first_affected_component&#34;: &#34;customer_lookup&#34;, &#34;onset&#34;: &#34;2026-06-16 03:10:00Z&#34;, &#34;domain&#34;: &#34;unclassified&#34;, &#34;domain_scor [cut]</code></td></tr>
 <tr><td>3</td><td>llm request</td><td><code>{&#34;call&#34;: 1, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
@@ -334,7 +350,7 @@ retries: 3
 <p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
 </details>
 
-<details id="proof" open><summary>Run details and read-only proof</summary>
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
 <p>Decided by the model qwen2.5:7b. Mode: live. Provider: ollama.</p>
 <p>5 model calls, 30 tool calls, 29,567 tokens in, 3,598 tokens out, 374.9 seconds.</p>
 <p>Incident files unchanged. Hash before: <code>31f851f1d0c67f9c442fd211c3bc1d12faf6eb9186031d297da60d717c0c39ba</code>. After: <code>31f851f1d0c67f9c442fd211c3bc1d12faf6eb9186031d297da60d717c0c39ba</code>.</p>

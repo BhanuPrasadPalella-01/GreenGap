@@ -1,5 +1,9 @@
 # Changelog
 
+## Easier reports and one command to run them (28 Dec 2026)
+
+The list of incidents now explains itself, suggests four incidents to open first, and groups the rest by result. Each report has a menu, numbered steps from the record counts to the decision, and a link to the next incident without a decision. The pages still have no JavaScript. `./run.sh demo` investigates the practice incidents and shows the reports. `run.sh` now uses Python when it is installed, and Docker only when it is not, because the Docker image is untested. The diagnosis did not change.
+
 ## Edits written by a model are no longer recommended (27 Dec 2026)
 
 A package with an edit that a model wrote now recommends more investigation and says that an engineer must check or rewrite the edit. Before, it recommended approval. Exact reversals built by code keep their recommendation. This came after the final live score and does not touch the diagnosis: a replay of the 30 recorded runs gave the same diagnoses and drafts, with a new recommendation in the seven packages that hold such an edit.

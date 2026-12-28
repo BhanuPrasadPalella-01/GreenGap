@@ -49,10 +49,26 @@ pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px
 details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
 summary { font-weight: 600; cursor: pointer; }
 table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
-.evidence { padding: 6px 0; border-top: 1px solid var(--line); scroll-margin-top: 8px; } .evidence:target { background: var(--warn); }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
 </head>
 <body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
 <main>
 <section id="top">
 <div class="facts">
@@ -66,7 +82,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <h1 class="clamp2">10443 extra shipment scans appeared at status_exporter. Cause: change c6f937d, Switch the writer to append mode for speed</h1>
 <div class="grid">
 <div class="card">
-<h2>Records through status_exporter, 4 affected run(s)</h2>
+<h2><i class="num">1</i> Records through status_exporter, 4 affected run(s)</h2>
 <div class="fall">
 <span class="clamp1">In</span><span class="track" title="In: 19,232"><i class="total" style="left:0.00%;width:64.81%"></i></span><span class="n">19,232</span><span class="soft clamp1"></span>
 <span class="clamp1">unexplained</span><span class="track" title="unexplained: 10,443"><i class="bad" style="left:64.81%;width:35.19%"></i></span><span class="n">10,443</span><span class="soft clamp1">surplus</span>
@@ -75,7 +91,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p class="hops clamp1"><span class="soft">event_quality_check &#10003;</span> → <span class="soft">scan_dedup &#10003;</span> → <span class="soft">sort_by_event_time &#10003;</span> → <span class="soft">zone_mapper &#10003;</span> → <b>status_exporter &#10007;</b> <span class="soft">and 1 more</span> <a href="#ledger">All counts</a></p>
 </div>
 <div class="card">
-<h2>Recent changes</h2>
+<h2><i class="num">2</i> Recent changes</h2>
 <div class="change unknown">
 <span class="tag bad-ink">Named as the cause</span>
 <span class="clamp1"><b>c6f937d</b>: Switch the writer to append mode for speed</span>
@@ -94,17 +110,18 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </div>
 <p><a href="#changes">Reasons</a></p></div>
 <div class="card">
-<h2>Impact</h2>
+<h2><i class="num">3</i> Impact</h2>
 <p class="clamp3">10443 shipment scans affected (records missing or in excess, 54.3% of input); SLA met: completeness is 100.00%, target 98% (met); 3 downstream component(s): status_board, customer_tracking_page, sla_report; critical: status_board=high. Score 7.</p>
 <p class="clamp1"><b>Still open:</b> Not settled: The late records in the sort_by_event_time job caused the excess records in status_exporter.</p><p><a href="#open">8 open point(s)</a></p></div>
 <div class="card">
-<h2><span class="na">NOT APPLIED</span> Proposed fix (code)</h2>
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (code)</h2>
 <p class="clamp2">Revert change c6f937d in status_exporter, then roll it forward again once the problem is corrected.</p>
 <p class="clamp1"><b>Recovery:</b> Remove 10443 surplus records at status_exporter. List them by business key in a staging table, have someone check the list, and only then delete them.</p>
 <p><a href="#fix">Diff, risks, validation and rollback</a></p>
 </div>
 </div>
 <div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
 <div class="row">
 <input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
 <input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
@@ -114,11 +131,10 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <pre class="command k1">greengap decide INC-2215A REJECT --by &#39;YOUR NAME&#39; --package 7113d1a26b57 --out out/practice</pre>
 <pre class="command k2">greengap decide INC-2215A REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 7113d1a26b57 --out out/practice</pre>
 </div>
-<p class="soft" style="margin:4px 0 0">A decision is only recorded. GreenGap applies nothing, whatever you choose.</p>
 </div>
 </section>
 
-<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED</summary>
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
 <h3>Stop the leak: NOT APPLIED</h3>
 <p>Revert change c6f937d in status_exporter, then roll it forward again once the problem is corrected.</p>
 <p>Type: code. Repository: not known. File: jobs/status_exporter.py.</p>
@@ -141,35 +157,35 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p>Evidence: <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></p>
 </details>
 
-<details id="confidence" open><summary>Confidence: Medium</summary>
+<details id="confidence" open><summary>Confidence: Medium <span class="about">Why it is this sure</span></summary>
 <p>Fixed rules set this level. The model does not rate itself.</p>
 <ol><li>Start at Low.</li><li>Raise to Medium: 2 independent source types agree (changes, run records).</li><li>Limit Medium: 100% of the affected records are unexplained, although change c6f937d edits a line that can cause this.</li><li>Limit Medium: nothing shows that a change is large enough to explain the loss.</li><li>Result: Medium.</li></ol>
 </details>
 
-<details id="open" open><summary>Open points and what could not be checked</summary>
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
 <h3>Open points</h3><ul><li>Not settled: The late records in the sort_by_event_time job caused the excess records in status_exporter.</li><li>100% of the affected records have no explanation yet.</li></ul><h3>Could not check</h3><ul><li>no alerts provided</li><li>no metrics provided</li><li>Change c6f937d could not be cleared or confirmed: it touches status_exporter, where the fault first shows; it was made 21 minutes before the onset at 2026-03-09 14:12:00Z; nothing we have links this change to a number of records; it edits &#34;merge&#34; in status_exporter, which can write rows more than once; the amount is not proven</li><li>Change 086d185 could not be cleared or confirmed: it touches event_quality_check, upstream of status_exporter; it was made 35 minutes before the onset at 2026-03-09 14:12:00Z; nothing we have links this change to a number of records</li><li>Change dfdd0e4 could not be cleared or confirmed: it touches scan_ingest, upstream of status_exporter; it was made at 2026-03-07 16:00:00Z, but a healthy run started later, at 2026-03-09 13:12:00Z; nothing we have links this change to a number of records</li><li>Change 47cb08e could not be cleared or confirmed: it touches zone_mapper, upstream of status_exporter; it was made at 2026-03-05 22:00:00Z, but a healthy run started later, at 2026-03-09 13:12:00Z; nothing we have links this change to a number of records</li></ul></details>
 
-<details id="hypotheses" open><summary>Hypotheses</summary>
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
 <table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
 <tr><td>H1</td><td>confirmed</td><td>The change to the status_exporter job to switch the writer to append mode caused the excess records.</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></td><td></td></tr>
 <tr><td>H2</td><td>open</td><td>The late records in the sort_by_event_time job caused the excess records in status_exporter.</td><td><a href="#EV-LATE-0001">EV-LATE-0001</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></td><td><a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></td></tr>
 </table>
 <p><b>Sent back at step 2:</b> coverage: you have not read these evidence types: SIGNAL (EV-SIGNAL-0001); SLA (EV-SLA-0001) <b>Result:</b> the conclusion stayed the same</p></details>
 
-<details id="chain" open><summary>Causal chain and symptoms</summary>
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
 <p><b>Root cause</b> in status_exporter (change c6f937d): switching the writer to append mode <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></p><ol><li>sort_by_event_time → status_exporter <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a> <a href="#EV-LATE-0001">EV-LATE-0001</a></li></ol>
 <h3>Symptoms</h3>
 <ul><li>status_exporter: 10443 records missing or in excess (excess) <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></li><li>18 late record(s), outcome unknown <a href="#EV-LATE-0001">EV-LATE-0001</a></li><li>status_board has more rows than tracking_full <a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></li><li>SLA met: completeness is 100.00%, target 98% (met) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
 </details>
 
-<details id="timeline" open><summary>Timeline</summary>
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
 <table><tr><td>2026-03-09 13:37:00Z</td><td>Change to event_quality_check README</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
 <tr><td>2026-03-09 13:51:00Z</td><td>Change to status_exporter to switch writer to append mode</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
 <tr><td>2026-03-09 14:12:00Z</td><td>Onset of excess records in status_exporter</td><td><a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></td></tr>
 </table>
 </details>
 
-<details id="changes" open><summary>Changes</summary>
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
 <table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
 <tr><td><b>c6f937d</b> (commit, 2026-03-09 13:51:00Z)<br>Switch the writer to append mode for speed</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches status_exporter, where the fault first shows; it was made 21 minutes before the onset at 2026-03-09 14:12:00Z; nothing we have links this change to a number of records; it edits &#34;merge&#34; in status_exporter, which can write rows more than once; the amount is not proven</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
 <tr><td><b>086d185</b> (commit, 2026-03-09 13:37:00Z)<br>Fix typo in the event_quality_check README</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches event_quality_check, upstream of status_exporter; it was made 35 minutes before the onset at 2026-03-09 14:12:00Z; nothing we have links this change to a number of records</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
@@ -178,7 +194,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="ledger" open><summary>Record counts at every step</summary>
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
 <p>divergent. </p>
 <table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
 <tr><td>scan_ingest</td><td>balanced</td><td>19,904</td><td>19,904</td><td></td><td>0</td><td></td></tr>
@@ -190,14 +206,14 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="alerts"><summary>Triage signs and alerts</summary>
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
 <h3>Signs of a real incident</h3><ul><li>status_exporter: 10443 records missing or in excess (excess) <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></li></ul>
 <h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
 <h3>Alert groups</h3><ul><li>No alerts were provided.</li></ul>
 </details>
 
 
-<details id="evidence" open><summary>Evidence, with secrets and personal data masked</summary>
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
 <div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-monitor</span><pre>2026-03-09T18:00:00Z row_count: status_board has more rows than tracking_full [signal time 2026-03-09 18:00:00Z]</pre></div>
 <div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 157 to 175</span><pre>scan_ingest: status balanced; in=19904 out=19904 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 4992, median out 4992</pre></div>
 <div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 158 to 176</span><pre>event_quality_check: status balanced; in=19904 out=19821 rejected=83 missing=83 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 4992, median out 4970.5; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</pre></div>
@@ -225,7 +241,7 @@ Lines removed (-) and added (+) by this change:
 </pre></div>
 </details>
 
-<details id="trace"><summary>Trace: 20 steps</summary>
+<details id="trace"><summary>Trace: 20 steps <span class="about">Each step GreenGap took</span></summary>
 <table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;INC-2215A&#34;, &#34;bundle_hash&#34;: &#34;fa0dfdd4445629a6479c6970ed965d0702cc02ef85fdb66c03fad90c82a4f2fe&#34;, &#34;content_hash&#34;: &#34;4d8215001af95f6d57eb956ec09af386ff895fcb83f2b36bf56e8cda99daf125&#34;, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;version&#34;: &#34;0.2.0&#34;}</code></td></tr>
 <tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;status_exporter: 10443 records missing or in excess (excess)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0006&#34;]}], &#34;false_alarm_signs&#34;: [], &#34;notes&#34;: [], &#34;first_affected_component&#34;: &#34;status_exporter&#34;, &#34;onset&#34;: &#34;2026-03-09 14:12:00Z&#34;, &#34;domain&#34;: &#34;data_pipeline_failure&#34;, &#34;domain_scores&#34;: {&#34;data_pipeline_failure&#34;: 3, &#34;framework_app_code_defect&#34;: 1}, &#34;severity&#34;: &#34;SEV1&#34; [cut]</code></td></tr>
 <tr><td>3</td><td>llm request</td><td><code>{&#34;call&#34;: 1, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
@@ -250,7 +266,7 @@ Lines removed (-) and added (+) by this change:
 <p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
 </details>
 
-<details id="proof" open><summary>Run details and read-only proof</summary>
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
 <p>Decided by the model qwen2.5:7b. Mode: live. Provider: ollama.</p>
 <p>4 model calls, 3 tool calls, 18,362 tokens in, 1,372 tokens out, 137.8 seconds.</p>
 <p>Incident files unchanged. Hash before: <code>fa0dfdd4445629a6479c6970ed965d0702cc02ef85fdb66c03fad90c82a4f2fe</code>. After: <code>fa0dfdd4445629a6479c6970ed965d0702cc02ef85fdb66c03fad90c82a4f2fe</code>.</p>

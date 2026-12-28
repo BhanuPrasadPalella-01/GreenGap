@@ -49,10 +49,26 @@ pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px
 details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
 summary { font-weight: 600; cursor: pointer; }
 table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
-.evidence { padding: 6px 0; border-top: 1px solid var(--line); scroll-margin-top: 8px; } .evidence:target { background: var(--warn); }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
 </head>
 <body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
 <main>
 <section id="top">
 <div class="facts">
@@ -66,7 +82,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <h1 class="clamp2">zone_mapper: no run started after 2026-10-25 22:10:00Z; it normally starts every 60 minutes. Cause: change 14e5b7a, Turn off the hourly trigger of zone_mapper for maintenance</h1>
 <div class="grid">
 <div class="card">
-<h2>Records through parcel_compactor, 4 run(s)</h2>
+<h2><i class="num">1</i> Records through parcel_compactor, 4 run(s)</h2>
 <div class="fall">
 <span class="clamp1">In</span><span class="track" title="In: 34,984"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">34,984</span><span class="soft clamp1"></span>
 <span class="clamp1">dedup removed</span><span class="track" title="dedup removed: -354"><i class="normal" style="left:98.99%;width:1.01%"></i></span><span class="n">-354</span><span class="soft clamp1">normal</span>
@@ -76,7 +92,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p class="hops clamp1"><span class="soft">parcel_event_collector &#10003;</span> → <span class="soft">intake_checker &#10003;</span> → <span class="soft">parcel_compactor &#10003;</span> → <span class="soft">hourly_grouper &#10003;</span> <a href="#ledger">All counts</a></p>
 </div>
 <div class="card">
-<h2>Recent changes</h2>
+<h2><i class="num">2</i> Recent changes</h2>
 <div class="change unknown">
 <span class="tag bad-ink">Named as the cause</span>
 <span class="clamp1"><b>14e5b7a</b>: Turn off the hourly trigger of zone_mapper for maintenance</span>
@@ -95,17 +111,18 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </div>
 <p><a href="#changes">Reasons</a></p></div>
 <div class="card">
-<h2>Impact</h2>
+<h2><i class="num">3</i> Impact</h2>
 <p class="clamp3">The number of shipment scans affected is unknown; SLA met: completeness is 100.00%, target 99% (met); 5 downstream component(s): parcels_zoned, eta_publisher, status_board, sla_report, ops_dashboard; critical: status_board=high. Score 3.</p>
 <p class="clamp1"><b>Still open:</b> Not settled: Change ee12bc5 caused the incident: Raise log retention of intake_checker to 30 days</p><p><a href="#open">8 open point(s)</a></p></div>
 <div class="card">
-<h2><span class="na">NOT APPLIED</span> Proposed fix (configuration)</h2>
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (configuration)</h2>
 <p class="clamp2">Revert change 14e5b7a in zone_mapper, then roll it forward again once the problem is corrected.</p>
 <p class="clamp1"><b>Recovery:</b> not known if needed. Count the records at the source and at the destination for the affected time. The incident data does not hold these counts, so the loss is unknown.</p>
 <p><a href="#fix">Risks, validation and rollback</a></p>
 </div>
 </div>
 <div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
 <div class="row">
 <input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
 <input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
@@ -115,11 +132,10 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <pre class="command k1">greengap decide INC-8A437 REJECT --by &#39;YOUR NAME&#39; --package 35edd652380d --out out/no_model</pre>
 <pre class="command k2">greengap decide INC-8A437 REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 35edd652380d --out out/no_model</pre>
 </div>
-<p class="soft" style="margin:4px 0 0">A decision is only recorded. GreenGap applies nothing, whatever you choose.</p>
 </div>
 </section>
 
-<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED</summary>
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
 <h3>Stop the leak: NOT APPLIED</h3>
 <p>Revert change 14e5b7a in zone_mapper, then roll it forward again once the problem is corrected.</p>
 <p>Type: configuration. Repository: not known. File: not known.</p>
@@ -135,15 +151,15 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p>Evidence: <a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></p>
 </details>
 
-<details id="confidence" open><summary>Confidence: Medium</summary>
+<details id="confidence" open><summary>Confidence: Medium <span class="about">Why it is this sure</span></summary>
 <p>Fixed rules set this level. The model does not rate itself.</p>
 <ol><li>Start at Low.</li><li>Raise to Medium: 2 independent source types agree (changes, run records).</li><li>Limit Medium: the ledger shows no record loss to measure against, and fewer than three source types agree.</li><li>Result: Medium.</li></ol>
 </details>
 
-<details id="open" open><summary>Open points and what could not be checked</summary>
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
 <h3>Open points</h3><ul><li>Not settled: Change ee12bc5 caused the incident: Raise log retention of intake_checker to 30 days</li><li>Not settled: Change a1fcd2b caused the incident: New dashboard colours for parcel_compactor</li><li>Not settled: Change a0cfcc4 caused the incident: Rename a local variable in intake_checker</li></ul><h3>Could not check</h3><ul><li>no metrics provided</li><li>Change ee12bc5 could not be cleared or confirmed: it touches intake_checker, upstream of zone_mapper; it was made 37 minutes before the onset at 2026-10-25 23:10:00Z; there is no record loss to compare it with</li><li>Change 14e5b7a could not be cleared or confirmed: it touches zone_mapper, where the fault first shows; it was made 52 minutes before the onset at 2026-10-25 23:10:00Z; there is no record loss to compare it with; it edits &#34;Turn off&#34; in zone_mapper, which can stop the runs; the amount is not proven</li><li>Change a1fcd2b could not be cleared or confirmed: it touches parcel_compactor, upstream of zone_mapper; it was made 47.2 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with</li><li>Change a0cfcc4 could not be cleared or confirmed: it touches intake_checker, upstream of zone_mapper; it was made 56.2 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with</li></ul></details>
 
-<details id="hypotheses" open><summary>Hypotheses</summary>
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
 <table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
 <tr><td>H1</td><td>confirmed</td><td>Change 14e5b7a caused the incident: Turn off the hourly trigger of zone_mapper for maintenance. Effect: zone_mapper stopped running: no run started after 2026-10-25 22:10:00Z; it normally starts every 60 minutes</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a> <a href="#EV-RUN-0001">EV-RUN-0001</a></td><td></td></tr>
 <tr><td>H2</td><td>open</td><td>Change ee12bc5 caused the incident: Raise log retention of intake_checker to 30 days</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td><td></td></tr>
@@ -152,13 +168,13 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="chain" open><summary>Causal chain and symptoms</summary>
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
 <p><b>Root cause</b> in zone_mapper (change 14e5b7a): Turn off the hourly trigger of zone_mapper for maintenance. Effect: zone_mapper stopped running: no run started after 2026-10-25 22:10:00Z; it normally starts every 60 minutes <a href="#EV-CHANGE-0002">EV-CHANGE-0002</a> <a href="#EV-RUN-0001">EV-RUN-0001</a></p><ol><li>change 14e5b7a: Turn off the hourly trigger of zone_mapper for maintenance → zone_mapper stopped running: no run started after 2026-10-25 22:10:00Z; it normally starts every 60 minutes <a href="#EV-CHANGE-0002">EV-CHANGE-0002</a> <a href="#EV-RUN-0001">EV-RUN-0001</a></li><li>zone_mapper → downstream: parcels_zoned, eta_publisher, status_board, sla_report, ops_dashboard <a href="#EV-LINEAGE-0001">EV-LINEAGE-0001</a></li></ol>
 <h3>Symptoms</h3>
 <ul><li>zone_mapper: no run started after 2026-10-25 22:10:00Z; it normally starts every 60 minutes <a href="#EV-RUN-0001">EV-RUN-0001</a></li><li>eta_publisher: no run started after 2026-10-25 22:12:00Z; it normally starts every 60 minutes <a href="#EV-RUN-0002">EV-RUN-0002</a></li></ul>
 </details>
 
-<details id="timeline" open><summary>Timeline</summary>
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
 <table><tr><td>2026-10-23 15:00:00Z</td><td>change a0cfcc4: Rename a local variable in intake_checker</td><td><a href="#EV-CHANGE-0004">EV-CHANGE-0004</a></td></tr>
 <tr><td>2026-10-24 00:00:00Z</td><td>change a1fcd2b: New dashboard colours for parcel_compactor</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
 <tr><td>2026-10-25 22:18:00Z</td><td>change 14e5b7a: Turn off the hourly trigger of zone_mapper for maintenance</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
@@ -167,7 +183,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="changes" open><summary>Changes</summary>
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
 <table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
 <tr><td><b>14e5b7a</b> (config, 2026-10-25 22:18:00Z)<br>Turn off the hourly trigger of zone_mapper for maintenance</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches zone_mapper, where the fault first shows; it was made 52 minutes before the onset at 2026-10-25 23:10:00Z; there is no record loss to compare it with; it edits &#34;Turn off&#34; in zone_mapper, which can stop the runs; the amount is not proven</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
 <tr><td><b>ee12bc5</b> (config, 2026-10-25 22:33:00Z)<br>Raise log retention of intake_checker to 30 days</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches intake_checker, upstream of zone_mapper; it was made 37 minutes before the onset at 2026-10-25 23:10:00Z; there is no record loss to compare it with</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
@@ -176,7 +192,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="ledger" open><summary>Record counts at every step</summary>
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
 <p>balanced. zone_mapper: no run inside the incident window; eta_publisher: no run inside the incident window</p>
 <table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
 <tr><td>parcel_event_collector</td><td>balanced</td><td>35,087</td><td>35,087</td><td></td><td>0</td><td></td></tr>
@@ -186,14 +202,14 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="alerts"><summary>Triage signs and alerts</summary>
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
 <h3>Signs of a real incident</h3><ul><li>zone_mapper: no run started after 2026-10-25 22:10:00Z; it normally starts every 60 minutes <a href="#EV-RUN-0001">EV-RUN-0001</a></li><li>eta_publisher: no run started after 2026-10-25 22:12:00Z; it normally starts every 60 minutes <a href="#EV-RUN-0002">EV-RUN-0002</a></li></ul>
 <h3>Signs of a false alarm</h3><ul><li>every step with counts balances <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></li></ul>
 <h3>Alert groups</h3><ul><li>1 alert(s) on eta_publisher, 2026-10-26 00:26:00Z to 2026-10-26 00:26:00Z, 0 duplicate(s): status_board is stale <a href="#EV-ALERT-0001">EV-ALERT-0001</a></li></ul>
 </details>
 
 
-<details id="evidence" open><summary>Evidence, with secrets and personal data masked</summary>
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
 <div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-monitor</span><pre>2026-10-26T03:00:00Z freshness: status_board has not been updated for 4 hours [signal time 2026-10-26 03:00:00Z]</pre></div>
 <div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 157 to 169</span><pre>parcel_event_collector: status balanced; in=35087 out=35087 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8637.5, median out 8637.5</pre></div>
 <div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 158 to 170</span><pre>intake_checker: status balanced; in=35087 out=34984 rejected=103 missing=103 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8637.5, median out 8612; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</pre></div>
@@ -211,7 +227,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>15 components from lineage data; fault first shows at zone_mapper; upstream [&#39;parcels_ordered&#39;, &#39;hourly_grouper&#39;, &#39;parcels_unique&#39;, &#39;parcel_compactor&#39;, &#39;scans_valid&#39;, &#39;intake_checker&#39;, &#39;scans_raw&#39;, &#39;parcel_event_collector&#39;, &#39;handheld_feed&#39;]; downstream 5: [&#39;parcels_zoned&#39;, &#39;eta_publisher&#39;, &#39;status_board&#39;, &#39;sla_report&#39;, &#39;ops_dashboard&#39;]</pre></div>
 </details>
 
-<details id="trace"><summary>Trace: 12 steps</summary>
+<details id="trace"><summary>Trace: 12 steps <span class="about">Each step GreenGap took</span></summary>
 <table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;INC-8A437&#34;, &#34;bundle_hash&#34;: &#34;fc017766c0189a0a2f19093f4a9e62c47d6c2cec434821859251c53dbff2512c&#34;, &#34;content_hash&#34;: &#34;87dd109e72d921c30e2ea1754a42286e354bf2e126508e527ba3629b6f25f233&#34;, &#34;provider&#34;: &#34;none&#34;, &#34;model&#34;: null, &#34;version&#34;: &#34;0.2.0&#34;}</code></td></tr>
 <tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;zone_mapper: no run started after 2026-10-25 22:10:00Z; it normally starts every 60 minutes&#34;, &#34;evidence&#34;: [&#34;EV-RUN-0001&#34;]}, {&#34;text&#34;: &#34;eta_publisher: no run started after 2026-10-25 22:12:00Z; it normally starts every 60 minutes&#34;, &#34;evidence&#34;: [&#34;EV-RUN-0002&#34;]}], &#34;false_alarm_signs&#34;: [{&#34;text&#34;: &#34;every step with counts balances&#34;, &#34;evidence&#34;: [&#34;EV-LED [cut]</code></td></tr>
 <tr><td>3</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the model is switched off&#34;}</code></td></tr>
@@ -228,7 +244,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
 </details>
 
-<details id="proof" open><summary>Run details and read-only proof</summary>
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
 <p>Decided by fixed rules, because the model is switched off. Mode: no llm. Provider: none.</p>
 <p>0 model calls, 0 tool calls, 0 tokens in, 0 tokens out, 0.1 seconds.</p>
 <p>Incident files unchanged. Hash before: <code>fc017766c0189a0a2f19093f4a9e62c47d6c2cec434821859251c53dbff2512c</code>. After: <code>fc017766c0189a0a2f19093f4a9e62c47d6c2cec434821859251c53dbff2512c</code>.</p>

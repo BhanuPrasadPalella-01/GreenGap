@@ -12,7 +12,7 @@ from greengap import cli, decisions
 from greengap.package.render import render, waterfall, write_report
 from greengap.package.schema import SCHEMA_FILE, Package, schema_text
 from greengap.run import run_incident
-from greengap.server import make_server
+from greengap.server import following, groups, make_server, picks
 
 LEVEL1 = Path(__file__).parent / "fixtures" / "level1"
 NAMES = ["misleading_change", "missing_records", "permissions", "false_alarm"]
@@ -198,9 +198,31 @@ POST = "/incident/misleading_change/decision"
 def test_button_records_a_decision(site, out):
     assert "misleading_change" in site.get("/").text and "waiting for a person" in site.get("/").text
     reply = site.post(POST, data=form(site, comment="not yet"))
-    assert reply.status_code == 303 and "Decided: Reject" in Page(site.get(reply.headers["location"]).text).text and "REJECT" in site.get("/").text
+    assert reply.status_code == 303 and "Decided: Reject" in Page(site.get(reply.headers["location"]).text).text and "<b>Reject</b>" in site.get("/").text
     assert decisions.load(out, "misleading_change")["comment"] == "not yet"
     assert "Decided: Reject" in Page((out / "misleading_change" / "report.html").read_text()).text
+
+
+def row(name, real=True, cause=True, confidence="High", flags=0, decision=None):
+    return {"id": name, "summary": {"is_real_incident": real}, "cause": cause, "confidence": confidence, "flags": flags, "decision": decision}
+
+
+def test_list_groups_every_incident_once_and_picks_examples():
+    rows = [row("a"), row("b", cause=False, confidence="Low"), row("c", real=False, cause=False), row("d", real=None, cause=False), row("e", flags=2)]
+    assert [(g["id"], [r["id"] for r in g["rows"]]) for g in groups(rows)] == [("named", ["a", "e"]), ("open", ["b", "d"]), ("alarms", ["c"])]
+    assert [p["id"] for p in picks(rows)] == ["a", "b", "e", "c"] and groups([]) == picks([]) == []
+
+
+def test_next_incident_skips_decided_ones():
+    rows = [row("a"), row("b", decision="APPROVE"), row("c")]
+    assert [following(rows, i) for i in "abc"] == ["c", "c", "a"] and following([row("a")], "a") is None
+
+
+def test_menu_links_reach_a_section(site, out):
+    for text in (site.get("/").text, site.get("/incident/misleading_change/").text, (out / "misleading_change" / "report.html").read_text()):
+        tags = Page(text).tags
+        assert {a["href"][1:] for _, a in tags if a.get("href", "").startswith("#")} <= {a["id"] for _, a in tags if "id" in a}
+    assert 'href="/"' in site.get("/incident/misleading_change/").text and 'href="/"' not in text       # a saved file has no server to go back to
 
 
 @pytest.mark.parametrize("fields,headers,status", [({"token": "x"}, {}, 403), ({"token": "é"}, {}, 403), ({}, {"Origin": "http://evil.example"}, 403), ({}, {"Host": "evil.example"}, 403), ({"package": "0" * 64}, {}, 400),

@@ -49,10 +49,26 @@ pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px
 details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
 summary { font-weight: 600; cursor: pointer; }
 table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
-.evidence { padding: 6px 0; border-top: 1px solid var(--line); scroll-margin-top: 8px; } .evidence:target { background: var(--warn); }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
 </head>
 <body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
 <main>
 <section id="top">
 <div class="facts">
@@ -66,7 +82,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <h1 class="clamp2">12019 of 39281 shipment scans went missing at route_windower. Cause: change 6a0cf9a, Lower allowed_lateness from 45m to 2m for fresher results</h1>
 <div class="grid">
 <div class="card">
-<h2>Records through route_windower, 4 affected run(s)</h2>
+<h2><i class="num">1</i> Records through route_windower, 4 affected run(s)</h2>
 <div class="fall">
 <span class="clamp1">In</span><span class="track" title="In: 39,281"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">39,281</span><span class="soft clamp1"></span>
 <span class="clamp1">late</span><span class="track" title="late: -12,019"><i class="bad" style="left:69.40%;width:30.60%"></i></span><span class="n">-12,019</span><span class="soft clamp1">abnormal</span>
@@ -76,7 +92,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p class="hops clamp1"><span class="soft">event_quality_check &#10003;</span> → <span class="soft">scan_dedup &#10003;</span> → <b>route_windower &#10007;</b> → <span class="soft">route_joiner &#10003;</span> → <span class="soft">status_exporter &#10003;</span> <span class="soft">and 1 more</span> <a href="#ledger">All counts</a></p>
 </div>
 <div class="card">
-<h2>Recent changes</h2>
+<h2><i class="num">2</i> Recent changes</h2>
 <div class="change prime_suspect">
 <span class="tag bad-ink">Named as the cause</span>
 <span class="clamp1"><b>6a0cf9a</b>: Lower allowed_lateness from 45m to 2m for fresher results</span>
@@ -95,17 +111,18 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </div>
 <p><a href="#changes">Reasons</a></p></div>
 <div class="card">
-<h2>Impact</h2>
+<h2><i class="num">3</i> Impact</h2>
 <p class="clamp3">12019 shipment scans affected (records missing or in excess, 30.6% of input); SLA breached: completeness is 69.40%, target 99% (breached); 7 downstream component(s): scans_windowed, route_joiner, parcels_zoned, status_exporter, eta_table, ops_dashboard; critical: eta_table=high. Score 9.</p>
 <p class="clamp1"><b>Still open:</b> Not settled: Change ced68d9 caused the incident: Rename a local variable in tracking_intake</p><p><a href="#open">6 open point(s)</a></p></div>
 <div class="card">
-<h2><span class="na">NOT APPLIED</span> Proposed fix (configuration)</h2>
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (configuration)</h2>
 <p class="clamp2">Revert change 6a0cf9a in route_windower, then roll it forward again once the problem is corrected.</p>
 <p class="clamp1"><b>Recovery:</b> Recover 12019 late records at route_windower. They were dropped and not stored, so read them again from scans_unique.</p>
 <p><a href="#fix">Diff, risks, validation and rollback</a></p>
 </div>
 </div>
 <div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
 <div class="row">
 <input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
 <input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
@@ -115,11 +132,10 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <pre class="command k1">greengap decide INC-AE98B REJECT --by &#39;YOUR NAME&#39; --package 76a08edf1b0a --out out/no_model</pre>
 <pre class="command k2">greengap decide INC-AE98B REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 76a08edf1b0a --out out/no_model</pre>
 </div>
-<p class="soft" style="margin:4px 0 0">A decision is only recorded. GreenGap applies nothing, whatever you choose.</p>
 </div>
 </section>
 
-<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED</summary>
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
 <h3>Stop the leak: NOT APPLIED</h3>
 <p>Revert change 6a0cf9a in route_windower, then roll it forward again once the problem is corrected.</p>
 <p>Type: configuration. Repository: not known. File: jobs/route_windower.yaml.</p>
@@ -144,15 +160,15 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p>Evidence: <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></p>
 </details>
 
-<details id="confidence" open><summary>Confidence: High</summary>
+<details id="confidence" open><summary>Confidence: High <span class="about">Why it is this sure</span></summary>
 <p>Fixed rules set this level. The model does not rate itself.</p>
 <ol><li>Start at Low.</li><li>Raise to Medium: 2 independent source types agree (changes, run records).</li><li>The ledger explains the loss: 0% is unexplained.</li><li>Raise to High: change 6a0cf9a fits on location, timing and size.</li><li>Result: High.</li></ol>
 </details>
 
-<details id="open" open><summary>Open points and what could not be checked</summary>
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
 <h3>Open points</h3><ul><li>Not settled: Change ced68d9 caused the incident: Rename a local variable in tracking_intake</li><li>Not settled: Change 904e6d4 caused the incident: Fix typo in the route_windower README</li></ul><h3>Could not check</h3><ul><li>no alerts provided</li><li>no metrics provided</li><li>Change ced68d9 could not be cleared or confirmed: it touches tracking_intake, upstream of route_windower; it was made at 2026-11-25 23:00:00Z, but a healthy run started later, at 2026-11-28 02:08:00Z; nothing we have links this change to a number of records</li><li>Change 904e6d4 could not be cleared or confirmed: it touches route_windower, where the fault first shows; it was made at 2026-11-25 14:00:00Z, but a healthy run started later, at 2026-11-28 02:08:00Z; nothing we have links this change to a number of records</li></ul></details>
 
-<details id="hypotheses" open><summary>Hypotheses</summary>
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
 <table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
 <tr><td>H1</td><td>confirmed</td><td>Change 6a0cf9a caused the incident: Lower allowed_lateness from 45m to 2m for fresher results. Effect: 12019 of 39281 records missing or in excess at route_windower</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></td><td></td></tr>
 <tr><td>H2</td><td>open</td><td>Change ced68d9 caused the incident: Rename a local variable in tracking_intake</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td><td></td></tr>
@@ -161,13 +177,13 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="chain" open><summary>Causal chain and symptoms</summary>
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
 <p><b>Root cause</b> in route_windower (change 6a0cf9a): Lower allowed_lateness from 45m to 2m for fresher results. Effect: 12019 of 39281 records missing or in excess at route_windower <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></p><ol><li>change 6a0cf9a: Lower allowed_lateness from 45m to 2m for fresher results → 12019 of 39281 records missing or in excess at route_windower <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></li><li>route_windower → downstream: scans_windowed, route_joiner, parcels_zoned, status_exporter, eta_table <a href="#EV-LINEAGE-0001">EV-LINEAGE-0001</a></li></ol>
 <h3>Symptoms</h3>
 <ul><li>route_windower: 12019 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></li><li>completeness is 69.40%, target 99% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
 </details>
 
-<details id="timeline" open><summary>Timeline</summary>
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
 <table><tr><td>2026-11-25 14:00:00Z</td><td>change 904e6d4: Fix typo in the route_windower README</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
 <tr><td>2026-11-25 23:00:00Z</td><td>change ced68d9: Rename a local variable in tracking_intake</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
 <tr><td>2026-11-28 02:21:00Z</td><td>change 6a0cf9a: Lower allowed_lateness from 45m to 2m for fresher results</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
@@ -179,7 +195,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="changes" open><summary>Changes</summary>
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
 <table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
 <tr><td><b>6a0cf9a</b> (config, 2026-11-28 02:21:00Z)<br>Lower allowed_lateness from 45m to 2m for fresher results</td><td>prime suspect</td><td>yes</td><td>yes</td><td>yes</td><td>it touches route_windower, where the fault first shows; it was made 47 minutes before the onset at 2026-11-28 03:08:00Z; it changes the late step, which accounts for 12019 of 12019 records</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
 <tr><td><b>ced68d9</b> (commit, 2026-11-25 23:00:00Z)<br>Rename a local variable in tracking_intake</td><td>unknown</td><td>yes</td><td>unknown</td><td>unknown</td><td>it touches tracking_intake, upstream of route_windower; it was made at 2026-11-25 23:00:00Z, but a healthy run started later, at 2026-11-28 02:08:00Z; nothing we have links this change to a number of records</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
@@ -188,7 +204,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="ledger" open><summary>Record counts at every step</summary>
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
 <p>divergent. </p>
 <table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
 <tr><td>tracking_intake</td><td>balanced</td><td>40,061</td><td>40,061</td><td></td><td>0</td><td></td></tr>
@@ -200,14 +216,14 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="alerts"><summary>Triage signs and alerts</summary>
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
 <h3>Signs of a real incident</h3><ul><li>route_windower: 12019 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></li><li>completeness is 69.40%, target 99% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
 <h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
 <h3>Alert groups</h3><ul><li>No alerts were provided.</li></ul>
 </details>
 
 
-<details id="evidence" open><summary>Evidence, with secrets and personal data masked</summary>
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
 <div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-monitor</span><pre>2026-11-28T07:00:00Z row_count: eta_table looks incomplete compared with hub_gateway [signal time 2026-11-28 07:00:00Z]</pre></div>
 <div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 157 to 175</span><pre>tracking_intake: status balanced; in=40061 out=40061 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 10148, median out 10148</pre></div>
 <div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 158 to 176</span><pre>event_quality_check: status balanced; in=40061 out=39945 rejected=116 missing=116 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 10148, median out 10118.5; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</pre></div>
@@ -244,7 +260,7 @@ Lines removed (-) and added (+) by this change:
 </pre></div>
 </details>
 
-<details id="trace"><summary>Trace: 12 steps</summary>
+<details id="trace"><summary>Trace: 12 steps <span class="about">Each step GreenGap took</span></summary>
 <table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;INC-AE98B&#34;, &#34;bundle_hash&#34;: &#34;0d60c8dc97c0e22439215e816697819555436ed31568ae7cf6358acff1400094&#34;, &#34;content_hash&#34;: &#34;96fdf8a0d17456bff4f13d4a6743fbc5ac8ff9a98c99c6ac79ea14c6f1000a04&#34;, &#34;provider&#34;: &#34;none&#34;, &#34;model&#34;: null, &#34;version&#34;: &#34;0.2.0&#34;}</code></td></tr>
 <tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;route_windower: 12019 records missing or in excess (logged_loss)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0004&#34;]}, {&#34;text&#34;: &#34;completeness is 69.40%, target 99% (breached)&#34;, &#34;evidence&#34;: [&#34;EV-SLA-0001&#34;]}], &#34;false_alarm_signs&#34;: [], &#34;notes&#34;: [], &#34;first_affected_component&#34;: &#34;route_windower&#34;, &#34;onset&#34;: &#34;2026-11-28 03:08:00Z&#34;, &#34;domain&#34;: &#34;infra_config_change&#34;, &#34;domain_ [cut]</code></td></tr>
 <tr><td>3</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the model is switched off&#34;}</code></td></tr>
@@ -261,7 +277,7 @@ Lines removed (-) and added (+) by this change:
 <p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
 </details>
 
-<details id="proof" open><summary>Run details and read-only proof</summary>
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
 <p>Decided by fixed rules, because the model is switched off. Mode: no llm. Provider: none.</p>
 <p>0 model calls, 0 tool calls, 0 tokens in, 0 tokens out, 0.2 seconds.</p>
 <p>Incident files unchanged. Hash before: <code>0d60c8dc97c0e22439215e816697819555436ed31568ae7cf6358acff1400094</code>. After: <code>0d60c8dc97c0e22439215e816697819555436ed31568ae7cf6358acff1400094</code>.</p>

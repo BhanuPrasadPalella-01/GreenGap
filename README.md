@@ -6,23 +6,28 @@ Built for Level 2 of the IITM FedEx SMART Center Hackathon.
 
 ## Quick start
 
-You need Docker, or Python 3.11 or newer. On Windows, use WSL or Git Bash.
+You need Python 3.11 or newer. You do not need an API key or a language model.
 
 ```bash
 git clone https://github.com/BhanuPrasadPalella-01/GreenGap
 cd GreenGap
-./run.sh incidents/ --provider none
+./run.sh demo
 ```
 
-This investigates the 30 practice incidents in a few seconds without a model. Then open the reports and record a decision:
+This investigates the 30 practice incidents in a few seconds. Then open http://127.0.0.1:8080/ in a browser. The page suggests which incidents to open first.
 
-```bash
-./run.sh serve
-```
+[docs/RUNNING.md](docs/RUNNING.md) has the steps for Windows, what to look at in a report, and what to do if something goes wrong. This was tested from a fresh clone on macOS. Windows is untested. The Docker image, which is used only when Python is missing, has not been built or tested.
 
-The address is http://127.0.0.1:8080/. You can also open `out/<incident>/report.html` directly.
+## Where to find each deliverable
 
-The Docker image has not been built or tested yet, because Docker was not available on our machine. The Python path was tested from a fresh clone on macOS.
+| Deliverable | Where |
+|---|---|
+| Code | `greengap/`, with tests in `tests/` |
+| Design document | [docs/DESIGN.md](docs/DESIGN.md) |
+| Approval packages | `package.json` and `report.html` in each folder of `out/practice/`. Seven have newer versions in `out/updated/` |
+| Reasoning traces | `trace.jsonl` in the same folders |
+| Usage declaration | [USAGE_DECLARATION.md](USAGE_DECLARATION.md) |
+| Results | [eval/results.md](eval/results.md) |
 
 ## Use a language model
 

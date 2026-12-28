@@ -1,13 +1,36 @@
+{% macro decided(r) %}{% if r.decision %}<b>{{ labels[r.decision] }}</b>{% else %}<span class="soft">waiting for a person</span>{% endif %}{% endmacro %}
 <!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GreenGap incidents</title><style>{% include "style.css" %}</style></head>
-<body><main>
-<h1>Incidents</h1>
+<body>
+<nav class="bar" aria-label="Page"><b class="brand">GreenGap</b>{% for g in groups %}<a href="#{{ g.id }}">{{ g.title }} ({{ g.rows|length }})</a>{% endfor %}</nav>
+<main>
+<h1 class="big">Incident reports</h1>
+<p class="lead">GreenGap reads the files of a data incident, finds where records went missing and why, and drafts a fix. A person decides. It never changes anything itself.</p>
+{% if groups %}
+<div class="grid">
 <div class="card">
-{% if rows %}
-<table><tr><th>Incident</th><th>Severity</th><th>Confidence</th><th>Summary</th><th>Decision</th></tr>
-{% for r in rows %}<tr><td><a href="/incident/{{ r.id }}/">{{ r.id }}</a></td><td>{{ r.summary.severity }}</td><td>{{ r.confidence }}</td><td><span class="clamp2">{{ r.summary.one_line }}</span></td><td>{{ r.decision|words if r.decision else "waiting for a person" }}</td></tr>
-{% endfor %}</table>
-{% else %}<p>No packages yet. Run <code>greengap run</code> on an incident folder first.</p>{% endif %}
+<h2>How to use this page</h2>
+<ol class="steps">
+<li><b>Open an incident.</b> The top of each report fits on one screen and reads in order, 1 to 5.</li>
+<li><b>Check the reasoning.</b> Every claim links to the log line, change or count behind it.</li>
+<li><b>Record a decision.</b> Approve, reject, or ask for more investigation.</li>
+</ol>
 </div>
+<div class="card">
+<h2>Good ones to open first</h2>
+<ul class="picks">{% for p in picks %}<li><a href="/incident/{{ p.id }}/">{{ p.id }}</a> {{ p.why }}</li>{% endfor %}</ul>
+</div>
+</div>
+{% for g in groups %}
+<section class="card group" id="{{ g.id }}">
+<h2>{{ g.title }} ({{ g.rows|length }})</h2>
+<p class="soft">{{ g.about }}</p>
+<div class="wide"><table class="list"><tr><th>Incident</th><th>What happened</th><th>Type</th><th>Severity</th><th>Confidence</th><th>Decision</th></tr>
+{% for r in g.rows %}<tr><td><a href="/incident/{{ r.id }}/">{{ r.id }}</a></td><td><span class="clamp2">{{ r.summary.one_line }}</span></td><td>{{ r.summary.failure_domain|words }}</td><td>{{ r.summary.severity }}</td><td><span class="pill {{ r.confidence }}">{{ r.confidence }}</span></td><td>{{ decided(r) }}</td></tr>
+{% endfor %}</table></div>
+</section>
+{% endfor %}
+<p class="soft">Confidence is set by fixed rules, not by the model. High: independent sources agree and nothing contradicts them. Medium: the cause is supported, but something could not be shown. Low: the cause is not established.</p>
+{% else %}<div class="card"><p>No reports yet. Run <code>./run.sh incidents/ --provider none</code> first, then reload this page.</p></div>{% endif %}
 </main></body></html>

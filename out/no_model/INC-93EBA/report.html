@@ -49,10 +49,26 @@ pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px
 details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
 summary { font-weight: 600; cursor: pointer; }
 table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
-.evidence { padding: 6px 0; border-top: 1px solid var(--line); scroll-margin-top: 8px; } .evidence:target { background: var(--warn); }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
 </head>
 <body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
 <main>
 <section id="top">
 <div class="facts">
@@ -66,7 +82,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <h1 class="clamp2">False alarm: every step with counts balances; a known event covers this date: 2026-06-28 public holiday, most hubs closed. Expected volume 25-35% of a normal day..</h1>
 <div class="grid">
 <div class="card">
-<h2>Records through address_enricher, 4 run(s)</h2>
+<h2><i class="num">1</i> Records through address_enricher, 4 run(s)</h2>
 <div class="fall">
 <span class="clamp1">In</span><span class="track" title="In: 5,521"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">5,521</span><span class="soft clamp1"></span>
 <span class="clamp1">filtered</span><span class="track" title="filtered: -100"><i class="normal" style="left:98.19%;width:1.81%"></i></span><span class="n">-100</span><span class="soft clamp1">normal</span>
@@ -76,7 +92,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p class="hops clamp1"><span class="soft">parcel_event_collector &#10003;</span> → <span class="soft">event_quality_check &#10003;</span> → <span class="soft">parcel_compactor &#10003;</span> → <span class="soft">hourly_grouper &#10003;</span> → <span class="soft">address_enricher &#10003;</span> <span class="soft">and 1 more</span> <a href="#ledger">All counts</a></p>
 </div>
 <div class="card">
-<h2>Recent changes</h2>
+<h2><i class="num">2</i> Recent changes</h2>
 <div class="change cleared">
 <span class="tag soft">Cleared</span>
 <span class="clamp1"><s>53d2074: Raise log retention of address_enricher to 30 days</s></span>
@@ -91,17 +107,18 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </div>
 <p><a href="#changes">Reasons</a></p></div>
 <div class="card">
-<h2>Impact</h2>
+<h2><i class="num">3</i> Impact</h2>
 <p class="clamp3">No impact was found</p>
 <p class="clamp1"><b>Still open:</b> no metrics provided</p><p><a href="#open">1 open point(s)</a></p></div>
 <div class="card">
-<h2><span class="na">NOT APPLIED</span> Proposed fix (waiting)</h2>
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (waiting)</h2>
 <p class="clamp2">Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.</p>
 <p class="clamp1"><b>Recovery:</b> not needed.</p>
 <p><a href="#fix">Risks, validation and rollback</a></p>
 </div>
 </div>
 <div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
 <div class="row">
 <input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
 <input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
@@ -111,11 +128,10 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <pre class="command k1">greengap decide INC-93EBA REJECT --by &#39;YOUR NAME&#39; --package 9b49188e555a --out out/no_model</pre>
 <pre class="command k2">greengap decide INC-93EBA REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 9b49188e555a --out out/no_model</pre>
 </div>
-<p class="soft" style="margin:4px 0 0">A decision is only recorded. GreenGap applies nothing, whatever you choose.</p>
 </div>
 </section>
 
-<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED</summary>
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
 <h3>Stop the leak: NOT APPLIED</h3>
 <p>Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.</p>
 <p>Type: waiting. Repository: not known. File: not known.</p>
@@ -131,32 +147,32 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p>Evidence: <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a> <a href="#EV-CALENDAR-0001">EV-CALENDAR-0001</a></p>
 </details>
 
-<details id="confidence" open><summary>Confidence: Medium</summary>
+<details id="confidence" open><summary>Confidence: Medium <span class="about">Why it is this sure</span></summary>
 <p>Fixed rules set this level. The model does not rate itself.</p>
 <ol><li>Start at Low.</li><li>Raise to Medium: 2 independent source types agree (calendar, run records).</li><li>Limit Medium: the ledger shows no record loss to measure against, and fewer than three source types agree.</li><li>Result: Medium.</li></ol>
 </details>
 
-<details id="open" open><summary>Open points and what could not be checked</summary>
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
 <h3>Could not check</h3><ul><li>no metrics provided</li></ul></details>
 
-<details id="hypotheses" open><summary>Hypotheses</summary>
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
 <table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
 <tr><td>H1</td><td>confirmed</td><td>This is a false alarm: every step with counts balances; a known event covers this date: 2026-06-28 public holiday, most hubs closed. Expected volume 25-35% of a normal day.</td><td><a href="#EV-LEDGER-0001">EV-LEDGER-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a> <a href="#EV-CALENDAR-0001">EV-CALENDAR-0001</a></td><td></td></tr>
 </table>
 </details>
 
-<details id="chain" open><summary>Causal chain and symptoms</summary>
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
 <p>No root cause was established.</p><ol></ol>
 <h3>Symptoms</h3>
 <ul></ul>
 </details>
 
-<details id="timeline" open><summary>Timeline</summary>
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
 <table><tr><td>2026-06-28 14:00:00Z</td><td>signal raised</td><td><a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></td></tr>
 </table>
 </details>
 
-<details id="changes" open><summary>Changes</summary>
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
 <table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
 <tr><td><b>53d2074</b> (config, 2026-06-28 09:18:00Z)<br>Raise log retention of address_enricher to 30 days</td><td>cleared</td><td>no</td><td>yes</td><td>unknown</td><td>it touches address_enricher, which is not parcel_event_collector or upstream of it</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
 <tr><td><b>73135a1</b> (config, 2026-06-26 06:00:00Z)<br>Raise log retention of parcel_compactor to 30 days</td><td>cleared</td><td>no</td><td>unknown</td><td>unknown</td><td>it touches parcel_compactor, which is not parcel_event_collector or upstream of it</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
@@ -164,7 +180,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="ledger" open><summary>Record counts at every step</summary>
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
 <p>balanced. </p>
 <table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
 <tr><td>parcel_event_collector</td><td>balanced</td><td>5,611</td><td>5,611</td><td></td><td>0</td><td></td></tr>
@@ -176,14 +192,14 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="alerts"><summary>Triage signs and alerts</summary>
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
 <h3>Signs of a real incident</h3><ul><li>None.</li></ul>
 <h3>Signs of a false alarm</h3><ul><li>every step with counts balances <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></li><li>a known event covers this date: 2026-06-28 public holiday, most hubs closed. Expected volume 25-35% of a normal day. <a href="#EV-CALENDAR-0001">EV-CALENDAR-0001</a></li></ul>
 <h3>Notes</h3><ul><li>parcel_event_collector received about 1391 records per run, baseline 4682; the known event accounts for it</li></ul><h3>Alert groups</h3><ul><li>1 alert(s) on status_exporter, 2026-06-28 11:28:00Z to 2026-06-28 11:28:00Z, 0 duplicate(s): delivery_promise volume is low <a href="#EV-ALERT-0001">EV-ALERT-0001</a></li></ul>
 </details>
 
 
-<details id="evidence" open><summary>Evidence, with secrets and personal data masked</summary>
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
 <div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-monitor</span><pre>2026-06-28T14:00:00Z volume: delivery_promise received 70% fewer rows than usual [signal time 2026-06-28 14:00:00Z]</pre></div>
 <div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 157 to 175</span><pre>parcel_event_collector: status balanced; in=5611 out=5611 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 4682, median out 4682; unusual input volume: about 1391 records per run, baseline 4682</pre></div>
 <div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 158 to 176</span><pre>event_quality_check: status balanced; in=5611 out=5589 rejected=22 missing=22 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 4682, median out 4661.5; unusual input volume: about 1391 records per run, baseline 4682; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</pre></div>
@@ -201,7 +217,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <div class="evidence" id="EV-CALENDAR-0001"><b>EV-CALENDAR-0001</b> <span class="soft">tickets/planned-events.md, line 2</span><pre>2026-06-28 public holiday, most hubs closed. Expected volume 25-35% of a normal day.</pre></div>
 </details>
 
-<details id="trace"><summary>Trace: 8 steps</summary>
+<details id="trace"><summary>Trace: 8 steps <span class="about">Each step GreenGap took</span></summary>
 <table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;INC-93EBA&#34;, &#34;bundle_hash&#34;: &#34;fce7acc978726fcfc331c216a6c7900925aac9e1d28ab271e67526669410d56b&#34;, &#34;content_hash&#34;: &#34;0ce1f90f4daa3146634d6df0016b7ca6f7bd2714980ff8d7dab479966c8c3a3b&#34;, &#34;provider&#34;: &#34;none&#34;, &#34;model&#34;: null, &#34;version&#34;: &#34;0.2.0&#34;}</code></td></tr>
 <tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;false_alarm&#34;, &#34;real_signs&#34;: [], &#34;false_alarm_signs&#34;: [{&#34;text&#34;: &#34;every step with counts balances&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0001&#34;, &#34;EV-LEDGER-0002&#34;, &#34;EV-LEDGER-0003&#34;, &#34;EV-LEDGER-0004&#34;, &#34;EV-LEDGER-0005&#34;, &#34;EV-LEDGER-0006&#34;]}, {&#34;text&#34;: &#34;a known event covers this date: 2026-06-28 public holiday, most hubs closed. Expected volume 25-35% of a normal day.&#34;, &#34;evidence&#34;: [&#34;EV-CALENDAR-0001&#34;]}], &#34;n [cut]</code></td></tr>
 <tr><td>3</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the model is switched off&#34;}</code></td></tr>
@@ -214,7 +230,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
 </details>
 
-<details id="proof" open><summary>Run details and read-only proof</summary>
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
 <p>Decided by fixed rules, because the model is switched off. Mode: no llm. Provider: none.</p>
 <p>0 model calls, 0 tool calls, 0 tokens in, 0 tokens out, 0.1 seconds.</p>
 <p>Incident files unchanged. Hash before: <code>fce7acc978726fcfc331c216a6c7900925aac9e1d28ab271e67526669410d56b</code>. After: <code>fce7acc978726fcfc331c216a6c7900925aac9e1d28ab271e67526669410d56b</code>.</p>

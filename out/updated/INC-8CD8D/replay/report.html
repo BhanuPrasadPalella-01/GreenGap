@@ -49,10 +49,26 @@ pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px
 details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
 summary { font-weight: 600; cursor: pointer; }
 table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
-.evidence { padding: 6px 0; border-top: 1px solid var(--line); scroll-margin-top: 8px; } .evidence:target { background: var(--warn); }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
 </head>
 <body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
 <main>
 <section id="top">
 <div class="flags clamp1" role="status"><b>RECORDED REPLAY.</b> The model's replies were recorded on 2026-12-26 with qwen2.5:7b. The checks and rules ran again.</div>
@@ -67,7 +83,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <h1 class="clamp2">Job parcel_event_collector failed and delivered nothing. Cause: change edc592f, Rotate the credential scanner_topic-reader</h1>
 <div class="grid">
 <div class="card">
-<h2>Records through parcel_event_collector, 4 affected run(s)</h2>
+<h2><i class="num">1</i> Records through parcel_event_collector, 4 affected run(s)</h2>
 <div class="fall">
 <span class="clamp1">In</span><span class="track" title="In: 13,887"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">13,887</span><span class="soft clamp1"></span>
 <span class="clamp1">unexplained</span><span class="track" title="unexplained: 0"></span><span class="n">0</span><span class="soft clamp1"></span>
@@ -76,7 +92,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p class="hops clamp1"><b>parcel_event_collector &#10007;</b> <a href="#ledger">All counts</a></p>
 </div>
 <div class="card">
-<h2>Recent changes</h2>
+<h2><i class="num">2</i> Recent changes</h2>
 <div class="change prime_suspect">
 <span class="tag bad-ink">Named as the cause</span>
 <span class="clamp1"><b>edc592f</b>: Rotate the credential scanner_topic-reader</span>
@@ -95,17 +111,18 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </div>
 <p><a href="#changes">Reasons</a></p></div>
 <div class="card">
-<h2>Impact</h2>
+<h2><i class="num">3</i> Impact</h2>
 <p class="clamp3">13887 shipment scans affected (records not delivered by the failed job, 100.0% of input); SLA unknown: an SLA was provided but the data to check it was not; 13 downstream component(s): hub_events, event_quality_check, parcels_ok, event_uniquer, parcels_unique, event_time_buffer; critical: status_board=high. Score 8.</p>
 <p class="clamp1"><b>Still open:</b> Not settled: The failure of parcel_event_collector is a false alarm and the downstream jobs are not affected.</p><p><a href="#open">3 open point(s)</a></p></div>
 <div class="card">
-<h2><span class="na">NOT APPLIED</span> Proposed fix (permission)</h2>
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (permission)</h2>
 <p class="clamp2">Renew the credential that parcel_event_collector uses, store it in the secret manager, and set a reminder before it expires.</p>
 <p class="clamp1"><b>A model wrote the proposed edit, and such edits are often wrong. Do not apply it as it stands. An engineer must check or rewrite it first.</b></p><p class="clamp1"><b>Recovery:</b> Rerun parcel_event_collector from scanner_topic for the failed runs, writing to a staging table first.</p>
 <p><a href="#fix">Diff, risks, validation and rollback</a></p>
 </div>
 </div>
 <div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
 <div class="row">
 <input class="pick" type="radio" name="pick" id="c0"><label class="button" for="c0">Approve</label>
 <input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
@@ -115,11 +132,10 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <pre class="command k1">greengap decide INC-8CD8D REJECT --by &#39;YOUR NAME&#39; --package 265e466bad62 --out out/updated</pre>
 <pre class="command k2">greengap decide INC-8CD8D REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 265e466bad62 --out out/updated</pre>
 </div>
-<p class="soft" style="margin:4px 0 0">A decision is only recorded. GreenGap applies nothing, whatever you choose.</p>
 </div>
 </section>
 
-<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED</summary>
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
 <p><b>A model wrote the proposed edit, and such edits are often wrong. Do not apply it as it stands. An engineer must check or rewrite it first.</b></p><h3>Stop the leak: NOT APPLIED</h3>
 <p>Renew the credential that parcel_event_collector uses, store it in the secret manager, and set a reminder before it expires.</p>
 <p>Type: permission. Repository: not known. File: jobs/parcel_event_collector.yaml.</p>
@@ -143,28 +159,28 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p>Evidence: <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a></p>
 </details>
 
-<details id="confidence" open><summary>Confidence: High</summary>
+<details id="confidence" open><summary>Confidence: High <span class="about">Why it is this sure</span></summary>
 <p>Fixed rules set this level. The model does not rate itself.</p>
 <ol><li>Start at Low.</li><li>Raise to Medium: 3 independent source types agree (changes, logs, run records).</li><li>Raise to High: no records are missing from the ledger, three independent source types agree, and nothing contradicts them.</li><li>Result: High.</li></ol>
 </details>
 
-<details id="open" open><summary>Open points and what could not be checked</summary>
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
 <h3>Open points</h3><ul><li>Not settled: The failure of parcel_event_collector is a false alarm and the downstream jobs are not affected.</li></ul><h3>Could not check</h3><ul><li>no alerts provided</li><li>no metrics provided</li></ul></details>
 
-<details id="hypotheses" open><summary>Hypotheses</summary>
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
 <table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
 <tr><td>H1</td><td>confirmed</td><td>The credential for scanner_topic-reader was revoked, causing parcel_event_collector to fail and leading to the failure of downstream jobs.</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-ERROR-0001">EV-ERROR-0001</a> <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a></td><td></td></tr>
 <tr><td>H2</td><td>open</td><td>The failure of parcel_event_collector is a false alarm and the downstream jobs are not affected.</td><td></td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-ERROR-0001">EV-ERROR-0001</a> <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a></td></tr>
 </table>
 </details>
 
-<details id="chain" open><summary>Causal chain and symptoms</summary>
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
 <p><b>Root cause</b> in parcel_event_collector (change edc592f): credential revocation <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-ERROR-0001">EV-ERROR-0001</a> <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a></p><ol><li>scanner_topic-reader credential revocation → parcel_event_collector failure <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-ERROR-0001">EV-ERROR-0001</a></li><li>parcel_event_collector failure → downstream jobs failure <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a></li></ol>
 <h3>Symptoms</h3>
 <ul><li>parcel_event_collector: job failed with no output <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a></li><li>event_quality_check: no run started after 2026-06-08 02:04:00Z; it normally starts every 60 minutes <a href="#EV-RUN-0001">EV-RUN-0001</a></li><li>event_time_buffer: no run started after 2026-06-08 02:08:00Z; it normally starts every 60 minutes <a href="#EV-RUN-0003">EV-RUN-0003</a></li></ul>
 </details>
 
-<details id="timeline" open><summary>Timeline</summary>
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
 <table><tr><td>2026-06-08 02:18:00Z</td><td>Credential scanner_topic-reader rotated</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
 <tr><td>2026-06-08 03:02:00Z</td><td>parcel_event_collector job failed</td><td><a href="#EV-LEDGER-0001">EV-LEDGER-0001</a></td></tr>
 <tr><td>2026-06-08 03:08:00Z</td><td>401 Unauthorized error in parcel_event_collector</td><td><a href="#EV-ERROR-0001">EV-ERROR-0001</a></td></tr>
@@ -172,7 +188,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="changes" open><summary>Changes</summary>
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
 <table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
 <tr><td><b>edc592f</b> (config, 2026-06-08 02:18:00Z)<br>Rotate the credential scanner_topic-reader</td><td>prime suspect</td><td>yes</td><td>yes</td><td>yes</td><td>it touches parcel_event_collector, where the fault first shows; it was made 44 minutes before the onset at 2026-06-08 03:02:00Z; no records were lost, but the change and the error share scanner_topic-reader</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
 <tr><td><b>aeeb278</b> (deploy, 2026-06-08 02:17:00Z)<br>Routine weekly rollout of status_exporter, no functional difference</td><td>cleared</td><td>no</td><td>yes</td><td>unknown</td><td>it touches status_exporter, which is not parcel_event_collector or upstream of it</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
@@ -181,21 +197,21 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="ledger" open><summary>Record counts at every step</summary>
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
 <p>job failed. event_quality_check: no run inside the incident window; event_uniquer: no run inside the incident window; event_time_buffer: no run inside the incident window; route_joiner: no run inside the incident window; status_exporter: no run inside the incident window</p>
 <table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
 <tr><td>parcel_event_collector</td><td>zero output job failed</td><td>13,887</td><td>0</td><td></td><td>unknown</td><td>the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost</td></tr>
 </table>
 </details>
 
-<details id="alerts"><summary>Triage signs and alerts</summary>
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
 <h3>Signs of a real incident</h3><ul><li>parcel_event_collector: job failed with no output <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a></li><li>new error in parcel_event_collector, 4 time(s): 2026-06-08T03:08:00Z ERROR parcel_event_collector 401 Unauthorized from scanner_topic: the key of scanner_topic-reader was revoked <a href="#EV-ERROR-0001">EV-ERROR-0001</a></li><li>event_quality_check: no run started after 2026-06-08 02:04:00Z; it normally starts every 60 minutes <a href="#EV-RUN-0001">EV-RUN-0001</a></li><li>event_uniquer: no run started after 2026-06-08 02:06:00Z; it normally starts every 60 minutes <a href="#EV-RUN-0002">EV-RUN-0002</a></li><li>event_time_buffer: no run started after 2026-06-08 02:08:00Z; it normally starts every 60 minutes <a href="#EV-RUN-0003">EV-RUN-0003</a></li><li>route_joiner: no run started after 2026-06-08 02:10:00Z; it normally starts every 60 minutes <a href="#EV-RUN-0004">EV-RUN-0004</a></li><li>status_exporter: no run started after 2026-06-08 02:12:00Z; it normally starts every 60 minutes <a href="#EV-RUN-0005">EV-RUN-0005</a></li></ul>
 <h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
 <h3>Alert groups</h3><ul><li>No alerts were provided.</li></ul>
 </details>
 
 
-<details id="evidence" open><summary>Evidence, with secrets and personal data masked</summary>
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
 <div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-monitor</span><pre>2026-06-08T07:00:00Z row_count: status_board looks incomplete compared with scanner_topic [signal time 2026-06-08 07:00:00Z]</pre></div>
 <div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 157 to 160</span><pre>parcel_event_collector: status zero_output_job_failed; in=13887 out=0 missing=13887 unexplained=None abnormal=0; runs checked 4, abnormal 4; onset 2026-06-08 03:02:00Z; baseline of 20 runs, median in 3598.5, median out 3598.5; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost</pre></div>
 <div class="evidence" id="EV-ERROR-0001"><b>EV-ERROR-0001</b> <span class="soft">logs/parcel_event_collector.log, line 8</span><pre>ERROR seen 4 time(s) in the window (first 2026-06-08 03:08:00Z, last 2026-06-08 06:09:00Z), 0 before it. Example: 2026-06-08T03:08:00Z ERROR parcel_event_collector 401 Unauthorized from scanner_topic: the key of scanner_topic-reader was revoked</pre></div>
@@ -215,7 +231,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <div class="evidence" id="EV-CODE-0001"><b>EV-CODE-0001</b> <span class="soft">repo_snapshot/jobs/parcel_event_collector.yaml, line 5</span><pre>retries: 3</pre></div>
 </details>
 
-<details id="trace"><summary>Trace: 15 steps</summary>
+<details id="trace"><summary>Trace: 15 steps <span class="about">Each step GreenGap took</span></summary>
 <table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;INC-8CD8D&#34;, &#34;bundle_hash&#34;: &#34;a2734b1ccbba1181d327742db13cdc2dc2afbdaa9aa4e56dc41817fd97e2bd66&#34;, &#34;content_hash&#34;: &#34;9cc57efae8b163900e690c8fbfcc655434862c9ee7a0fde8823d4865acedaed6&#34;, &#34;provider&#34;: &#34;replay&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;version&#34;: &#34;0.2.0&#34;}</code></td></tr>
 <tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;parcel_event_collector: job failed with no output&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0001&#34;]}, {&#34;text&#34;: &#34;new error in parcel_event_collector, 4 time(s): 2026-06-08T03:08:00Z ERROR parcel_event_collector 401 Unauthorized from scanner_topic: the key of scanner_topic-reader was revoked&#34;, &#34;evidence&#34;: [&#34;EV-ERROR-0001&#34;]}, {&#34;text&#34;: &#34;event_quality_check: no run s [cut]</code></td></tr>
 <tr><td>3</td><td>llm request</td><td><code>{&#34;call&#34;: 1, &#34;provider&#34;: &#34;replay&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
@@ -235,7 +251,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
 </details>
 
-<details id="proof" open><summary>Run details and read-only proof</summary>
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
 <p>Decided by the model qwen2.5:7b. Mode: replay. Provider: replay.</p>
 <p>3 model calls, 1 tool calls, 8,136 tokens in, 920 tokens out, 0.1 seconds.</p>
 <p>Incident files unchanged. Hash before: <code>a2734b1ccbba1181d327742db13cdc2dc2afbdaa9aa4e56dc41817fd97e2bd66</code>. After: <code>a2734b1ccbba1181d327742db13cdc2dc2afbdaa9aa4e56dc41817fd97e2bd66</code>.</p>

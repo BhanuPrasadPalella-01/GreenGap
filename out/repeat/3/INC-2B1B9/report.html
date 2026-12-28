@@ -49,10 +49,26 @@ pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px
 details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
 summary { font-weight: 600; cursor: pointer; }
 table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
-.evidence { padding: 6px 0; border-top: 1px solid var(--line); scroll-margin-top: 8px; } .evidence:target { background: var(--warn); }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
 </head>
 <body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
 <main>
 <section id="top">
 <div class="facts">
@@ -66,7 +82,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <h1 class="clamp2">5070 of 27669 shipment scans went missing at hourly_grouper. Cause: change 8e6a03b, Hub HYD link down for planned work, devices hold scans until it is back</h1>
 <div class="grid">
 <div class="card">
-<h2>Records through hourly_grouper, 4 affected run(s)</h2>
+<h2><i class="num">1</i> Records through hourly_grouper, 4 affected run(s)</h2>
 <div class="fall">
 <span class="clamp1">In</span><span class="track" title="In: 27,669"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">27,669</span><span class="soft clamp1"></span>
 <span class="clamp1">late</span><span class="track" title="late: -5,070"><i class="bad" style="left:81.68%;width:18.32%"></i></span><span class="n">-5,070</span><span class="soft clamp1">abnormal</span>
@@ -76,7 +92,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p class="hops clamp1"><span class="soft">event_quality_check &#10003;</span> → <span class="soft">repeat_remover &#10003;</span> → <b>hourly_grouper &#10007;</b> → <span class="soft">customer_lookup &#10003;</span> → <span class="soft">eta_publisher &#10003;</span> <span class="soft">and 1 more</span> <a href="#ledger">All counts</a></p>
 </div>
 <div class="card">
-<h2>Recent changes</h2>
+<h2><i class="num">2</i> Recent changes</h2>
 <div class="change unknown">
 <span class="tag bad-ink">Named as the cause</span>
 <span class="clamp1"><b>8e6a03b</b>: Hub HYD link down for planned work, devices hold scans until it is back</span>
@@ -95,17 +111,18 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </div>
 <p><a href="#changes">Reasons</a></p></div>
 <div class="card">
-<h2>Impact</h2>
+<h2><i class="num">3</i> Impact</h2>
 <p class="clamp3">5070 shipment scans affected (records missing or in excess, 18.3% of input); SLA breached: completeness is 81.68%, target 98% (breached); 7 downstream component(s): tracking_windowed, customer_lookup, tracking_full, eta_publisher, status_board, sla_report; critical: status_board=high. Score 8.</p>
 <p class="clamp1"><b>Still open:</b> Not settled: Change d374bc9 caused the incident: Raise log retention of hourly_grouper to 30 days</p><p><a href="#open">7 open point(s)</a></p></div>
 <div class="card">
-<h2><span class="na">NOT APPLIED</span> Proposed fix (configuration)</h2>
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (configuration)</h2>
 <p class="clamp2">Send late records at hourly_grouper to a side output so that they are never dropped, and review the allowed lateness for this source.</p>
 <p class="clamp1"><b>Recovery:</b> Recover 5070 late records at hourly_grouper. They were dropped and not stored, so read them again from parcels_unique.</p>
 <p><a href="#fix">Risks, validation and rollback</a></p>
 </div>
 </div>
 <div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
 <div class="row">
 <input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
 <input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
@@ -115,11 +132,10 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <pre class="command k1">greengap decide INC-2B1B9 REJECT --by &#39;YOUR NAME&#39; --package 8a6f0680ce03 --out out/repeat/3</pre>
 <pre class="command k2">greengap decide INC-2B1B9 REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 8a6f0680ce03 --out out/repeat/3</pre>
 </div>
-<p class="soft" style="margin:4px 0 0">A decision is only recorded. GreenGap applies nothing, whatever you choose.</p>
 </div>
 </section>
 
-<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED</summary>
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
 <h3>Stop the leak: NOT APPLIED</h3>
 <p>Send late records at hourly_grouper to a side output so that they are never dropped, and review the allowed lateness for this source.</p>
 <p>Type: configuration. Repository: not known. File: not known.</p>
@@ -135,15 +151,15 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p>Evidence: <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></p>
 </details>
 
-<details id="confidence" open><summary>Confidence: Medium</summary>
+<details id="confidence" open><summary>Confidence: Medium <span class="about">Why it is this sure</span></summary>
 <p>Fixed rules set this level. The model does not rate itself.</p>
 <ol><li>Start at Low.</li><li>Raise to Medium: 3 independent source types agree (changes, logs, run records).</li><li>The ledger explains the loss: 0% is unexplained.</li><li>Limit Medium: for change 8e6a03b, timing could not be established.</li><li>Result: Medium.</li></ol>
 </details>
 
-<details id="open" open><summary>Open points and what could not be checked</summary>
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
 <h3>Open points</h3><ul><li>Not settled: Change d374bc9 caused the incident: Raise log retention of hourly_grouper to 30 days</li><li>Not settled: Change f79c92e caused the incident: New dashboard colours for parcel_event_collector</li></ul><h3>Could not check</h3><ul><li>no alerts provided</li><li>no metrics provided</li><li>Change 8e6a03b could not be cleared or confirmed: it touches depot_drop, upstream of hourly_grouper; it was made at 2026-09-22 06:53:00Z, but a healthy run started later, at 2026-09-22 07:08:00Z; 4 of 4 log lines about late records in hourly_grouper name hyd, and the run records count 5070 of 5070</li><li>Change d374bc9 could not be cleared or confirmed: it touches hourly_grouper, where the fault first shows; it was made at 2026-09-19 11:00:00Z, but a healthy run started later, at 2026-09-22 07:08:00Z; nothing we have links this change to a number of records</li><li>Change f79c92e could not be cleared or confirmed: it touches parcel_event_collector, upstream of hourly_grouper; it was made at 2026-09-19 10:00:00Z, but a healthy run started later, at 2026-09-22 07:08:00Z; nothing we have links this change to a number of records</li></ul></details>
 
-<details id="hypotheses" open><summary>Hypotheses</summary>
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
 <table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
 <tr><td>H1</td><td>confirmed</td><td>Change 8e6a03b caused the incident: Hub HYD link down for planned work, devices hold scans until it is back. Effect: 5070 of 27669 records missing or in excess at hourly_grouper</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></td><td></td></tr>
 <tr><td>H2</td><td>open</td><td>Change d374bc9 caused the incident: Raise log retention of hourly_grouper to 30 days</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td><td></td></tr>
@@ -152,13 +168,13 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 <p><b>Sent back at step 4:</b> coverage: you have not read these evidence types: SIGNAL (EV-SIGNAL-0001); SLA (EV-SLA-0001); change: the root cause names change 8e6a03b but does not cite its evidence, EV-CHANGE-0001 <b>Result:</b> the conclusion stayed the same</p><p><b>Sent back at step 5:</b> coverage: you have not read these evidence types: SIGNAL (EV-SIGNAL-0001); SLA (EV-SLA-0001) <b>Result:</b> the conclusion stayed the same</p><p><b>Sent back at step 6:</b> coverage: you have not read these evidence types: SIGNAL (EV-SIGNAL-0001); SLA (EV-SLA-0001) <b>Result:</b> the conclusion stayed the same</p></details>
 
-<details id="chain" open><summary>Causal chain and symptoms</summary>
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
 <p><b>Root cause</b> in depot_drop (change 8e6a03b): Hub HYD link down for planned work, devices hold scans until it is back. Effect: 5070 of 27669 records missing or in excess at hourly_grouper <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></p><ol><li>change 8e6a03b: Hub HYD link down for planned work, devices hold scans until it is back → 5070 of 27669 records missing or in excess at hourly_grouper <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></li><li>hourly_grouper → downstream: tracking_windowed, customer_lookup, tracking_full, eta_publisher, status_board <a href="#EV-LINEAGE-0001">EV-LINEAGE-0001</a></li></ol>
 <h3>Symptoms</h3>
 <ul><li>hourly_grouper: 5070 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></li><li>completeness is 81.68%, target 98% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
 </details>
 
-<details id="timeline" open><summary>Timeline</summary>
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
 <table><tr><td>2026-09-19 10:00:00Z</td><td>change f79c92e: New dashboard colours for parcel_event_collector</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
 <tr><td>2026-09-19 11:00:00Z</td><td>change d374bc9: Raise log retention of hourly_grouper to 30 days</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
 <tr><td>2026-09-22 06:53:00Z</td><td>change 8e6a03b: Hub HYD link down for planned work, devices hold scans until it is back</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
@@ -171,7 +187,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="changes" open><summary>Changes</summary>
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
 <table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
 <tr><td><b>8e6a03b</b> (event, 2026-09-22 06:53:00Z)<br>Hub HYD link down for planned work, devices hold scans until it is back</td><td>unknown</td><td>yes</td><td>unknown</td><td>yes</td><td>it touches depot_drop, upstream of hourly_grouper; it was made at 2026-09-22 06:53:00Z, but a healthy run started later, at 2026-09-22 07:08:00Z; 4 of 4 log lines about late records in hourly_grouper name hyd, and the run records count 5070 of 5070</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
 <tr><td><b>d374bc9</b> (config, 2026-09-19 11:00:00Z)<br>Raise log retention of hourly_grouper to 30 days</td><td>unknown</td><td>yes</td><td>unknown</td><td>unknown</td><td>it touches hourly_grouper, where the fault first shows; it was made at 2026-09-19 11:00:00Z, but a healthy run started later, at 2026-09-22 07:08:00Z; nothing we have links this change to a number of records</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
@@ -180,7 +196,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="ledger" open><summary>Record counts at every step</summary>
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
 <p>divergent. </p>
 <table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
 <tr><td>parcel_event_collector</td><td>balanced</td><td>28,252</td><td>28,252</td><td></td><td>0</td><td></td></tr>
@@ -192,14 +208,14 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="alerts"><summary>Triage signs and alerts</summary>
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
 <h3>Signs of a real incident</h3><ul><li>hourly_grouper: 5070 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></li><li>completeness is 81.68%, target 98% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
 <h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
 <h3>Alert groups</h3><ul><li>No alerts were provided.</li></ul>
 </details>
 
 
-<details id="evidence" open><summary>Evidence, with secrets and personal data masked</summary>
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
 <div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-monitor</span><pre>2026-09-22T12:00:00Z row_count: status_board looks incomplete compared with depot_drop [signal time 2026-09-22 12:00:00Z]</pre></div>
 <div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 157 to 175</span><pre>parcel_event_collector: status balanced; in=28252 out=28252 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 6999, median out 6999</pre></div>
 <div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 158 to 176</span><pre>event_quality_check: status balanced; in=28252 out=28097 rejected=155 missing=155 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 6999, median out 6959.5; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</pre></div>
@@ -234,7 +250,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 [2026-09-22 09:04:00,134] WARN [hourly_grouper] discarded late events from hub HYD, delay up to 88m, allowed_lateness=45m</pre></div>
 </details>
 
-<details id="trace"><summary>Trace: 39 steps</summary>
+<details id="trace"><summary>Trace: 39 steps <span class="about">Each step GreenGap took</span></summary>
 <table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;INC-2B1B9&#34;, &#34;bundle_hash&#34;: &#34;572e2ac1ccf96e218ae30af234b4e6309412b897ff19ea196858fe6a8b283a95&#34;, &#34;content_hash&#34;: &#34;756e2f297ed1ce02eec29d855d09c83f856af447a119e7fc98f1dd37d729148d&#34;, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;version&#34;: &#34;0.2.0&#34;}</code></td></tr>
 <tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;hourly_grouper: 5070 records missing or in excess (logged_loss)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0004&#34;]}, {&#34;text&#34;: &#34;completeness is 81.68%, target 98% (breached)&#34;, &#34;evidence&#34;: [&#34;EV-SLA-0001&#34;]}], &#34;false_alarm_signs&#34;: [], &#34;notes&#34;: [], &#34;first_affected_component&#34;: &#34;hourly_grouper&#34;, &#34;onset&#34;: &#34;2026-09-22 08:08:00Z&#34;, &#34;domain&#34;: &#34;data_quality_source_condition&#34;, [cut]</code></td></tr>
 <tr><td>3</td><td>llm request</td><td><code>{&#34;call&#34;: 1, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
@@ -278,7 +294,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
 </details>
 
-<details id="proof" open><summary>Run details and read-only proof</summary>
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
 <p>Decided by fixed rules, because the model&#39;s answer did not pass the checks. coverage: you have not read these evidence types: SIGNAL (EV-SIGNAL-0001); SLA (EV-SLA-0001). Mode: live. Provider: ollama.</p>
 <p>7 model calls, 10 tool calls, 52,677 tokens in, 5,598 tokens out, 477.5 seconds.</p>
 <p>Incident files unchanged. Hash before: <code>572e2ac1ccf96e218ae30af234b4e6309412b897ff19ea196858fe6a8b283a95</code>. After: <code>572e2ac1ccf96e218ae30af234b4e6309412b897ff19ea196858fe6a8b283a95</code>.</p>

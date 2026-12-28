@@ -30,15 +30,15 @@ def write_report(out, folder):
     (Path(folder) / "report.html").write_text(render(out, folder), encoding="utf-8")
 
 
-def render(out, folder, token=None):
-    """`token` is set only by the server. Without it, the page shows commands in place of a form."""
+def render(out, folder, token=None, following=None):
+    """`token` and `following` are set only by the server. Without a token, the page shows commands in place of a form."""
     folder = Path(folder)
     package, seal = json.loads((folder / "package.json").read_text(encoding="utf-8")), decisions.fingerprint(folder)
     decision = decisions.load(out, package["incident_id"])
     command = ["greengap", "decide", package["incident_id"], "{}", "--by", "YOUR NAME", "--package", seal[:12], *(["--out", str(out)] if str(out) != "out" else [])]
     cause = (package["diagnosis"]["root_cause"] or {}).get("change_id")
     return ENV.get_template("report.html.j2").render(
-        p=package, seal=seal, token=token, decision=decision, current=bool(decision and decision.get("package_sha256") == seal), labels=LABELS,
+        p=package, seal=seal, token=token, following=following, decision=decision, current=bool(decision and decision.get("package_sha256") == seal), labels=LABELS,
         commands={o: shlex.join([o if part == "{}" else part for part in command]) for o in LABELS},
         waterfall=waterfall(package["ledger"]), hops=nearby(package["ledger"]), cause=cause,
         changes=sorted(package["changes"], key=lambda c: (c["id"] != cause, VERDICT_ORDER[c["verdict"]])), steps=trace_steps(folder / "trace.jsonl"))

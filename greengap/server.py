@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from . import decisions
-from .package.render import ENV, render, write_report
+from .package.render import ENV, LABELS, render, write_report
 
 FILES = {"package.json": "application/json", "usage.json": "application/json", "trace.jsonl": "text/plain"}
 MAX_BODY = 20_000
@@ -43,11 +43,12 @@ def make_server(out="out", port=8080):
 
         def _get(self, parts):
             if parts == ["", ""]:
-                return self._send(200, "text/html", ENV.get_template("index.html.j2").render(rows=incidents(out)))
+                rows = incidents(out)
+                return self._send(200, "text/html", ENV.get_template("index.html.j2").render(groups=groups(rows), picks=picks(rows), labels=LABELS))
             if len(parts) == 4 and parts[1] == "incident" and (parts[3] in FILES or not parts[3]):
                 folder = decisions.package_folder(out, parts[2])
                 if not parts[3]:
-                    return self._send(200, "text/html", render(out, folder, token))
+                    return self._send(200, "text/html", render(out, folder, token, following(incidents(out), parts[2])))
                 if (folder / parts[3]).is_file():
                     return self._send(200, FILES[parts[3]], (folder / parts[3]).read_text(encoding="utf-8"))
             self._send(404, "text/plain", "not found")
@@ -94,7 +95,35 @@ def incidents(out):
             package = json.loads((home / "package.json").read_text(encoding="utf-8"))
             decision = decisions.load(out, folder.name)
             valid = bool(decision and decision.get("package_sha256") == decisions.fingerprint(home))
-            rows.append({"id": folder.name, "summary": package["summary"], "confidence": package["diagnosis"]["confidence"], "decision": decision["decision"] if valid else None})
+            rows.append({"id": folder.name, "summary": package["summary"], "confidence": package["diagnosis"]["confidence"], "decision": decision["decision"] if valid else None,
+                         "cause": bool(package["diagnosis"]["root_cause"]), "flags": len(package["security_flags"])})
         except (decisions.DecisionError, OSError, ValueError, KeyError, TypeError):
             continue
     return sorted(rows, key=lambda r: (r["decision"] is not None, not r["summary"]["is_real_incident"], r["summary"]["severity"]))
+
+
+def groups(rows):
+    """The rows under three headings, without empty ones."""
+    alarm, named = [r for r in rows if r["summary"]["is_real_incident"] is False], [r for r in rows if r["cause"]]
+    other = [r for r in rows if r not in alarm and r not in named]
+    found = [("named", "Cause named", "GreenGap found a cause and drafted a fix.", [r for r in named if r not in alarm]),
+             ("open", "Cause not established", "The evidence was not enough, so GreenGap names no cause and asks for more investigation.", other),
+             ("alarms", "False alarms", "An alert was raised, but the data shows no fault.", alarm)]
+    return [{"id": i, "title": title, "about": about, "rows": part} for i, title, about, part in found if part]
+
+
+def picks(rows):
+    """One example of each kind of result, for someone who is new to the page."""
+    kinds = [("A clear cause, with High confidence.", lambda r: r["cause"] and r["confidence"] == "High" and not r["flags"]),
+             ("No cause could be shown, so it stops instead of guessing.", lambda r: r["summary"]["is_real_incident"] and not r["cause"]),
+             ("The incident data tries to give the AI orders. They are flagged and ignored.", lambda r: r["flags"]),
+             ("An alert that turned out to be a false alarm.", lambda r: r["summary"]["is_real_incident"] is False)]
+    rows = sorted(rows, key=lambda r: r["id"])  # the same examples after a decision reorders the list
+    found = [(next((r["id"] for r in rows if test(r)), None), why) for why, test in kinds]
+    return [{"id": i, "why": why} for i, why in found if i]
+
+
+def following(rows, incident):
+    """The next incident that waits for a decision, going round to the start of the list."""
+    ids = sorted(r["id"] for r in rows if r["decision"] is None and r["id"] != incident)
+    return next((i for i in ids if i > incident), ids[0] if ids else None)

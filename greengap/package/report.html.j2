@@ -10,6 +10,13 @@
 <style>{% include "style.css" %}</style>
 </head>
 <body>
+<nav class="bar" aria-label="Report sections">
+{% if token %}<a class="brand" href="/">&larr; All incidents</a>{% else %}<b class="brand">GreenGap</b>{% endif %}
+
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+{% if following %}<a class="next" href="/incident/{{ following }}/">Next to decide: {{ following }} &rarr;</a>{% endif %}
+
+</nav>
 <main>
 <section id="top">
 {% if p.run.mode == "replay" %}
@@ -34,7 +41,7 @@
 <h1 class="clamp2">{{ s.one_line }}</h1>
 <div class="grid">
 <div class="card">
-<h2>{% if waterfall %}Records through {{ waterfall.name }}, {{ waterfall.runs }} {{ "affected " if p.ledger.first_divergent_hop }}run(s){% else %}Record counts{% endif %}</h2>
+<h2><i class="num">1</i> {% if waterfall %}Records through {{ waterfall.name }}, {{ waterfall.runs }} {{ "affected " if p.ledger.first_divergent_hop }}run(s){% else %}Record counts{% endif %}</h2>
 {% if waterfall %}
 <div class="fall">
 {% for r in waterfall.rows %}
@@ -49,7 +56,7 @@
 {% endif %}
 </div>
 <div class="card">
-<h2>Recent changes</h2>
+<h2><i class="num">2</i> Recent changes</h2>
 {% for c in changes[:4] %}
 <div class="change {{ c.verdict }}">
 {% if c.id == cause %}<span class="tag bad-ink">{{ "Suspected cause" if d.confidence == "Low" else "Named as the cause" }}</span>{% elif c.verdict == "prime_suspect" %}<span class="tag bad-ink">Prime suspect</span>{% elif c.verdict == "cleared" %}<span class="tag soft">Cleared</span>{% else %}<span class="tag">Not cleared</span>{% endif %}
@@ -62,12 +69,12 @@
 {% if changes %}<p><a href="#changes">{{ "All " ~ changes|length ~ " changes, with reasons" if changes|length > 4 else "Reasons" }}</a></p>{% endif %}
 </div>
 <div class="card">
-<h2>Impact</h2>
+<h2><i class="num">3</i> Impact</h2>
 <p class="clamp3">{{ s.severity_justification[:1]|upper }}{{ s.severity_justification[1:] }}</p>
 {% if d.uncertainties or d.could_not_check %}<p class="clamp1"><b>Still open:</b> {{ (d.uncertainties + d.could_not_check)[0] }}</p><p><a href="#open">{{ (d.uncertainties + d.could_not_check)|length }} open point(s)</a></p>{% endif %}
 </div>
 <div class="card">
-<h2><span class="na">{{ p.remediation.status }}</span> Proposed fix ({{ stop.type }})</h2>
+<h2><i class="num">4</i> <span class="na">{{ p.remediation.status }}</span> Proposed fix ({{ stop.type }})</h2>
 <p class="clamp2">{{ stop.change_summary }}</p>
 {% if p.remediation.caution %}<p class="clamp1"><b>{{ p.remediation.caution }}</b></p>{% endif %}
 <p class="clamp1"><b>Recovery:</b> {% if recover.needed is none %}not known if needed. {{ recover.plan[0] }}{% elif recover.needed %}{{ recover.plan[1] if recover.plan|length > 1 else recover.plan[0] }}{% else %}not needed.{% endif %}</p>
@@ -75,6 +82,7 @@
 </div>
 </div>
 <div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
 {% if decision %}
 <p class="clamp1">{% if current %}<b>Decided: {{ labels.get(decision.decision, decision.decision) }}</b>, by {{ decision.decided_by }} at {{ decision.decided_at }}.{% else %}<b>This package is newer than the last decision</b> ({{ labels.get(decision.decision, decision.decision) }}, by {{ decision.decided_by }} at {{ decision.decided_at }}). It needs a new one.{% endif %}{% if decision.comment %} "{{ decision.comment }}"{% endif %}</p>
 {% endif %}
@@ -99,11 +107,10 @@
 {% endfor %}
 </div>
 {% endif %}
-<p class="soft" style="margin:4px 0 0">A decision is only recorded. GreenGap applies nothing, whatever you choose.</p>
 </div>
 </section>
 
-<details id="fix" open><summary>Fix and recovery drafts: {{ p.remediation.status }}</summary>
+<details id="fix" open><summary>Fix and recovery drafts: {{ p.remediation.status }} <span class="about">What to change, the risks, and how to undo it</span></summary>
 {% if p.remediation.caution %}<p><b>{{ p.remediation.caution }}</b></p>{% endif %}
 <h3>Stop the leak: {{ stop.status }}</h3>
 <p>{{ stop.change_summary }}</p>
@@ -121,50 +128,50 @@
 <p>Evidence: {{ cite(recover.evidence) }}</p>
 </details>
 
-<details id="confidence" open><summary>Confidence: {{ d.confidence }}</summary>
+<details id="confidence" open><summary>Confidence: {{ d.confidence }} <span class="about">Why it is this sure</span></summary>
 <p>Fixed rules set this level. The model does not rate itself.</p>
 <ol>{% for line in d.confidence_rule_trace %}<li>{{ line }}</li>{% endfor %}</ol>
 </details>
 
-<details id="open" open><summary>Open points and what could not be checked</summary>
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
 {% if d.uncertainties %}<h3>Open points</h3>{{ items(d.uncertainties) }}{% endif %}
 {% if d.could_not_check %}<h3>Could not check</h3>{{ items(d.could_not_check) }}{% endif %}
 {% if not d.uncertainties and not d.could_not_check %}<p>None.</p>{% endif %}
 </details>
 
-<details id="hypotheses" open><summary>Hypotheses</summary>
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
 <table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
 {% for h in p.hypotheses %}<tr><td>{{ h.id }}</td><td>{{ h.status }}</td><td>{{ h.statement }}</td><td>{{ cite(h.evidence_for) }}</td><td>{{ cite(h.evidence_against) }}</td></tr>
 {% endfor %}</table>
 {% for l in p.loopbacks %}<p><b>Sent back at step {{ l.step }}:</b> {{ l.reason }} <b>Result:</b> {{ l.what_changed }}</p>{% endfor %}
 </details>
 
-<details id="chain" open><summary>Causal chain and symptoms</summary>
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
 {% if d.root_cause %}<p><b>Root cause</b> in {{ d.root_cause.component }}{{ " (change " ~ d.root_cause.change_id ~ ")" if d.root_cause.change_id }}: {{ d.root_cause.mechanism }} {{ cite(d.root_cause.evidence) }}</p>{% else %}<p>No root cause was established.</p>{% endif %}
 <ol>{% for l in d.causal_chain %}<li>{{ l.from }} → {{ l.to }} {{ cite(l.evidence) }}</li>{% endfor %}</ol>
 <h3>Symptoms</h3>
 <ul>{% for x in d.symptoms %}<li>{{ x.text }} {{ cite(x.evidence) }}</li>{% endfor %}</ul>
 </details>
 
-<details id="timeline" open><summary>Timeline</summary>
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
 <table>{% for e in p.timeline %}<tr><td>{{ e.ts }}</td><td>{{ e.event }}</td><td>{{ cite(e.evidence) }}</td></tr>
 {% endfor %}</table>
 </details>
 
-<details id="changes" open><summary>Changes</summary>
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
 <table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
 {% for c in changes %}<tr><td><b>{{ c.id }}</b> ({{ c.type }}, {{ c.ts }})<br>{{ c.summary }}</td><td>{{ c.verdict|words }}</td><td>{{ c.fit.location }}</td><td>{{ c.fit.timing }}</td><td>{{ c.fit["size"] }}</td><td>{{ c.reason }}</td><td>{{ cite(c.evidence) }}</td></tr>
 {% endfor %}</table>
 </details>
 
-<details id="ledger" open><summary>Record counts at every step</summary>
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
 <p>{{ p.ledger.status|words }}. {{ p.ledger.notes|join("; ") }}</p>
 <table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
 {% for h in p.ledger.hops %}<tr><td>{{ h.name }}</td><td>{{ h.status|words }}</td><td>{{ h.n_in|count }}</td><td>{{ h.n_out|count }}</td><td>{% for k, v in h.logged|items %}{{ k|words }} {{ v|count }}{{ ", " if not loop.last }}{% endfor %}</td><td>{{ h.unexplained|count }}</td><td>{{ h.notes|join("; ") }}</td></tr>
 {% endfor %}</table>
 </details>
 
-<details id="alerts"><summary>Triage signs and alerts</summary>
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
 <h3>Signs of a real incident</h3><ul>{% for x in p.triage.real_signs %}<li>{{ x.text }} {{ cite(x.evidence) }}</li>{% else %}<li>None.</li>{% endfor %}</ul>
 <h3>Signs of a false alarm</h3><ul>{% for x in p.triage.false_alarm_signs %}<li>{{ x.text }} {{ cite(x.evidence) }}</li>{% else %}<li>None.</li>{% endfor %}</ul>
 {% if p.triage.notes %}<h3>Notes</h3>{{ items(p.triage.notes) }}{% endif %}
@@ -172,24 +179,24 @@
 </details>
 
 {% if p.security_flags %}
-<details id="flags" open><summary>Text that tries to give instructions to an AI</summary>
+<details id="flags" open><summary>Text that tries to give instructions to an AI <span class="about">Flagged and not followed</span></summary>
 {% for f in p.security_flags %}<p>{{ f.source }}, line {{ f.line }} ({{ f.pattern|words }})</p><pre>{{ f.text }}</pre>{% endfor %}
 </details>
 {% endif %}
 
-<details id="evidence" open><summary>Evidence, with secrets and personal data masked</summary>
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
 {% for e in p.evidence %}
 <div class="evidence" id="{{ e.id }}"><b>{{ e.id }}</b> <span class="soft">{{ e.path or e.source }}{% if e.lines %}, line {{ e.lines[0] }}{{ " to " ~ e.lines[1] if e.lines[1] != e.lines[0] }}{% endif %}</span><pre>{{ e.excerpt_masked }}</pre></div>
 {% endfor %}
 </details>
 
-<details id="trace"><summary>Trace: {{ steps|length }} steps</summary>
+<details id="trace"><summary>Trace: {{ steps|length }} steps <span class="about">Each step GreenGap took</span></summary>
 <table>{% for t in steps %}<tr><td>{{ t.step }}</td><td>{{ t.event|words }}</td><td><code>{{ t.text }}</code></td></tr>
 {% endfor %}</table>
 <p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
 </details>
 
-<details id="proof" open><summary>Run details and read-only proof</summary>
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
 <p>Decided by {{ "the model " ~ p.run.model if p.run.decided_by == "model" else "fixed rules" }}{{ ", because " ~ p.run.note if p.run.note }}. Mode: {{ p.run.mode|words }}. Provider: {{ p.run.provider }}.</p>
 {% for x in p.run.provider_switches %}<p>{{ x }}</p>{% endfor %}
 <p>{{ p.usage.llm_calls }} model calls, {{ p.usage.tool_calls }} tool calls, {{ p.usage.tokens_in|count }} tokens in, {{ p.usage.tokens_out|count }} tokens out, {{ p.usage.wall_clock_s }} seconds.</p>

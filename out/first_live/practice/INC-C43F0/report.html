@@ -49,10 +49,26 @@ pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px
 details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
 summary { font-weight: 600; cursor: pointer; }
 table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
-.evidence { padding: 6px 0; border-top: 1px solid var(--line); scroll-margin-top: 8px; } .evidence:target { background: var(--warn); }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
 </head>
 <body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
 <main>
 <section id="top">
 <div class="facts">
@@ -66,7 +82,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <h1 class="clamp2">2228 of 42600 shipment scans went missing at delivery_mart_load. The cause is not established.</h1>
 <div class="grid">
 <div class="card">
-<h2>Records through delivery_mart_load, 4 affected run(s)</h2>
+<h2><i class="num">1</i> Records through delivery_mart_load, 4 affected run(s)</h2>
 <div class="fall">
 <span class="clamp1">In</span><span class="track" title="In: 42,600"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">42,600</span><span class="soft clamp1"></span>
 <span class="clamp1">unexplained</span><span class="track" title="unexplained: -2,228"><i class="bad" style="left:94.77%;width:5.23%"></i></span><span class="n">-2,228</span><span class="soft clamp1">no log entry</span>
@@ -75,7 +91,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p class="hops clamp1"><span class="soft">scan_validator &#10003;</span> → <span class="soft">event_uniquer &#10003;</span> → <span class="soft">hourly_grouper &#10003;</span> → <span class="soft">address_enricher &#10003;</span> → <b>delivery_mart_load &#10007;</b> <span class="soft">and 1 more</span> <a href="#ledger">All counts</a></p>
 </div>
 <div class="card">
-<h2>Recent changes</h2>
+<h2><i class="num">2</i> Recent changes</h2>
 <div class="change unknown">
 <span class="tag">Not cleared</span>
 <span class="clamp1"><b>083e414</b>: New dashboard colours for scan_ingest</span>
@@ -94,17 +110,18 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </div>
 <p><a href="#changes">Reasons</a></p></div>
 <div class="card">
-<h2>Impact</h2>
+<h2><i class="num">3</i> Impact</h2>
 <p class="clamp3">2228 shipment scans affected (records missing or in excess, 5.2% of input); SLA unknown: no SLA was provided; 3 downstream component(s): status_board, ops_dashboard, sla_report; critical: status_board=high. Score 4.</p>
 <p class="clamp1"><b>Still open:</b> Not settled: The refactoring of the writer in delivery_mart_load (change c3bb2a0) is the root cause of the missing records.</p><p><a href="#open">9 open point(s)</a></p></div>
 <div class="card">
-<h2><span class="na">NOT APPLIED</span> Proposed fix (escalation)</h2>
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (escalation)</h2>
 <p class="clamp2">No fix is proposed, because the cause is not established. It first shows at delivery_mart_load. Check these changes first: 083e414, c3bb2a0.</p>
 <p class="clamp1"><b>Recovery:</b> Recover 2228 records that disappeared at delivery_mart_load without a log entry. Read the affected time again from scans_enriched into a staging table, and compare keys to find them.</p>
 <p><a href="#fix">Risks, validation and rollback</a></p>
 </div>
 </div>
 <div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
 <div class="row">
 <input class="pick" type="radio" name="pick" id="c0"><label class="button" for="c0">Approve</label>
 <input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
@@ -114,11 +131,10 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <pre class="command k1">greengap decide INC-C43F0 REJECT --by &#39;YOUR NAME&#39; --package d04e34f70d64 --out out/first_live/practice</pre>
 <pre class="command k2">greengap decide INC-C43F0 REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package d04e34f70d64 --out out/first_live/practice</pre>
 </div>
-<p class="soft" style="margin:4px 0 0">A decision is only recorded. GreenGap applies nothing, whatever you choose.</p>
 </div>
 </section>
 
-<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED</summary>
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
 <h3>Stop the leak: NOT APPLIED</h3>
 <p>No fix is proposed, because the cause is not established. It first shows at delivery_mart_load. Check these changes first: 083e414, c3bb2a0.</p>
 <p>Type: escalation. Repository: not known. File: not known.</p>
@@ -134,35 +150,35 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p>Evidence: <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></p>
 </details>
 
-<details id="confidence" open><summary>Confidence: Low</summary>
+<details id="confidence" open><summary>Confidence: Low <span class="about">Why it is this sure</span></summary>
 <p>Fixed rules set this level. The model does not rate itself.</p>
 <ol><li>No hypothesis is confirmed, so GreenGap abstains and asks for more investigation.</li></ol>
 </details>
 
-<details id="open" open><summary>Open points and what could not be checked</summary>
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
 <h3>Open points</h3><ul><li>Not settled: The refactoring of the writer in delivery_mart_load (change c3bb2a0) is the root cause of the missing records.</li><li>Not settled: The unlogged leak in delivery_mart_load is a false alarm and the fault lies elsewhere.</li><li>100% of the affected records have no explanation yet.</li></ul><h3>Could not check</h3><ul><li>no alerts provided</li><li>no metrics provided</li><li>Change 083e414 could not be cleared or confirmed: it touches scan_ingest, upstream of delivery_mart_load; it was made 23 minutes before the onset at 2026-11-23 02:12:00Z; nothing we have links this change to a number of records</li><li>Change c3bb2a0 could not be cleared or confirmed: it touches delivery_mart_load, where the fault first shows; it was made 45 minutes before the onset at 2026-11-23 02:12:00Z; nothing we have links this change to a number of records; it edits &#34;[:len(rows) // 500 * 500]&#34; in delivery_mart_load, which can remove rows without a log entry; the amount is not proven</li><li>Change d3c0cac could not be cleared or confirmed: it touches hourly_grouper, upstream of delivery_mart_load; it was made at 2026-11-20 04:00:00Z, but a healthy run started later, at 2026-11-23 01:12:00Z; nothing we have links this change to a number of records</li><li>Change dba2885 could not be cleared or confirmed: it touches scan_ingest, upstream of delivery_mart_load; it was made at 2026-11-20 03:00:00Z, but a healthy run started later, at 2026-11-23 01:12:00Z; nothing we have links this change to a number of records</li></ul></details>
 
-<details id="hypotheses" open><summary>Hypotheses</summary>
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
 <table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
 <tr><td>H1</td><td>open</td><td>The refactoring of the writer in delivery_mart_load (change c3bb2a0) is the root cause of the missing records.</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
 <tr><td>H2</td><td>open</td><td>The unlogged leak in delivery_mart_load is a false alarm and the fault lies elsewhere.</td><td><a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
 </table>
 </details>
 
-<details id="chain" open><summary>Causal chain and symptoms</summary>
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
 <p>No root cause was established.</p><ol><li>address_enricher → delivery_mart_load <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></li><li>delivery_mart_load → status_board <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a> <a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></li></ol>
 <h3>Symptoms</h3>
 <ul><li>2026-11-23T06:00:00Z row_count: status_board looks incomplete compared with hub_gateway <a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></li><li>2228 records missing or in excess (unlogged_leak) in delivery_mart_load <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></li></ul>
 </details>
 
-<details id="timeline" open><summary>Timeline</summary>
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
 <table><tr><td>2026-11-23 01:27:00Z</td><td>Refactor the writer to use full batches of 500 in delivery_mart_load</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
 <tr><td>2026-11-23 02:12:00Z</td><td>Missing 2228 records in delivery_mart_load</td><td><a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></td></tr>
 <tr><td>2026-11-23 06:00:00Z</td><td>status_board looks incomplete compared with hub_gateway</td><td><a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></td></tr>
 </table>
 </details>
 
-<details id="changes" open><summary>Changes</summary>
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
 <table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
 <tr><td><b>083e414</b> (config, 2026-11-23 01:49:00Z)<br>New dashboard colours for scan_ingest</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches scan_ingest, upstream of delivery_mart_load; it was made 23 minutes before the onset at 2026-11-23 02:12:00Z; nothing we have links this change to a number of records</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
 <tr><td><b>c3bb2a0</b> (commit, 2026-11-23 01:27:00Z)<br>Refactor the writer to use full batches of 500</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches delivery_mart_load, where the fault first shows; it was made 45 minutes before the onset at 2026-11-23 02:12:00Z; nothing we have links this change to a number of records; it edits &#34;[:len(rows) // 500 * 500]&#34; in delivery_mart_load, which can remove rows without a log entry; the amount is not proven</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
@@ -171,7 +187,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="ledger" open><summary>Record counts at every step</summary>
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
 <p>divergent. </p>
 <table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
 <tr><td>scan_ingest</td><td>balanced</td><td>44,608</td><td>44,608</td><td></td><td>0</td><td></td></tr>
@@ -183,14 +199,14 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="alerts"><summary>Triage signs and alerts</summary>
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
 <h3>Signs of a real incident</h3><ul><li>delivery_mart_load: 2228 records missing or in excess (unlogged_leak) <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></li></ul>
 <h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
 <h3>Alert groups</h3><ul><li>No alerts were provided.</li></ul>
 </details>
 
 
-<details id="evidence" open><summary>Evidence, with secrets and personal data masked</summary>
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
 <div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-monitor</span><pre>2026-11-23T06:00:00Z row_count: status_board looks incomplete compared with hub_gateway [signal time 2026-11-23 06:00:00Z]</pre></div>
 <div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 157 to 175</span><pre>scan_ingest: status balanced; in=44608 out=44608 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 10996.5, median out 10996.5</pre></div>
 <div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 158 to 176</span><pre>scan_validator: status balanced; in=44608 out=44453 rejected=155 missing=155 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 10996.5, median out 10958.5; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</pre></div>
@@ -209,7 +225,7 @@ Lines removed (-) and added (+) by this change:
 <div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>15 components from lineage data; fault first shows at delivery_mart_load; upstream [&#39;scans_enriched&#39;, &#39;address_enricher&#39;, &#39;events_hourly&#39;, &#39;hourly_grouper&#39;, &#39;tracking_unique&#39;, &#39;event_uniquer&#39;, &#39;events_checked&#39;, &#39;scan_validator&#39;, &#39;tracking_landing&#39;, &#39;scan_ingest&#39;, &#39;hub_gateway&#39;]; downstream 3: [&#39;status_board&#39;, &#39;ops_dashboard&#39;, &#39;sla_report&#39;]</pre></div>
 </details>
 
-<details id="trace"><summary>Trace: 15 steps</summary>
+<details id="trace"><summary>Trace: 15 steps <span class="about">Each step GreenGap took</span></summary>
 <table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;INC-C43F0&#34;, &#34;bundle_hash&#34;: &#34;4cdf1138eb329c7fc5dfe6d3d25f98de7cd98669ab3a4c614c7731508fc86ffd&#34;, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;version&#34;: &#34;0.2.0&#34;}</code></td></tr>
 <tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;delivery_mart_load: 2228 records missing or in excess (unlogged_leak)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0006&#34;]}], &#34;false_alarm_signs&#34;: [], &#34;notes&#34;: [], &#34;first_affected_component&#34;: &#34;delivery_mart_load&#34;, &#34;onset&#34;: &#34;2026-11-23 02:12:00Z&#34;, &#34;domain&#34;: &#34;framework_app_code_defect&#34;, &#34;domain_scores&#34;: {&#34;framework_app_code_defect&#34;: 3, &#34;infra_config_change&#34;: 1}, &#34;sev [cut]</code></td></tr>
 <tr><td>3</td><td>llm request</td><td><code>{&#34;call&#34;: 1, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
@@ -229,7 +245,7 @@ Lines removed (-) and added (+) by this change:
 <p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
 </details>
 
-<details id="proof" open><summary>Run details and read-only proof</summary>
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
 <p>Decided by the model qwen2.5:7b. Mode: live. Provider: ollama.</p>
 <p>3 model calls, 2 tool calls, 10,452 tokens in, 702 tokens out, 61.7 seconds.</p>
 <p>Incident files unchanged. Hash before: <code>4cdf1138eb329c7fc5dfe6d3d25f98de7cd98669ab3a4c614c7731508fc86ffd</code>. After: <code>4cdf1138eb329c7fc5dfe6d3d25f98de7cd98669ab3a4c614c7731508fc86ffd</code>.</p>

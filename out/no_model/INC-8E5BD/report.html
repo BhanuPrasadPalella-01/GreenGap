@@ -49,10 +49,26 @@ pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px
 details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
 summary { font-weight: 600; cursor: pointer; }
 table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
-.evidence { padding: 6px 0; border-top: 1px solid var(--line); scroll-margin-top: 8px; } .evidence:target { background: var(--warn); }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
 </head>
 <body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
 <main>
 <section id="top">
 <div class="facts">
@@ -66,7 +82,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <h1 class="clamp2">17194 of 34601 shipment scans went missing at route_joiner. Cause: change fc1514e, Only keep the scan types that the report needs</h1>
 <div class="grid">
 <div class="card">
-<h2>Records through route_joiner, 4 affected run(s)</h2>
+<h2><i class="num">1</i> Records through route_joiner, 4 affected run(s)</h2>
 <div class="fall">
 <span class="clamp1">In</span><span class="track" title="In: 34,601"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">34,601</span><span class="soft clamp1"></span>
 <span class="clamp1">filtered</span><span class="track" title="filtered: -17,194"><i class="bad" style="left:50.31%;width:49.69%"></i></span><span class="n">-17,194</span><span class="soft clamp1">abnormal</span>
@@ -76,7 +92,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p class="hops clamp1"><span class="soft">intake_checker &#10003;</span> → <span class="soft">scan_dedup &#10003;</span> → <span class="soft">route_windower &#10003;</span> → <b>route_joiner &#10007;</b> → <span class="soft">status_exporter &#10003;</span> <span class="soft">and 1 more</span> <a href="#ledger">All counts</a></p>
 </div>
 <div class="card">
-<h2>Recent changes</h2>
+<h2><i class="num">2</i> Recent changes</h2>
 <div class="change prime_suspect">
 <span class="tag bad-ink">Named as the cause</span>
 <span class="clamp1"><b>fc1514e</b>: Only keep the scan types that the report needs</span>
@@ -95,17 +111,18 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </div>
 <p><a href="#changes">Reasons</a></p></div>
 <div class="card">
-<h2>Impact</h2>
+<h2><i class="num">3</i> Impact</h2>
 <p class="clamp3">17194 shipment scans affected (records missing or in excess, 49.7% of input); SLA breached: completeness is 50.31%, target 98% (breached); 5 downstream component(s): parcels_zoned, status_exporter, delivery_mart, ops_dashboard, sla_report; critical: delivery_mart=high. Score 9.</p>
 <p class="clamp1"><b>Still open:</b> Not settled: Change efab603 caused the incident: Fix typo in the scan_dedup README</p><p><a href="#open">8 open point(s)</a></p></div>
 <div class="card">
-<h2><span class="na">NOT APPLIED</span> Proposed fix (code)</h2>
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (code)</h2>
 <p class="clamp2">Revert change fc1514e in route_joiner, then roll it forward again once the problem is corrected.</p>
 <p class="clamp1"><b>Recovery:</b> Recover 17194 records that route_joiner removed as filtered. Read them again from tracking_windowed.</p>
 <p><a href="#fix">Diff, risks, validation and rollback</a></p>
 </div>
 </div>
 <div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
 <div class="row">
 <input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
 <input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
@@ -115,11 +132,10 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <pre class="command k1">greengap decide INC-8E5BD REJECT --by &#39;YOUR NAME&#39; --package a55bfa5b7ca7 --out out/no_model</pre>
 <pre class="command k2">greengap decide INC-8E5BD REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package a55bfa5b7ca7 --out out/no_model</pre>
 </div>
-<p class="soft" style="margin:4px 0 0">A decision is only recorded. GreenGap applies nothing, whatever you choose.</p>
 </div>
 </section>
 
-<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED</summary>
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
 <h3>Stop the leak: NOT APPLIED</h3>
 <p>Revert change fc1514e in route_joiner, then roll it forward again once the problem is corrected.</p>
 <p>Type: code. Repository: not known. File: jobs/route_joiner.sql.</p>
@@ -143,15 +159,15 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 <p>Evidence: <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></p>
 </details>
 
-<details id="confidence" open><summary>Confidence: High</summary>
+<details id="confidence" open><summary>Confidence: High <span class="about">Why it is this sure</span></summary>
 <p>Fixed rules set this level. The model does not rate itself.</p>
 <ol><li>Start at Low.</li><li>Raise to Medium: 2 independent source types agree (changes, run records).</li><li>The ledger explains the loss: 0% is unexplained.</li><li>Raise to High: change fc1514e fits on location, timing and size.</li><li>Result: High.</li></ol>
 </details>
 
-<details id="open" open><summary>Open points and what could not be checked</summary>
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
 <h3>Open points</h3><ul><li>Not settled: Change efab603 caused the incident: Fix typo in the scan_dedup README</li><li>Not settled: Change a81ddf3 caused the incident: Routine weekly rollout of scan_dedup, no functional difference</li><li>Not settled: Change 0f92e36 caused the incident: Raise log retention of intake_checker to 30 days</li></ul><h3>Could not check</h3><ul><li>no alerts provided</li><li>no metrics provided</li><li>Change efab603 could not be cleared or confirmed: it touches scan_dedup, upstream of route_joiner; it was made 31 minutes before the onset at 2026-01-13 17:10:00Z; nothing we have links this change to a number of records</li><li>Change a81ddf3 could not be cleared or confirmed: it touches scan_dedup, upstream of route_joiner; it was made at 2026-01-12 00:00:00Z, but a healthy run started later, at 2026-01-13 16:10:00Z; nothing we have links this change to a number of records</li><li>Change 0f92e36 could not be cleared or confirmed: it touches intake_checker, upstream of route_joiner; it was made at 2026-01-10 18:00:00Z, but a healthy run started later, at 2026-01-13 16:10:00Z; nothing we have links this change to a number of records</li></ul></details>
 
-<details id="hypotheses" open><summary>Hypotheses</summary>
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
 <table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
 <tr><td>H1</td><td>confirmed</td><td>Change fc1514e caused the incident: Only keep the scan types that the report needs. Effect: 17194 of 34601 records missing or in excess at route_joiner</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></td><td></td></tr>
 <tr><td>H2</td><td>open</td><td>Change efab603 caused the incident: Fix typo in the scan_dedup README</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td><td></td></tr>
@@ -160,13 +176,13 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="chain" open><summary>Causal chain and symptoms</summary>
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
 <p><b>Root cause</b> in route_joiner (change fc1514e): Only keep the scan types that the report needs. Effect: 17194 of 34601 records missing or in excess at route_joiner <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></p><ol><li>change fc1514e: Only keep the scan types that the report needs → 17194 of 34601 records missing or in excess at route_joiner <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></li><li>route_joiner → downstream: parcels_zoned, status_exporter, delivery_mart, ops_dashboard, sla_report <a href="#EV-LINEAGE-0001">EV-LINEAGE-0001</a></li></ol>
 <h3>Symptoms</h3>
 <ul><li>route_joiner: 17194 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></li><li>completeness is 50.31%, target 98% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
 </details>
 
-<details id="timeline" open><summary>Timeline</summary>
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
 <table><tr><td>2026-01-10 18:00:00Z</td><td>change 0f92e36: Raise log retention of intake_checker to 30 days</td><td><a href="#EV-CHANGE-0004">EV-CHANGE-0004</a></td></tr>
 <tr><td>2026-01-12 00:00:00Z</td><td>change a81ddf3: Routine weekly rollout of scan_dedup, no functional difference</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
 <tr><td>2026-01-13 16:14:00Z</td><td>change fc1514e: Only keep the scan types that the report needs</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
@@ -176,7 +192,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="changes" open><summary>Changes</summary>
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
 <table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
 <tr><td><b>fc1514e</b> (commit, 2026-01-13 16:14:00Z)<br>Only keep the scan types that the report needs</td><td>prime suspect</td><td>yes</td><td>yes</td><td>yes</td><td>it touches route_joiner, where the fault first shows; it was made 56 minutes before the onset at 2026-01-13 17:10:00Z; it changes the filtered step, which accounts for 17194 of 17194 records</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
 <tr><td><b>efab603</b> (commit, 2026-01-13 16:39:00Z)<br>Fix typo in the scan_dedup README</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches scan_dedup, upstream of route_joiner; it was made 31 minutes before the onset at 2026-01-13 17:10:00Z; nothing we have links this change to a number of records</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
@@ -185,7 +201,7 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="ledger" open><summary>Record counts at every step</summary>
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
 <p>divergent. </p>
 <table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
 <tr><td>parcel_event_collector</td><td>balanced</td><td>35,272</td><td>35,272</td><td></td><td>0</td><td></td></tr>
@@ -197,14 +213,14 @@ table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text
 </table>
 </details>
 
-<details id="alerts"><summary>Triage signs and alerts</summary>
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
 <h3>Signs of a real incident</h3><ul><li>route_joiner: 17194 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></li><li>completeness is 50.31%, target 98% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
 <h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
 <h3>Alert groups</h3><ul><li>No alerts were provided.</li></ul>
 </details>
 
 
-<details id="evidence" open><summary>Evidence, with secrets and personal data masked</summary>
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
 <div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-monitor</span><pre>2026-01-13T21:00:00Z row_count: delivery_mart looks incomplete compared with hub_gateway [signal time 2026-01-13 21:00:00Z]</pre></div>
 <div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 157 to 175</span><pre>parcel_event_collector: status balanced; in=35272 out=35272 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8618, median out 8618</pre></div>
 <div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 158 to 176</span><pre>intake_checker: status balanced; in=35272 out=35144 rejected=128 missing=128 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8618, median out 8586; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</pre></div>
@@ -237,7 +253,7 @@ Lines removed (-) and added (+) by this change:
 </pre></div>
 </details>
 
-<details id="trace"><summary>Trace: 11 steps</summary>
+<details id="trace"><summary>Trace: 11 steps <span class="about">Each step GreenGap took</span></summary>
 <table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;INC-8E5BD&#34;, &#34;bundle_hash&#34;: &#34;662ce186a940fd5bf82de559def2de86017bb599063db2cd9f776d6d11a5e827&#34;, &#34;content_hash&#34;: &#34;06a681f67d847d0eda47183905a3cdf79205094196811cdef4286fc5e449869a&#34;, &#34;provider&#34;: &#34;none&#34;, &#34;model&#34;: null, &#34;version&#34;: &#34;0.2.0&#34;}</code></td></tr>
 <tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;route_joiner: 17194 records missing or in excess (logged_loss)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0005&#34;]}, {&#34;text&#34;: &#34;completeness is 50.31%, target 98% (breached)&#34;, &#34;evidence&#34;: [&#34;EV-SLA-0001&#34;]}], &#34;false_alarm_signs&#34;: [], &#34;notes&#34;: [], &#34;first_affected_component&#34;: &#34;route_joiner&#34;, &#34;onset&#34;: &#34;2026-01-13 17:10:00Z&#34;, &#34;domain&#34;: &#34;sql_transformation_error&#34;, &#34;domain [cut]</code></td></tr>
 <tr><td>3</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the model is switched off&#34;}</code></td></tr>
@@ -253,7 +269,7 @@ Lines removed (-) and added (+) by this change:
 <p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
 </details>
 
-<details id="proof" open><summary>Run details and read-only proof</summary>
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
 <p>Decided by fixed rules, because the model is switched off. Mode: no llm. Provider: none.</p>
 <p>0 model calls, 0 tool calls, 0 tokens in, 0 tokens out, 0.2 seconds.</p>
 <p>Incident files unchanged. Hash before: <code>662ce186a940fd5bf82de559def2de86017bb599063db2cd9f776d6d11a5e827</code>. After: <code>662ce186a940fd5bf82de559def2de86017bb599063db2cd9f776d6d11a5e827</code>.</p>
