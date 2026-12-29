@@ -2,15 +2,18 @@
 Every answer lists the evidence it rests on."""
 
 import re
+from datetime import timedelta
 
 from .playbook import playbooks
-from .extractors.common import mentions, plain, show
+from .extractors.common import mentions, parse_ts, plain, show
 
-CALENDAR_FILE = re.compile(r"(?i)calendar|schedule|holiday|event|planned|maintenance")
+CALENDAR_FILE = re.compile(r"(?i)calendar|schedule|holiday|event|planned|maintenance|opening|closing|closure")
 CALENDAR_WORD = re.compile(
     r"(?i)\b(?:holiday|closed|closure|planned|scheduled|maintenance|expected|peak|promo\w*|sale|festival|shutdown)\b"
 )
 RANGE = re.compile(r"(\d{1,3})(?:\s?%)?\s?(?:-|to)\s?(\d{1,3})\s?%")
+WEEKDAY = "Mon Tue Wed Thu Fri Sat Sun".split()
+APPROVED = re.compile(r"(?i)\b(?:approved|planned|scheduled|announced)\b")
 CHANGE_PCT = re.compile(
     (
         r"(?i)(\d{1,3})(?:\.\d+)?\s?%\s*(below|under|lower|less|down|drop\w*|above|over|higher|more|up)|(?:down"
@@ -21,9 +24,11 @@ CHANGE_PCT = re.compile(
 
 def triage(cards, config):
     real, false, notes = _weigh(cards, config)
+    # balanced counts cannot answer a complaint about wrong values
+    counted = str(cards.bundle.signal.get("type", "")).lower() != "complaint"
     if real:
         status = "real_incident"
-    elif false and any(kind in ("ledger", "metric", "calendar") for kind, _, _ in false):
+    elif false and counted and any(kind in ("ledger", "metric", "calendar") for kind, _, _ in false):
         status = "false_alarm"
     else:
         status = "insufficient_evidence"
@@ -78,7 +83,12 @@ def _weigh(cards, config):
             f"{volume.name} received about {plain(volume.volume['median_in'])} records per run, baseline "
             f"{plain(volume.volume['baseline_median_in'])}"
         )
-        if explained:
+        announced = _announced(cards, volume, config)
+        if announced:
+            false.append(
+                ("calendar", f"{text}; this amount was announced: {announced['text']}", [announced["evidence"]])
+            )
+        elif explained:
             notes.append(f"{text}; the known event accounts for it")
         else:
             real.append(("volume", text, [cards.ids["ledger", volume.name]]))
@@ -153,6 +163,40 @@ def _planned(hop, calendar, config):
     return None
 
 
+def _row_text(header, line):
+    """A table row with the heading of each cell, without the cells that say "none"."""
+    cells = zip(header.split("|"), line.split("|"))
+    return " ".join(f"{h} {c}" for h, c in cells if c.strip().lower() not in ("", "-", "0", "no", "none"))
+
+
+def _announced(cards, hop, config):
+    """A line in an approved ticket or change, dated the day of the signal or the two before, that names about as many
+    records as came in on top of the usual amount."""
+    extra = hop.volume["median_in"] - hop.volume["baseline_median_in"]
+    if extra <= 0 or not cards.signal_ts:
+        return None
+    days = {d for back in range(3) for d in _day_names(cards.signal_ts - timedelta(days=back))}
+    flagged = {(f["source"], f["line"]) for f in cards.bundle.security_flags}
+    for file in cards.bundle.files:
+        text = "\n".join(file.lines)
+        if file.section != "tickets" or not APPROVED.search(text) or not any(d in text for d in days):
+            continue
+        for i, line in enumerate(file.lines, 1):
+            numbers = [int(n.replace(",", "")) for n in re.findall(r"(?<![\w.:\-/])\d[\d,]*(?![\w:\-/])", line)]
+            if (file.path, i) not in flagged and any(
+                abs(n - extra) <= config["triage"]["announced_margin"] * extra for n in numbers
+            ):
+                item = cards.store.add("calendar", file.path, line.strip()[:500], file.path, (i, i))
+                return {"text": line.strip()[:200], "evidence": item.id}
+    return None
+
+
+def _day_names(day):
+    month, short = day.strftime("%B"), day.strftime("%b")
+    names = {day.strftime(f) for f in ("%Y-%m-%d", "%Y/%m/%d", "%d/%m/%Y", "%d.%m.%Y")}
+    return names | {f"{day.day} {month}", f"{month} {day.day}", f"{day.day} {short}", f"{short} {day.day}"}
+
+
 def _metric_text(m):
     return (
         f"{m['component']} {m['metric']} reached {plain(m['peak'])}, usual range {plain(m['baseline']['low'])} to "
@@ -165,7 +209,9 @@ def calendar_events(cards):
     found = []
     if not cards.signal_ts:
         return found
-    days = {cards.signal_ts.strftime(f) for f in ("%Y-%m-%d", "%Y/%m/%d", "%d/%m/%Y")}
+    day, month = cards.signal_ts, cards.signal_ts.strftime("%B")
+    days = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, _day_names(day))) + r")(?!\w)")
+    weekday = re.compile(rf"\b{WEEKDAY[day.weekday()]}[a-z]*,? {day.day}\b")
     message = str(cards.bundle.signal.get("message", ""))
     m = CHANGE_PCT.search(message)
     left = None
@@ -176,8 +222,11 @@ def calendar_events(cards):
     for file in cards.bundle.files:
         if not CALENDAR_FILE.search(file.path) or file.section in ("logs", "code", "changes"):
             continue
+        titled = month.lower() in f"{file.path} {file.lines[0] if file.lines else ''}".lower()
+        header = next((line for line in file.lines if line.lstrip().startswith("|")), "")
         for i, line in enumerate(file.lines, 1):
-            if any(d in line for d in days) and CALENDAR_WORD.search(line):
+            meaning = _row_text(header, line) if line.lstrip().startswith("|") else line
+            if (days.search(line) or titled and weekday.search(line)) and CALENDAR_WORD.search(meaning):
                 span = RANGE.search(re.sub(r"\d{4}[-/]\d\d[-/]\d\d", " ", line))
                 fits = True if not span or left is None else int(span[1]) - 5 <= left <= int(span[2]) + 5
                 item = cards.store.add("calendar", file.path, line.strip(), file.path, (i, i))
@@ -208,9 +257,14 @@ def classify(cards, config, cause=None):
         if e["new"] and (e["level"] == "ERROR" or (first and e["component"] == first.name)):
             texts.append((4, e["sample"]))  # says what broke, where a change only says what was touched
     texts.append((1, str(cards.bundle.signal.get("message", ""))))
+    if cards.outside:
+        texts.append((3, cards.outside["text"]))
+        texts += [(4, line) for line in _source_lines(cards)]
     observed = {r["problem"] for r in cards.freshness["runs"]}
     if any(h.volume.get("unusual") for h in cards.ledger.hops) and not first:
         observed.add("volume")
+    if cards.outside and cards.outside["kind"] == "source":
+        observed.add("one_source")
     statuses = set(first.statuses) if first else set()
 
     scores = {}
@@ -227,6 +281,13 @@ def classify(cards, config, cause=None):
             ):
                 score += 2 if c["verdict"] == "prime_suspect" or c["id"] == cause else 1
                 break
+        if any(
+            c["id"] == cause and re.search(p, f, re.I)
+            for c in cards.changes
+            for p in signals.file_patterns
+            for f in c["files"]
+        ):
+            score += 3
         score += len(statuses & set(signals.ledger_statuses)) + 2 * len(observed & set(signals.observations))
         if score:
             scores[name] = score
@@ -241,6 +302,17 @@ def classify(cards, config, cause=None):
         and (len(ranked) == 1 or ranked[0][1] - ranked[1][1] >= rules["min_domain_margin"])
     )
     return (ranked[0][0] if clear else "unclassified"), dict(ranked)
+
+
+def _source_lines(cards):
+    """Up to five log lines of the failing step in the window that name the one source with trouble."""
+    if not cards.one_source or cards.outside["kind"] != "source":
+        return []
+    path, value, start = cards.one_source["path"], cards.one_source["value"], cards.window[0]
+    lines = next(f.lines for f in cards.bundle.files if f.path == path)
+    named = (x for x in lines if mentions(x, value) and (parse_ts(x, cards.window[1]) or start) >= start)
+    counted = re.compile(rf"{re.escape(value)}\"?\s*[=:]\s*\d")
+    return [x for x in named if not counted.search(x)][:5]
 
 
 def impact(cards):

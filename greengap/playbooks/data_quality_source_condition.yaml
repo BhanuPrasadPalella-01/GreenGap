@@ -1,5 +1,5 @@
 name: data_quality_source_condition
-version: 2
+version: 3
 signals:
   keywords:
     - '\b(?:null|nan|malformed|corrupt\w*|garbled|encoding|out[- ]of[- ]range|negative|invalid (?:value|date|format|barcode|code))\b'
@@ -10,6 +10,7 @@ signals:
   ledger_statuses: []
   observations:
     - volume
+    - one_source
 checklist:
   - Did the source send less, later, or different data than usual?
   - Is there a known event at the source, such as maintenance, an outage or a holiday?

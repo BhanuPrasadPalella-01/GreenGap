@@ -42,6 +42,8 @@ Each card has an ID, a source file and line numbers. The main one is the **conse
 
 The **change fit test** asks three questions about every recent change. Is it at or upstream of the fault? Did it happen before the fault began? Is it large enough to explain the loss? A clear "no" on place or time clears the change. Three times "yes" makes it a prime suspect. This is how a harmless recent change avoids the blame.
 
+When no change fits, GreenGap looks for a cause outside: a service that refuses requests, or one source that at least 80% of the lost records belong to.
+
 The other cards cover log errors, lineage, freshness, alerts, metrics, planned events and past incidents.
 
 ## Tools
@@ -55,7 +57,7 @@ Claims that cite unknown evidence, or numbers that are not in the evidence they 
 | Guard | Rejects |
 |---|---|
 | Coverage | An answer given before every type of evidence was opened |
-| Grounding | A root cause whose evidence was removed, or that rests only on the alert, the SLA or the lineage |
+| Grounding | A root cause whose evidence was removed, or that rests only on the alert, the SLA, the lineage or, without a change, on counts |
 | Consistency | A verdict, hypotheses and root cause that disagree |
 | Change | A change that does not exist, was cleared, or has nothing that connects it to the effect |
 | Upstream | A cause that lies downstream of the place where records first go missing |

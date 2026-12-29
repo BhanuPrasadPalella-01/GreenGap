@@ -114,7 +114,8 @@ def test_invented_evidence_in_the_root_cause_does_not_crash():
     cards, verdict = case("misleading_change")
     made = answer("window", ["EV-FAKE-0001"])
     made["hypotheses"][0]["evidence_for"] = ids_of(cards, "LEDGER")
-    assert "grounding" not in judge(cards, verdict, {**made, "root_cause": {**made["root_cause"], "evidence": []}})[3]
+    # counts alone show the effect, so they do not support a cause either
+    assert "grounding" in judge(cards, verdict, {**made, "root_cause": {**made["root_cause"], "evidence": []}})[3]
     made["hypotheses"][0]["evidence_for"] = ["EV-FAKE-0002"]
     assert "grounding" in judge(cards, verdict, made)[3]
 
@@ -218,7 +219,7 @@ def test_a_change_that_nothing_connects_to_the_loss_cannot_be_blamed(make):
     cards, verdict, ids = leaking(make, edited=False)
     assert "change" in judge(cards, verdict, answer("clean", ids, change_id="C1"))[3]
     assert "change" in judge(cards, verdict, answer("clean", ids))[3]  # nor hinted at
-    assert not judge(cards, verdict, answer("clean", ids[:1]))[3]
+    assert judge(cards, verdict, answer("clean", ids[:1]))[3] == {"grounding"}  # counts alone show no cause
 
 
 def test_the_component_must_be_one_that_the_change_touches(make):

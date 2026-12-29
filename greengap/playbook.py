@@ -40,6 +40,7 @@ class Strict(BaseModel):
 class Signals(Strict):
     keywords: list[Regex] = []
     change_types: list[str] = []
+    file_patterns: list[Regex] = []  # files that the confirmed change edits
     ledger_statuses: list[str] = []
     observations: list[str] = []
 

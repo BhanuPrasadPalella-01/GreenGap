@@ -1,5 +1,5 @@
 name: sql_transformation_error
-version: 2
+version: 3
 signals:
   keywords:
     - '\b(?:syntax error|ambiguous column|division by zero|invalid identifier)\b'
@@ -7,6 +7,8 @@ signals:
     - '\b(?:sql|query|dbt|model|transformation)\b[^\n]{0,30}\b(?:error|fail\w*|chang\w*|rewr\w*|updat\w*)'
     - '\.sql\b'
   change_types: []
+  file_patterns:
+    - '\.sql$'
   ledger_statuses: []
   observations: []
 checklist:

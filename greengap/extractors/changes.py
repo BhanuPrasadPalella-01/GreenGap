@@ -9,7 +9,7 @@ import re
 from datetime import timedelta
 
 from .common import hunks, mentions, parse_ts, show
-from .counts import _line_counts
+from .counts import _line_counts, code_about
 
 TOKEN = re.compile(r"[A-Za-z][\w\-]{2,}")
 FIELD_NAME = re.compile(
@@ -41,7 +41,8 @@ def fit_changes(bundle, graph, ledger, errors, fault, window, config):
         others = " ".join(t for j, t in texts.items() if j != i).lower()
         places = _places(change, graph, texts[i])
         fit, reasons = {}, {}
-        fit["location"], reasons["location"] = _location(places, change, graph, fault["component"])
+        resource = None if places else _resource(bundle, change, texts[i], others, fault["component"], graph, config)
+        fit["location"], reasons["location"] = _location(places, change, graph, fault["component"], resource)
         fit["timing"], reasons["timing"] = _timing(ts, fault, config["changes"]["max_lag_hours"])
         fit["size"], reasons["size"], explained, logged, proof = _size(
             bundle, texts[i], change.get("diff_path"), others, places, ledger, errors, fault, graph, window, config
@@ -70,7 +71,8 @@ def fit_changes(bundle, graph, ledger, errors, fault, window, config):
                 "reason": "; ".join(reasons[k] for k in why),
                 "explained_records": explained,
                 "explains_unlogged": explained if not logged else 0,
-                "link": _link(bundle, change, places, ledger, fault, fit, config),
+                "link": _link(bundle, change, places, ledger, fault, fit, config, resource),
+                "text": texts[i],
                 "files": change.get("files", []),
                 "diff_path": change.get("diff_path"),
                 "proof": proof,
@@ -116,10 +118,10 @@ def _text(bundle, change):
     return " ".join(parts + change_lines(bundle, change.get("diff_path")))
 
 
-def _link(bundle, change, places, ledger, fault, fit, config):
+def _link(bundle, change, places, ledger, fault, fit, config, resource=None):
     """A change of a kind that causes exactly this effect, made at the failing step just before the onset.
     It gives a mechanism but no amount, so size stays unknown and confidence cannot be High."""
-    if fit != {"location": "yes", "timing": "yes", "size": "unknown"} or fault["component"] not in places:
+    if fit != {"location": "yes", "timing": "yes", "size": "unknown"} or not (fault["component"] in places or resource):
         return None
     hop, shapes = ledger.first, config["changes"]["effects"]
     edited = [line for line in change_lines(bundle, change.get("diff_path")) if not COMMENT.match(line)]
@@ -135,11 +137,13 @@ def _link(bundle, change, places, ledger, fault, fit, config):
             "can stop the runs",
             [*edited, str(change.get("summary") or "")],
         )  # the shape is an action, such as pause
+    elif not hop and fault["basis"] == "less input":
+        effect, text = "starved", "can remove or hold back the input"
     else:
         return None
     match = next((m for line in edited if (m := re.search(shapes[effect], line, re.I))), None)
     return (
-        f'it edits "{match[0].strip()[:40]}" in {fault["component"]}, which {text}; the amount is not proven'
+        f'it edits "{match[0].strip()[:40]}" in {resource or fault["component"]}, which {text}; the amount is not proven'
         if match
         else None
     )
@@ -159,10 +163,27 @@ def _places(change, graph, text):
     return graph.named_in(files) or graph.named_in(f"{change.get('component') or ''} {change.get('summary') or ''}")
 
 
-def _location(places, change, graph, component):
+def _resource(bundle, change, text, others, component, graph, config):
+    """A name with a hyphen, underscore or digit that only this change uses, such as a bucket or a service account,
+    if the logs or the code of the failing step use it too."""
+    if not component:
+        return None
+    names = distinctive(text, config, others) - {n.lower() for n in graph.nodes}
+    names = {n for n in names if re.search(r"[-_\d]", n)}
+    files = [f for f in bundle.files if f.section == "logs" and mentions(f.path, component)]
+    used = set()
+    for file in (*files, *code_about(bundle, component)):
+        used |= names & distinctive("\n".join(file.lines), config)
+    # a masked value such as EMAIL_1 is the same everywhere, but a real name tells the reader more
+    return min(used, key=lambda n: (bool(re.fullmatch(r"[a-z]+_\d+", n)), n), default=None)
+
+
+def _location(places, change, graph, component, resource=None):
     named = change.get("component") or "the changed component"
     if not component:
         return "unknown", "the location of the fault is not known"
+    if resource:
+        return "yes", f"it touches {resource}, which {component} uses"
     if not places:
         return "unknown", f"{named} is not in the lineage we have"
     above = set(graph.upstream(component))
@@ -186,7 +207,7 @@ def _timing(ts, fault, max_lag):
             f"it was made at {show(ts)}, but a healthy run started later, at {show(fault['last_healthy'])}",
         )
     lag = onset - ts
-    if lag > timedelta(hours=max_lag):
+    if lag > timedelta(hours=max_lag) and not fault["last_healthy"]:  # else nothing ran between it and the onset
         return (
             "unknown",
             f"it was made {lag.total_seconds() / 3600:.1f} hours before the onset, longer than the {max_lag}-hour limit",

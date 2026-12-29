@@ -86,9 +86,9 @@ def investigate(cards, triage, llm, trace, config):
         guards=results,
         removed_claims=removed,
     )
-    if (
-        diagnosis.root_cause and triage["domain"] == "unclassified"
-    ):  # a confirmed change can say more than the first look did
+    book = playbooks().get(triage["domain"])
+    if diagnosis.root_cause and (triage["domain"] == "unclassified" or book and book.symptom_only):
+        # a confirmed cause can say more than the first look did
         triage["domain"], triage["domain_scores"] = classify(cards, config, diagnosis.root_cause.change_id)
         trace.log("reclassified", domain=triage["domain"], scores=triage["domain_scores"])
     remediation = remediate.draft(

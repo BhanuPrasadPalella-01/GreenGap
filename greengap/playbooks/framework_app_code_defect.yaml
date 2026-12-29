@@ -1,5 +1,5 @@
 name: framework_app_code_defect
-version: 2
+version: 3
 signals:
   keywords:
     - '\b(?:NullPointer\w*|TypeError|KeyError|IndexError|AttributeError|ValueError|ClassCast\w*|NoSuchMethod\w*|IllegalState\w*|AssertionError|StackOverflow\w*|segfault|panic)\b'
@@ -8,6 +8,8 @@ signals:
   change_types:
     - commit
     - deploy
+  file_patterns:
+    - '\.(?:java|kt|scala|py|go|ts|js|rb|cs|rs)$'
   ledger_statuses: []
   observations: []
 checklist:

@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 
 from ..config import settings
 from ..evidence.store import EvidenceStore
-from . import alerts, changes, errors, freshness, metrics, past
+from . import alerts, changes, errors, freshness, metrics, outside, past
 from .common import hunks, parse_ts, show, plain
 from .counts import read_runs, resolve_window
 from .ledger import build_ledger
@@ -27,6 +27,8 @@ class Cards:
     fault: dict = field(default_factory=dict)
     changes: list = field(default_factory=list)
     past: list = field(default_factory=list)
+    one_source: dict | None = None
+    outside: dict | None = None  # a cause that no change of ours explains
     ids: dict = field(default_factory=dict)  # (card, key) -> evidence ID
 
 
@@ -44,8 +46,10 @@ def build_cards(bundle, config=None):
     cards.freshness = freshness.check_freshness(bundle, runs, ledger, window, signal_ts, config)
     cards.fault = _locate(cards)
     cards.changes = changes.fit_changes(bundle, graph, ledger, cards.errors, cards.fault, window, config)
+    cards.one_source = outside.one_source(bundle, graph, ledger.first, window, config)
     cards.past = past.similar_incidents(bundle, cards.errors, cards.fault["component"], config)
     _store(cards)
+    cards.outside = outside.find_outside(cards, config)
     return cards
 
 
@@ -71,7 +75,11 @@ def _locate(cards):
             "missing run",
         )
     if not found:
-        found, basis = [(h.name, None) for h in cards.ledger.hops if h.volume.get("unusual")], "input volume"
+        unusual = min(
+            (h for h in cards.ledger.hops if h.volume.get("unusual")), key=lambda h: order(h.name), default=None
+        )
+        if unusual:
+            return _volume_fault(cards, unusual)
     if not found:
         found, basis = (
             [(m["component"], m["first"]) for m in cards.metrics if m["status"] == "outside" and m["component"]],
@@ -95,6 +103,24 @@ def _locate(cards):
         "onset": onset or min(times, default=cards.signal_ts),
         "onset_end": None,
         "last_healthy": None,
+    }
+
+
+def _volume_fault(cards, hop):
+    """The first run with an unusual input, and the last run before it."""
+    usual, now = hop.volume["baseline_median_in"], hop.volume["median_in"]
+    runs = sorted((r for r in cards.runs if r.job == hop.name and r.when and r.n_in is not None), key=lambda r: r.when)
+    start = cards.window[0]
+    odd = next(
+        (r for r in runs if (not start or r.when >= start) and abs(r.n_in - usual) >= abs(now - usual) / 2), None
+    )
+    before = [r.when for r in runs if odd and r.when < odd.when]
+    return {
+        "component": hop.name,
+        "basis": "less input" if now < usual else "more input",
+        "onset": odd.when if odd else cards.signal_ts,
+        "onset_end": None,
+        "last_healthy": max(before, default=None),
     }
 
 
@@ -158,6 +184,8 @@ def _store(cards):
         )
     for i, e in enumerate(cards.errors):
         put("error", i, e["component"] or e["path"], errors.describe(e), e["path"], (e["line"], e["line"]))
+    if s := cards.one_source:
+        put("source", 0, s["value"], s["text"], s["path"], (s["line"], s["line"]))
     for i, g in enumerate(cards.alerts):
         put("alert", i, "alerts", alerts.describe(g), g["path"], (min(g["lines"]), max(g["lines"])))
     for i, m in enumerate(cards.metrics):

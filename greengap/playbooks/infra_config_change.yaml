@@ -1,5 +1,5 @@
 name: infra_config_change
-version: 2
+version: 3
 signals:
   keywords:
     - '\b(?:out ?of ?memory|oom\w*|memory limit|evicted|no space left|disk full|cpu throttl\w*|node\w* (?:not ready|preempted))\b'
@@ -7,6 +7,8 @@ signals:
   change_types:
     - infra
     - config
+  file_patterns:
+    - '\.(?:ya?ml|ini|toml|conf|cfg|properties|env|tf|tfvars)$'
   ledger_statuses: []
   observations: []
 checklist:

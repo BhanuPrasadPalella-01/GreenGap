@@ -15,6 +15,7 @@ from statistics import median
 from .common import band, mentions, show
 from .counts import CATEGORIES, code_about
 
+MIN_WEIGHT = 0.05  # share of the largest loss that a step needs to count as the first one
 DIVERGENT = ("logged_loss", "unlogged_leak", "excess", "zero_output_job_failed")
 
 
@@ -139,7 +140,10 @@ def _finish(hops, graph, notes):
         return graph.order.get(hop.name, 1e9)
 
     hops.sort(key=position)
-    bad = [h for h in hops if h.divergent]
+    everything = [h for h in hops if h.divergent]
+    largest = max(map(_weight, everything), default=0)
+    # a few odd records upstream do not explain a loss many times larger
+    bad = [h for h in everything if _weight(h) >= MIN_WEIGHT * largest]
     # the first point of divergence: prefer a hop with no divergent hop upstream of it
     first = next((h for h in bad if not any(o is not h and _above(o, h, graph) for o in bad)), bad[0] if bad else None)
     if bad:
@@ -152,6 +156,10 @@ def _finish(hops, graph, notes):
         status = "unavailable"
         notes.append("counts are too incomplete to check any hop")
     return Ledger(status, hops, first.name if first else None, notes)
+
+
+def _weight(hop):
+    return (hop.n_in or 0) if hop.status == "zero_output_job_failed" else hop.abnormal
 
 
 def _above(a, b, graph):
@@ -353,7 +361,13 @@ def _assess(run, healthy, files, reshapes, bundle, config, rules, hop):
         else:
             expected = round(centre * run.n_in) - logged
             unexplained = expected - run.n_out
-            if abs(unexplained) <= max(allowed, rules["ratio_tolerance"] * centre) * run.n_in:
+            usual, spread = band([r.n_out for r in healthy], rules["mad_k"], 0)
+            # a job that writes one row per customer writes as many rows on a quiet day
+            typical = median(r.n_in for r in healthy)
+            fixed_size = abs(run.n_in - typical) > rules["volume_tolerance"] * typical and abs(
+                run.n_out - usual
+            ) <= max(min(spread, 0.1 * usual), rules["ratio_tolerance"] * usual)
+            if fixed_size or abs(unexplained) <= max(allowed, rules["ratio_tolerance"] * centre) * run.n_in:
                 unexplained = 0
             hop.notes.append(
                 f"this job usually writes {centre:.3f} rows per input row, so its gap is an estimate from that ratio"

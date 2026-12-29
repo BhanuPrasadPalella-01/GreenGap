@@ -39,7 +39,8 @@ changes:
   # Edits that by their nature change how many rows come out, or whether a job runs at all
   effects:
     lost: '\b(?:join|where|having|filter\w*|distinct|limit|qualify|continue|chunks?|batch(?:es)?)\b|\[[^\]\n]*:[^\]\n]*\]'
-    extra: '\b(?:append\w*|merge|upsert|overwrite|union|join|distinct|dedup\w*|row_number|idempoten\w*)\b'
+    extra: '^\s*(?:on|and|or)\s+[^\n]*(?:[=<>]|\bbetween\b|\blike\b|\bin\b)|\b(?:append\w*|merge|upsert|overwrite|union|join|distinct|dedup\w*|row_number|idempoten\w*)\b'
+    starved: '\b(?:retention|lifecycle|expir\w*|ttl|age|delet\w*|purg\w*|paus\w*|disabl\w*|suspend\w*)\b'
     stopped: '\b(?:paus(?:e|es|ed|ing)|disabl\w*|suspend\w*|(?:turn|switch)\w* off)\b'
   # without a diff, a change that says it touched only text is not taken as an edit of the step that it mentions
   text_only: '\b(?:comments?|readme|docs?|document\w*|typos?|rename a (?:local )?variable|log messages?|unit tests?|wording)\b'
@@ -70,8 +71,14 @@ triage:
   min_domain_score: 3
   min_domain_margin: 1
   # an error in which another service gives up, and not our own code
-  service_failure: '\b(?:50[0-4]|service unavailable|unavailable|backend ?error|internal (?:server )?error|bad gateway|gateway timeout|timed? ?out|outage)\b'
+  service_failure: '\b(?:429|too many requests|rate[ -]?limit\w*|quota ?exceeded|50[0-4]|service unavailable|unavailable|backend ?error|internal (?:server )?error|bad gateway|gateway timeout|timed? ?out|outage)\b'
+  announced_margin: 0.15     # how closely an approved amount must match the extra records
   planned_share_margin: 5    # points between the share that a plan names and the share that was removed
+
+outside:
+  min_share: 0.8           # share of the lost records that must belong to one source
+  min_growth: 3            # how many times more records of that source are lost than before
+  total_margin: 0.1        # how closely the counts by source must add up to the loss
 
 agent:
   provider: ollama           # ollama, gemini, replay or none. Nothing leaves the machine unless gemini is chosen.

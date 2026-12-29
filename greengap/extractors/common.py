@@ -9,8 +9,11 @@ MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct no
 ISO = re.compile(
     r"(\d{4})[-/](\d\d)[-/](\d\d)(?:[T _](\d\d):(\d\d)(?::(\d\d)(?:[.,](\d{1,9}))?)?\s?(Z|UTC|[+-]\d\d:?\d\d)?)?"
 )
-APACHE = re.compile(r"(\d\d)/([A-Z][a-z]{2})/(\d{4}):(\d\d):(\d\d):(\d\d)(?: ([+-]\d{4}))?")
+APACHE = re.compile(
+    r"\b(\d{1,2})[/ -]([A-Z][a-z]{2})[a-z]*[/ -](\d{4})[: ,T]{1,2}(\d\d):(\d\d):(\d\d)(?: ([+-]\d{4}))?"
+)
 SYSLOG = re.compile(r"\b([A-Z][a-z]{2}) {1,2}(\d{1,2}) (\d\d):(\d\d):(\d\d)\b")
+KLOG = re.compile(r"^[IWEF](\d\d)(\d\d) (\d\d):(\d\d):(\d\d)")
 CLOCK = re.compile(r"^\W{0,2}(\d\d):(\d\d)(?::(\d\d))?(?=\W|$)")
 EPOCH = re.compile(r"^\W{0,2}(1[5-9]\d{8})(\d{3})?(?:\.\d+)?(?=\W|$)")
 
@@ -22,6 +25,8 @@ def parse_ts(value, reference=None):
         return None
     text = str(value)
     try:
+        if reference and (m := KLOG.search(text)):
+            return _aware(reference.year, *(int(m[i]) for i in range(1, 6)), 0, "")
         if m := ISO.search(text):
             zone = (m[8] or "").replace("UTC", "Z")
             fraction = (m[7] or "").ljust(6, "0")[:6]

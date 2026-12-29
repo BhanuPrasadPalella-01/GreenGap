@@ -1,5 +1,19 @@
 # Changelog
 
+## General fixes after the first held-out score (29 Dec 2026)
+
+- A cause can now be outside the company: a service that refuses or limits requests, also in a step above the loss, or one source, such as a partner or a site, that nearly all lost records belong to.
+- A removed or edited join condition counts as an edit that can add or remove rows. A storage or retention rule counts as one that can empty the input.
+- A change is placed at the failing step when that step uses the resource that the change edits, such as a bucket or a service account.
+- A change between the last healthy run and the first bad one is never too old, also when the job runs once a week.
+- A tiny loss above a much larger one is no longer taken as the first fault.
+- Opening hours, and approved amounts in a ticket, can explain an unusual volume. Balanced counts no longer close a complaint about wrong values.
+- A root cause that cites only counts is rejected, because counts show the effect.
+- Playbooks can name the kind of file that a confirmed change edits, in `file_patterns`.
+- Two more timestamp formats are read.
+
+The rules now get all 12 incidents of the first held-out set right. That figure says little, because the fixes were made with those incidents in view. A second held-out set was written for a fair test.
+
 ## First held-out score (29 Dec 2026)
 
 12 incidents written by a separate Claude helper that was not shown the engine. Live model: 3 right, 6 stopped without a cause, 3 wrong. Rules only: 3 right, 8 stopped, 1 wrong. The engine did not change. The tables and reasons are in `eval/heldout.md`.

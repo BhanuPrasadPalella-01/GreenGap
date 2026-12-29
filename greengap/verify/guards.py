@@ -6,6 +6,9 @@ from .claims import support
 from .confidence import source_type
 
 
+EFFECT = {"LEDGER", "RUN", "METRIC", "SIGNAL", "ALERT", "SLA", "LINEAGE", "PAST"}
+
+
 def check(diagnosis, original, removed, cards, triage, unopened):
     """Return [{"guard", "passed", "detail"}]. `original` is the answer before unsupported claims were removed."""
     results = []
@@ -26,6 +29,8 @@ def check(diagnosis, original, removed, cards, triage, unopened):
         for r in removed
         if r["claim"] == "root cause" or r["claim"] in {f"hypothesis {h.id}" for h in original.confirmed}
     ]
+    kinds = {i.kind for i in map(cards.store.get, support(original)) if i}
+    restated = original.root_cause and not original.root_cause.change_id and kinds and kinds <= EFFECT
     unsupported = (
         original.root_cause
         and not lost
@@ -38,6 +43,11 @@ def check(diagnosis, original, removed, cards, triage, unopened):
             "no cause. Cite other evidence, or set root_cause to null"
         )
         if unsupported
+        else (
+            "the root cause names no change and cites only counts, which show the effect and not its cause. Cite what "
+            "caused it, or set root_cause to null"
+        )
+        if restated
         else "; ".join(f"{r['claim']} was removed because {r['reason']}" for r in lost) or None,
         "the conclusion cites real evidence, and its numbers appear there",
     )
@@ -161,4 +171,10 @@ def _ignored_suspects(diagnosis, cards, triage):
                 f"Confirm it as the root cause, or reject it and cite what speaks against it"
             )
             for c in undecided[:3]
+        )
+    if cards.outside and not set(cards.outside["ids"]) & rejected:
+        return (
+            f"this points to a cause at {cards.outside['component']} ({', '.join(cards.outside['ids'])}): "
+            f"{cards.outside['text']}. Confirm it as the root cause without a change, or reject it and cite what "
+            f"speaks against it"
         )

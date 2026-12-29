@@ -15,8 +15,9 @@ signals:
     - '\bdisk (?:is )?full\b'
     - '\bstorage (?:quota|limit)\b'
   change_types: []                # types from changes.jsonl, such as commit, config, schema, iam, infra
+  file_patterns: []               # files that the confirmed change edits, such as '\.sql$'
   ledger_statuses: []             # such as logged_loss, unlogged_leak, excess, zero_output_job_failed
-  observations: []                # missing_run, slow_run or volume
+  observations: []                # missing_run, slow_run, volume or one_source
 checklist:                        # questions that the model gets at the start
   - Which volume is full, and what filled it?
   - Did its size, or how long files are kept, change before the first error?

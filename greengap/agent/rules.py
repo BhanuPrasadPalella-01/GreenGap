@@ -1,6 +1,5 @@
 """Diagnosis without a model. It proposes a cause only when a change fits, and otherwise leaves it open."""
 
-import re
 from textwrap import shorten
 
 from ..extractors.changes import distinctive, suspects as find_suspects
@@ -59,25 +58,21 @@ def diagnose(cards, triage, config):
                 "statement": f"Change {c['id']} caused the incident: {_short(c['summary'])}",
             }
         )
-    outage = (
-        _outage(cards, config)
-        if not confirmed and not any(c["fit"]["location"] != "no" and c["fit"]["timing"] == "yes" for c in open_changes)
-        else None
-    )
-    if outage:
-        i, error = outage
-        ids = list(dict.fromkeys([cards.ids["error", i], *effect_ids]))
-        text = (
-            f"A service that {component} depends on is failing, and no recent change here explains it: "
-            f"{shorten(error['sample'], 250, placeholder='')}"
-        )
+    if cards.outside and not confirmed:
+        ids, text = list(dict.fromkeys([*cards.outside["ids"], *effect_ids])), cards.outside["text"]
         hypotheses.append(
             {"id": f"H{len(hypotheses) + 1}", "status": "confirmed", "evidence_for": ids, "statement": text}
         )
         return _build(
             hypotheses,
-            {"component": component, "change_id": None, "mechanism": text, "evidence": ids},
-            [{"from": "the failing service", "to": effect, "evidence": ids}],
+            {"component": cards.outside["component"], "change_id": None, "mechanism": text, "evidence": ids},
+            [
+                {
+                    "from": {"service": "the failing service", "source": "the source"}[cards.outside["kind"]],
+                    "to": effect,
+                    "evidence": ids,
+                }
+            ],
             _timeline(cards, []),
             _symptoms(triage),
         )
@@ -131,22 +126,6 @@ def diagnose(cards, triage, config):
         chain,
         _timeline(cards, open_changes),
         _symptoms(triage),
-    )
-
-
-def _outage(cards, config):
-    """A new error at the failing step in which another service gives up."""
-    return next(
-        (
-            (i, e)
-            for i, e in enumerate(cards.errors)
-            if e["new"]
-            and e["level"] == "ERROR"
-            and e["component"]
-            and e["component"] == cards.fault["component"]
-            and re.search(config["triage"]["service_failure"], e["sample"], re.I)
-        ),
-        None,
     )
 
 

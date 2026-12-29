@@ -1,14 +1,17 @@
 name: schema_contract_change
-version: 2
+version: 3
 signals:
   keywords:
     - '\bschema\b'
     - '\b(?:missing|unknown|unexpected|no such|unrecognized|required)\b[^\n]{0,25}\b(?:column|field|attribute)s?\b'
     - '\b(?:column|field|attribute)s?\b[^\n]{0,40}\b(?:renam\w*|remov\w*|drop\w*|retyp\w*|not found|missing|changed type)'
     - '\b(?:data )?contract\b'
+    - '\b(?:invalid[_ ]type|unrecognized[_ ]keys?|unsupported version|(?:feed|format|payload)[_ ]?version)\b'
     - '\b(?:type mismatch|incompatible type|cannot cast|avro|protobuf)\b'
   change_types:
     - schema
+  file_patterns:
+    - '\.(?:avsc|proto|xsd)$|(?:^|/)(?:schemas?|contracts?)/'
   ledger_statuses: []
   observations: []
 checklist:
