@@ -1,0 +1,57 @@
+{"time": "2026-03-17T01:04:07Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T01", "msg": "run start rows_in=7931"}
+{"time": "2026-03-17T01:04:15Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T01", "msg": "reject sample code=000000079 reason=format"}
+{"time": "2026-03-17T01:04:42Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T01", "msg": "accepted=7895 rejected=36"}
+{"time": "2026-03-17T02:04:06Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T02", "msg": "run start rows_in=8355"}
+{"time": "2026-03-17T02:04:14Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T02", "msg": "reject sample code=RX0076 reason=format"}
+{"time": "2026-03-17T02:04:47Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T02", "msg": "accepted=8320 rejected=35"}
+{"time": "2026-03-17T03:04:09Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T03", "msg": "run start rows_in=8698"}
+{"time": "2026-03-17T03:04:17Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T03", "msg": "reject sample code=??4113 reason=format"}
+{"time": "2026-03-17T03:04:49Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T03", "msg": "accepted=8663 rejected=35"}
+{"time": "2026-03-17T04:04:00Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T04", "msg": "run start rows_in=5161"}
+{"time": "2026-03-17T04:04:08Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T04", "msg": "reject sample code=000000086 reason=format"}
+{"time": "2026-03-17T04:04:30Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T04", "msg": "accepted=5138 rejected=23"}
+{"time": "2026-03-17T05:04:09Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T05", "msg": "run start rows_in=5662"}
+{"time": "2026-03-17T05:04:17Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T05", "msg": "reject sample code=RX0071 reason=format"}
+{"time": "2026-03-17T05:04:46Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T05", "msg": "accepted=5637 rejected=25"}
+{"time": "2026-03-17T06:04:08Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T06", "msg": "run start rows_in=5838"}
+{"time": "2026-03-17T06:04:16Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T06", "msg": "reject sample code=RX0039 reason=format"}
+{"time": "2026-03-17T06:04:40Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T06", "msg": "accepted=5815 rejected=23"}
+{"time": "2026-03-17T07:04:09Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T07", "msg": "run start rows_in=5910"}
+{"time": "2026-03-17T07:04:17Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T07", "msg": "reject sample code=??4124 reason=format"}
+{"time": "2026-03-17T07:04:46Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T07", "msg": "accepted=5890 rejected=20"}
+{"time": "2026-03-17T08:04:05Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T08", "msg": "run start rows_in=6498"}
+{"time": "2026-03-17T08:04:13Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T08", "msg": "reject sample code=000000088 reason=format"}
+{"time": "2026-03-17T08:04:39Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T08", "msg": "accepted=6472 rejected=26"}
+{"time": "2026-03-17T09:04:08Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T09", "msg": "run start rows_in=6627"}
+{"time": "2026-03-17T09:04:16Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T09", "msg": "reject sample code=??4172 reason=format"}
+{"time": "2026-03-17T09:04:40Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T09", "msg": "accepted=6596 rejected=31"}
+{"time": "2026-03-17T10:04:07Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T10", "msg": "run start rows_in=7000"}
+{"time": "2026-03-17T10:04:15Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T10", "msg": "reject sample code=484343531383 reason=format"}
+{"time": "2026-03-17T10:04:16Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T10", "msg": "reject sample code=481292925355 reason=format"}
+{"time": "2026-03-17T10:04:17Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T10", "msg": "reject sample code=489459985067 reason=format"}
+{"time": "2026-03-17T10:04:40Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T10", "msg": "accepted=5267 rejected=1733"}
+{"time": "2026-03-17T11:04:00Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T11", "msg": "run start rows_in=7243"}
+{"time": "2026-03-17T11:04:08Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T11", "msg": "reject sample code=488185011949 reason=format"}
+{"time": "2026-03-17T11:04:09Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T11", "msg": "reject sample code=486193052850 reason=format"}
+{"time": "2026-03-17T11:04:10Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T11", "msg": "reject sample code=483829937980 reason=format"}
+{"time": "2026-03-17T11:04:30Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T11", "msg": "accepted=5576 rejected=1667"}
+{"time": "2026-03-17T12:04:08Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T12", "msg": "run start rows_in=7470"}
+{"time": "2026-03-17T12:04:16Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T12", "msg": "reject sample code=485699252479 reason=format"}
+{"time": "2026-03-17T12:04:17Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T12", "msg": "reject sample code=487154981985 reason=format"}
+{"time": "2026-03-17T12:04:18Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T12", "msg": "reject sample code=489442510414 reason=format"}
+{"time": "2026-03-17T12:04:44Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T12", "msg": "accepted=5667 rejected=1803"}
+{"time": "2026-03-17T13:04:04Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T13", "msg": "run start rows_in=7710"}
+{"time": "2026-03-17T13:04:12Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T13", "msg": "reject sample code=483926550154 reason=format"}
+{"time": "2026-03-17T13:04:13Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T13", "msg": "reject sample code=483780726212 reason=format"}
+{"time": "2026-03-17T13:04:14Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T13", "msg": "reject sample code=481651065684 reason=format"}
+{"time": "2026-03-17T13:04:37Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T13", "msg": "accepted=5882 rejected=1828"}
+{"time": "2026-03-17T14:04:01Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T14", "msg": "run start rows_in=8174"}
+{"time": "2026-03-17T14:04:09Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T14", "msg": "reject sample code=481359300665 reason=format"}
+{"time": "2026-03-17T14:04:10Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T14", "msg": "reject sample code=480584872875 reason=format"}
+{"time": "2026-03-17T14:04:11Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T14", "msg": "reject sample code=486427277011 reason=format"}
+{"time": "2026-03-17T14:04:41Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T14", "msg": "accepted=6238 rejected=1936"}
+{"time": "2026-03-17T15:04:01Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T15", "msg": "run start rows_in=8494"}
+{"time": "2026-03-17T15:04:09Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T15", "msg": "reject sample code=483645225971 reason=format"}
+{"time": "2026-03-17T15:04:10Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T15", "msg": "reject sample code=483054657036 reason=format"}
+{"time": "2026-03-17T15:04:11Z", "level": "debug", "svc": "barcode_screen", "run": "barcode_screen/20260317T15", "msg": "reject sample code=480726403161 reason=format"}
+{"time": "2026-03-17T15:04:38Z", "level": "info", "svc": "barcode_screen", "run": "barcode_screen/20260317T15", "msg": "accepted=6568 rejected=1926"}

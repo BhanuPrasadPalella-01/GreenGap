@@ -1,0 +1,8 @@
+--- a/route_rollup/settings.toml
++++ b/route_rollup/settings.toml
+@@ -1,4 +1,4 @@
+ [route_rollup]
+ window_minutes = 15
+-min_pings = 8
++min_pings = 8  # agreed with route planning
+ tolerate_gaps = false

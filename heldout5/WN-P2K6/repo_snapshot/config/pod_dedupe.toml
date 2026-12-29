@@ -1,0 +1,6 @@
+[source]
+table = "pod_rows"
+
+[dedupe]
+keys = ["parcel_id"]
+keep = "first"

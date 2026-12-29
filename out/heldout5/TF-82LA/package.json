@@ -1,0 +1,940 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "TF-82LA",
+  "generated_at": "2026-12-29T16:31:12+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the rules settled it without the model",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "35449 of 76492 parcels weighed went missing at weigh_normaliser. Cause: change SCH-208, belt_reading v5: weight with explicit unit, rolled out on line 2 first",
+    "is_real_incident": true,
+    "failure_domain": "schema_contract_change",
+    "severity": "SEV1",
+    "severity_justification": "35449 parcels weighed affected (records missing or in excess, 46.3% of input); SLA met: last successful run ended 22 minutes before the signal, limit 90 minutes (met); 6 downstream component(s): belt_weighed, volumetric_pricer, parcel_prices, revenue_snapshot, revenue_hourly, pricing_dashboard; critical: revenue_hourly=high. Score 7.",
+    "first_affected_component": "weigh_normaliser",
+    "onset": "2026-10-08 15:07:03Z",
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "weigh_normaliser: 35449 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "volumetric_pricer: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "new error in volumetric_pricer, 5 time(s): Oct  8 15:09:14 sortvm-04 volumetric_pricer[2242]: <err> ZeroDivisionError: division by zero (line=2, parcels=0)",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "revenue_snapshot: no run started after 2026-10-08 14:11:03Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "schema_contract_change": 3
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "PG-3301"
+      ],
+      "components": [
+        "volumetric_pricer"
+      ],
+      "messages": [
+        "volumetric_pricer crashed"
+      ],
+      "first": "2026-10-08 15:09:20Z",
+      "last": "2026-10-08 15:09:20Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    },
+    {
+      "alerts": [
+        "PG-3304"
+      ],
+      "components": [
+        "revenue_snapshot"
+      ],
+      "messages": [
+        "revenue_hourly not updated for 4 hours"
+      ],
+      "first": "2026-10-08 18:30:00Z",
+      "last": "2026-10-08 18:30:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0002"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "weigh_normaliser",
+    "abnormal_records": 35449,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "belt_collect",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 106583,
+        "n_out": 106583,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 7,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 8,
+          "median_in": 15367.0,
+          "median_out": 15367.0
+        },
+        "volume": {
+          "median_in": 15343,
+          "baseline_median_in": 15367.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            33,
+            33
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            41,
+            41
+          ],
+          [
+            44,
+            44
+          ],
+          [
+            47,
+            47
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            53,
+            53
+          ]
+        ]
+      },
+      {
+        "name": "weigh_normaliser",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 76492,
+        "n_out": 41043,
+        "logged": {
+          "rejected": 35449
+        },
+        "missing": 35449,
+        "unexplained": 0,
+        "anomalous": {
+          "rejected": 35449
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 7,
+        "runs_abnormal": 5,
+        "onset": "2026-10-08 15:07:03Z",
+        "onset_end": null,
+        "last_healthy": "2026-10-08 14:07:02Z",
+        "baseline": {
+          "runs": 8,
+          "median_in": 15367.0,
+          "median_out": 15324.5
+        },
+        "volume": {
+          "median_in": 15343,
+          "baseline_median_in": 15367.0,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected rate is 45.43%, baseline median is 0.30%",
+          "rejected rate is 46.98%, baseline median is 0.30%",
+          "rejected rate is 46.37%, baseline median is 0.30%",
+          "rejected rate is 46.21%, baseline median is 0.30%",
+          "rejected rate is 46.75%, baseline median is 0.30%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            42,
+            42
+          ],
+          [
+            45,
+            45
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            51,
+            51
+          ],
+          [
+            54,
+            54
+          ]
+        ]
+      },
+      {
+        "name": "volumetric_pricer",
+        "kind": "job",
+        "status": "zero_output_job_failed",
+        "statuses": [
+          "zero_output_job_failed"
+        ],
+        "n_in": 41043,
+        "n_out": 0,
+        "logged": {},
+        "missing": 41043,
+        "unexplained": null,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 7,
+        "runs_abnormal": 5,
+        "onset": "2026-10-08 15:09:05Z",
+        "onset_end": null,
+        "last_healthy": "2026-10-08 14:09:01Z",
+        "baseline": {
+          "runs": 8,
+          "median_in": 15324.5,
+          "median_out": 15324.5
+        },
+        "volume": {
+          "median_in": 8454,
+          "baseline_median_in": 15324.5,
+          "unusual": true
+        },
+        "notes": [
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            43,
+            43
+          ],
+          [
+            46,
+            46
+          ],
+          [
+            49,
+            49
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            55,
+            55
+          ]
+        ]
+      },
+      {
+        "name": "revenue_snapshot",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 30003,
+        "n_out": 30003,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 2,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 8,
+          "median_in": 15324.5,
+          "median_out": 15324.5
+        },
+        "volume": {
+          "median_in": 15001.5,
+          "baseline_median_in": 15324.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            36,
+            36
+          ],
+          [
+            40,
+            40
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "SCH-208",
+      "ts": "2026-10-08 14:05:00Z",
+      "type": "schema",
+      "components": [
+        "belt_sensors"
+      ],
+      "summary": "belt_reading v5: weight with explicit unit, rolled out on line 2 first",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "yes"
+      },
+      "verdict": "unknown",
+      "reason": "it touches belt_sensors, upstream of weigh_normaliser; it was made at 2026-10-08 14:05:00Z, but a healthy run started later, at 2026-10-08 14:07:02Z; 5 of 5 log lines about rejected records in weigh_normaliser name belt_reading, gross_weight, and the run records count 35449 of 35449",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "cc93d4",
+      "ts": "2026-10-08 11:03:00Z",
+      "type": "commit",
+      "components": [
+        "revenue_snapshot"
+      ],
+      "summary": "snapshot: write currency code in upper case",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches revenue_snapshot, which is not weigh_normaliser or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "77e0b1",
+      "ts": "2026-10-07 10:12:00Z",
+      "type": "commit",
+      "components": [
+        "volumetric_pricer"
+      ],
+      "summary": "pricer: type hints",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches volumetric_pricer, which is not weigh_normaliser or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change SCH-208 caused the incident: belt_reading v5: weight with explicit unit, rolled out on line 2 first. Effect: 35449 of 76492 records missing or in excess at weigh_normaliser",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-LOG-0002",
+        "EV-LOG-0003",
+        "EV-LOG-0004",
+        "EV-LOG-0005",
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change cc93d4 caused the incident: snapshot: write currency code in upper case",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "Change 77e0b1 caused the incident: pricer: type hints",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-10-08 14:05:00Z",
+      "event": "change SCH-208: belt_reading v5: weight with explicit unit, rolled out on line 2 first",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-10-08 15:07:03Z",
+      "event": "first abnormal run at weigh_normaliser",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    {
+      "ts": "2026-10-08 15:09:14Z",
+      "event": "first new error in volumetric_pricer",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-10-08 18:30:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": {
+      "component": "belt_sensors",
+      "change_id": "SCH-208",
+      "mechanism": "belt_reading v5: weight with explicit unit, rolled out on line 2 first. Effect: 35449 of 76492 records missing or in excess at weigh_normaliser",
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-LOG-0002",
+        "EV-LOG-0003",
+        "EV-LOG-0004",
+        "EV-LOG-0005",
+        "EV-LEDGER-0002"
+      ]
+    },
+    "symptoms": [
+      {
+        "text": "weigh_normaliser: 35449 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "volumetric_pricer: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "new error in volumetric_pricer, 5 time(s): Oct 8 15:09:14 sortvm-04 volumetric_pricer[2242]: <err> ZeroDivisionError: division by zero (line=2, parcels=0)",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "revenue_snapshot: no run started after 2026-10-08 14:11:03Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0001"
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "from": "change SCH-208: belt_reading v5: weight with explicit unit, rolled out on line 2 first",
+        "to": "35449 of 76492 records missing or in excess at weigh_normaliser",
+        "evidence": [
+          "EV-CHANGE-0001",
+          "EV-LOG-0001",
+          "EV-LOG-0002",
+          "EV-LOG-0003",
+          "EV-LOG-0004",
+          "EV-LOG-0005",
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "from": "weigh_normaliser",
+        "to": "downstream: belt_weighed, volumetric_pricer, parcel_prices, revenue_snapshot, revenue_hourly",
+        "evidence": [
+          "EV-LINEAGE-0001"
+        ]
+      }
+    ],
+    "other_faults": [
+      {
+        "component": "volumetric_pricer",
+        "change_id": null,
+        "text": "volumetric_pricer also failed with no output. It may follow from the first fault or have a cause of its own. Cause: not established. Its log says: Oct  8 15:09:14 sortvm-04 volumetric_pricer[2242]: <err> ZeroDivisionError: division by zero (line=2, parcels=0)",
+        "evidence": [
+          "EV-OTHERFAULT-0001",
+          "EV-LEDGER-0003",
+          "EV-ERROR-0001"
+        ],
+        "fix": "No fix is proposed for volumetric_pricer, because its cause is not established.",
+        "proposed_diff": null
+      }
+    ],
+    "confidence": "Medium",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 3 independent source types agree (changes, logs, run records).",
+      "The ledger explains the loss: 0% is unexplained.",
+      "Limit Medium: for change SCH-208, timing could not be established.",
+      "Result: Medium."
+    ],
+    "independent_sources": [
+      "changes",
+      "logs",
+      "run records"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [],
+    "could_not_check": [
+      "no metrics provided",
+      "Change SCH-208 could not be cleared or confirmed: it touches belt_sensors, upstream of weigh_normaliser; it was made at 2026-10-08 14:05:00Z, but a healthy run started later, at 2026-10-08 14:07:02Z; 5 of 5 log lines about rejected records in weigh_normaliser name belt_reading, gross_weight, and the run records count 35449 of 35449"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "schema_contract_change",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "code",
+      "repo": null,
+      "file": "schemas/belt_reading.avsc",
+      "change_summary": "Revert change SCH-208 in belt_sensors, then roll it forward again once the problem is corrected.",
+      "proposed_diff": "--- a/schemas/belt_reading.avsc\n+++ b/schemas/belt_reading.avsc\n@@ -1,7 +1,7 @@\n {\n   \"type\": \"record\",\n   \"name\": \"belt_reading\",\n-  \"version\": 5,\n+  \"version\": 4,\n   \"fields\": [\n     {\n       \"name\": \"parcel\",\n@@ -12,21 +12,8 @@\n       \"type\": \"int\"\n     },\n     {\n-      \"name\": \"gross_weight\",\n-      \"type\": {\n-        \"type\": \"record\",\n-        \"name\": \"weight\",\n-        \"fields\": [\n-          {\n-            \"name\": \"value\",\n-            \"type\": \"long\"\n-          },\n-          {\n-            \"name\": \"unit\",\n-            \"type\": \"string\"\n-          }\n-        ]\n-      }\n+      \"name\": \"gross_weight_g\",\n+      \"type\": \"long\"\n     },\n     {\n       \"name\": \"volume_cm3\",\n",
+      "tried_on_copy": [
+        {
+          "check": "applies",
+          "passed": true,
+          "detail": "The diff fits the current schemas/belt_reading.avsc in exactly one place."
+        }
+      ],
+      "diff_note": "This is the exact reverse of the recorded change. It was not run.",
+      "risks": [
+        "Reverting also removes any other improvement that was part of the same change.",
+        "Producers that already send the new form would then fail instead."
+      ],
+      "impacted_components": [
+        "belt_sensors",
+        "belt_collect",
+        "belt_raw",
+        "weigh_normaliser",
+        "belt_weighed",
+        "volumetric_pricer",
+        "parcel_prices",
+        "revenue_snapshot",
+        "revenue_hourly",
+        "pricing_dashboard"
+      ],
+      "validation": [
+        "Try the fix on a copy of the affected input, away from production.",
+        "Records in the old form and in the new form both pass through weigh_normaliser in a test.",
+        "The rejected count returns to its usual level.",
+        "The ledger balances at weigh_normaliser on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "Return weigh_normaliser to the previous mapping. Records in the new form will be rejected again, so keep the rejected records."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-LOG-0002",
+        "EV-LOG-0003",
+        "EV-LOG-0004",
+        "EV-LOG-0005",
+        "EV-LEDGER-0002",
+        "EV-CODE-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-10-08 15:07:03Z until the fix is live.",
+        "Recover 35449 rejected records at weigh_normaliser. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from belt_raw.",
+        "Merge the recovered records of weigh_normaliser into the destination on the business key. Do not append them.",
+        "Rerun volumetric_pricer from belt_weighed for the failed runs, writing to a staging table first.",
+        "Rerun what depends on it, in this order: belt_weighed, volumetric_pricer, parcel_prices, revenue_snapshot, revenue_hourly, pricing_dashboard."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that weigh_normaliser can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 35449 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at weigh_normaliser on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "change",
+      "passed": true,
+      "detail": "the change it names is real, was not cleared and is connected to the effect"
+    },
+    {
+      "guard": "upstream",
+      "passed": true,
+      "detail": "the root cause is at or upstream of the place where the fault first shows"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "48f4971d56cdc5e0322d6e774da6d293af3d3ee4ee55340f4091734f552fe85f",
+    "bundle_hash_after": "48f4971d56cdc5e0322d6e774da6d293af3d3ee4ee55340f4091734f552fe85f",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "pager",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-10-08T18:30:00Z freshness: revenue_hourly not updated for 4 hours [signal time 2026-10-08 18:30:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        33,
+        53
+      ],
+      "excerpt_masked": "belt_collect: status balanced; in=106583 out=106583 missing=0 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 8 runs, median in 15367, median out 15367"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        42,
+        54
+      ],
+      "excerpt_masked": "weigh_normaliser: status logged_loss; in=76492 out=41043 rejected=35449 missing=35449 unexplained=0 abnormal=35449; runs checked 7, abnormal 5; onset 2026-10-08 15:07:03Z; baseline of 8 runs, median in 15367, median out 15324.5; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected rate is 45.43%, baseline median is 0.30%; rejected rate is 46.98%, baseline median is 0.30%; rejected rate is 46.37%, baseline median is 0.30%; rejected rate is 46.21%, baseline median is 0.30%; rejected rate is 46.75%, baseline median is 0.30%"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        43,
+        55
+      ],
+      "excerpt_masked": "volumetric_pricer: status zero_output_job_failed; in=41043 out=0 missing=41043 unexplained=None abnormal=0; runs checked 7, abnormal 5; onset 2026-10-08 15:09:05Z; baseline of 8 runs, median in 15324.5, median out 15324.5; unusual input volume: about 8454 records per run, baseline 15324.5; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        36,
+        40
+      ],
+      "excerpt_masked": "revenue_snapshot: status balanced; in=30003 out=30003 missing=0 unexplained=0 abnormal=0; runs checked 2, abnormal 0; baseline of 8 runs, median in 15324.5, median out 15324.5"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "volumetric_pricer",
+      "path": "logs/volumetric_pricer.log",
+      "lines": [
+        25,
+        25
+      ],
+      "excerpt_masked": "ERROR seen 5 time(s) in the window (first 2026-10-08 15:09:14Z, last 2026-10-08 19:09:19Z), 0 before it. Example: Oct  8 15:09:14 sortvm-04 volumetric_pricer[2242]: <err> ZeroDivisionError: division by zero (line=2, parcels=0)"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) PG-3301 on volumetric_pricer, from 2026-10-08 15:09:20Z to 2026-10-08 15:09:20Z, 0 duplicate(s), still open. Messages: volumetric_pricer crashed"
+    },
+    {
+      "id": "EV-ALERT-0002",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "1 alert(s) PG-3304 on revenue_snapshot, from 2026-10-08 18:30:00Z to 2026-10-08 18:30:00Z, 0 duplicate(s), still open. Messages: revenue_hourly not updated for 4 hours"
+    },
+    {
+      "id": "EV-RUN-0001",
+      "kind": "RUN",
+      "source": "revenue_snapshot",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "revenue_snapshot: no run started after 2026-10-08 14:11:03Z; it normally starts every 60 minutes"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: last successful run ended 22 minutes before the signal, limit 90 minutes (met)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "schema",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "SCH-208 at 2026-10-08 14:05:00Z: belt_reading v5: weight with explicit unit, rolled out on line 2 first [unknown; location yes, timing unknown, size yes; it touches belt_sensors, upstream of weigh_normaliser; it was made at 2026-10-08 14:05:00Z, but a healthy run started later, at 2026-10-08 14:07:02Z; 5 of 5 log lines about rejected records in weigh_normaliser name belt_reading, gross_weight, and the run records count 35449 of 35449]\nLines removed (-) and added (+) by this change:\n-  \"version\": 4,\n+  \"version\": 5,\n-      \"name\": \"gross_weight_g\",\n-      \"type\": \"long\"\n+      \"name\": \"gross_weight\",\n+      \"type\": {\n+        \"type\": \"record\",\n+        \"name\": \"weight\",\n+        \"fields\": [\n+          {\n+            \"name\": \"value\",\n+            \"type\": \"long\"\n+          },\n+          {\n+            \"name\": \"unit\",\n+            \"type\": \"string\"\n+          }\n+        ]\n+      }"
+    },
+    {
+      "id": "EV-LOG-0001",
+      "kind": "LOG",
+      "source": "logs/weigh_normaliser.log",
+      "path": "logs/weigh_normaliser.log",
+      "lines": [
+        32,
+        32
+      ],
+      "excerpt_masked": "Oct  8 15:07:09 sortvm-04 weigh_normaliser[2242]: <warning> no_weight example: {\"parcel\":\"P679130224\",\"line\":2,\"gross_weight\":{\"value\":8651,\"unit\":\"g\"},\"schema\":\"belt_reading/5\"}"
+    },
+    {
+      "id": "EV-LOG-0002",
+      "kind": "LOG",
+      "source": "logs/weigh_normaliser.log",
+      "path": "logs/weigh_normaliser.log",
+      "lines": [
+        36,
+        36
+      ],
+      "excerpt_masked": "Oct  8 16:07:11 sortvm-04 weigh_normaliser[2259]: <warning> no_weight example: {\"parcel\":\"P822610932\",\"line\":2,\"gross_weight\":{\"value\":8405,\"unit\":\"g\"},\"schema\":\"belt_reading/5\"}"
+    },
+    {
+      "id": "EV-LOG-0003",
+      "kind": "LOG",
+      "source": "logs/weigh_normaliser.log",
+      "path": "logs/weigh_normaliser.log",
+      "lines": [
+        40,
+        40
+      ],
+      "excerpt_masked": "Oct  8 17:07:10 sortvm-04 weigh_normaliser[2276]: <warning> no_weight example: {\"parcel\":\"P798053802\",\"line\":2,\"gross_weight\":{\"value\":4580,\"unit\":\"g\"},\"schema\":\"belt_reading/5\"}"
+    },
+    {
+      "id": "EV-LOG-0004",
+      "kind": "LOG",
+      "source": "logs/weigh_normaliser.log",
+      "path": "logs/weigh_normaliser.log",
+      "lines": [
+        44,
+        44
+      ],
+      "excerpt_masked": "Oct  8 18:07:06 sortvm-04 weigh_normaliser[2293]: <warning> no_weight example: {\"parcel\":\"P682386186\",\"line\":2,\"gross_weight\":{\"value\":1224,\"unit\":\"g\"},\"schema\":\"belt_reading/5\"}"
+    },
+    {
+      "id": "EV-LOG-0005",
+      "kind": "LOG",
+      "source": "logs/weigh_normaliser.log",
+      "path": "logs/weigh_normaliser.log",
+      "lines": [
+        48,
+        48
+      ],
+      "excerpt_masked": "Oct  8 19:07:09 sortvm-04 weigh_normaliser[2310]: <warning> no_weight example: {\"parcel\":\"P526660345\",\"line\":2,\"gross_weight\":{\"value\":7971,\"unit\":\"g\"},\"schema\":\"belt_reading/5\"}"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "cc93d4 at 2026-10-08 11:03:00Z: snapshot: write currency code in upper case [cleared; location no, timing unknown, size unknown; it touches revenue_snapshot, which is not weigh_normaliser or upstream of it]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "77e0b1 at 2026-10-07 10:12:00Z: pricer: type hints [cleared; location no, timing unknown, size unknown; it touches volumetric_pricer, which is not weigh_normaliser or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "10 components from lineage data; fault first shows at weigh_normaliser; upstream ['belt_raw', 'belt_collect', 'belt_sensors']; downstream 6: ['belt_weighed', 'volumetric_pricer', 'parcel_prices', 'revenue_snapshot', 'revenue_hourly', 'pricing_dashboard']"
+    },
+    {
+      "id": "EV-OTHERFAULT-0001",
+      "kind": "OTHERFAULT",
+      "source": "volumetric_pricer",
+      "path": "runs.jsonl",
+      "lines": null,
+      "excerpt_masked": "volumetric_pricer, failed with no output. Cause: not established. Its log says: Oct  8 15:09:14 sortvm-04 volumetric_pricer[2242]: <err> ZeroDivisionError: division by zero (line=2, parcels=0)"
+    },
+    {
+      "id": "EV-CODE-0001",
+      "kind": "CODE",
+      "source": "repo_snapshot/changes/SCH-208.diff",
+      "path": "repo_snapshot/changes/SCH-208.diff",
+      "lines": [
+        1,
+        36
+      ],
+      "excerpt_masked": "--- a/schemas/belt_reading.avsc\n+++ b/schemas/belt_reading.avsc\n@@ -1,7 +1,7 @@\n {\n   \"type\": \"record\",\n   \"name\": \"belt_reading\",\n-  \"version\": 4,\n+  \"version\": 5,\n   \"fields\": [\n     {\n       \"name\": \"parcel\",\n@@ -12,8 +12,21 @@\n       \"type\": \"int\"\n     },\n     {\n-      \"name\": \"gross_weight_g\",\n-      \"type\": \"long\"\n+      \"name\": \"gross_weight\",\n+      \"type\": {\n+        \"type\": \"record\",\n+        \"name\": \"weight\",\n+        \"fields\": [\n+          {\n+            \"name\": \"value\",\n+            \"type\": \"long\"\n+          },\n+          {\n+            \"name\": \"unit\",\n+            \"type\": \"string\"\n+          }\n+        ]\n+      }\n     },\n     {\n       \"name\": \"volume_cm3\",\n"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

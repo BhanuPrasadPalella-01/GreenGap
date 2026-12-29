@@ -1,0 +1,10 @@
+dag: manifests_daily
+start: "01:30"
+tasks:
+  - manifest_ingest
+  - manifest_typed
+  - {id: hub_sla_facts, after: manifest_typed}
+  - {id: manifest_dedupe, after: manifest_typed}
+  - {id: depot_enrich, after: manifest_dedupe}
+  - {id: weight_band, after: depot_enrich}
+  - {id: invoice_feed_writer, after: weight_band, retries: 0}

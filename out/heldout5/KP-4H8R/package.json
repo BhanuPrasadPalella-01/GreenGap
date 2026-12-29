@@ -1,0 +1,1320 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "KP-4H8R",
+  "generated_at": "2026-12-29T16:31:11+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the rules settled it without the model",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "10893 of 46091 parcels went missing at barcode_screen. Cause: change b81e4f2, screen: single compiled pattern instead of a loop",
+    "is_real_incident": true,
+    "failure_domain": "framework_app_code_defect",
+    "severity": "SEV1",
+    "severity_justification": "10893 parcels affected (records missing or in excess, 23.6% of input); SLA breached: completeness is 76.37%, target 99% (breached); 11 downstream component(s): dock_events_ok, dup_sweeper, dock_events_uniq, depot_heatmap, tariff_attach, depot_counts; critical: invoice_line_items=high. Score 9.",
+    "first_affected_component": "barcode_screen",
+    "onset": "2026-03-17 10:04:07Z",
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "barcode_screen: 10893 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "tariff_attach: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "text": "new error in tariff_attach, 1 time(s): {\"time\": \"2026-03-17T12:11:49Z\", \"level\": \"error\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T12\", \"msg\": \"giving up after 3 retries, quoted_lots=30",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "new error in tariff_attach, 1 time(s): {\"time\": \"2026-03-17T13:11:36Z\", \"level\": \"error\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T13\", \"msg\": \"giving up after 3 retries, quoted_lots=30",
+        "evidence": [
+          "EV-ERROR-0002"
+        ]
+      },
+      {
+        "text": "new error in tariff_attach, 1 time(s): {\"time\": \"2026-03-17T14:11:34Z\", \"level\": \"error\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T14\", \"msg\": \"giving up after 3 retries, quoted_lots=30",
+        "evidence": [
+          "EV-ERROR-0003"
+        ]
+      },
+      {
+        "text": "new error in tariff_attach, 1 time(s): {\"time\": \"2026-03-17T15:11:20Z\", \"level\": \"error\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T15\", \"msg\": \"giving up after 3 retries, quoted_lots=30",
+        "evidence": [
+          "EV-ERROR-0004"
+        ]
+      },
+      {
+        "text": "invoice_lines: no run started after 2026-03-17 11:12:02Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0002"
+        ]
+      },
+      {
+        "text": "completeness is 76.37%, target 99% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [
+      {
+        "text": "the alerts resolved on their own",
+        "evidence": [
+          "EV-ALERT-0001"
+        ]
+      }
+    ],
+    "notes": [
+      "tariff_attach: a run took 3.8 minutes; the baseline median is 1.5 minutes"
+    ],
+    "domain_scores": {
+      "framework_app_code_defect": 5
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "al-0"
+      ],
+      "components": [
+        "dock_reader"
+      ],
+      "messages": [
+        "disk use 71% on dock-vm-2"
+      ],
+      "first": "2026-03-17 04:31:00Z",
+      "last": "2026-03-17 04:31:00Z",
+      "duplicates": 0,
+      "auto_resolved": true,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    },
+    {
+      "alerts": [
+        "al-1"
+      ],
+      "components": [
+        "tariff_attach"
+      ],
+      "messages": [
+        "tariff_attach run failed"
+      ],
+      "first": "2026-03-17 12:12:20Z",
+      "last": "2026-03-17 12:12:20Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0002"
+      ]
+    },
+    {
+      "alerts": [
+        "al-2"
+      ],
+      "components": [
+        "tariff_attach"
+      ],
+      "messages": [
+        "tariff_attach run failed"
+      ],
+      "first": "2026-03-17 13:12:25Z",
+      "last": "2026-03-17 13:12:25Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0003"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "barcode_screen",
+    "abnormal_records": 10893,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "dock_reader",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 52718,
+        "n_out": 52718,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 7,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 8,
+          "median_in": 6204.0,
+          "median_out": 6204.0
+        },
+        "volume": {
+          "median_in": 7470,
+          "baseline_median_in": 6204.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            49,
+            49
+          ],
+          [
+            55,
+            55
+          ],
+          [
+            61,
+            61
+          ],
+          [
+            67,
+            67
+          ],
+          [
+            72,
+            72
+          ],
+          [
+            77,
+            77
+          ],
+          [
+            82,
+            82
+          ]
+        ]
+      },
+      {
+        "name": "barcode_screen",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 46091,
+        "n_out": 35198,
+        "logged": {
+          "rejected": 10893
+        },
+        "missing": 10893,
+        "unexplained": 0,
+        "anomalous": {
+          "rejected": 10893
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 7,
+        "runs_abnormal": 6,
+        "onset": "2026-03-17 10:04:07Z",
+        "onset_end": null,
+        "last_healthy": "2026-03-17 09:04:08Z",
+        "baseline": {
+          "runs": 8,
+          "median_in": 6204.0,
+          "median_out": 6181.0
+        },
+        "volume": {
+          "median_in": 7470,
+          "baseline_median_in": 6204.0,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected rate is 24.76%, baseline median is 0.41%",
+          "rejected rate is 23.02%, baseline median is 0.41%",
+          "rejected rate is 24.14%, baseline median is 0.41%",
+          "rejected rate is 23.71%, baseline median is 0.41%",
+          "rejected rate is 23.68%, baseline median is 0.41%",
+          "rejected rate is 22.67%, baseline median is 0.41%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            56,
+            56
+          ],
+          [
+            62,
+            62
+          ],
+          [
+            68,
+            68
+          ],
+          [
+            73,
+            73
+          ],
+          [
+            78,
+            78
+          ],
+          [
+            83,
+            83
+          ]
+        ]
+      },
+      {
+        "name": "dup_sweeper",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 41794,
+        "n_out": 41077,
+        "logged": {
+          "dedup_removed": 717
+        },
+        "missing": 717,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "dedup_removed": 717
+        },
+        "runs_checked": 7,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 8,
+          "median_in": 6181.0,
+          "median_out": 6079.5
+        },
+        "volume": {
+          "median_in": 5882,
+          "baseline_median_in": 6181.0,
+          "unusual": false
+        },
+        "notes": [
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            51,
+            51
+          ],
+          [
+            57,
+            57
+          ],
+          [
+            63,
+            63
+          ],
+          [
+            69,
+            69
+          ],
+          [
+            74,
+            74
+          ],
+          [
+            79,
+            79
+          ],
+          [
+            84,
+            84
+          ]
+        ]
+      },
+      {
+        "name": "depot_heatmap",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 41077,
+        "n_out": 41077,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 7,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 8,
+          "median_in": 6079.5,
+          "median_out": 6079.5
+        },
+        "volume": {
+          "median_in": 5780,
+          "baseline_median_in": 6079.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            52,
+            52
+          ],
+          [
+            58,
+            58
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            70,
+            70
+          ],
+          [
+            75,
+            75
+          ],
+          [
+            80,
+            80
+          ],
+          [
+            85,
+            85
+          ]
+        ]
+      },
+      {
+        "name": "tariff_attach",
+        "kind": "job",
+        "status": "zero_output_job_failed",
+        "statuses": [
+          "zero_output_job_failed"
+        ],
+        "n_in": 23932,
+        "n_out": 0,
+        "logged": {},
+        "missing": 23932,
+        "unexplained": null,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 7,
+        "runs_abnormal": 4,
+        "onset": "2026-03-17 12:08:04Z",
+        "onset_end": null,
+        "last_healthy": "2026-03-17 11:08:08Z",
+        "baseline": {
+          "runs": 8,
+          "median_in": 6079.5,
+          "median_out": 6079.5
+        },
+        "volume": {
+          "median_in": 5780,
+          "baseline_median_in": 6079.5,
+          "unusual": false
+        },
+        "notes": [
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            71,
+            71
+          ],
+          [
+            76,
+            76
+          ],
+          [
+            81,
+            81
+          ],
+          [
+            86,
+            86
+          ]
+        ]
+      },
+      {
+        "name": "invoice_lines",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 17145,
+        "n_out": 17145,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 3,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 8,
+          "median_in": 6079.5,
+          "median_out": 6079.5
+        },
+        "volume": {
+          "median_in": 5498,
+          "baseline_median_in": 6079.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            54,
+            54
+          ],
+          [
+            60,
+            60
+          ],
+          [
+            66,
+            66
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "b81e4f2",
+      "ts": "2026-03-17 09:41:00Z",
+      "type": "commit",
+      "components": [
+        "barcode_screen"
+      ],
+      "summary": "screen: single compiled pattern instead of a loop",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches barcode_screen, where the fault first shows; it was made 23 minutes before the onset at 2026-03-17 10:04:07Z; nothing we have links this change to a number of records; it edits \"accepted\" in barcode_screen, which can change how many records are rejected; the amount is not proven",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "cfg-771",
+      "ts": "2026-03-17 11:37:00Z",
+      "type": "config",
+      "components": [
+        "invoice_lines"
+      ],
+      "summary": "invoice_lines: log level debug to info",
+      "fit": {
+        "location": "no",
+        "timing": "no",
+        "size": "yes"
+      },
+      "verdict": "cleared",
+      "reason": "it touches invoice_lines, which is not barcode_screen or upstream of it; it was made at 2026-03-17 11:37:00Z, after the onset at 2026-03-17 10:04:07Z",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "19cd0a7",
+      "ts": "2026-03-17 09:52:00Z",
+      "type": "commit",
+      "components": [
+        "dup_sweeper"
+      ],
+      "summary": "sweeper: describe the 6 hour look-back in the readme",
+      "fit": {
+        "location": "no",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches dup_sweeper, which is not barcode_screen or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "6f20b9d",
+      "ts": "2026-03-16 15:08:00Z",
+      "type": "commit",
+      "components": [
+        "depot_heatmap"
+      ],
+      "summary": "heatmap: colour-blind friendly scale",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches depot_heatmap, which is not barcode_screen or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change b81e4f2 caused the incident: screen: single compiled pattern instead of a loop. Effect: 10893 of 46091 records missing or in excess at barcode_screen",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change cfg-771 caused the incident: invoice_lines: log level debug to info",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "Change 19cd0a7 caused the incident: sweeper: describe the 6 hour look-back in the readme",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "Change 6f20b9d caused the incident: heatmap: colour-blind friendly scale",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-03-17 09:41:00Z",
+      "event": "change b81e4f2: screen: single compiled pattern instead of a loop",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-03-17 10:04:07Z",
+      "event": "first abnormal run at barcode_screen",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    {
+      "ts": "2026-03-17 12:08:34Z",
+      "event": "first new error in tariff_attach",
+      "evidence": [
+        "EV-ERROR-0005"
+      ]
+    },
+    {
+      "ts": "2026-03-17 12:11:49Z",
+      "event": "first new error in tariff_attach",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-03-17 13:11:36Z",
+      "event": "first new error in tariff_attach",
+      "evidence": [
+        "EV-ERROR-0002"
+      ]
+    },
+    {
+      "ts": "2026-03-17 14:11:34Z",
+      "event": "first new error in tariff_attach",
+      "evidence": [
+        "EV-ERROR-0003"
+      ]
+    },
+    {
+      "ts": "2026-03-17 15:10:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    },
+    {
+      "ts": "2026-03-17 15:11:20Z",
+      "event": "first new error in tariff_attach",
+      "evidence": [
+        "EV-ERROR-0004"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": {
+      "component": "barcode_screen",
+      "change_id": "b81e4f2",
+      "mechanism": "screen: single compiled pattern instead of a loop. Effect: 10893 of 46091 records missing or in excess at barcode_screen",
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0002"
+      ]
+    },
+    "symptoms": [
+      {
+        "text": "barcode_screen: 10893 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "tariff_attach: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "text": "invoice_lines: no run started after 2026-03-17 11:12:02Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0002"
+        ]
+      },
+      {
+        "text": "completeness is 76.37%, target 99% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "from": "change b81e4f2: screen: single compiled pattern instead of a loop",
+        "to": "10893 of 46091 records missing or in excess at barcode_screen",
+        "evidence": [
+          "EV-CHANGE-0001",
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "from": "barcode_screen",
+        "to": "downstream: dock_events_ok, dup_sweeper, dock_events_uniq, depot_heatmap, tariff_attach",
+        "evidence": [
+          "EV-LINEAGE-0001"
+        ]
+      }
+    ],
+    "other_faults": [
+      {
+        "component": "tariff_attach",
+        "change_id": null,
+        "text": "tariff_attach has a second, separate fault, failed with no output. Cause: A service that tariff_attach depends on is failing or not answering. Its log says: {\"time\": \"2026-03-17T12:08:34Z\", \"level\": \"warn\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T12\", \"msg\": \"quote call returned 429 Too Many Requests retry=1/3 x-ratelimit-remaining=0\"}",
+        "evidence": [
+          "EV-OTHERFAULT-0001",
+          "EV-LEDGER-0005",
+          "EV-ERROR-0005"
+        ],
+        "fix": "Contact the owner of the service that tariff_attach calls. Keep the failed records and send them when it answers.",
+        "proposed_diff": null
+      }
+    ],
+    "confidence": "Medium",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 2 independent source types agree (changes, run records).",
+      "The ledger explains the loss: 0% is unexplained.",
+      "Limit Medium: nothing shows that a change is large enough to explain the loss.",
+      "Result: Medium."
+    ],
+    "independent_sources": [
+      "changes",
+      "run records"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [],
+    "could_not_check": [
+      "no metrics provided",
+      "Change b81e4f2 could not be cleared or confirmed: it touches barcode_screen, where the fault first shows; it was made 23 minutes before the onset at 2026-03-17 10:04:07Z; nothing we have links this change to a number of records; it edits \"accepted\" in barcode_screen, which can change how many records are rejected; the amount is not proven"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "framework_app_code_defect",
+    "caution": "This fix covers the first fault only. A separate fault needs its own fix: tariff_attach.",
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "code",
+      "repo": null,
+      "file": "screen/accept.go",
+      "change_summary": "Revert change b81e4f2 in barcode_screen, then roll it forward again once the problem is corrected.",
+      "proposed_diff": "--- a/screen/accept.go\n+++ b/screen/accept.go\n@@ -2,9 +2,17 @@\n \n import \"regexp\"\n \n-// accepted is the label code that may enter billing.\n-var accepted = regexp.MustCompile(`^[A-Z]{2}\\d{9}[A-Z]{2}$`)\n+// accepted lists the label codes that may enter billing.\n+var accepted = []*regexp.Regexp{\n+\tregexp.MustCompile(`^[A-Z]{2}\\d{9}[A-Z]{2}$`),\n+\tregexp.MustCompile(`^48\\d{10}$`),\n+}\n \n func Accept(code string) bool {\n-\treturn accepted.MatchString(code)\n+\tfor _, p := range accepted {\n+\t\tif p.MatchString(code) {\n+\t\t\treturn true\n+\t\t}\n+\t}\n+\treturn false\n }\n",
+      "tried_on_copy": [
+        {
+          "check": "applies",
+          "passed": true,
+          "detail": "The diff fits the current screen/accept.go in exactly one place."
+        }
+      ],
+      "diff_note": "This is the exact reverse of the recorded change. It was not run.",
+      "risks": [
+        "Reverting also removes any other improvement that was part of the same change."
+      ],
+      "impacted_components": [
+        "barcode_screen",
+        "dock_events_ok",
+        "dup_sweeper",
+        "dock_events_uniq",
+        "depot_heatmap",
+        "tariff_attach",
+        "depot_counts",
+        "parcels_rated",
+        "ops_wallboard",
+        "invoice_lines",
+        "invoice_line_items",
+        "billing_portal"
+      ],
+      "validation": [
+        "Try the fix on a copy of the affected input, away from production.",
+        "A test with the input that triggered the fault fails before the fix and passes after it.",
+        "The error does not return in the next runs of barcode_screen.",
+        "The ledger balances at barcode_screen on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "Deploy the previous build of barcode_screen."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0002",
+        "EV-CODE-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-03-17 10:04:07Z until the fix is live.",
+        "Recover 10893 rejected records at barcode_screen. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from dock_events.",
+        "Merge the recovered records of barcode_screen into the destination on the business key. Do not append them.",
+        "Rerun tariff_attach from dock_events_uniq for the failed runs, writing to a staging table first.",
+        "Rerun what depends on it, in this order: dock_events_ok, dup_sweeper, dock_events_uniq, depot_heatmap, tariff_attach, depot_counts, parcels_rated, ops_wallboard, invoice_lines, invoice_line_items."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that barcode_screen can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 10893 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at barcode_screen on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0005"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "change",
+      "passed": true,
+      "detail": "the change it names is real, was not cleared and is connected to the effect"
+    },
+    {
+      "guard": "upstream",
+      "passed": true,
+      "detail": "the root cause is at or upstream of the place where the fault first shows"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [
+    {
+      "claim": "symptom",
+      "text": "new error in tariff_attach, 1 time(s): {\"time\": \"2026-03-17T12:11:49Z\", \"level\": \"error\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T12\", \"msg\": \"giving up after 3 retries, quoted_lots=30",
+      "reason": "30 is not in the evidence it cites"
+    },
+    {
+      "claim": "symptom",
+      "text": "new error in tariff_attach, 1 time(s): {\"time\": \"2026-03-17T13:11:36Z\", \"level\": \"error\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T13\", \"msg\": \"giving up after 3 retries, quoted_lots=30",
+      "reason": "30 is not in the evidence it cites"
+    },
+    {
+      "claim": "symptom",
+      "text": "new error in tariff_attach, 1 time(s): {\"time\": \"2026-03-17T14:11:34Z\", \"level\": \"error\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T14\", \"msg\": \"giving up after 3 retries, quoted_lots=30",
+      "reason": "30 is not in the evidence it cites"
+    },
+    {
+      "claim": "symptom",
+      "text": "new error in tariff_attach, 1 time(s): {\"time\": \"2026-03-17T15:11:20Z\", \"level\": \"error\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T15\", \"msg\": \"giving up after 3 retries, quoted_lots=30",
+      "reason": "30 is not in the evidence it cites"
+    }
+  ],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 3
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "6cae3277cb1bfbebefd0f2210653726549b6d04428e23d1d4e6cda640b5c02ec",
+    "bundle_hash_after": "6cae3277cb1bfbebefd0f2210653726549b6d04428e23d1d4e6cda640b5c02ec",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "billing-watch",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-03-17T15:10:00Z volume: invoice_line_items has had no new rows since 11:00 and was light before that [signal time 2026-03-17 15:10:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        49,
+        82
+      ],
+      "excerpt_masked": "dock_reader: status balanced; in=52718 out=52718 missing=0 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 8 runs, median in 6204, median out 6204"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        56,
+        83
+      ],
+      "excerpt_masked": "barcode_screen: status logged_loss; in=46091 out=35198 rejected=10893 missing=10893 unexplained=0 abnormal=10893; runs checked 7, abnormal 6; onset 2026-03-17 10:04:07Z; baseline of 8 runs, median in 6204, median out 6181; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected rate is 24.76%, baseline median is 0.41%; rejected rate is 23.02%, baseline median is 0.41%; rejected rate is 24.14%, baseline median is 0.41%; rejected rate is 23.71%, baseline median is 0.41%; rejected rate is 23.68%, baseline median is 0.41%; rejected rate is 22.67%, baseline median is 0.41%"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        51,
+        84
+      ],
+      "excerpt_masked": "dup_sweeper: status balanced; in=41794 out=41077 dedup_removed=717 missing=717 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 8 runs, median in 6181, median out 6079.5; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        52,
+        85
+      ],
+      "excerpt_masked": "depot_heatmap: status balanced; in=41077 out=41077 missing=0 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 8 runs, median in 6079.5, median out 6079.5"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        71,
+        86
+      ],
+      "excerpt_masked": "tariff_attach: status zero_output_job_failed; in=23932 out=0 missing=23932 unexplained=None abnormal=0; runs checked 7, abnormal 4; onset 2026-03-17 12:08:04Z; baseline of 8 runs, median in 6079.5, median out 6079.5; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        54,
+        66
+      ],
+      "excerpt_masked": "invoice_lines: status balanced; in=17145 out=17145 missing=0 unexplained=0 abnormal=0; runs checked 3, abnormal 0; baseline of 8 runs, median in 6079.5, median out 6079.5"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "tariff_attach",
+      "path": "logs/tariff_attach.log",
+      "lines": [
+        39,
+        39
+      ],
+      "excerpt_masked": "ERROR seen 1 time(s) in the window (first 2026-03-17 12:11:49Z, last 2026-03-17 12:11:49Z), 0 before it. Example: {\"time\": \"2026-03-17T12:11:49Z\", \"level\": \"error\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T12\", \"msg\": \"giving up after 3 retries, quoted_lots=300 of 556, nothing written\"}"
+    },
+    {
+      "id": "EV-ERROR-0002",
+      "kind": "ERROR",
+      "source": "tariff_attach",
+      "path": "logs/tariff_attach.log",
+      "lines": [
+        45,
+        45
+      ],
+      "excerpt_masked": "ERROR seen 1 time(s) in the window (first 2026-03-17 13:11:36Z, last 2026-03-17 13:11:36Z), 0 before it. Example: {\"time\": \"2026-03-17T13:11:36Z\", \"level\": \"error\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T13\", \"msg\": \"giving up after 3 retries, quoted_lots=300 of 578, nothing written\"}"
+    },
+    {
+      "id": "EV-ERROR-0003",
+      "kind": "ERROR",
+      "source": "tariff_attach",
+      "path": "logs/tariff_attach.log",
+      "lines": [
+        51,
+        51
+      ],
+      "excerpt_masked": "ERROR seen 1 time(s) in the window (first 2026-03-17 14:11:34Z, last 2026-03-17 14:11:34Z), 0 before it. Example: {\"time\": \"2026-03-17T14:11:34Z\", \"level\": \"error\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T14\", \"msg\": \"giving up after 3 retries, quoted_lots=300 of 616, nothing written\"}"
+    },
+    {
+      "id": "EV-ERROR-0004",
+      "kind": "ERROR",
+      "source": "tariff_attach",
+      "path": "logs/tariff_attach.log",
+      "lines": [
+        57,
+        57
+      ],
+      "excerpt_masked": "ERROR seen 1 time(s) in the window (first 2026-03-17 15:11:20Z, last 2026-03-17 15:11:20Z), 0 before it. Example: {\"time\": \"2026-03-17T15:11:20Z\", \"level\": \"error\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T15\", \"msg\": \"giving up after 3 retries, quoted_lots=300 of 645, nothing written\"}"
+    },
+    {
+      "id": "EV-ERROR-0005",
+      "kind": "ERROR",
+      "source": "tariff_attach",
+      "path": "logs/tariff_attach.log",
+      "lines": [
+        36,
+        36
+      ],
+      "excerpt_masked": "WARN seen 3 time(s) in the window (first 2026-03-17 12:08:34Z, last 2026-03-17 12:09:54Z), 0 before it. Example: {\"time\": \"2026-03-17T12:08:34Z\", \"level\": \"warn\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T12\", \"msg\": \"quote call returned 429 Too Many Requests retry=1/3 x-ratelimit-remaining=0\"}"
+    },
+    {
+      "id": "EV-ERROR-0006",
+      "kind": "ERROR",
+      "source": "tariff_attach",
+      "path": "logs/tariff_attach.log",
+      "lines": [
+        42,
+        42
+      ],
+      "excerpt_masked": "WARN seen 3 time(s) in the window (first 2026-03-17 13:08:32Z, last 2026-03-17 13:09:52Z), 0 before it. Example: {\"time\": \"2026-03-17T13:08:32Z\", \"level\": \"warn\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T13\", \"msg\": \"quote call returned 429 Too Many Requests retry=1/3 x-ratelimit-remaining=0\"}"
+    },
+    {
+      "id": "EV-ERROR-0007",
+      "kind": "ERROR",
+      "source": "tariff_attach",
+      "path": "logs/tariff_attach.log",
+      "lines": [
+        48,
+        48
+      ],
+      "excerpt_masked": "WARN seen 3 time(s) in the window (first 2026-03-17 14:08:39Z, last 2026-03-17 14:09:59Z), 0 before it. Example: {\"time\": \"2026-03-17T14:08:39Z\", \"level\": \"warn\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T14\", \"msg\": \"quote call returned 429 Too Many Requests retry=1/3 x-ratelimit-remaining=0\"}"
+    },
+    {
+      "id": "EV-ERROR-0008",
+      "kind": "ERROR",
+      "source": "tariff_attach",
+      "path": "logs/tariff_attach.log",
+      "lines": [
+        54,
+        54
+      ],
+      "excerpt_masked": "WARN seen 3 time(s) in the window (first 2026-03-17 15:08:39Z, last 2026-03-17 15:09:59Z), 0 before it. Example: {\"time\": \"2026-03-17T15:08:39Z\", \"level\": \"warn\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T15\", \"msg\": \"quote call returned 429 Too Many Requests retry=1/3 x-ratelimit-remaining=0\"}"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "1 alert(s) al-0 on dock_reader, from 2026-03-17 04:31:00Z to 2026-03-17 04:31:00Z, 0 duplicate(s), all resolved on their own. Messages: disk use 71% on dock-vm-2"
+    },
+    {
+      "id": "EV-ALERT-0002",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) al-1 on tariff_attach, from 2026-03-17 12:12:20Z to 2026-03-17 12:12:20Z, 0 duplicate(s), still open. Messages: tariff_attach run failed"
+    },
+    {
+      "id": "EV-ALERT-0003",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "1 alert(s) al-2 on tariff_attach, from 2026-03-17 13:12:25Z to 2026-03-17 13:12:25Z, 0 duplicate(s), still open. Messages: tariff_attach run failed"
+    },
+    {
+      "id": "EV-RUN-0001",
+      "kind": "RUN",
+      "source": "tariff_attach",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "tariff_attach: a run took 3.8 minutes; the baseline median is 1.5 minutes"
+    },
+    {
+      "id": "EV-RUN-0002",
+      "kind": "RUN",
+      "source": "invoice_lines",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "invoice_lines: no run started after 2026-03-17 11:12:02Z; it normally starts every 60 minutes"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: completeness is 76.37%, target 99% (breached)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "b81e4f2 at 2026-03-17 09:41:00Z: screen: single compiled pattern instead of a loop [unknown; location yes, timing yes, size unknown; it touches barcode_screen, where the fault first shows; it was made 23 minutes before the onset at 2026-03-17 10:04:07Z; nothing we have links this change to a number of records; it edits \"accepted\" in barcode_screen, which can change how many records are rejected; the amount is not proven]\nLines removed (-) and added (+) by this change:\n-// accepted lists the label codes that may enter billing.\n-var accepted = []*regexp.Regexp{\n-\tregexp.MustCompile(`^[A-Z]{2}\\d{9}[A-Z]{2}$`),\n-\tregexp.MustCompile(`^48\\d{10}$`),\n-}\n+// accepted is the label code that may enter billing.\n+var accepted = regexp.MustCompile(`^[A-Z]{2}\\d{9}[A-Z]{2}$`)\n-\tfor _, p := range accepted {\n-\t\tif p.MatchString(code) {\n-\t\t\treturn true\n-\t\t}\n-\t}\n-\treturn false\n+\treturn accepted.MatchString(code)"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "cfg-771 at 2026-03-17 11:37:00Z: invoice_lines: log level debug to info [cleared; location no, timing no, size yes; it touches invoice_lines, which is not barcode_screen or upstream of it; it was made at 2026-03-17 11:37:00Z, after the onset at 2026-03-17 10:04:07Z]\nLines removed (-) and added (+) by this change:\n-log_level: debug\n+log_level: info"
+    },
+    {
+      "id": "EV-LOG-0001",
+      "kind": "LOG",
+      "source": "logs/barcode_screen.log",
+      "path": "logs/barcode_screen.log",
+      "lines": [
+        26,
+        26
+      ],
+      "excerpt_masked": "{\"time\": \"2026-03-17T09:04:16Z\", \"level\": \"debug\", \"svc\": \"barcode_screen\", \"run\": \"barcode_screen/20260317T09\", \"msg\": \"reject sample code=??4172 reason=format\"}"
+    },
+    {
+      "id": "EV-LOG-0002",
+      "kind": "LOG",
+      "source": "logs/barcode_screen.log",
+      "path": "logs/barcode_screen.log",
+      "lines": [
+        29,
+        29
+      ],
+      "excerpt_masked": "{\"time\": \"2026-03-17T10:04:15Z\", \"level\": \"debug\", \"svc\": \"barcode_screen\", \"run\": \"barcode_screen/20260317T10\", \"msg\": \"reject sample code=484343531383 reason=format\"}"
+    },
+    {
+      "id": "EV-LOG-0003",
+      "kind": "LOG",
+      "source": "logs/barcode_screen.log",
+      "path": "logs/barcode_screen.log",
+      "lines": [
+        30,
+        30
+      ],
+      "excerpt_masked": "{\"time\": \"2026-03-17T10:04:16Z\", \"level\": \"debug\", \"svc\": \"barcode_screen\", \"run\": \"barcode_screen/20260317T10\", \"msg\": \"reject sample code=481292925355 reason=format\"}"
+    },
+    {
+      "id": "EV-LOG-0004",
+      "kind": "LOG",
+      "source": "logs/barcode_screen.log",
+      "path": "logs/barcode_screen.log",
+      "lines": [
+        31,
+        31
+      ],
+      "excerpt_masked": "{\"time\": \"2026-03-17T10:04:17Z\", \"level\": \"debug\", \"svc\": \"barcode_screen\", \"run\": \"barcode_screen/20260317T10\", \"msg\": \"reject sample code=489459985067 reason=format\"}"
+    },
+    {
+      "id": "EV-LOG-0005",
+      "kind": "LOG",
+      "source": "logs/barcode_screen.log",
+      "path": "logs/barcode_screen.log",
+      "lines": [
+        34,
+        34
+      ],
+      "excerpt_masked": "{\"time\": \"2026-03-17T11:04:08Z\", \"level\": \"debug\", \"svc\": \"barcode_screen\", \"run\": \"barcode_screen/20260317T11\", \"msg\": \"reject sample code=488185011949 reason=format\"}"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "19cd0a7 at 2026-03-17 09:52:00Z: sweeper: describe the 6 hour look-back in the readme [cleared; location no, timing yes, size unknown; it touches dup_sweeper, which is not barcode_screen or upstream of it]"
+    },
+    {
+      "id": "EV-CHANGE-0004",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "6f20b9d at 2026-03-16 15:08:00Z: heatmap: colour-blind friendly scale [cleared; location no, timing unknown, size unknown; it touches depot_heatmap, which is not barcode_screen or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "15 components from lineage data; fault first shows at barcode_screen; upstream ['dock_events', 'dock_reader', 'dock_scan_feed']; downstream 11: ['dock_events_ok', 'dup_sweeper', 'dock_events_uniq', 'depot_heatmap', 'tariff_attach', 'depot_counts', 'parcels_rated', 'ops_wallboard', 'invoice_lines', 'invoice_line_items', 'billing_portal']"
+    },
+    {
+      "id": "EV-OTHERFAULT-0001",
+      "kind": "OTHERFAULT",
+      "source": "tariff_attach",
+      "path": "runs.jsonl",
+      "lines": null,
+      "excerpt_masked": "tariff_attach, failed with no output. Cause: A service that tariff_attach depends on is failing or not answering. Its log says: {\"time\": \"2026-03-17T12:08:34Z\", \"level\": \"warn\", \"svc\": \"tariff_attach\", \"run\": \"tariff_attach/20260317T12\", \"msg\": \"quote call returned 429 Too Many Requests retry=1/3 x-ratelimit-remaining=0\"}"
+    },
+    {
+      "id": "EV-CODE-0001",
+      "kind": "CODE",
+      "source": "repo_snapshot/changes/b81e4f2.diff",
+      "path": "repo_snapshot/changes/b81e4f2.diff",
+      "lines": [
+        1,
+        24
+      ],
+      "excerpt_masked": "--- a/screen/accept.go\n+++ b/screen/accept.go\n@@ -2,17 +2,9 @@\n \n import \"regexp\"\n \n-// accepted lists the label codes that may enter billing.\n-var accepted = []*regexp.Regexp{\n-\tregexp.MustCompile(`^[A-Z]{2}\\d{9}[A-Z]{2}$`),\n-\tregexp.MustCompile(`^48\\d{10}$`),\n-}\n+// accepted is the label code that may enter billing.\n+var accepted = regexp.MustCompile(`^[A-Z]{2}\\d{9}[A-Z]{2}$`)\n \n func Accept(code string) bool {\n-\tfor _, p := range accepted {\n-\t\tif p.MatchString(code) {\n-\t\t\treturn true\n-\t\t}\n-\t}\n-\treturn false\n+\treturn accepted.MatchString(code)\n }\n"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

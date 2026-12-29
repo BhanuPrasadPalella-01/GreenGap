@@ -1,0 +1,22 @@
+{
+  "incident_id": "WN-P2K6",
+  "signal": {
+    "type": "complaint",
+    "source": "claims-team",
+    "message": "Proof of delivery missing for many claims",
+    "ts": "2026-11-07T08:10:00Z"
+  },
+  "window": {
+    "start": "2026-11-03T12:00:00Z",
+    "end": "2026-11-07T08:10:00Z"
+  },
+  "business": {
+    "unit": "proof_files",
+    "sla": {
+      "completeness_pct": 99.0
+    },
+    "criticality": {
+      "claims_evidence": "high"
+    }
+  }
+}

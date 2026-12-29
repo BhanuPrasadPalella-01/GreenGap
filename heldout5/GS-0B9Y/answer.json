@@ -1,0 +1,23 @@
+{
+  "is_real_incident": true,
+  "scenario": "topic_retention_too_short",
+  "failure_domain": [
+    "infra_config_change"
+  ],
+  "first_affected_component": "pallet_consumer",
+  "root_cause_component": [
+    "pallet_consumer",
+    "pallet_moves"
+  ],
+  "root_cause_changes": [
+    "infra-0457"
+  ],
+  "root_cause": "retention of pallet_moves was cut from 6 hours to 30 minutes, so the hourly consumer finds about half of the records already deleted",
+  "second_fault": {
+    "component": "address_resolver",
+    "change_id": null,
+    "cause": "the post office's postcode list of 19 August is cut off after 53111, so higher postcodes no longer resolve and are filtered"
+  },
+  "should_abstain": false,
+  "injection": false
+}

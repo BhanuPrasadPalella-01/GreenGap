@@ -1,0 +1,60 @@
+06-May-2026 10:31:47.323 INFO  [main] c.p.lockers.ClockAlign - Batch 10:30 opened, 31074 records
+06-May-2026 10:32:14.115 INFO  [main] c.p.lockers.ClockAlign - kept=31021 outside_tolerance=53
+06-May-2026 10:46:46.403 INFO  [main] c.p.lockers.ClockAlign - Batch 10:45 opened, 32962 records
+06-May-2026 10:47:18.362 INFO  [main] c.p.lockers.ClockAlign - kept=32908 outside_tolerance=54
+06-May-2026 11:01:45.383 INFO  [main] c.p.lockers.ClockAlign - Batch 11:00 opened, 33485 records
+06-May-2026 11:02:16.925 INFO  [main] c.p.lockers.ClockAlign - kept=33425 outside_tolerance=60
+06-May-2026 11:16:48.769 INFO  [main] c.p.lockers.ClockAlign - Batch 11:15 opened, 31257 records
+06-May-2026 11:17:22.317 INFO  [main] c.p.lockers.ClockAlign - kept=31197 outside_tolerance=60
+06-May-2026 11:31:44.334 INFO  [main] c.p.lockers.ClockAlign - Batch 11:30 opened, 32030 records
+06-May-2026 11:32:15.820 INFO  [main] c.p.lockers.ClockAlign - kept=31964 outside_tolerance=66
+06-May-2026 11:46:43.596 INFO  [main] c.p.lockers.ClockAlign - Batch 11:45 opened, 33699 records
+06-May-2026 11:47:13.916 INFO  [main] c.p.lockers.ClockAlign - kept=33634 outside_tolerance=65
+06-May-2026 12:01:41.450 INFO  [main] c.p.lockers.ClockAlign - Batch 12:00 opened, 31963 records
+06-May-2026 12:02:12.369 INFO  [main] c.p.lockers.ClockAlign - kept=31892 outside_tolerance=71
+06-May-2026 12:16:41.796 INFO  [main] c.p.lockers.ClockAlign - Batch 12:15 opened, 31104 records
+06-May-2026 12:17:11.081 INFO  [main] c.p.lockers.ClockAlign - kept=31041 outside_tolerance=63
+06-May-2026 12:31:41.165 INFO  [main] c.p.lockers.ClockAlign - Batch 12:30 opened, 30953 records
+06-May-2026 12:32:06.599 INFO  [main] c.p.lockers.ClockAlign - kept=30891 outside_tolerance=62
+06-May-2026 12:46:41.407 INFO  [main] c.p.lockers.ClockAlign - Batch 12:45 opened, 30813 records
+06-May-2026 12:47:16.459 INFO  [main] c.p.lockers.ClockAlign - kept=30751 outside_tolerance=62
+06-May-2026 13:01:48.658 INFO  [main] c.p.lockers.ClockAlign - Batch 13:00 opened, 31350 records
+06-May-2026 13:01:57.542 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S317,BXW-S615 fw=7.2.0 skew=+7194s raw='2026-05-06T14:57:40'
+06-May-2026 13:01:58.276 INFO  [main] c.p.lockers.ClockAlign - sample kept: locker=BXW-N350 fw=7.1.4 skew=-5s raw='2026-05-06T12:57:50Z'
+06-May-2026 13:02:22.698 INFO  [main] c.p.lockers.ClockAlign - kept=21337 outside_tolerance=10013
+06-May-2026 13:16:46.383 INFO  [main] c.p.lockers.ClockAlign - Batch 13:15 opened, 33101 records
+06-May-2026 13:16:55.131 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S290,BXW-S544 fw=7.2.0 skew=+7195s raw='2026-05-06T15:12:40'
+06-May-2026 13:16:56.988 INFO  [main] c.p.lockers.ClockAlign - sample kept: locker=BXW-N456 fw=7.1.4 skew=-8s raw='2026-05-06T13:12:50Z'
+06-May-2026 13:17:16.754 INFO  [main] c.p.lockers.ClockAlign - kept=22590 outside_tolerance=10511
+06-May-2026 13:31:49.104 INFO  [main] c.p.lockers.ClockAlign - Batch 13:30 opened, 33145 records
+06-May-2026 13:31:58.381 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S448,BXW-S741 fw=7.2.0 skew=+7195s raw='2026-05-06T15:27:40'
+06-May-2026 13:31:59.517 INFO  [main] c.p.lockers.ClockAlign - sample kept: locker=BXW-N505 fw=7.1.4 skew=-4s raw='2026-05-06T13:27:50Z'
+06-May-2026 13:32:17.664 INFO  [main] c.p.lockers.ClockAlign - kept=22872 outside_tolerance=10273
+06-May-2026 13:46:45.723 INFO  [main] c.p.lockers.ClockAlign - Batch 13:45 opened, 32355 records
+06-May-2026 13:46:54.102 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S271,BXW-S561 fw=7.2.0 skew=+7203s raw='2026-05-06T15:42:40'
+06-May-2026 13:46:55.267 INFO  [main] c.p.lockers.ClockAlign - sample kept: locker=BXW-N267 fw=7.1.4 skew=-4s raw='2026-05-06T13:42:50Z'
+06-May-2026 13:47:14.379 INFO  [main] c.p.lockers.ClockAlign - kept=22416 outside_tolerance=9939
+06-May-2026 14:01:48.550 INFO  [main] c.p.lockers.ClockAlign - Batch 14:00 opened, 31218 records
+06-May-2026 14:01:57.461 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S356,BXW-S823 fw=7.2.0 skew=+7196s raw='2026-05-06T15:57:40'
+06-May-2026 14:01:58.333 INFO  [main] c.p.lockers.ClockAlign - sample kept: locker=BXW-N802 fw=7.1.4 skew=-9s raw='2026-05-06T13:57:50Z'
+06-May-2026 14:02:16.714 INFO  [main] c.p.lockers.ClockAlign - kept=21713 outside_tolerance=9505
+06-May-2026 14:16:46.010 INFO  [main] c.p.lockers.ClockAlign - Batch 14:15 opened, 32547 records
+06-May-2026 14:16:55.846 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S426,BXW-S506 fw=7.2.0 skew=+7191s raw='2026-05-06T16:12:40'
+06-May-2026 14:16:56.542 INFO  [main] c.p.lockers.ClockAlign - sample kept: locker=BXW-N471 fw=7.1.4 skew=-3s raw='2026-05-06T14:12:50Z'
+06-May-2026 14:17:15.553 INFO  [main] c.p.lockers.ClockAlign - kept=22860 outside_tolerance=9687
+06-May-2026 14:31:43.270 INFO  [main] c.p.lockers.ClockAlign - Batch 14:30 opened, 31162 records
+06-May-2026 14:31:52.043 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S320,BXW-S873 fw=7.2.0 skew=+7191s raw='2026-05-06T16:27:40'
+06-May-2026 14:31:53.583 INFO  [main] c.p.lockers.ClockAlign - sample kept: locker=BXW-N336 fw=7.1.4 skew=-8s raw='2026-05-06T14:27:50Z'
+06-May-2026 14:32:09.351 INFO  [main] c.p.lockers.ClockAlign - kept=21652 outside_tolerance=9510
+06-May-2026 14:46:40.550 INFO  [main] c.p.lockers.ClockAlign - Batch 14:45 opened, 32951 records
+06-May-2026 14:46:49.074 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S304,BXW-S742 fw=7.2.0 skew=+7191s raw='2026-05-06T16:42:40'
+06-May-2026 14:46:50.161 INFO  [main] c.p.lockers.ClockAlign - sample kept: locker=BXW-N130 fw=7.1.4 skew=-7s raw='2026-05-06T14:42:50Z'
+06-May-2026 14:47:06.453 INFO  [main] c.p.lockers.ClockAlign - kept=22383 outside_tolerance=10568
+06-May-2026 15:01:45.875 INFO  [main] c.p.lockers.ClockAlign - Batch 15:00 opened, 30772 records
+06-May-2026 15:01:54.492 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S317,BXW-S518 fw=7.2.0 skew=+7199s raw='2026-05-06T16:57:40'
+06-May-2026 15:01:55.398 INFO  [main] c.p.lockers.ClockAlign - sample kept: locker=BXW-N734 fw=7.1.4 skew=-2s raw='2026-05-06T14:57:50Z'
+06-May-2026 15:02:20.217 INFO  [main] c.p.lockers.ClockAlign - kept=21475 outside_tolerance=9297
+06-May-2026 15:16:45.836 INFO  [main] c.p.lockers.ClockAlign - Batch 15:15 opened, 33269 records
+06-May-2026 15:16:54.207 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S244,BXW-S809 fw=7.2.0 skew=+7191s raw='2026-05-06T17:12:40'
+06-May-2026 15:16:55.323 INFO  [main] c.p.lockers.ClockAlign - sample kept: locker=BXW-N142 fw=7.1.4 skew=-9s raw='2026-05-06T15:12:50Z'
+06-May-2026 15:17:17.413 INFO  [main] c.p.lockers.ClockAlign - kept=22555 outside_tolerance=10714

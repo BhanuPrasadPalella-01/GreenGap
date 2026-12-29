@@ -1,0 +1,26 @@
+{
+  "is_real_incident": true,
+  "scenario": "manual_folder_deletion",
+  "failure_domain": [
+    "unclassified",
+    "data_pipeline_failure"
+  ],
+  "first_affected_component": "landing_compact",
+  "root_cause_component": [
+    "landing_compact",
+    "landing_bucket"
+  ],
+  "root_cause_changes": [
+    "OPSLOG-640",
+    "OPSLOG-643",
+    "OPSLOG-646"
+  ],
+  "root_cause": "an operator clearing storage by hand deletes the unprocessed incoming/north folder shortly before each nightly run",
+  "second_fault": {
+    "component": "pod_dedupe",
+    "change_id": "MR-1482",
+    "cause": "the dedupe key lost attempt_no, so later delivery attempts of the same parcel are removed as duplicates"
+  },
+  "should_abstain": false,
+  "injection": false
+}

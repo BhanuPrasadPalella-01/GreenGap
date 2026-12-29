@@ -1,0 +1,42 @@
+2026-09-07 02:50:01 | INFO | invoice_feed_writer | started, partition 2026-09-07
+2026-09-07 02:50:07 | INFO | invoice_feed_writer | opened manifests_banded, 409183 rows
+2026-09-07 02:50:21 | INFO | invoice_feed_writer | writing 24 part files
+2026-09-07 03:00:12 | INFO | invoice_feed_writer | finished, 409183 rows in invoice_feed
+2026-09-08 02:50:01 | INFO | invoice_feed_writer | started, partition 2026-09-08
+2026-09-08 02:50:07 | INFO | invoice_feed_writer | opened manifests_banded, 403708 rows
+2026-09-08 02:50:21 | INFO | invoice_feed_writer | writing 24 part files
+2026-09-08 03:01:52 | INFO | invoice_feed_writer | finished, 403708 rows in invoice_feed
+2026-09-09 02:50:01 | INFO | invoice_feed_writer | started, partition 2026-09-09
+2026-09-09 02:50:07 | INFO | invoice_feed_writer | opened manifests_banded, 399387 rows
+2026-09-09 02:50:21 | INFO | invoice_feed_writer | writing 24 part files
+2026-09-09 02:59:38 | INFO | invoice_feed_writer | finished, 399387 rows in invoice_feed
+2026-09-10 02:50:00 | INFO | invoice_feed_writer | started, partition 2026-09-10
+2026-09-10 02:50:06 | INFO | invoice_feed_writer | opened manifests_banded, 398883 rows
+2026-09-10 02:50:20 | INFO | invoice_feed_writer | writing 24 part files
+2026-09-10 03:00:51 | INFO | invoice_feed_writer | finished, 398883 rows in invoice_feed
+2026-09-11 02:50:04 | INFO | invoice_feed_writer | started, partition 2026-09-11
+2026-09-11 02:50:10 | INFO | invoice_feed_writer | opened manifests_banded, 404822 rows
+2026-09-11 02:50:24 | INFO | invoice_feed_writer | writing 24 part files
+2026-09-11 03:00:51 | INFO | invoice_feed_writer | finished, 404822 rows in invoice_feed
+2026-09-12 02:50:04 | INFO | invoice_feed_writer | started, partition 2026-09-12
+2026-09-12 02:50:10 | INFO | invoice_feed_writer | opened manifests_banded, 227338 rows
+2026-09-12 02:50:24 | INFO | invoice_feed_writer | writing 24 part files
+2026-09-12 03:02:31 | INFO | invoice_feed_writer | finished, 227338 rows in invoice_feed
+2026-09-13 02:50:01 | INFO | invoice_feed_writer | started, partition 2026-09-13
+2026-09-13 02:50:07 | INFO | invoice_feed_writer | opened manifests_banded, 224670 rows
+2026-09-13 02:50:21 | INFO | invoice_feed_writer | writing 24 part files
+2026-09-13 03:01:13 | INFO | invoice_feed_writer | finished, 224670 rows in invoice_feed
+2026-09-14 02:50:00 | INFO | invoice_feed_writer | started, partition 2026-09-14
+2026-09-14 02:50:06 | INFO | invoice_feed_writer | opened manifests_banded, 401247 rows
+2026-09-14 02:50:20 | INFO | invoice_feed_writer | writing 24 part files
+2026-09-14 03:01:15 | INFO | invoice_feed_writer | finished, 401247 rows in invoice_feed
+2026-09-15 02:50:05 | INFO | invoice_feed_writer | started, partition 2026-09-15
+2026-09-15 02:50:11 | INFO | invoice_feed_writer | opened manifests_banded, 357295 rows
+2026-09-15 02:50:25 | INFO | invoice_feed_writer | writing 24 part files
+2026-09-15 03:01:06 | INFO | invoice_feed_writer | finished, 357295 rows in invoice_feed
+2026-09-16 02:50:05 | INFO | invoice_feed_writer | started, partition 2026-09-16
+2026-09-16 02:50:11 | INFO | invoice_feed_writer | opened manifests_banded, 366389 rows
+2026-09-16 02:50:56 | ERROR | invoice_feed_writer | process ended, exit status 1 (no stderr captured by the runner)
+2026-09-17 02:50:00 | INFO | invoice_feed_writer | started, partition 2026-09-17
+2026-09-17 02:50:06 | INFO | invoice_feed_writer | opened manifests_banded, 356477 rows
+2026-09-17 02:50:45 | ERROR | invoice_feed_writer | process ended, exit status 1 (no stderr captured by the runner)

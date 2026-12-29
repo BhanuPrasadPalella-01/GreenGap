@@ -1,0 +1,3 @@
+{"id": "a90f3", "ts": "2026-06-22T13:10:00Z", "type": "commit", "author": "Yusuf Demir", "component": "broker_export", "files": ["broker_export/format.py"], "summary": "broker_export: pad HS codes to ten digits"}
+{"id": "iam-2207", "ts": "2026-06-23T07:26:00Z", "type": "iam", "author": "Greta Lindqvist", "component": "customs-docs-eu", "files": ["terraform/buckets.tf"], "summary": "Quarterly access review: remove grants listed as unused", "diff_path": "repo_snapshot/changes/iam-2207.diff"}
+{"id": "c41b8", "ts": "2026-06-23T11:34:00Z", "type": "commit", "author": "Yusuf Demir", "component": "clearance_rollup", "files": ["tests/test_rollup.py"], "summary": "Add unit test for empty hour"}

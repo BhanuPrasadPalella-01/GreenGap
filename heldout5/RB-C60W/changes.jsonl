@@ -1,0 +1,4 @@
+{"id": "sch-0098", "ts": "2026-09-10T09:30:00Z", "type": "schema", "author": "Henrik Aalto", "component": "hub_sla_facts", "files": ["ddl/hub_sla.sql"], "summary": "hub_sla: add nullable column shift_name"}
+{"id": "4ad93e1c", "ts": "2026-09-14T14:22:00Z", "type": "commit", "author": "Olamide Bankole", "component": "depot_enrich", "files": ["sql/depot_enrich.sql"], "summary": "Tidy depot_enrich query", "diff_path": "repo_snapshot/changes/4ad93e1c.diff"}
+{"id": "d02b7715", "ts": "2026-09-14T16:05:00Z", "type": "commit", "author": "Henrik Aalto", "component": "manifest_dedupe", "files": ["sql/manifest_dedupe.sql"], "summary": "Add comment on tie-break order", "diff_path": "repo_snapshot/changes/d02b7715.diff"}
+{"id": "ev-17", "ts": "2026-09-15T08:00:00Z", "type": "event", "author": "Facilities", "component": "office", "files": [], "summary": "Office network maintenance, floor 3"}

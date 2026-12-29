@@ -1,0 +1,22 @@
+{
+  "incident_id": "MX-19TD",
+  "signal": {
+    "type": "freshness",
+    "source": "app-slo",
+    "message": "locker_availability is more than 60 minutes old",
+    "ts": "2026-05-06T15:20:00Z"
+  },
+  "window": {
+    "start": "2026-05-06T12:30:00Z",
+    "end": "2026-05-06T15:25:00Z"
+  },
+  "business": {
+    "unit": "locker_events",
+    "sla": {
+      "freshness_minutes": 30
+    },
+    "criticality": {
+      "locker_availability": "high"
+    }
+  }
+}

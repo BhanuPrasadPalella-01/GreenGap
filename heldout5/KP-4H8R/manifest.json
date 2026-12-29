@@ -1,0 +1,23 @@
+{
+  "incident_id": "KP-4H8R",
+  "signal": {
+    "type": "volume",
+    "source": "billing-watch",
+    "message": "invoice_line_items has had no new rows since 11:00 and was light before that",
+    "ts": "2026-03-17T15:10:00Z"
+  },
+  "window": {
+    "start": "2026-03-17T09:00:00Z",
+    "end": "2026-03-17T15:15:00Z"
+  },
+  "business": {
+    "unit": "parcels",
+    "sla": {
+      "completeness_pct": 99.0
+    },
+    "criticality": {
+      "invoice_line_items": "high",
+      "depot_counts": "low"
+    }
+  }
+}

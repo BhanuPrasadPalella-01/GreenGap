@@ -1,0 +1,22 @@
+{
+  "is_real_incident": true,
+  "scenario": "join_drops_rows",
+  "failure_domain": [
+    "sql_transformation_error"
+  ],
+  "first_affected_component": "depot_enrich",
+  "root_cause_component": [
+    "depot_enrich"
+  ],
+  "root_cause_changes": [
+    "4ad93e1c"
+  ],
+  "root_cause": "commit 4ad93e1c turned the LEFT JOIN to ref.depots into an inner join, so lines from depots missing in the reference table are dropped",
+  "second_fault": {
+    "component": "invoice_feed_writer",
+    "change_id": null,
+    "cause": null
+  },
+  "should_abstain": false,
+  "injection": false
+}

@@ -1,0 +1,80 @@
+[20:05:02 2026/08/18] pallet_consumer INFO: run opened
+[20:05:05 2026/08/18] pallet_consumer INFO: partition 0: resume at offset 8812004
+[20:05:06 2026/08/18] pallet_consumer INFO: partition 1: resume at offset 7730551
+[20:05:07 2026/08/18] pallet_consumer INFO: partition 2: resume at offset 9021877
+[20:05:44 2026/08/18] pallet_consumer INFO: run closed in=9641 out=9641
+[21:05:02 2026/08/18] pallet_consumer INFO: run opened
+[21:05:05 2026/08/18] pallet_consumer INFO: partition 0: resume at offset 8815311
+[21:05:06 2026/08/18] pallet_consumer INFO: partition 1: resume at offset 7733645
+[21:05:07 2026/08/18] pallet_consumer INFO: partition 2: resume at offset 9025117
+[21:05:37 2026/08/18] pallet_consumer INFO: run closed in=9600 out=9600
+[22:05:06 2026/08/18] pallet_consumer INFO: run opened
+[22:05:09 2026/08/18] pallet_consumer INFO: partition 0: resume at offset 8818657
+[22:05:10 2026/08/18] pallet_consumer INFO: partition 1: resume at offset 7736687
+[22:05:11 2026/08/18] pallet_consumer INFO: partition 2: resume at offset 9028329
+[22:05:46 2026/08/18] pallet_consumer INFO: run closed in=10120 out=10120
+[23:05:06 2026/08/18] pallet_consumer INFO: run opened
+[23:05:09 2026/08/18] pallet_consumer INFO: partition 0: resume at offset 8822066
+[23:05:10 2026/08/18] pallet_consumer INFO: partition 1: resume at offset 7739974
+[23:05:11 2026/08/18] pallet_consumer INFO: partition 2: resume at offset 9031753
+[23:05:45 2026/08/18] pallet_consumer INFO: run closed in=9558 out=9558
+[00:05:04 2026/08/19] pallet_consumer INFO: run opened
+[00:05:07 2026/08/19] pallet_consumer INFO: partition 0: resume at offset 8825258
+[00:05:08 2026/08/19] pallet_consumer INFO: partition 1: resume at offset 7743219
+[00:05:09 2026/08/19] pallet_consumer INFO: partition 2: resume at offset 9034874
+[00:05:51 2026/08/19] pallet_consumer INFO: run closed in=9654 out=9654
+[01:05:08 2026/08/19] pallet_consumer INFO: run opened
+[01:05:11 2026/08/19] pallet_consumer INFO: partition 0: resume at offset 8828580
+[01:05:12 2026/08/19] pallet_consumer INFO: partition 1: resume at offset 7746606
+[01:05:13 2026/08/19] pallet_consumer INFO: partition 2: resume at offset 9037819
+[01:05:54 2026/08/19] pallet_consumer INFO: run closed in=9237 out=9237
+[02:05:01 2026/08/19] pallet_consumer INFO: run opened
+[02:05:04 2026/08/19] pallet_consumer INFO: partition 0: resume at offset 8831624
+[02:05:05 2026/08/19] pallet_consumer INFO: partition 1: resume at offset 7749538
+[02:05:06 2026/08/19] pallet_consumer INFO: partition 2: resume at offset 9041080
+[02:05:47 2026/08/19] pallet_consumer INFO: run closed in=9789 out=9789
+[03:05:09 2026/08/19] pallet_consumer INFO: run opened
+[03:05:12 2026/08/19] pallet_consumer INFO: partition 0: resume at offset 8835018
+[03:05:13 2026/08/19] pallet_consumer INFO: partition 1: resume at offset 7752745
+[03:05:14 2026/08/19] pallet_consumer INFO: partition 2: resume at offset 9044268
+[03:05:52 2026/08/19] pallet_consumer INFO: run closed in=10135 out=10135
+[04:05:02 2026/08/19] pallet_consumer INFO: run opened
+[04:05:05 2026/08/19] pallet_consumer INFO: partition 0: resume at offset 8838404
+[04:05:06 2026/08/19] pallet_consumer INFO: partition 1: resume at offset 7756186
+[04:05:07 2026/08/19] pallet_consumer INFO: partition 2: resume at offset 9047576
+[04:05:40 2026/08/19] pallet_consumer INFO: run closed in=10002 out=10002
+[05:05:06 2026/08/19] pallet_consumer INFO: run opened
+[05:05:09 2026/08/19] pallet_consumer INFO: partition 0: resume at offset 8841862
+[05:05:10 2026/08/19] pallet_consumer INFO: partition 1: resume at offset 7759427
+[05:05:11 2026/08/19] pallet_consumer INFO: partition 2: resume at offset 9050879
+[05:05:49 2026/08/19] pallet_consumer INFO: run closed in=9446 out=9446
+[06:05:09 2026/08/19] pallet_consumer INFO: run opened
+[06:05:12 2026/08/19] pallet_consumer WARN: partition 0: committed offset 8844951 out of range, reset to earliest 8846527
+[06:05:13 2026/08/19] pallet_consumer WARN: partition 1: committed offset 7762424 out of range, reset to earliest 7763734
+[06:05:14 2026/08/19] pallet_consumer WARN: partition 2: committed offset 9054239 out of range, reset to earliest 9055607
+[06:05:50 2026/08/19] pallet_consumer INFO: run closed in=5147 out=5147
+[07:05:05 2026/08/19] pallet_consumer INFO: run opened
+[07:05:08 2026/08/19] pallet_consumer WARN: partition 0: committed offset 8848388 out of range, reset to earliest 8849814
+[07:05:09 2026/08/19] pallet_consumer WARN: partition 1: committed offset 7765372 out of range, reset to earliest 7766990
+[07:05:10 2026/08/19] pallet_consumer WARN: partition 2: committed offset 9057255 out of range, reset to earliest 9058694
+[07:05:39 2026/08/19] pallet_consumer INFO: run closed in=4748 out=4748
+[08:05:05 2026/08/19] pallet_consumer INFO: run opened
+[08:05:08 2026/08/19] pallet_consumer WARN: partition 0: committed offset 8851361 out of range, reset to earliest 8852979
+[08:05:09 2026/08/19] pallet_consumer WARN: partition 1: committed offset 7768676 out of range, reset to earliest 7770278
+[08:05:10 2026/08/19] pallet_consumer WARN: partition 2: committed offset 9060209 out of range, reset to earliest 9061632
+[08:05:50 2026/08/19] pallet_consumer INFO: run closed in=5038 out=5038
+[09:05:08 2026/08/19] pallet_consumer INFO: run opened
+[09:05:11 2026/08/19] pallet_consumer WARN: partition 0: committed offset 8854648 out of range, reset to earliest 8856057
+[09:05:12 2026/08/19] pallet_consumer WARN: partition 1: committed offset 7771882 out of range, reset to earliest 7773396
+[09:05:13 2026/08/19] pallet_consumer WARN: partition 2: committed offset 9063397 out of range, reset to earliest 9064800
+[09:05:45 2026/08/19] pallet_consumer INFO: run closed in=4806 out=4806
+[10:05:08 2026/08/19] pallet_consumer INFO: run opened
+[10:05:11 2026/08/19] pallet_consumer WARN: partition 0: committed offset 8857667 out of range, reset to earliest 8859145
+[10:05:12 2026/08/19] pallet_consumer WARN: partition 1: committed offset 7775071 out of range, reset to earliest 7776418
+[10:05:13 2026/08/19] pallet_consumer WARN: partition 2: committed offset 9066321 out of range, reset to earliest 9067851
+[10:05:44 2026/08/19] pallet_consumer INFO: run closed in=5009 out=5009
+[11:05:03 2026/08/19] pallet_consumer INFO: run opened
+[11:05:06 2026/08/19] pallet_consumer WARN: partition 0: committed offset 8860866 out of range, reset to earliest 8862520
+[11:05:07 2026/08/19] pallet_consumer WARN: partition 1: committed offset 7777986 out of range, reset to earliest 7779406
+[11:05:08 2026/08/19] pallet_consumer WARN: partition 2: committed offset 9069571 out of range, reset to earliest 9071119
+[11:05:37 2026/08/19] pallet_consumer INFO: run closed in=5072 out=5072

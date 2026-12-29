@@ -1,0 +1,64 @@
+[20:07:00 2026/08/18] address_resolver INFO: run opened
+[20:07:04 2026/08/18] address_resolver INFO: postcode list plz_20260818.csv loaded, 82904 entries, first 01067 last 99998
+[20:07:30 2026/08/18] address_resolver INFO: no match for postcodes e.g. 99999, 11111, 99999
+[20:08:20 2026/08/18] address_resolver INFO: run closed in=9641 out=9423
+[21:07:03 2026/08/18] address_resolver INFO: run opened
+[21:07:07 2026/08/18] address_resolver INFO: postcode list plz_20260818.csv loaded, 82904 entries, first 01067 last 99998
+[21:07:33 2026/08/18] address_resolver INFO: no match for postcodes e.g. 11111, 11111, 99999
+[21:08:13 2026/08/18] address_resolver INFO: run closed in=9600 out=9423
+[22:07:06 2026/08/18] address_resolver INFO: run opened
+[22:07:10 2026/08/18] address_resolver INFO: postcode list plz_20260818.csv loaded, 82904 entries, first 01067 last 99998
+[22:07:36 2026/08/18] address_resolver INFO: no match for postcodes e.g. 99999, 11111, 99999
+[22:08:05 2026/08/18] address_resolver INFO: run closed in=10120 out=9939
+[23:07:05 2026/08/18] address_resolver INFO: run opened
+[23:07:09 2026/08/18] address_resolver INFO: postcode list plz_20260818.csv loaded, 82904 entries, first 01067 last 99998
+[23:07:35 2026/08/18] address_resolver INFO: no match for postcodes e.g. 0, 0, 11111
+[23:08:18 2026/08/18] address_resolver INFO: run closed in=9558 out=9349
+[00:07:05 2026/08/19] address_resolver INFO: run opened
+[00:07:09 2026/08/19] address_resolver INFO: postcode list plz_20260818.csv loaded, 82904 entries, first 01067 last 99998
+[00:07:35 2026/08/19] address_resolver INFO: no match for postcodes e.g. 11111, 11111, 11111
+[00:08:05 2026/08/19] address_resolver INFO: run closed in=9654 out=9466
+[01:07:06 2026/08/19] address_resolver INFO: run opened
+[01:07:10 2026/08/19] address_resolver INFO: postcode list plz_20260818.csv loaded, 82904 entries, first 01067 last 99998
+[01:07:36 2026/08/19] address_resolver INFO: no match for postcodes e.g. 0, 99999, 0
+[01:08:29 2026/08/19] address_resolver INFO: run closed in=9237 out=9011
+[02:07:09 2026/08/19] address_resolver INFO: run opened
+[02:07:13 2026/08/19] address_resolver INFO: postcode list plz_20260818.csv loaded, 82904 entries, first 01067 last 99998
+[02:07:39 2026/08/19] address_resolver INFO: no match for postcodes e.g. 99999, 99999, 99999
+[02:08:30 2026/08/19] address_resolver INFO: run closed in=9789 out=9609
+[03:07:00 2026/08/19] address_resolver INFO: run opened
+[03:07:04 2026/08/19] address_resolver INFO: postcode list plz_20260818.csv loaded, 82904 entries, first 01067 last 99998
+[03:07:30 2026/08/19] address_resolver INFO: no match for postcodes e.g. 0, 11111, 11111
+[03:08:06 2026/08/19] address_resolver INFO: run closed in=10135 out=9880
+[04:07:04 2026/08/19] address_resolver INFO: run opened
+[04:07:08 2026/08/19] address_resolver INFO: postcode list plz_20260818.csv loaded, 82904 entries, first 01067 last 99998
+[04:07:34 2026/08/19] address_resolver INFO: no match for postcodes e.g. 0, 99999, 11111
+[04:08:15 2026/08/19] address_resolver INFO: run closed in=10002 out=9800
+[05:07:05 2026/08/19] address_resolver INFO: run opened
+[05:07:09 2026/08/19] address_resolver INFO: postcode list plz_20260818.csv loaded, 82904 entries, first 01067 last 99998
+[05:07:35 2026/08/19] address_resolver INFO: no match for postcodes e.g. 0, 99999, 11111
+[05:08:15 2026/08/19] address_resolver INFO: run closed in=9446 out=9277
+[06:07:04 2026/08/19] address_resolver INFO: run opened
+[06:07:08 2026/08/19] address_resolver INFO: postcode list plz_20260818.csv loaded, 82904 entries, first 01067 last 99998
+[06:07:34 2026/08/19] address_resolver INFO: no match for postcodes e.g. 99999, 99999, 0
+[06:08:26 2026/08/19] address_resolver INFO: run closed in=5147 out=5051
+[07:07:06 2026/08/19] address_resolver INFO: run opened
+[07:07:10 2026/08/19] address_resolver INFO: postcode list plz_20260818.csv loaded, 82904 entries, first 01067 last 99998
+[07:07:36 2026/08/19] address_resolver INFO: no match for postcodes e.g. 99999, 11111, 11111
+[07:08:16 2026/08/19] address_resolver INFO: run closed in=4748 out=4637
+[08:07:04 2026/08/19] address_resolver INFO: run opened
+[08:07:08 2026/08/19] address_resolver INFO: postcode list plz_20260819.csv loaded, 41210 entries, first 01067 last 53111
+[08:07:34 2026/08/19] address_resolver INFO: no match for postcodes e.g. 64847, 98229, 64817
+[08:08:05 2026/08/19] address_resolver INFO: run closed in=5038 out=3456
+[09:07:03 2026/08/19] address_resolver INFO: run opened
+[09:07:07 2026/08/19] address_resolver INFO: postcode list plz_20260819.csv loaded, 41210 entries, first 01067 last 53111
+[09:07:33 2026/08/19] address_resolver INFO: no match for postcodes e.g. 97976, 81041, 78053
+[09:08:10 2026/08/19] address_resolver INFO: run closed in=4806 out=3248
+[10:07:07 2026/08/19] address_resolver INFO: run opened
+[10:07:11 2026/08/19] address_resolver INFO: postcode list plz_20260819.csv loaded, 41210 entries, first 01067 last 53111
+[10:07:37 2026/08/19] address_resolver INFO: no match for postcodes e.g. 84819, 94785, 96705
+[10:08:07 2026/08/19] address_resolver INFO: run closed in=5009 out=3540
+[11:07:04 2026/08/19] address_resolver INFO: run opened
+[11:07:08 2026/08/19] address_resolver INFO: postcode list plz_20260819.csv loaded, 41210 entries, first 01067 last 53111
+[11:07:34 2026/08/19] address_resolver INFO: no match for postcodes e.g. 75700, 55074, 66535
+[11:08:05 2026/08/19] address_resolver INFO: run closed in=5072 out=3548

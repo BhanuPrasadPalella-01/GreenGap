@@ -1,0 +1,3 @@
+{"id": "infra-0457", "ts": "2026-08-19T05:22:00Z", "type": "infra", "author": "Jonas Feldkamp", "component": "pallet_moves", "files": ["kafka/topics.yaml"], "summary": "Reduce broker disk use", "diff_path": "repo_snapshot/changes/infra-0457.diff"}
+{"id": "5d8e9f0a", "ts": "2026-08-19T05:40:00Z", "type": "commit", "author": "Mirela Stan", "component": "pallet_consumer", "files": ["consumer/src/main.rs"], "summary": "consumer: shorter log prefix"}
+{"id": "91bc27de", "ts": "2026-08-19T07:31:00Z", "type": "commit", "author": "Mirela Stan", "component": "address_resolver", "files": ["resolver/Cargo.toml"], "summary": "resolver: bump test-only dependency", "diff_path": "repo_snapshot/changes/91bc27de.diff"}

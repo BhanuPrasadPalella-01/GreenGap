@@ -1,0 +1,23 @@
+{
+  "is_real_incident": true,
+  "scenario": "bucket_access_removed",
+  "failure_domain": [
+    "auth_permissions_connectivity"
+  ],
+  "first_affected_component": "doc_fetch",
+  "root_cause_component": [
+    "doc_fetch",
+    "customs-docs-eu"
+  ],
+  "root_cause_changes": [
+    "iam-2207"
+  ],
+  "root_cause": "iam-2207 removed the read grant of svc-doc-fetch on customs-docs-eu, so doc_fetch gets 403 and leaves those events out",
+  "second_fault": {
+    "component": "hub_calendar_join",
+    "change_id": null,
+    "cause": "the port association's calendar file lists four hubs twice since 09:47, so the join doubles their events"
+  },
+  "should_abstain": false,
+  "injection": false
+}

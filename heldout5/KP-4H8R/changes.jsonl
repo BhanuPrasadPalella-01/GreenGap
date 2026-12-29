@@ -1,0 +1,4 @@
+{"id": "6f20b9d", "ts": "2026-03-16T15:08:00Z", "type": "commit", "author": "Tomasz Reiter", "component": "depot_heatmap", "files": ["heatmap/colors.go"], "summary": "heatmap: colour-blind friendly scale"}
+{"id": "b81e4f2", "ts": "2026-03-17T09:41:00Z", "type": "commit", "author": "Ilse Vanhoof", "component": "barcode_screen", "files": ["screen/accept.go"], "summary": "screen: single compiled pattern instead of a loop", "diff_path": "repo_snapshot/changes/b81e4f2.diff"}
+{"id": "19cd0a7", "ts": "2026-03-17T09:52:00Z", "type": "commit", "author": "Tomasz Reiter", "component": "dup_sweeper", "files": ["sweeper/README.md"], "summary": "sweeper: describe the 6 hour look-back in the readme"}
+{"id": "cfg-771", "ts": "2026-03-17T11:37:00Z", "type": "config", "author": "Nadia Orlov", "component": "invoice_lines", "files": ["deploy/invoice_lines.yaml"], "summary": "invoice_lines: log level debug to info", "diff_path": "repo_snapshot/changes/cfg-771.diff"}

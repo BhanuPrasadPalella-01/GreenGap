@@ -1,0 +1,11 @@
+--- a/sql/manifest_dedupe.sql
++++ b/sql/manifest_dedupe.sql
+@@ -2,7 +2,7 @@
+ SELECT * EXCEPT (rn) FROM (
+   SELECT *, ROW_NUMBER() OVER (
+     PARTITION BY manifest_no, line_no
+-    ORDER BY received_at DESC
++    ORDER BY received_at DESC  -- newest copy wins
+   ) AS rn
+   FROM manifests_typed
+ )

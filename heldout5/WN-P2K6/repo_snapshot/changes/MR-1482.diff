@@ -1,0 +1,9 @@
+--- a/config/pod_dedupe.toml
++++ b/config/pod_dedupe.toml
+@@ -2,5 +2,5 @@
+ table = "pod_rows"
+ 
+ [dedupe]
+-keys = ["parcel_id", "attempt_no"]
++keys = ["parcel_id"]
+ keep = "first"

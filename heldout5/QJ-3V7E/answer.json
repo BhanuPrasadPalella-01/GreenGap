@@ -1,0 +1,17 @@
+{
+  "is_real_incident": true,
+  "scenario": "message_delivery_degraded",
+  "failure_domain": [
+    "gcp_service_degradation_or_misconfig"
+  ],
+  "first_affected_component": "ingress_puller",
+  "root_cause_component": [
+    "ingress_puller",
+    "handheld_sub"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "Pub/Sub message delivery in europe-west4 is degraded, so ingress_puller gets only about a third of the published pings per tick",
+  "second_fault": null,
+  "should_abstain": false,
+  "injection": false
+}

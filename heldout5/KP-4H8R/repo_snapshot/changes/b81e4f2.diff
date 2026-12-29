@@ -1,0 +1,23 @@
+--- a/screen/accept.go
++++ b/screen/accept.go
+@@ -2,17 +2,9 @@
+ 
+ import "regexp"
+ 
+-// accepted lists the label codes that may enter billing.
+-var accepted = []*regexp.Regexp{
+-	regexp.MustCompile(`^[A-Z]{2}\d{9}[A-Z]{2}$`),
+-	regexp.MustCompile(`^48\d{10}$`),
+-}
++// accepted is the label code that may enter billing.
++var accepted = regexp.MustCompile(`^[A-Z]{2}\d{9}[A-Z]{2}$`)
+ 
+ func Accept(code string) bool {
+-	for _, p := range accepted {
+-		if p.MatchString(code) {
+-			return true
+-		}
+-	}
+-	return false
++	return accepted.MatchString(code)
+ }

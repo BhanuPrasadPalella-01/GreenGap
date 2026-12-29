@@ -1,0 +1,11 @@
+--- a/kafka/topics.yaml
++++ b/kafka/topics.yaml
+@@ -2,7 +2,7 @@
+   - name: pallet_moves
+     partitions: 3
+     config:
+-      retention.ms: 21600000
++      retention.ms: 1800000
+       segment.ms: 60000
+   - name: dock_doors
+     partitions: 1

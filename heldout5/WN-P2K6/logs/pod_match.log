@@ -1,0 +1,20 @@
+2026-10-29T00:25:04Z pod_match: START
+2026-10-29T00:29:21Z pod_match: END read=84174 written=83477 dropped=697
+2026-10-30T00:25:08Z pod_match: START
+2026-10-30T00:30:57Z pod_match: END read=83659 written=83051 dropped=608
+2026-10-31T00:25:08Z pod_match: START
+2026-10-31T00:31:05Z pod_match: END read=85670 written=85106 dropped=564
+2026-11-01T00:25:00Z pod_match: START
+2026-11-01T00:30:07Z pod_match: END read=85629 written=85140 dropped=489
+2026-11-02T00:25:07Z pod_match: START
+2026-11-02T00:30:58Z pod_match: END read=83899 written=83212 dropped=687
+2026-11-03T00:25:01Z pod_match: START
+2026-11-03T00:30:48Z pod_match: END read=83915 written=83413 dropped=502
+2026-11-04T00:25:09Z pod_match: START
+2026-11-04T00:30:52Z pod_match: END read=83006 written=82517 dropped=489
+2026-11-05T00:25:06Z pod_match: START
+2026-11-05T00:29:38Z pod_match: END read=66429 written=65880 dropped=549
+2026-11-06T00:25:03Z pod_match: START
+2026-11-06T00:30:39Z pod_match: END read=61855 written=61341 dropped=514
+2026-11-07T00:25:02Z pod_match: START
+2026-11-07T00:29:31Z pod_match: END read=61217 written=60715 dropped=502

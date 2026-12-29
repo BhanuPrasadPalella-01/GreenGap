@@ -1,0 +1,1136 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "RB-C60W",
+  "generated_at": "2026-12-29T16:31:12+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the rules settled it without the model",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "139065 manifest lines went missing, first at depot_enrich. Cause: change 4ad93e1c, Tidy depot_enrich query",
+    "is_real_incident": true,
+    "failure_domain": "sql_transformation_error",
+    "severity": "SEV1",
+    "severity_justification": "139065 manifest lines affected (records missing or in excess, 11.4% of input); SLA breached: completeness is 88.64%, target 99.5% (breached); 6 downstream component(s): manifests_depot, weight_band, manifests_banded, invoice_feed_writer, invoice_feed, finance_ledger; critical: invoice_feed=high. Score 9.",
+    "first_affected_component": "depot_enrich",
+    "onset": "2026-09-15 02:25:00Z",
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "manifest_typed: 2360 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "depot_enrich: 136705 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "text": "invoice_feed_writer: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0007"
+        ]
+      },
+      {
+        "text": "new error in invoice_feed_writer, 2 time(s): 2026-09-16 02:50:56 | ERROR | invoice_feed_writer | process ended, exit status 1 (no stderr captured by the runner)",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "completeness is 88.64%, target 99.5% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      },
+      {
+        "text": "depot_enrich unassigned_region_rows reached 0, usual range 24875.915 to 62608.085",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      },
+      {
+        "text": "invoice_feed_writer rows_written reached 0, usual range 224670 to 574104",
+        "evidence": [
+          "EV-METRIC-0002"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "sql_transformation_error": 6,
+      "framework_app_code_defect": 1
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "9001"
+      ],
+      "components": [
+        "invoice_feed_writer"
+      ],
+      "messages": [
+        "invoice_feed_writer exit status 1"
+      ],
+      "first": "2026-09-16 02:52:10Z",
+      "last": "2026-09-16 02:52:10Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    },
+    {
+      "alerts": [
+        "9007"
+      ],
+      "components": [
+        "invoice_feed_writer"
+      ],
+      "messages": [
+        "invoice_feed_writer exit status 1"
+      ],
+      "first": "2026-09-17 02:52:12Z",
+      "last": "2026-09-17 02:52:12Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0002"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "depot_enrich",
+    "abnormal_records": 139065,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "manifest_ingest",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 1632236,
+        "n_out": 1632236,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 7,
+          "median_in": 402685,
+          "median_out": 402685
+        },
+        "volume": {
+          "median_in": 405136.5,
+          "baseline_median_in": 402685,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            50,
+            50
+          ],
+          [
+            57,
+            57
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            71,
+            71
+          ]
+        ]
+      },
+      {
+        "name": "manifest_typed",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 1632236,
+        "n_out": 1629876,
+        "logged": {
+          "rejected": 2360
+        },
+        "missing": 2360,
+        "unexplained": 0,
+        "anomalous": {
+          "rejected": 2360
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 4,
+        "onset": "2026-09-14 01:55:09Z",
+        "onset_end": null,
+        "last_healthy": "2026-09-13 01:55:06Z",
+        "baseline": {
+          "runs": 7,
+          "median_in": 402685,
+          "median_out": 402200
+        },
+        "volume": {
+          "median_in": 405136.5,
+          "baseline_median_in": 402685,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it",
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it",
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it",
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            51,
+            51
+          ],
+          [
+            58,
+            58
+          ],
+          [
+            65,
+            65
+          ],
+          [
+            72,
+            72
+          ]
+        ]
+      },
+      {
+        "name": "hub_sla_facts",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 1629876,
+        "n_out": 1629876,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 7,
+          "median_in": 402200,
+          "median_out": 402200
+        },
+        "volume": {
+          "median_in": 404596.0,
+          "baseline_median_in": 402200,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            52,
+            52
+          ],
+          [
+            59,
+            59
+          ],
+          [
+            66,
+            66
+          ],
+          [
+            73,
+            73
+          ]
+        ]
+      },
+      {
+        "name": "manifest_dedupe",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 1629876,
+        "n_out": 1618113,
+        "logged": {
+          "dedup_removed": 11763
+        },
+        "missing": 11763,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "dedup_removed": 11763
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 7,
+          "median_in": 402200,
+          "median_out": 399387
+        },
+        "volume": {
+          "median_in": 404596.0,
+          "baseline_median_in": 402200,
+          "unusual": false
+        },
+        "notes": [
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            53,
+            53
+          ],
+          [
+            60,
+            60
+          ],
+          [
+            67,
+            67
+          ],
+          [
+            74,
+            74
+          ]
+        ]
+      },
+      {
+        "name": "depot_enrich",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 1216866,
+        "n_out": 1080161,
+        "logged": {
+          "filtered": 136705
+        },
+        "missing": 136705,
+        "unexplained": 0,
+        "anomalous": {
+          "filtered": 136705
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 3,
+        "onset": "2026-09-15 02:25:00Z",
+        "onset_end": null,
+        "last_healthy": "2026-09-14 02:25:02Z",
+        "baseline": {
+          "runs": 7,
+          "median_in": 399387,
+          "median_out": 399387
+        },
+        "volume": {
+          "median_in": 401758.5,
+          "baseline_median_in": 399387,
+          "unusual": false
+        },
+        "notes": [
+          "filtered rate is 10.82%, baseline median is 0.00%",
+          "filtered rate is 11.49%, baseline median is 0.00%",
+          "filtered rate is 11.38%, baseline median is 0.00%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            61,
+            61
+          ],
+          [
+            68,
+            68
+          ],
+          [
+            75,
+            75
+          ]
+        ]
+      },
+      {
+        "name": "weight_band",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 1481408,
+        "n_out": 1481408,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 7,
+          "median_in": 399387,
+          "median_out": 399387
+        },
+        "volume": {
+          "median_in": 361842.0,
+          "baseline_median_in": 399387,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            55,
+            55
+          ],
+          [
+            62,
+            62
+          ],
+          [
+            69,
+            69
+          ],
+          [
+            76,
+            76
+          ]
+        ]
+      },
+      {
+        "name": "invoice_feed_writer",
+        "kind": "job",
+        "status": "zero_output_job_failed",
+        "statuses": [
+          "zero_output_job_failed"
+        ],
+        "n_in": 722866,
+        "n_out": 0,
+        "logged": {},
+        "missing": 722866,
+        "unexplained": null,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 2,
+        "onset": "2026-09-16 02:50:05Z",
+        "onset_end": null,
+        "last_healthy": "2026-09-15 02:50:05Z",
+        "baseline": {
+          "runs": 7,
+          "median_in": 399387,
+          "median_out": 399387
+        },
+        "volume": {
+          "median_in": 361842.0,
+          "baseline_median_in": 399387,
+          "unusual": false
+        },
+        "notes": [
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            70,
+            70
+          ],
+          [
+            77,
+            77
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "d02b7715",
+      "ts": "2026-09-14 16:05:00Z",
+      "type": "commit",
+      "components": [
+        "manifest_dedupe"
+      ],
+      "summary": "Add comment on tie-break order",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches manifest_dedupe, upstream of depot_enrich; it was made 620 minutes before the onset at 2026-09-15 02:25:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "4ad93e1c",
+      "ts": "2026-09-14 14:22:00Z",
+      "type": "commit",
+      "components": [
+        "depot_enrich"
+      ],
+      "summary": "Tidy depot_enrich query",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches depot_enrich, where the fault first shows; it was made 723 minutes before the onset at 2026-09-15 02:25:00Z; nothing we have links this change to a number of records; it edits \"JOIN\" in depot_enrich, which can change how many records are filtered; the amount is not proven",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "ev-17",
+      "ts": "2026-09-15 08:00:00Z",
+      "type": "event",
+      "components": [],
+      "summary": "Office network maintenance, floor 3",
+      "fit": {
+        "location": "unknown",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it was made at 2026-09-15 08:00:00Z, after the onset at 2026-09-15 02:25:00Z",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "sch-0098",
+      "ts": "2026-09-10 09:30:00Z",
+      "type": "schema",
+      "components": [
+        "hub_sla_facts"
+      ],
+      "summary": "hub_sla: add nullable column shift_name",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches hub_sla_facts, which is not depot_enrich or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change 4ad93e1c caused the incident: Tidy depot_enrich query. Effect: 136705 of 1216866 records missing or in excess at depot_enrich",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-CHANGE-0002",
+        "EV-LEDGER-0005"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change d02b7715 caused the incident: Add comment on tie-break order",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change ev-17 caused the incident: Office network maintenance, floor 3",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "Change sch-0098 caused the incident: hub_sla: add nullable column shift_name",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-09-14 14:22:00Z",
+      "event": "change 4ad93e1c: Tidy depot_enrich query",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-09-14 16:05:00Z",
+      "event": "change d02b7715: Add comment on tie-break order",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-09-15 02:25:00Z",
+      "event": "first abnormal run at depot_enrich",
+      "evidence": [
+        "EV-LEDGER-0005"
+      ]
+    },
+    {
+      "ts": "2026-09-16 02:50:56Z",
+      "event": "first new error in invoice_feed_writer",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-09-17 07:30:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": {
+      "component": "depot_enrich",
+      "change_id": "4ad93e1c",
+      "mechanism": "Tidy depot_enrich query. Effect: 136705 of 1216866 records missing or in excess at depot_enrich",
+      "evidence": [
+        "EV-CHANGE-0002",
+        "EV-LEDGER-0005"
+      ]
+    },
+    "symptoms": [
+      {
+        "text": "manifest_typed: 2360 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "depot_enrich: 136705 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "text": "invoice_feed_writer: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0007"
+        ]
+      },
+      {
+        "text": "new error in invoice_feed_writer, 2 time(s): 2026-09-16 02:50:56 | ERROR | invoice_feed_writer | process ended, exit status 1 (no stderr captured by the runner)",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "completeness is 88.64%, target 99.5% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      },
+      {
+        "text": "depot_enrich unassigned_region_rows reached 0, usual range 24875.915 to 62608.085",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      },
+      {
+        "text": "invoice_feed_writer rows_written reached 0, usual range 224670 to 574104",
+        "evidence": [
+          "EV-METRIC-0002"
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "from": "change 4ad93e1c: Tidy depot_enrich query",
+        "to": "136705 of 1216866 records missing or in excess at depot_enrich",
+        "evidence": [
+          "EV-CHANGE-0002",
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "from": "depot_enrich",
+        "to": "downstream: manifests_depot, weight_band, manifests_banded, invoice_feed_writer, invoice_feed",
+        "evidence": [
+          "EV-LINEAGE-0001"
+        ]
+      }
+    ],
+    "other_faults": [
+      {
+        "component": "invoice_feed_writer",
+        "change_id": null,
+        "text": "invoice_feed_writer also failed with no output. It may follow from the first fault or have a cause of its own. Cause: not established. Its log says: 2026-09-16 02:50:56 | ERROR | invoice_feed_writer | process ended, exit status 1 (no stderr captured by the runner)",
+        "evidence": [
+          "EV-OTHERFAULT-0001",
+          "EV-LEDGER-0007",
+          "EV-ERROR-0001"
+        ],
+        "fix": "No fix is proposed for invoice_feed_writer, because its cause is not established.",
+        "proposed_diff": null
+      }
+    ],
+    "confidence": "Medium",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 2 independent source types agree (changes, run records).",
+      "The ledger explains the loss: 0% is unexplained.",
+      "Limit Medium: nothing shows that a change is large enough to explain the loss.",
+      "Result: Medium."
+    ],
+    "independent_sources": [
+      "changes",
+      "run records"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change d02b7715 caused the incident: Add comment on tie-break order"
+    ],
+    "could_not_check": [
+      "Change d02b7715 could not be cleared or confirmed: it touches manifest_dedupe, upstream of depot_enrich; it was made 620 minutes before the onset at 2026-09-15 02:25:00Z; nothing we have links this change to a number of records",
+      "Change 4ad93e1c could not be cleared or confirmed: it touches depot_enrich, where the fault first shows; it was made 723 minutes before the onset at 2026-09-15 02:25:00Z; nothing we have links this change to a number of records; it edits \"JOIN\" in depot_enrich, which can change how many records are filtered; the amount is not proven"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "sql_transformation_error",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "code",
+      "repo": null,
+      "file": "sql/depot_enrich.sql",
+      "change_summary": "Revert change 4ad93e1c in depot_enrich, then roll it forward again once the problem is corrected.",
+      "proposed_diff": "--- a/sql/depot_enrich.sql\n+++ b/sql/depot_enrich.sql\n@@ -2,8 +2,8 @@\n CREATE OR REPLACE TABLE manifests_depot AS\n SELECT\n   m.*,\n-  d.region,\n+  COALESCE(d.region, 'UNASSIGNED') AS region,\n   d.cost_centre\n FROM manifests_uniq AS m\n-JOIN ref.depots AS d\n+LEFT JOIN ref.depots AS d\n   ON d.depot_code = m.origin_depot;\n",
+      "tried_on_copy": [
+        {
+          "check": "applies",
+          "passed": true,
+          "detail": "The diff fits the current sql/depot_enrich.sql in exactly one place."
+        }
+      ],
+      "diff_note": "This is the exact reverse of the recorded change. It was not run.",
+      "risks": [
+        "Reverting also removes any other improvement that was part of the same change."
+      ],
+      "impacted_components": [
+        "depot_enrich",
+        "manifests_depot",
+        "weight_band",
+        "manifests_banded",
+        "invoice_feed_writer",
+        "invoice_feed",
+        "finance_ledger"
+      ],
+      "validation": [
+        "Try the fix on a copy of the affected input, away from production.",
+        "Run the old and the corrected query on the same input and compare row counts and key totals.",
+        "A row-count test on depot_enrich fails with the faulty query and passes with the corrected one.",
+        "The ledger balances at depot_enrich on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "Deploy the previous version of the query in depot_enrich."
+      ],
+      "evidence": [
+        "EV-CHANGE-0002",
+        "EV-LEDGER-0005",
+        "EV-CODE-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-09-15 02:25:00Z until the fix is live.",
+        "Recover 2360 rejected records at manifest_typed. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from manifests_raw.",
+        "Merge the recovered records of manifest_typed into the destination on the business key. Do not append them.",
+        "Recover 136705 records that depot_enrich removed as filtered. Read them again from manifests_uniq.",
+        "Merge the recovered records of depot_enrich into the destination on the business key. Do not append them.",
+        "Rerun invoice_feed_writer from manifests_banded for the failed runs, writing to a staging table first.",
+        "Rerun what depends on it, in this order: manifests_depot, weight_band, manifests_banded, invoice_feed_writer, invoice_feed, finance_ledger."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that depot_enrich can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 139065 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at depot_enrich on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0005",
+        "EV-LEDGER-0007"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "change",
+      "passed": true,
+      "detail": "the change it names is real, was not cleared and is connected to the effect"
+    },
+    {
+      "guard": "upstream",
+      "passed": true,
+      "detail": "the root cause is at or upstream of the place where the fault first shows"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 3
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "f4a6354a66b48016ae88a9af85c0cdad6234ab41f55106e17d5ad30852239619",
+    "bundle_hash_after": "f4a6354a66b48016ae88a9af85c0cdad6234ab41f55106e17d5ad30852239619",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "finance-recon",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-09-17T07:30:00Z row_count: invoice_feed lines do not match partner_manifests [signal time 2026-09-17 07:30:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        50,
+        71
+      ],
+      "excerpt_masked": "manifest_ingest: status balanced; in=1632236 out=1632236 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 7 runs, median in 402685, median out 402685"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        51,
+        72
+      ],
+      "excerpt_masked": "manifest_typed: status logged_loss; in=1632236 out=1629876 rejected=2360 missing=2360 unexplained=0 abnormal=2360; runs checked 4, abnormal 4; onset 2026-09-14 01:55:09Z; baseline of 7 runs, median in 402685, median out 402200; rejected is at its usual rate, but the code and config we have for this job do not declare it; rejected is at its usual rate, but the code and config we have for this job do not declare it; rejected is at its usual rate, but the code and config we have for this job do not declare it; rejected is at its usual rate, but the code and config we have for this job do not declare it"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        52,
+        73
+      ],
+      "excerpt_masked": "hub_sla_facts: status balanced; in=1629876 out=1629876 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 7 runs, median in 402200, median out 402200"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        53,
+        74
+      ],
+      "excerpt_masked": "manifest_dedupe: status balanced; in=1629876 out=1618113 dedup_removed=11763 missing=11763 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 7 runs, median in 402200, median out 399387; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        61,
+        75
+      ],
+      "excerpt_masked": "depot_enrich: status logged_loss; in=1216866 out=1080161 filtered=136705 missing=136705 unexplained=0 abnormal=136705; runs checked 4, abnormal 3; onset 2026-09-15 02:25:00Z; baseline of 7 runs, median in 399387, median out 399387; filtered rate is 10.82%, baseline median is 0.00%; filtered rate is 11.49%, baseline median is 0.00%; filtered rate is 11.38%, baseline median is 0.00%"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        55,
+        76
+      ],
+      "excerpt_masked": "weight_band: status balanced; in=1481408 out=1481408 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 7 runs, median in 399387, median out 399387"
+    },
+    {
+      "id": "EV-LEDGER-0007",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        70,
+        77
+      ],
+      "excerpt_masked": "invoice_feed_writer: status zero_output_job_failed; in=722866 out=0 missing=722866 unexplained=None abnormal=0; runs checked 4, abnormal 2; onset 2026-09-16 02:50:05Z; baseline of 7 runs, median in 399387, median out 399387; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "invoice_feed_writer",
+      "path": "logs/invoice_feed_writer.log",
+      "lines": [
+        39,
+        39
+      ],
+      "excerpt_masked": "ERROR seen 2 time(s) in the window (first 2026-09-16 02:50:56Z, last 2026-09-17 02:50:45Z), 0 before it. Example: 2026-09-16 02:50:56 | ERROR | invoice_feed_writer | process ended, exit status 1 (no stderr captured by the runner)"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) 9001 on invoice_feed_writer, from 2026-09-16 02:52:10Z to 2026-09-16 02:52:10Z, 0 duplicate(s), still open. Messages: invoice_feed_writer exit status 1"
+    },
+    {
+      "id": "EV-ALERT-0002",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "1 alert(s) 9007 on invoice_feed_writer, from 2026-09-17 02:52:12Z to 2026-09-17 02:52:12Z, 0 duplicate(s), still open. Messages: invoice_feed_writer exit status 1"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "depot_enrich",
+      "path": "metrics.csv",
+      "lines": [
+        10,
+        10
+      ],
+      "excerpt_masked": "depot_enrich unassigned_region_rows: furthest value 0, normal range 24875.915 to 62608.085 from 7 earlier point(s), outside the range, first outside at 2026-09-15 02:31:29Z"
+    },
+    {
+      "id": "EV-METRIC-0002",
+      "kind": "METRIC",
+      "source": "invoice_feed_writer",
+      "path": "metrics.csv",
+      "lines": [
+        22,
+        22
+      ],
+      "excerpt_masked": "invoice_feed_writer rows_written: furthest value 0, normal range 224670 to 574104 from 7 earlier point(s), outside the range, first outside at 2026-09-16 02:50:56Z"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: completeness is 88.64%, target 99.5% (breached)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "d02b7715 at 2026-09-14 16:05:00Z: Add comment on tie-break order [unknown; location yes, timing yes, size unknown; it touches manifest_dedupe, upstream of depot_enrich; it was made 620 minutes before the onset at 2026-09-15 02:25:00Z; nothing we have links this change to a number of records]\nLines removed (-) and added (+) by this change:\n-    ORDER BY received_at DESC\n+    ORDER BY received_at DESC  -- newest copy wins"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "4ad93e1c at 2026-09-14 14:22:00Z: Tidy depot_enrich query [unknown; location yes, timing yes, size unknown; it touches depot_enrich, where the fault first shows; it was made 723 minutes before the onset at 2026-09-15 02:25:00Z; nothing we have links this change to a number of records; it edits \"JOIN\" in depot_enrich, which can change how many records are filtered; the amount is not proven]\nLines removed (-) and added (+) by this change:\n-  COALESCE(d.region, 'UNASSIGNED') AS region,\n+  d.region,\n-LEFT JOIN ref.depots AS d\n+JOIN ref.depots AS d"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "event",
+      "path": "changes.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "ev-17 at 2026-09-15 08:00:00Z: Office network maintenance, floor 3 [cleared; location unknown, timing no, size unknown; it was made at 2026-09-15 08:00:00Z, after the onset at 2026-09-15 02:25:00Z]"
+    },
+    {
+      "id": "EV-CHANGE-0004",
+      "kind": "CHANGE",
+      "source": "schema",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "sch-0098 at 2026-09-10 09:30:00Z: hub_sla: add nullable column shift_name [cleared; location no, timing unknown, size unknown; it touches hub_sla_facts, which is not depot_enrich or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "16 components from lineage data; fault first shows at depot_enrich; upstream ['manifests_uniq', 'manifest_dedupe', 'manifests_typed', 'manifest_typed', 'manifests_raw', 'manifest_ingest', 'partner_manifests']; downstream 6: ['manifests_depot', 'weight_band', 'manifests_banded', 'invoice_feed_writer', 'invoice_feed', 'finance_ledger']"
+    },
+    {
+      "id": "EV-OTHERFAULT-0001",
+      "kind": "OTHERFAULT",
+      "source": "invoice_feed_writer",
+      "path": "runs.jsonl",
+      "lines": null,
+      "excerpt_masked": "invoice_feed_writer, failed with no output. Cause: not established. Its log says: 2026-09-16 02:50:56 | ERROR | invoice_feed_writer | process ended, exit status 1 (no stderr captured by the runner)"
+    },
+    {
+      "id": "EV-CODE-0001",
+      "kind": "CODE",
+      "source": "repo_snapshot/changes/4ad93e1c.diff",
+      "path": "repo_snapshot/changes/4ad93e1c.diff",
+      "lines": [
+        1,
+        14
+      ],
+      "excerpt_masked": "--- a/sql/depot_enrich.sql\n+++ b/sql/depot_enrich.sql\n@@ -2,8 +2,8 @@\n CREATE OR REPLACE TABLE manifests_depot AS\n SELECT\n   m.*,\n-  COALESCE(d.region, 'UNASSIGNED') AS region,\n+  d.region,\n   d.cost_centre\n FROM manifests_uniq AS m\n-LEFT JOIN ref.depots AS d\n+JOIN ref.depots AS d\n   ON d.depot_code = m.origin_depot;\n"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

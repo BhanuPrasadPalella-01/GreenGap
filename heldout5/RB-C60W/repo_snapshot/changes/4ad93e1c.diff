@@ -1,0 +1,13 @@
+--- a/sql/depot_enrich.sql
++++ b/sql/depot_enrich.sql
+@@ -2,8 +2,8 @@
+ CREATE OR REPLACE TABLE manifests_depot AS
+ SELECT
+   m.*,
+-  COALESCE(d.region, 'UNASSIGNED') AS region,
++  d.region,
+   d.cost_centre
+ FROM manifests_uniq AS m
+-LEFT JOIN ref.depots AS d
++JOIN ref.depots AS d
+   ON d.depot_code = m.origin_depot;

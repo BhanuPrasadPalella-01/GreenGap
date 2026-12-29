@@ -1,0 +1,50 @@
+Oct  8 05:07:04 sortvm-04 weigh_normaliser[2072]: <info> start batch=2026100805
+Oct  8 05:07:38 sortvm-04 weigh_normaliser[2072]: <info> in=14385 ok=14338 no_weight=47
+Oct  8 05:07:38 sortvm-04 weigh_normaliser[2072]: <info> no_weight by line: line1=15 line2=15 line3=17
+Oct  8 06:07:08 sortvm-04 weigh_normaliser[2089]: <info> start batch=2026100806
+Oct  8 06:07:41 sortvm-04 weigh_normaliser[2089]: <info> in=15231 ok=15194 no_weight=37
+Oct  8 06:07:41 sortvm-04 weigh_normaliser[2089]: <info> no_weight by line: line1=12 line2=12 line3=13
+Oct  8 07:07:08 sortvm-04 weigh_normaliser[2106]: <info> start batch=2026100807
+Oct  8 07:07:40 sortvm-04 weigh_normaliser[2106]: <info> in=14658 ok=14615 no_weight=43
+Oct  8 07:07:40 sortvm-04 weigh_normaliser[2106]: <info> no_weight by line: line1=14 line2=14 line3=15
+Oct  8 08:07:09 sortvm-04 weigh_normaliser[2123]: <info> start batch=2026100808
+Oct  8 08:07:36 sortvm-04 weigh_normaliser[2123]: <info> in=15891 ok=15844 no_weight=47
+Oct  8 08:07:36 sortvm-04 weigh_normaliser[2123]: <info> no_weight by line: line1=15 line2=15 line3=17
+Oct  8 09:07:06 sortvm-04 weigh_normaliser[2140]: <info> start batch=2026100809
+Oct  8 09:07:40 sortvm-04 weigh_normaliser[2140]: <info> in=15503 ok=15455 no_weight=48
+Oct  8 09:07:40 sortvm-04 weigh_normaliser[2140]: <info> no_weight by line: line1=16 line2=16 line3=16
+Oct  8 10:07:02 sortvm-04 weigh_normaliser[2157]: <info> start batch=2026100810
+Oct  8 10:07:28 sortvm-04 weigh_normaliser[2157]: <info> in=15635 ok=15590 no_weight=45
+Oct  8 10:07:28 sortvm-04 weigh_normaliser[2157]: <info> no_weight by line: line1=15 line2=15 line3=15
+Oct  8 11:07:07 sortvm-04 weigh_normaliser[2174]: <info> start batch=2026100811
+Oct  8 11:07:38 sortvm-04 weigh_normaliser[2174]: <info> in=14775 ok=14728 no_weight=47
+Oct  8 11:07:38 sortvm-04 weigh_normaliser[2174]: <info> no_weight by line: line1=15 line2=15 line3=17
+Oct  8 12:07:00 sortvm-04 weigh_normaliser[2191]: <info> start batch=2026100812
+Oct  8 12:07:25 sortvm-04 weigh_normaliser[2191]: <info> in=15643 ok=15592 no_weight=51
+Oct  8 12:07:25 sortvm-04 weigh_normaliser[2191]: <info> no_weight by line: line1=17 line2=17 line3=17
+Oct  8 13:07:03 sortvm-04 weigh_normaliser[2208]: <info> start batch=2026100813
+Oct  8 13:07:30 sortvm-04 weigh_normaliser[2208]: <info> in=14748 ok=14709 no_weight=39
+Oct  8 13:07:30 sortvm-04 weigh_normaliser[2208]: <info> no_weight by line: line1=13 line2=13 line3=13
+Oct  8 14:07:02 sortvm-04 weigh_normaliser[2225]: <info> start batch=2026100814
+Oct  8 14:07:32 sortvm-04 weigh_normaliser[2225]: <info> in=15343 ok=15294 no_weight=49
+Oct  8 14:07:32 sortvm-04 weigh_normaliser[2225]: <info> no_weight by line: line1=16 line2=16 line3=17
+Oct  8 15:07:03 sortvm-04 weigh_normaliser[2242]: <info> start batch=2026100815
+Oct  8 15:07:09 sortvm-04 weigh_normaliser[2242]: <warning> no_weight example: {"parcel":"P679130224","line":2,"gross_weight":{"value":8651,"unit":"g"},"schema":"belt_reading/5"}
+Oct  8 15:07:36 sortvm-04 weigh_normaliser[2242]: <info> in=15656 ok=8544 no_weight=7112
+Oct  8 15:07:36 sortvm-04 weigh_normaliser[2242]: <info> no_weight by line: line1=0 line2=7112 line3=0
+Oct  8 16:07:05 sortvm-04 weigh_normaliser[2259]: <info> start batch=2026100816
+Oct  8 16:07:11 sortvm-04 weigh_normaliser[2259]: <warning> no_weight example: {"parcel":"P822610932","line":2,"gross_weight":{"value":8405,"unit":"g"},"schema":"belt_reading/5"}
+Oct  8 16:07:31 sortvm-04 weigh_normaliser[2259]: <info> in=15072 ok=7991 no_weight=7081
+Oct  8 16:07:31 sortvm-04 weigh_normaliser[2259]: <info> no_weight by line: line1=0 line2=7081 line3=0
+Oct  8 17:07:04 sortvm-04 weigh_normaliser[2276]: <info> start batch=2026100817
+Oct  8 17:07:10 sortvm-04 weigh_normaliser[2276]: <warning> no_weight example: {"parcel":"P798053802","line":2,"gross_weight":{"value":4580,"unit":"g"},"schema":"belt_reading/5"}
+Oct  8 17:07:37 sortvm-04 weigh_normaliser[2276]: <info> in=14385 ok=7714 no_weight=6671
+Oct  8 17:07:37 sortvm-04 weigh_normaliser[2276]: <info> no_weight by line: line1=0 line2=6671 line3=0
+Oct  8 18:07:00 sortvm-04 weigh_normaliser[2293]: <info> start batch=2026100818
+Oct  8 18:07:06 sortvm-04 weigh_normaliser[2293]: <warning> no_weight example: {"parcel":"P682386186","line":2,"gross_weight":{"value":1224,"unit":"g"},"schema":"belt_reading/5"}
+Oct  8 18:07:30 sortvm-04 weigh_normaliser[2293]: <info> in=15504 ok=8340 no_weight=7164
+Oct  8 18:07:30 sortvm-04 weigh_normaliser[2293]: <info> no_weight by line: line1=0 line2=7164 line3=0
+Oct  8 19:07:03 sortvm-04 weigh_normaliser[2310]: <info> start batch=2026100819
+Oct  8 19:07:09 sortvm-04 weigh_normaliser[2310]: <warning> no_weight example: {"parcel":"P526660345","line":2,"gross_weight":{"value":7971,"unit":"g"},"schema":"belt_reading/5"}
+Oct  8 19:07:31 sortvm-04 weigh_normaliser[2310]: <info> in=15875 ok=8454 no_weight=7421
+Oct  8 19:07:31 sortvm-04 weigh_normaliser[2310]: <info> no_weight by line: line1=0 line2=7421 line3=0

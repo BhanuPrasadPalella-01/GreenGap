@@ -1,0 +1,4 @@
+name: invoice_lines
+schedule: "12 * * * *"
+log_level: info
+replicas: 1

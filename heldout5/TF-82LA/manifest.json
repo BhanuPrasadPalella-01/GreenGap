@@ -1,0 +1,22 @@
+{
+  "incident_id": "TF-82LA",
+  "signal": {
+    "type": "freshness",
+    "source": "pager",
+    "message": "revenue_hourly not updated for 4 hours",
+    "ts": "2026-10-08T18:30:00Z"
+  },
+  "window": {
+    "start": "2026-10-08T13:00:00Z",
+    "end": "2026-10-08T19:30:00Z"
+  },
+  "business": {
+    "unit": "parcels_weighed",
+    "sla": {
+      "freshness_minutes": 90
+    },
+    "criticality": {
+      "revenue_hourly": "high"
+    }
+  }
+}

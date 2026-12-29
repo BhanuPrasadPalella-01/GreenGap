@@ -1,0 +1,6 @@
+5 * * * *  pallet_consumer
+7 * * * *  yard_occupancy
+7 * * * *  address_resolver
+9 * * * *  pallet_dedup
+10 * * * * lane_balance
+12 * * * * capacity_publish

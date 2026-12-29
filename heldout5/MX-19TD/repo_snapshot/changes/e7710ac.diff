@@ -1,0 +1,12 @@
+--- a/src/ClockAlign.java
++++ b/src/ClockAlign.java
+@@ -5,7 +5,7 @@
+ 
+     /** Event times without a zone are read as UTC. */
+     static boolean keep(LockerEvent e) {
+-        long d = Times.parseUtcDefault(e.rawTime()) - e.receivedAt();
+-        return Math.abs(d) <= TOLERANCE_S;
++        long skew = Times.parseUtcDefault(e.rawTime()) - e.receivedAt();
++        return Math.abs(skew) <= TOLERANCE_S;
+     }
+ }

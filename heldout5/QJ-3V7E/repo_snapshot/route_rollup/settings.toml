@@ -1,0 +1,4 @@
+[route_rollup]
+window_minutes = 15
+min_pings = 8  # agreed with route planning
+tolerate_gaps = false

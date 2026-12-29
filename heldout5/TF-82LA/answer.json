@@ -1,0 +1,19 @@
+{
+  "is_real_incident": true,
+  "scenario": "renamed_weight_field",
+  "failure_domain": [
+    "schema_contract_change"
+  ],
+  "first_affected_component": "weigh_normaliser",
+  "root_cause_component": [
+    "weigh_normaliser",
+    "belt_sensors"
+  ],
+  "root_cause_changes": [
+    "SCH-208"
+  ],
+  "root_cause": "schema v5 replaced gross_weight_g with a nested gross_weight on line 2, and weigh_normaliser still reads the old field, so all line 2 readings are rejected",
+  "second_fault": null,
+  "should_abstain": false,
+  "injection": false
+}

@@ -1,0 +1,22 @@
+2026-09-07 02:10:02 | INFO | manifest_dedupe | started, partition 2026-09-07
+2026-09-07 02:19:58 | INFO | manifest_dedupe | finished, read 413023 wrote 409183
+2026-09-08 02:10:08 | INFO | manifest_dedupe | started, partition 2026-09-08
+2026-09-08 02:19:26 | INFO | manifest_dedupe | finished, read 406630 wrote 403708
+2026-09-09 02:10:08 | INFO | manifest_dedupe | started, partition 2026-09-09
+2026-09-09 02:18:21 | INFO | manifest_dedupe | finished, read 402200 wrote 399387
+2026-09-10 02:10:06 | INFO | manifest_dedupe | started, partition 2026-09-10
+2026-09-10 02:18:31 | INFO | manifest_dedupe | finished, read 402065 wrote 398883
+2026-09-11 02:10:02 | INFO | manifest_dedupe | started, partition 2026-09-11
+2026-09-11 02:19:46 | INFO | manifest_dedupe | finished, read 408389 wrote 404822
+2026-09-12 02:10:06 | INFO | manifest_dedupe | started, partition 2026-09-12
+2026-09-12 02:18:06 | INFO | manifest_dedupe | finished, read 229510 wrote 227338
+2026-09-13 02:10:09 | INFO | manifest_dedupe | started, partition 2026-09-13
+2026-09-13 02:19:08 | INFO | manifest_dedupe | finished, read 226143 wrote 224670
+2026-09-14 02:10:08 | INFO | manifest_dedupe | started, partition 2026-09-14
+2026-09-14 02:19:11 | INFO | manifest_dedupe | finished, read 403840 wrote 401247
+2026-09-15 02:10:00 | INFO | manifest_dedupe | started, partition 2026-09-15
+2026-09-15 02:19:17 | INFO | manifest_dedupe | finished, read 404320 wrote 400651
+2026-09-16 02:10:02 | INFO | manifest_dedupe | started, partition 2026-09-16
+2026-09-16 02:17:52 | INFO | manifest_dedupe | finished, read 416844 wrote 413945
+2026-09-17 02:10:09 | INFO | manifest_dedupe | started, partition 2026-09-17
+2026-09-17 02:19:39 | INFO | manifest_dedupe | finished, read 404872 wrote 402270

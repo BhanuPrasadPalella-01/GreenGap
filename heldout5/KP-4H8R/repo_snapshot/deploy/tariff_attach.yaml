@@ -1,0 +1,6 @@
+name: tariff_attach
+schedule: "8 * * * *"
+endpoint: https://rates.fernlane.example/v2/quote
+parcels_per_lot: 10
+retries: 3
+retry_wait_s: 40

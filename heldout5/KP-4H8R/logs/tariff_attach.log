@@ -1,0 +1,57 @@
+{"time": "2026-03-17T01:08:01Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T01", "msg": "run start rows_in=7760"}
+{"time": "2026-03-17T01:08:04Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T01", "msg": "pricing via https://rates.fernlane.example/v2/quote lots=776 x-ratelimit-limit=3000/h"}
+{"time": "2026-03-17T01:09:36Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T01", "msg": "rated=7760"}
+{"time": "2026-03-17T02:08:00Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T02", "msg": "run start rows_in=8172"}
+{"time": "2026-03-17T02:08:03Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T02", "msg": "pricing via https://rates.fernlane.example/v2/quote lots=818 x-ratelimit-limit=3000/h"}
+{"time": "2026-03-17T02:09:27Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T02", "msg": "rated=8172"}
+{"time": "2026-03-17T03:08:06Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T03", "msg": "run start rows_in=8506"}
+{"time": "2026-03-17T03:08:09Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T03", "msg": "pricing via https://rates.fernlane.example/v2/quote lots=851 x-ratelimit-limit=3000/h"}
+{"time": "2026-03-17T03:09:59Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T03", "msg": "rated=8506"}
+{"time": "2026-03-17T04:08:00Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T04", "msg": "run start rows_in=5058"}
+{"time": "2026-03-17T04:08:03Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T04", "msg": "pricing via https://rates.fernlane.example/v2/quote lots=506 x-ratelimit-limit=3000/h"}
+{"time": "2026-03-17T04:09:27Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T04", "msg": "rated=5058"}
+{"time": "2026-03-17T05:08:01Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T05", "msg": "run start rows_in=5548"}
+{"time": "2026-03-17T05:08:04Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T05", "msg": "pricing via https://rates.fernlane.example/v2/quote lots=555 x-ratelimit-limit=3000/h"}
+{"time": "2026-03-17T05:09:26Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T05", "msg": "rated=5548"}
+{"time": "2026-03-17T06:08:03Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T06", "msg": "run start rows_in=5721"}
+{"time": "2026-03-17T06:08:06Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T06", "msg": "pricing via https://rates.fernlane.example/v2/quote lots=573 x-ratelimit-limit=3000/h"}
+{"time": "2026-03-17T06:09:23Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T06", "msg": "rated=5721"}
+{"time": "2026-03-17T07:08:04Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T07", "msg": "run start rows_in=5800"}
+{"time": "2026-03-17T07:08:07Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T07", "msg": "pricing via https://rates.fernlane.example/v2/quote lots=580 x-ratelimit-limit=3000/h"}
+{"time": "2026-03-17T07:09:37Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T07", "msg": "rated=5800"}
+{"time": "2026-03-17T08:08:02Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T08", "msg": "run start rows_in=6359"}
+{"time": "2026-03-17T08:08:05Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T08", "msg": "pricing via https://rates.fernlane.example/v2/quote lots=636 x-ratelimit-limit=3000/h"}
+{"time": "2026-03-17T08:09:33Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T08", "msg": "rated=6359"}
+{"time": "2026-03-17T09:08:08Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T09", "msg": "run start rows_in=6487"}
+{"time": "2026-03-17T09:08:11Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T09", "msg": "pricing via https://rates.fernlane.example/v2/quote lots=649 x-ratelimit-limit=3000/h"}
+{"time": "2026-03-17T09:10:00Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T09", "msg": "rated=6487"}
+{"time": "2026-03-17T10:08:08Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T10", "msg": "run start rows_in=5160"}
+{"time": "2026-03-17T10:08:11Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T10", "msg": "pricing via https://rates.fernlane.example/v2/quote lots=516 x-ratelimit-limit=3000/h"}
+{"time": "2026-03-17T10:09:50Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T10", "msg": "rated=5160"}
+{"time": "2026-03-17T11:08:08Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T11", "msg": "run start rows_in=5498"}
+{"time": "2026-03-17T11:08:11Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T11", "msg": "pricing via https://rates.fernlane.example/v2/quote lots=550 x-ratelimit-limit=3000/h"}
+{"time": "2026-03-17T11:09:47Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T11", "msg": "rated=5498"}
+{"time": "2026-03-17T12:08:04Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T12", "msg": "run start rows_in=5554"}
+{"time": "2026-03-17T12:08:07Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T12", "msg": "pricing via https://rates.fernlane.example/v2/quote lots=556 x-ratelimit-limit=300/h"}
+{"time": "2026-03-17T12:08:34Z", "level": "warn", "svc": "tariff_attach", "run": "tariff_attach/20260317T12", "msg": "quote call returned 429 Too Many Requests retry=1/3 x-ratelimit-remaining=0"}
+{"time": "2026-03-17T12:09:14Z", "level": "warn", "svc": "tariff_attach", "run": "tariff_attach/20260317T12", "msg": "quote call returned 429 Too Many Requests retry=2/3 x-ratelimit-remaining=0"}
+{"time": "2026-03-17T12:09:54Z", "level": "warn", "svc": "tariff_attach", "run": "tariff_attach/20260317T12", "msg": "quote call returned 429 Too Many Requests retry=3/3 x-ratelimit-remaining=0"}
+{"time": "2026-03-17T12:11:49Z", "level": "error", "svc": "tariff_attach", "run": "tariff_attach/20260317T12", "msg": "giving up after 3 retries, quoted_lots=300 of 556, nothing written"}
+{"time": "2026-03-17T13:08:02Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T13", "msg": "run start rows_in=5780"}
+{"time": "2026-03-17T13:08:05Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T13", "msg": "pricing via https://rates.fernlane.example/v2/quote lots=578 x-ratelimit-limit=300/h"}
+{"time": "2026-03-17T13:08:32Z", "level": "warn", "svc": "tariff_attach", "run": "tariff_attach/20260317T13", "msg": "quote call returned 429 Too Many Requests retry=1/3 x-ratelimit-remaining=0"}
+{"time": "2026-03-17T13:09:12Z", "level": "warn", "svc": "tariff_attach", "run": "tariff_attach/20260317T13", "msg": "quote call returned 429 Too Many Requests retry=2/3 x-ratelimit-remaining=0"}
+{"time": "2026-03-17T13:09:52Z", "level": "warn", "svc": "tariff_attach", "run": "tariff_attach/20260317T13", "msg": "quote call returned 429 Too Many Requests retry=3/3 x-ratelimit-remaining=0"}
+{"time": "2026-03-17T13:11:36Z", "level": "error", "svc": "tariff_attach", "run": "tariff_attach/20260317T13", "msg": "giving up after 3 retries, quoted_lots=300 of 578, nothing written"}
+{"time": "2026-03-17T14:08:09Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T14", "msg": "run start rows_in=6152"}
+{"time": "2026-03-17T14:08:12Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T14", "msg": "pricing via https://rates.fernlane.example/v2/quote lots=616 x-ratelimit-limit=300/h"}
+{"time": "2026-03-17T14:08:39Z", "level": "warn", "svc": "tariff_attach", "run": "tariff_attach/20260317T14", "msg": "quote call returned 429 Too Many Requests retry=1/3 x-ratelimit-remaining=0"}
+{"time": "2026-03-17T14:09:19Z", "level": "warn", "svc": "tariff_attach", "run": "tariff_attach/20260317T14", "msg": "quote call returned 429 Too Many Requests retry=2/3 x-ratelimit-remaining=0"}
+{"time": "2026-03-17T14:09:59Z", "level": "warn", "svc": "tariff_attach", "run": "tariff_attach/20260317T14", "msg": "quote call returned 429 Too Many Requests retry=3/3 x-ratelimit-remaining=0"}
+{"time": "2026-03-17T14:11:34Z", "level": "error", "svc": "tariff_attach", "run": "tariff_attach/20260317T14", "msg": "giving up after 3 retries, quoted_lots=300 of 616, nothing written"}
+{"time": "2026-03-17T15:08:09Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T15", "msg": "run start rows_in=6446"}
+{"time": "2026-03-17T15:08:12Z", "level": "info", "svc": "tariff_attach", "run": "tariff_attach/20260317T15", "msg": "pricing via https://rates.fernlane.example/v2/quote lots=645 x-ratelimit-limit=300/h"}
+{"time": "2026-03-17T15:08:39Z", "level": "warn", "svc": "tariff_attach", "run": "tariff_attach/20260317T15", "msg": "quote call returned 429 Too Many Requests retry=1/3 x-ratelimit-remaining=0"}
+{"time": "2026-03-17T15:09:19Z", "level": "warn", "svc": "tariff_attach", "run": "tariff_attach/20260317T15", "msg": "quote call returned 429 Too Many Requests retry=2/3 x-ratelimit-remaining=0"}
+{"time": "2026-03-17T15:09:59Z", "level": "warn", "svc": "tariff_attach", "run": "tariff_attach/20260317T15", "msg": "quote call returned 429 Too Many Requests retry=3/3 x-ratelimit-remaining=0"}
+{"time": "2026-03-17T15:11:20Z", "level": "error", "svc": "tariff_attach", "run": "tariff_attach/20260317T15", "msg": "giving up after 3 retries, quoted_lots=300 of 645, nothing written"}

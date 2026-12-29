@@ -1,0 +1,1 @@
+{"id": "W-880", "ts": "2026-08-19T09:20:00Z", "source": "trend-check", "name": "capacity_low", "severity": "warning", "component": "capacity_board", "message": "pallet count on capacity_board well below last week", "status": "firing"}

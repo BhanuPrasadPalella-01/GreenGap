@@ -1,0 +1,3 @@
+{"id": "f3a11d8", "ts": "2026-02-10T09:20:00Z", "type": "commit", "author": "Chiara Monti", "component": "gps_snap", "files": ["gps_snap/roads.ts"], "summary": "gps_snap: refresh road tiles for Friesland"}
+{"id": "0be2c67", "ts": "2026-02-11T17:46:00Z", "type": "commit", "author": "Anton Weiss", "component": "route_rollup", "files": ["route_rollup/settings.toml"], "summary": "route_rollup: note who owns the threshold", "diff_path": "repo_snapshot/changes/0be2c67.diff"}
+{"id": "rel-5.2.1", "ts": "2026-02-11T18:04:00Z", "type": "deploy", "author": "Chiara Monti", "component": "eta_refresh", "files": ["eta_refresh/Dockerfile"], "summary": "eta_refresh 5.2.1, new base image"}

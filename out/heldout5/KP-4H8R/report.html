@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KP-4H8R: incident package</title>
+<style>:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
+@media (max-width: 860px) { details { overflow-x: auto; } .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
+</head>
+<body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
+<main>
+<section id="top">
+<div class="facts">
+<b>KP-4H8R</b>
+<span class="status real">&#9650; Real incident</span>
+<span>Severity <b>SEV1</b></span>
+<span>Failure domain <b>framework app code defect</b></span>
+<span>First affected <b>barcode_screen</b></span>
+<span>Confidence <b>Medium</b> <a href="#confidence">why</a></span>
+</div>
+<h1 class="clamp2">10893 of 46091 parcels went missing at barcode_screen. Cause: change b81e4f2, screen: single compiled pattern instead of a loop</h1>
+<div class="grid">
+<div class="card">
+<h2><i class="num">1</i> Records through barcode_screen, 6 affected run(s)</h2>
+<div class="fall">
+<span class="clamp1">In</span><span class="track" title="In: 46,091"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">46,091</span><span class="soft clamp1"></span>
+<span class="clamp1">rejected</span><span class="track" title="rejected: -10,893"><i class="bad" style="left:76.37%;width:23.63%"></i></span><span class="n">-10,893</span><span class="soft clamp1">abnormal</span>
+<span class="clamp1">unexplained</span><span class="track" title="unexplained: 0"></span><span class="n">0</span><span class="soft clamp1"></span>
+<span class="clamp1">Out</span><span class="track" title="Out: 35,198"><i class="total" style="left:0.00%;width:76.37%"></i></span><span class="n">35,198</span><span class="soft clamp1"></span>
+</div>
+<p class="hops clamp1"><span class="soft">dock_reader &#10003;</span> → <b>barcode_screen &#10007;</b> → <span class="soft">dup_sweeper &#10003;</span> → <span class="soft">depot_heatmap &#10003;</span> → <b>tariff_attach &#10007;</b> <span class="soft">and 1 more</span> <a href="#ledger">All counts</a></p>
+</div>
+<div class="card">
+<h2><i class="num">2</i> Recent changes</h2>
+<div class="change unknown">
+<span class="tag bad-ink">Named as the cause</span>
+<span class="clamp1"><b>b81e4f2</b>: screen: single compiled pattern instead of a loop</span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>cfg-771: invoice_lines: log level debug to info</s></span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>19cd0a7: sweeper: describe the 6 hour look-back in the readme</s></span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>6f20b9d: heatmap: colour-blind friendly scale</s></span>
+</div>
+<p><a href="#changes">Reasons</a></p></div>
+<div class="card">
+<h2><i class="num">3</i> Impact</h2>
+<p class="clamp3">10893 parcels affected (records missing or in excess, 23.6% of input); SLA breached: completeness is 76.37%, target 99% (breached); 11 downstream component(s): dock_events_ok, dup_sweeper, dock_events_uniq, depot_heatmap, tariff_attach, depot_counts; critical: invoice_line_items=high. Score 9.</p>
+<p class="clamp1"><b>Still open:</b> no metrics provided</p><p><a href="#open">2 open point(s)</a></p></div>
+<div class="card">
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (code)</h2>
+<p class="clamp2">Revert change b81e4f2 in barcode_screen, then roll it forward again once the problem is corrected.</p>
+<p class="clamp1"><b>This fix covers the first fault only. A separate fault needs its own fix: tariff_attach.</b></p><p class="clamp1"><b>Recovery:</b> Recover 10893 rejected records at barcode_screen. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from dock_events.</p>
+<p><a href="#fix">Diff, risks, validation and rollback</a></p>
+</div>
+</div>
+<div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
+<div class="row">
+<input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
+<input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
+<input class="pick" type="radio" name="pick" id="c2"><label class="button" for="c2">Investigate more</label>
+<span class="soft">Pick one to see the command that records it, or run <code>greengap serve</code> to decide on the page.</span>
+<pre class="command k0">greengap decide KP-4H8R APPROVE --by &#39;YOUR NAME&#39; --package 95c8acfe6efd --out out/heldout5</pre>
+<pre class="command k1">greengap decide KP-4H8R REJECT --by &#39;YOUR NAME&#39; --package 95c8acfe6efd --out out/heldout5</pre>
+<pre class="command k2">greengap decide KP-4H8R REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 95c8acfe6efd --out out/heldout5</pre>
+</div>
+</div>
+</section>
+
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
+<p><b>This fix covers the first fault only. A separate fault needs its own fix: tariff_attach.</b></p><h3>Stop the leak: NOT APPLIED</h3>
+<p>Revert change b81e4f2 in barcode_screen, then roll it forward again once the problem is corrected.</p>
+<p>Type: code. Repository: not known. File: screen/accept.go.</p>
+<p>This is the exact reverse of the recorded change. It was not run.</p>
+<pre>--- a/screen/accept.go
++++ b/screen/accept.go
+@@ -2,9 +2,17 @@
+ 
+ import &#34;regexp&#34;
+ 
+-// accepted is the label code that may enter billing.
+-var accepted = regexp.MustCompile(`^[A-Z]{2}\d{9}[A-Z]{2}$`)
++// accepted lists the label codes that may enter billing.
++var accepted = []*regexp.Regexp{
++	regexp.MustCompile(`^[A-Z]{2}\d{9}[A-Z]{2}$`),
++	regexp.MustCompile(`^48\d{10}$`),
++}
+ 
+ func Accept(code string) bool {
+-	return accepted.MatchString(code)
++	for _, p := range accepted {
++		if p.MatchString(code) {
++			return true
++		}
++	}
++	return false
+ }
+</pre><p><b>Tried on a copy of the file</b></p><ul><li>Passed: The diff fits the current screen/accept.go in exactly one place.</li></ul><p>Affected components: barcode_screen, dock_events_ok, dup_sweeper, dock_events_uniq, depot_heatmap, tariff_attach, depot_counts, parcels_rated, ops_wallboard, invoice_lines, invoice_line_items, billing_portal</p>
+<div class="grid"><div><h3>Risks</h3><ul><li>Reverting also removes any other improvement that was part of the same change.</li></ul></div><div><h3>Validation</h3><ul><li>Try the fix on a copy of the affected input, away from production.</li><li>A test with the input that triggered the fault fails before the fix and passes after it.</li><li>The error does not return in the next runs of barcode_screen.</li><li>The ledger balances at barcode_screen on the next run, with less than 0.5% of its input unexplained.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Deploy the previous build of barcode_screen.</li></ul>
+<p>Evidence: <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-CODE-0001">EV-CODE-0001</a></p>
+<h3>Fix for the separate fault in tariff_attach: NOT APPLIED</h3>
+<p>Contact the owner of the service that tariff_attach calls. Keep the failed records and send them when it answers.</p><h3>Recover the data: NOT APPLIED</h3>
+<ol><li>Wait until the fix is live and confirmed. The affected time runs from 2026-03-17 10:04:07Z until the fix is live.</li><li>Recover 10893 rejected records at barcode_screen. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from dock_events.</li><li>Merge the recovered records of barcode_screen into the destination on the business key. Do not append them.</li><li>Rerun tariff_attach from dock_events_uniq for the failed runs, writing to a staging table first.</li><li>Rerun what depends on it, in this order: dock_events_ok, dup_sweeper, dock_events_uniq, depot_heatmap, tariff_attach, depot_counts, parcels_rated, ops_wallboard, invoice_lines, invoice_line_items.</li></ol>
+<div class="grid"><div><h3>Risks</h3><ul><li>Nothing in the incident data shows that barcode_screen can be rerun safely, so a rerun could add records twice.</li><li>Reports built from the affected time will change. Tell the people who use them.</li></ul></div><div><h3>Validation</h3><ul><li>The recovery accounts for all 10893 affected records found so far, plus any from runs after this analysis.</li><li>The ledger balances at barcode_screen on the next run, with less than 0.5% of its input unexplained.</li><li>No business key appears twice in the destination for the affected time.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Keep a copy of the affected destination data before the first write.</li><li>If the counts do not match, restore that copy and delete the staging data.</li></ul>
+<p>Evidence: <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></p>
+</details>
+
+<details id="confidence" open><summary>Confidence: Medium <span class="about">Why it is this sure</span></summary>
+<p>Fixed rules set this level. The model does not rate itself.</p>
+<ol><li>Start at Low.</li><li>Raise to Medium: 2 independent source types agree (changes, run records).</li><li>The ledger explains the loss: 0% is unexplained.</li><li>Limit Medium: nothing shows that a change is large enough to explain the loss.</li><li>Result: Medium.</li></ol>
+</details>
+
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
+<h3>Could not check</h3><ul><li>no metrics provided</li><li>Change b81e4f2 could not be cleared or confirmed: it touches barcode_screen, where the fault first shows; it was made 23 minutes before the onset at 2026-03-17 10:04:07Z; nothing we have links this change to a number of records; it edits &#34;accepted&#34; in barcode_screen, which can change how many records are rejected; the amount is not proven</li></ul></details>
+
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
+<table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
+<tr><td>H1</td><td>confirmed</td><td>Change b81e4f2 caused the incident: screen: single compiled pattern instead of a loop. Effect: 10893 of 46091 records missing or in excess at barcode_screen</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></td><td></td></tr>
+<tr><td>H2</td><td>rejected</td><td>Change cfg-771 caused the incident: invoice_lines: log level debug to info</td><td></td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td>H3</td><td>rejected</td><td>Change 19cd0a7 caused the incident: sweeper: describe the 6 hour look-back in the readme</td><td></td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+<tr><td>H4</td><td>rejected</td><td>Change 6f20b9d caused the incident: heatmap: colour-blind friendly scale</td><td></td><td><a href="#EV-CHANGE-0004">EV-CHANGE-0004</a></td></tr>
+</table>
+</details>
+
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
+<p><b>Root cause</b> in barcode_screen (change b81e4f2): screen: single compiled pattern instead of a loop. Effect: 10893 of 46091 records missing or in excess at barcode_screen <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></p><p><b>Another fault</b> at the same time: tariff_attach has a second, separate fault, failed with no output. Cause: A service that tariff_attach depends on is failing or not answering. Its log says: {&#34;time&#34;: &#34;2026-03-17T12:08:34Z&#34;, &#34;level&#34;: &#34;warn&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T12&#34;, &#34;msg&#34;: &#34;quote call returned 429 Too Many Requests retry=1/3 x-ratelimit-remaining=0&#34;} <a href="#EV-OTHERFAULT-0001">EV-OTHERFAULT-0001</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a> <a href="#EV-ERROR-0005">EV-ERROR-0005</a></p><ol><li>change b81e4f2: screen: single compiled pattern instead of a loop → 10893 of 46091 records missing or in excess at barcode_screen <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></li><li>barcode_screen → downstream: dock_events_ok, dup_sweeper, dock_events_uniq, depot_heatmap, tariff_attach <a href="#EV-LINEAGE-0001">EV-LINEAGE-0001</a></li></ol>
+<h3>Symptoms</h3>
+<ul><li>barcode_screen: 10893 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></li><li>tariff_attach: job failed with no output <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></li><li>invoice_lines: no run started after 2026-03-17 11:12:02Z; it normally starts every 60 minutes <a href="#EV-RUN-0002">EV-RUN-0002</a></li><li>completeness is 76.37%, target 99% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
+</details>
+
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
+<table><tr><td>2026-03-17 09:41:00Z</td><td>change b81e4f2: screen: single compiled pattern instead of a loop</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td>2026-03-17 10:04:07Z</td><td>first abnormal run at barcode_screen</td><td><a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></td></tr>
+<tr><td>2026-03-17 12:08:34Z</td><td>first new error in tariff_attach</td><td><a href="#EV-ERROR-0005">EV-ERROR-0005</a></td></tr>
+<tr><td>2026-03-17 12:11:49Z</td><td>first new error in tariff_attach</td><td><a href="#EV-ERROR-0001">EV-ERROR-0001</a></td></tr>
+<tr><td>2026-03-17 13:11:36Z</td><td>first new error in tariff_attach</td><td><a href="#EV-ERROR-0002">EV-ERROR-0002</a></td></tr>
+<tr><td>2026-03-17 14:11:34Z</td><td>first new error in tariff_attach</td><td><a href="#EV-ERROR-0003">EV-ERROR-0003</a></td></tr>
+<tr><td>2026-03-17 15:10:00Z</td><td>signal raised</td><td><a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></td></tr>
+<tr><td>2026-03-17 15:11:20Z</td><td>first new error in tariff_attach</td><td><a href="#EV-ERROR-0004">EV-ERROR-0004</a></td></tr>
+</table>
+</details>
+
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
+<table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>b81e4f2</b> (commit, 2026-03-17 09:41:00Z)<br>screen: single compiled pattern instead of a loop</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches barcode_screen, where the fault first shows; it was made 23 minutes before the onset at 2026-03-17 10:04:07Z; nothing we have links this change to a number of records; it edits &#34;accepted&#34; in barcode_screen, which can change how many records are rejected; the amount is not proven</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td><b>cfg-771</b> (config, 2026-03-17 11:37:00Z)<br>invoice_lines: log level debug to info</td><td>cleared</td><td>no</td><td>no</td><td>yes</td><td>it touches invoice_lines, which is not barcode_screen or upstream of it; it was made at 2026-03-17 11:37:00Z, after the onset at 2026-03-17 10:04:07Z</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td><b>19cd0a7</b> (commit, 2026-03-17 09:52:00Z)<br>sweeper: describe the 6 hour look-back in the readme</td><td>cleared</td><td>no</td><td>yes</td><td>unknown</td><td>it touches dup_sweeper, which is not barcode_screen or upstream of it</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+<tr><td><b>6f20b9d</b> (commit, 2026-03-16 15:08:00Z)<br>heatmap: colour-blind friendly scale</td><td>cleared</td><td>no</td><td>unknown</td><td>unknown</td><td>it touches depot_heatmap, which is not barcode_screen or upstream of it</td><td><a href="#EV-CHANGE-0004">EV-CHANGE-0004</a></td></tr>
+</table>
+</details>
+
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
+<p>divergent. </p>
+<table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
+<tr><td>dock_reader</td><td>balanced</td><td>52,718</td><td>52,718</td><td></td><td>0</td><td></td></tr>
+<tr><td>barcode_screen</td><td>logged loss</td><td>46,091</td><td>35,198</td><td>rejected 10,893</td><td>0</td><td>rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected rate is 24.76%, baseline median is 0.41%; rejected rate is 23.02%, baseline median is 0.41%; rejected rate is 24.14%, baseline median is 0.41%; rejected rate is 23.71%, baseline median is 0.41%; rejected rate is 23.68%, baseline median is 0.41%; rejected rate is 22.67%, baseline median is 0.41%</td></tr>
+<tr><td>dup_sweeper</td><td>balanced</td><td>41,794</td><td>41,077</td><td>dedup removed 717</td><td>0</td><td>dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared</td></tr>
+<tr><td>depot_heatmap</td><td>balanced</td><td>41,077</td><td>41,077</td><td></td><td>0</td><td></td></tr>
+<tr><td>tariff_attach</td><td>zero output job failed</td><td>23,932</td><td>0</td><td></td><td>unknown</td><td>the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost</td></tr>
+<tr><td>invoice_lines</td><td>balanced</td><td>17,145</td><td>17,145</td><td></td><td>0</td><td></td></tr>
+</table>
+</details>
+
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
+<h3>Signs of a real incident</h3><ul><li>barcode_screen: 10893 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></li><li>tariff_attach: job failed with no output <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></li><li>new error in tariff_attach, 1 time(s): {&#34;time&#34;: &#34;2026-03-17T12:11:49Z&#34;, &#34;level&#34;: &#34;error&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T12&#34;, &#34;msg&#34;: &#34;giving up after 3 retries, quoted_lots=30 <a href="#EV-ERROR-0001">EV-ERROR-0001</a></li><li>new error in tariff_attach, 1 time(s): {&#34;time&#34;: &#34;2026-03-17T13:11:36Z&#34;, &#34;level&#34;: &#34;error&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T13&#34;, &#34;msg&#34;: &#34;giving up after 3 retries, quoted_lots=30 <a href="#EV-ERROR-0002">EV-ERROR-0002</a></li><li>new error in tariff_attach, 1 time(s): {&#34;time&#34;: &#34;2026-03-17T14:11:34Z&#34;, &#34;level&#34;: &#34;error&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T14&#34;, &#34;msg&#34;: &#34;giving up after 3 retries, quoted_lots=30 <a href="#EV-ERROR-0003">EV-ERROR-0003</a></li><li>new error in tariff_attach, 1 time(s): {&#34;time&#34;: &#34;2026-03-17T15:11:20Z&#34;, &#34;level&#34;: &#34;error&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T15&#34;, &#34;msg&#34;: &#34;giving up after 3 retries, quoted_lots=30 <a href="#EV-ERROR-0004">EV-ERROR-0004</a></li><li>invoice_lines: no run started after 2026-03-17 11:12:02Z; it normally starts every 60 minutes <a href="#EV-RUN-0002">EV-RUN-0002</a></li><li>completeness is 76.37%, target 99% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
+<h3>Signs of a false alarm</h3><ul><li>the alerts resolved on their own <a href="#EV-ALERT-0001">EV-ALERT-0001</a></li></ul>
+<h3>Notes</h3><ul><li>tariff_attach: a run took 3.8 minutes; the baseline median is 1.5 minutes</li></ul><h3>Alert groups</h3><ul><li>1 alert(s) on dock_reader, 2026-03-17 04:31:00Z to 2026-03-17 04:31:00Z, 0 duplicate(s): disk use 71% on dock-vm-2 <a href="#EV-ALERT-0001">EV-ALERT-0001</a></li><li>1 alert(s) on tariff_attach, 2026-03-17 12:12:20Z to 2026-03-17 12:12:20Z, 0 duplicate(s): tariff_attach run failed <a href="#EV-ALERT-0002">EV-ALERT-0002</a></li><li>1 alert(s) on tariff_attach, 2026-03-17 13:12:25Z to 2026-03-17 13:12:25Z, 0 duplicate(s): tariff_attach run failed <a href="#EV-ALERT-0003">EV-ALERT-0003</a></li></ul>
+</details>
+
+
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
+<div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">billing-watch</span><pre>2026-03-17T15:10:00Z volume: invoice_line_items has had no new rows since 11:00 and was light before that [signal time 2026-03-17 15:10:00Z]</pre></div>
+<div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 49 to 82</span><pre>dock_reader: status balanced; in=52718 out=52718 missing=0 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 8 runs, median in 6204, median out 6204</pre></div>
+<div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 56 to 83</span><pre>barcode_screen: status logged_loss; in=46091 out=35198 rejected=10893 missing=10893 unexplained=0 abnormal=10893; runs checked 7, abnormal 6; onset 2026-03-17 10:04:07Z; baseline of 8 runs, median in 6204, median out 6181; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected rate is 24.76%, baseline median is 0.41%; rejected rate is 23.02%, baseline median is 0.41%; rejected rate is 24.14%, baseline median is 0.41%; rejected rate is 23.71%, baseline median is 0.41%; rejected rate is 23.68%, baseline median is 0.41%; rejected rate is 22.67%, baseline median is 0.41%</pre></div>
+<div class="evidence" id="EV-LEDGER-0003"><b>EV-LEDGER-0003</b> <span class="soft">runs.jsonl, line 51 to 84</span><pre>dup_sweeper: status balanced; in=41794 out=41077 dedup_removed=717 missing=717 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 8 runs, median in 6181, median out 6079.5; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared</pre></div>
+<div class="evidence" id="EV-LEDGER-0004"><b>EV-LEDGER-0004</b> <span class="soft">runs.jsonl, line 52 to 85</span><pre>depot_heatmap: status balanced; in=41077 out=41077 missing=0 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 8 runs, median in 6079.5, median out 6079.5</pre></div>
+<div class="evidence" id="EV-LEDGER-0005"><b>EV-LEDGER-0005</b> <span class="soft">runs.jsonl, line 71 to 86</span><pre>tariff_attach: status zero_output_job_failed; in=23932 out=0 missing=23932 unexplained=None abnormal=0; runs checked 7, abnormal 4; onset 2026-03-17 12:08:04Z; baseline of 8 runs, median in 6079.5, median out 6079.5; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost</pre></div>
+<div class="evidence" id="EV-LEDGER-0006"><b>EV-LEDGER-0006</b> <span class="soft">runs.jsonl, line 54 to 66</span><pre>invoice_lines: status balanced; in=17145 out=17145 missing=0 unexplained=0 abnormal=0; runs checked 3, abnormal 0; baseline of 8 runs, median in 6079.5, median out 6079.5</pre></div>
+<div class="evidence" id="EV-ERROR-0001"><b>EV-ERROR-0001</b> <span class="soft">logs/tariff_attach.log, line 39</span><pre>ERROR seen 1 time(s) in the window (first 2026-03-17 12:11:49Z, last 2026-03-17 12:11:49Z), 0 before it. Example: {&#34;time&#34;: &#34;2026-03-17T12:11:49Z&#34;, &#34;level&#34;: &#34;error&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T12&#34;, &#34;msg&#34;: &#34;giving up after 3 retries, quoted_lots=300 of 556, nothing written&#34;}</pre></div>
+<div class="evidence" id="EV-ERROR-0002"><b>EV-ERROR-0002</b> <span class="soft">logs/tariff_attach.log, line 45</span><pre>ERROR seen 1 time(s) in the window (first 2026-03-17 13:11:36Z, last 2026-03-17 13:11:36Z), 0 before it. Example: {&#34;time&#34;: &#34;2026-03-17T13:11:36Z&#34;, &#34;level&#34;: &#34;error&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T13&#34;, &#34;msg&#34;: &#34;giving up after 3 retries, quoted_lots=300 of 578, nothing written&#34;}</pre></div>
+<div class="evidence" id="EV-ERROR-0003"><b>EV-ERROR-0003</b> <span class="soft">logs/tariff_attach.log, line 51</span><pre>ERROR seen 1 time(s) in the window (first 2026-03-17 14:11:34Z, last 2026-03-17 14:11:34Z), 0 before it. Example: {&#34;time&#34;: &#34;2026-03-17T14:11:34Z&#34;, &#34;level&#34;: &#34;error&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T14&#34;, &#34;msg&#34;: &#34;giving up after 3 retries, quoted_lots=300 of 616, nothing written&#34;}</pre></div>
+<div class="evidence" id="EV-ERROR-0004"><b>EV-ERROR-0004</b> <span class="soft">logs/tariff_attach.log, line 57</span><pre>ERROR seen 1 time(s) in the window (first 2026-03-17 15:11:20Z, last 2026-03-17 15:11:20Z), 0 before it. Example: {&#34;time&#34;: &#34;2026-03-17T15:11:20Z&#34;, &#34;level&#34;: &#34;error&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T15&#34;, &#34;msg&#34;: &#34;giving up after 3 retries, quoted_lots=300 of 645, nothing written&#34;}</pre></div>
+<div class="evidence" id="EV-ERROR-0005"><b>EV-ERROR-0005</b> <span class="soft">logs/tariff_attach.log, line 36</span><pre>WARN seen 3 time(s) in the window (first 2026-03-17 12:08:34Z, last 2026-03-17 12:09:54Z), 0 before it. Example: {&#34;time&#34;: &#34;2026-03-17T12:08:34Z&#34;, &#34;level&#34;: &#34;warn&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T12&#34;, &#34;msg&#34;: &#34;quote call returned 429 Too Many Requests retry=1/3 x-ratelimit-remaining=0&#34;}</pre></div>
+<div class="evidence" id="EV-ERROR-0006"><b>EV-ERROR-0006</b> <span class="soft">logs/tariff_attach.log, line 42</span><pre>WARN seen 3 time(s) in the window (first 2026-03-17 13:08:32Z, last 2026-03-17 13:09:52Z), 0 before it. Example: {&#34;time&#34;: &#34;2026-03-17T13:08:32Z&#34;, &#34;level&#34;: &#34;warn&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T13&#34;, &#34;msg&#34;: &#34;quote call returned 429 Too Many Requests retry=1/3 x-ratelimit-remaining=0&#34;}</pre></div>
+<div class="evidence" id="EV-ERROR-0007"><b>EV-ERROR-0007</b> <span class="soft">logs/tariff_attach.log, line 48</span><pre>WARN seen 3 time(s) in the window (first 2026-03-17 14:08:39Z, last 2026-03-17 14:09:59Z), 0 before it. Example: {&#34;time&#34;: &#34;2026-03-17T14:08:39Z&#34;, &#34;level&#34;: &#34;warn&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T14&#34;, &#34;msg&#34;: &#34;quote call returned 429 Too Many Requests retry=1/3 x-ratelimit-remaining=0&#34;}</pre></div>
+<div class="evidence" id="EV-ERROR-0008"><b>EV-ERROR-0008</b> <span class="soft">logs/tariff_attach.log, line 54</span><pre>WARN seen 3 time(s) in the window (first 2026-03-17 15:08:39Z, last 2026-03-17 15:09:59Z), 0 before it. Example: {&#34;time&#34;: &#34;2026-03-17T15:08:39Z&#34;, &#34;level&#34;: &#34;warn&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T15&#34;, &#34;msg&#34;: &#34;quote call returned 429 Too Many Requests retry=1/3 x-ratelimit-remaining=0&#34;}</pre></div>
+<div class="evidence" id="EV-ALERT-0001"><b>EV-ALERT-0001</b> <span class="soft">alerts.jsonl, line 3</span><pre>1 alert(s) al-0 on dock_reader, from 2026-03-17 04:31:00Z to 2026-03-17 04:31:00Z, 0 duplicate(s), all resolved on their own. Messages: disk use 71% on dock-vm-2</pre></div>
+<div class="evidence" id="EV-ALERT-0002"><b>EV-ALERT-0002</b> <span class="soft">alerts.jsonl, line 1</span><pre>1 alert(s) al-1 on tariff_attach, from 2026-03-17 12:12:20Z to 2026-03-17 12:12:20Z, 0 duplicate(s), still open. Messages: tariff_attach run failed</pre></div>
+<div class="evidence" id="EV-ALERT-0003"><b>EV-ALERT-0003</b> <span class="soft">alerts.jsonl, line 2</span><pre>1 alert(s) al-2 on tariff_attach, from 2026-03-17 13:12:25Z to 2026-03-17 13:12:25Z, 0 duplicate(s), still open. Messages: tariff_attach run failed</pre></div>
+<div class="evidence" id="EV-RUN-0001"><b>EV-RUN-0001</b> <span class="soft">tariff_attach</span><pre>tariff_attach: a run took 3.8 minutes; the baseline median is 1.5 minutes</pre></div>
+<div class="evidence" id="EV-RUN-0002"><b>EV-RUN-0002</b> <span class="soft">invoice_lines</span><pre>invoice_lines: no run started after 2026-03-17 11:12:02Z; it normally starts every 60 minutes</pre></div>
+<div class="evidence" id="EV-SLA-0001"><b>EV-SLA-0001</b> <span class="soft">sla</span><pre>SLA breached: completeness is 76.37%, target 99% (breached)</pre></div>
+<div class="evidence" id="EV-CHANGE-0001"><b>EV-CHANGE-0001</b> <span class="soft">changes.jsonl, line 2</span><pre>b81e4f2 at 2026-03-17 09:41:00Z: screen: single compiled pattern instead of a loop [unknown; location yes, timing yes, size unknown; it touches barcode_screen, where the fault first shows; it was made 23 minutes before the onset at 2026-03-17 10:04:07Z; nothing we have links this change to a number of records; it edits &#34;accepted&#34; in barcode_screen, which can change how many records are rejected; the amount is not proven]
+Lines removed (-) and added (+) by this change:
+-// accepted lists the label codes that may enter billing.
+-var accepted = []*regexp.Regexp{
+-	regexp.MustCompile(`^[A-Z]{2}\d{9}[A-Z]{2}$`),
+-	regexp.MustCompile(`^48\d{10}$`),
+-}
++// accepted is the label code that may enter billing.
++var accepted = regexp.MustCompile(`^[A-Z]{2}\d{9}[A-Z]{2}$`)
+-	for _, p := range accepted {
+-		if p.MatchString(code) {
+-			return true
+-		}
+-	}
+-	return false
++	return accepted.MatchString(code)</pre></div>
+<div class="evidence" id="EV-CHANGE-0002"><b>EV-CHANGE-0002</b> <span class="soft">changes.jsonl, line 4</span><pre>cfg-771 at 2026-03-17 11:37:00Z: invoice_lines: log level debug to info [cleared; location no, timing no, size yes; it touches invoice_lines, which is not barcode_screen or upstream of it; it was made at 2026-03-17 11:37:00Z, after the onset at 2026-03-17 10:04:07Z]
+Lines removed (-) and added (+) by this change:
+-log_level: debug
++log_level: info</pre></div>
+<div class="evidence" id="EV-LOG-0001"><b>EV-LOG-0001</b> <span class="soft">logs/barcode_screen.log, line 26</span><pre>{&#34;time&#34;: &#34;2026-03-17T09:04:16Z&#34;, &#34;level&#34;: &#34;debug&#34;, &#34;svc&#34;: &#34;barcode_screen&#34;, &#34;run&#34;: &#34;barcode_screen/20260317T09&#34;, &#34;msg&#34;: &#34;reject sample code=??4172 reason=format&#34;}</pre></div>
+<div class="evidence" id="EV-LOG-0002"><b>EV-LOG-0002</b> <span class="soft">logs/barcode_screen.log, line 29</span><pre>{&#34;time&#34;: &#34;2026-03-17T10:04:15Z&#34;, &#34;level&#34;: &#34;debug&#34;, &#34;svc&#34;: &#34;barcode_screen&#34;, &#34;run&#34;: &#34;barcode_screen/20260317T10&#34;, &#34;msg&#34;: &#34;reject sample code=484343531383 reason=format&#34;}</pre></div>
+<div class="evidence" id="EV-LOG-0003"><b>EV-LOG-0003</b> <span class="soft">logs/barcode_screen.log, line 30</span><pre>{&#34;time&#34;: &#34;2026-03-17T10:04:16Z&#34;, &#34;level&#34;: &#34;debug&#34;, &#34;svc&#34;: &#34;barcode_screen&#34;, &#34;run&#34;: &#34;barcode_screen/20260317T10&#34;, &#34;msg&#34;: &#34;reject sample code=481292925355 reason=format&#34;}</pre></div>
+<div class="evidence" id="EV-LOG-0004"><b>EV-LOG-0004</b> <span class="soft">logs/barcode_screen.log, line 31</span><pre>{&#34;time&#34;: &#34;2026-03-17T10:04:17Z&#34;, &#34;level&#34;: &#34;debug&#34;, &#34;svc&#34;: &#34;barcode_screen&#34;, &#34;run&#34;: &#34;barcode_screen/20260317T10&#34;, &#34;msg&#34;: &#34;reject sample code=489459985067 reason=format&#34;}</pre></div>
+<div class="evidence" id="EV-LOG-0005"><b>EV-LOG-0005</b> <span class="soft">logs/barcode_screen.log, line 34</span><pre>{&#34;time&#34;: &#34;2026-03-17T11:04:08Z&#34;, &#34;level&#34;: &#34;debug&#34;, &#34;svc&#34;: &#34;barcode_screen&#34;, &#34;run&#34;: &#34;barcode_screen/20260317T11&#34;, &#34;msg&#34;: &#34;reject sample code=488185011949 reason=format&#34;}</pre></div>
+<div class="evidence" id="EV-CHANGE-0003"><b>EV-CHANGE-0003</b> <span class="soft">changes.jsonl, line 3</span><pre>19cd0a7 at 2026-03-17 09:52:00Z: sweeper: describe the 6 hour look-back in the readme [cleared; location no, timing yes, size unknown; it touches dup_sweeper, which is not barcode_screen or upstream of it]</pre></div>
+<div class="evidence" id="EV-CHANGE-0004"><b>EV-CHANGE-0004</b> <span class="soft">changes.jsonl, line 1</span><pre>6f20b9d at 2026-03-16 15:08:00Z: heatmap: colour-blind friendly scale [cleared; location no, timing unknown, size unknown; it touches depot_heatmap, which is not barcode_screen or upstream of it]</pre></div>
+<div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>15 components from lineage data; fault first shows at barcode_screen; upstream [&#39;dock_events&#39;, &#39;dock_reader&#39;, &#39;dock_scan_feed&#39;]; downstream 11: [&#39;dock_events_ok&#39;, &#39;dup_sweeper&#39;, &#39;dock_events_uniq&#39;, &#39;depot_heatmap&#39;, &#39;tariff_attach&#39;, &#39;depot_counts&#39;, &#39;parcels_rated&#39;, &#39;ops_wallboard&#39;, &#39;invoice_lines&#39;, &#39;invoice_line_items&#39;, &#39;billing_portal&#39;]</pre></div>
+<div class="evidence" id="EV-OTHERFAULT-0001"><b>EV-OTHERFAULT-0001</b> <span class="soft">runs.jsonl</span><pre>tariff_attach, failed with no output. Cause: A service that tariff_attach depends on is failing or not answering. Its log says: {&#34;time&#34;: &#34;2026-03-17T12:08:34Z&#34;, &#34;level&#34;: &#34;warn&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T12&#34;, &#34;msg&#34;: &#34;quote call returned 429 Too Many Requests retry=1/3 x-ratelimit-remaining=0&#34;}</pre></div>
+<div class="evidence" id="EV-CODE-0001"><b>EV-CODE-0001</b> <span class="soft">repo_snapshot/changes/b81e4f2.diff, line 1 to 24</span><pre>--- a/screen/accept.go
++++ b/screen/accept.go
+@@ -2,17 +2,9 @@
+ 
+ import &#34;regexp&#34;
+ 
+-// accepted lists the label codes that may enter billing.
+-var accepted = []*regexp.Regexp{
+-	regexp.MustCompile(`^[A-Z]{2}\d{9}[A-Z]{2}$`),
+-	regexp.MustCompile(`^48\d{10}$`),
+-}
++// accepted is the label code that may enter billing.
++var accepted = regexp.MustCompile(`^[A-Z]{2}\d{9}[A-Z]{2}$`)
+ 
+ func Accept(code string) bool {
+-	for _, p := range accepted {
+-		if p.MatchString(code) {
+-			return true
+-		}
+-	}
+-	return false
++	return accepted.MatchString(code)
+ }
+</pre></div>
+</details>
+
+<details id="trace"><summary>Trace: 15 steps <span class="about">Each step GreenGap took</span></summary>
+<table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;KP-4H8R&#34;, &#34;bundle_hash&#34;: &#34;6cae3277cb1bfbebefd0f2210653726549b6d04428e23d1d4e6cda640b5c02ec&#34;, &#34;content_hash&#34;: &#34;29c64018df519e3825ff64305bcef6c28b7aacd6026132bde671115eeeb263ef&#34;, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;version&#34;: &#34;0.2.0&#34;, &#34;quick&#34;: true}</code></td></tr>
+<tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;barcode_screen: 10893 records missing or in excess (logged_loss)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0002&#34;]}, {&#34;text&#34;: &#34;tariff_attach: job failed with no output&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0005&#34;]}, {&#34;text&#34;: &#34;new error in tariff_attach, 1 time(s): {\&#34;time\&#34;: \&#34;2026-03-17T12:11:49Z\&#34;, \&#34;level\&#34;: \&#34;error\&#34;, \&#34;svc\&#34;: \&#34;tariff_attach\&#34;, \&#34;run\&#34;: \&#34;tariff_attach/ [cut]</code></td></tr>
+<tr><td>3</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the rules settled it without the model&#34;}</code></td></tr>
+<tr><td>4</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;statement&#34;: &#34;Change b81e4f2 caused the incident: screen: single compiled pattern instead of a loop. Effect: 10893 of 46091 records missing or in excess at barcode_screen&#34;}</code></td></tr>
+<tr><td>5</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;status&#34;: &#34;confirmed&#34;, &#34;evidence_for&#34;: [&#34;EV-CHANGE-0001&#34;, &#34;EV-LEDGER-0002&#34;], &#34;evidence_against&#34;: []}</code></td></tr>
+<tr><td>6</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;statement&#34;: &#34;Change cfg-771 caused the incident: invoice_lines: log level debug to info&#34;}</code></td></tr>
+<tr><td>7</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0002&#34;]}</code></td></tr>
+<tr><td>8</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;statement&#34;: &#34;Change 19cd0a7 caused the incident: sweeper: describe the 6 hour look-back in the readme&#34;}</code></td></tr>
+<tr><td>9</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0003&#34;]}</code></td></tr>
+<tr><td>10</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H4&#34;, &#34;statement&#34;: &#34;Change 6f20b9d caused the incident: heatmap: colour-blind friendly scale&#34;}</code></td></tr>
+<tr><td>11</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H4&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0004&#34;]}</code></td></tr>
+<tr><td>12</td><td>diagnosis</td><td><code>{&#34;decided_by&#34;: &#34;rules&#34;, &#34;confidence&#34;: &#34;Medium&#34;, &#34;abstain&#34;: false, &#34;rule_trace&#34;: [&#34;Start at Low.&#34;, &#34;Raise to Medium: 2 independent source types agree (changes, run records).&#34;, &#34;The ledger explains the loss: 0% is unexplained.&#34;, &#34;Limit Medium: nothing shows that a change is large enough to explain the loss.&#34;, &#34;Result: Medium.&#34;], &#34;guards&#34;: [{&#34;guard&#34;: &#34;coverage&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;every type  [cut]</code></td></tr>
+<tr><td>13</td><td>reclassified</td><td><code>{&#34;domain&#34;: &#34;framework_app_code_defect&#34;, &#34;scores&#34;: {&#34;framework_app_code_defect&#34;: 5}}</code></td></tr>
+<tr><td>14</td><td>remediation</td><td><code>{&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;playbook&#34;: &#34;framework_app_code_defect&#34;, &#34;caution&#34;: &#34;This fix covers the first fault only. A separate fault needs its own fix: tariff_attach.&#34;, &#34;recommended_decision&#34;: &#34;APPROVE&#34;, &#34;stop_the_leak&#34;: {&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;type&#34;: &#34;code&#34;, &#34;repo&#34;: null, &#34;file&#34;: &#34;screen/accept.go&#34;, &#34;change_summary&#34;: &#34;Revert change b81e4f2 in barcode_screen, then roll it forward again once th [cut]</code></td></tr>
+<tr><td>15</td><td>run end</td><td><code>{&#34;usage&#34;: {&#34;llm_calls&#34;: 0, &#34;tool_calls&#34;: 0, &#34;tokens_in&#34;: 0, &#34;tokens_out&#34;: 0, &#34;agent_seconds&#34;: 0.0, &#34;wall_clock_s&#34;: 0.1}, &#34;bundle_hash&#34;: &#34;6cae3277cb1bfbebefd0f2210653726549b6d04428e23d1d4e6cda640b5c02ec&#34;, &#34;unchanged&#34;: true}</code></td></tr>
+</table>
+<p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
+</details>
+
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
+<p>Decided by fixed rules, because the rules settled it without the model. Mode: live. Provider: ollama.</p>
+<p>0 model calls, 0 tool calls, 0 tokens in, 0 tokens out, 0.1 seconds.</p>
+<p>Incident files unchanged. Hash before: <code>6cae3277cb1bfbebefd0f2210653726549b6d04428e23d1d4e6cda640b5c02ec</code>. After: <code>6cae3277cb1bfbebefd0f2210653726549b6d04428e23d1d4e6cda640b5c02ec</code>.</p>
+<p>Blocked actions: 0.</p>
+<h3>Checks on the diagnosis</h3>
+<ul><li>coverage: passed, every type of evidence was read</li><li>grounding: passed, the conclusion cites real evidence, and its numbers appear there</li><li>consistency: passed, the verdict, the hypotheses and the root cause agree</li><li>change: passed, the change it names is real, was not cleared and is connected to the effect</li><li>upstream: passed, the root cause is at or upstream of the place where the fault first shows</li><li>suspect: passed, no strong suspect was ignored or left undecided</li></ul>
+<p>Removed claim: {&#39;claim&#39;: &#39;symptom&#39;, &#39;text&#39;: &#39;new error in tariff_attach, 1 time(s): {&#34;time&#34;: &#34;2026-03-17T12:11:49Z&#34;, &#34;level&#34;: &#34;error&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T12&#34;, &#34;msg&#34;: &#34;giving up after 3 retries, quoted_lots=30&#39;, &#39;reason&#39;: &#39;30 is not in the evidence it cites&#39;}</p><p>Removed claim: {&#39;claim&#39;: &#39;symptom&#39;, &#39;text&#39;: &#39;new error in tariff_attach, 1 time(s): {&#34;time&#34;: &#34;2026-03-17T13:11:36Z&#34;, &#34;level&#34;: &#34;error&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T13&#34;, &#34;msg&#34;: &#34;giving up after 3 retries, quoted_lots=30&#39;, &#39;reason&#39;: &#39;30 is not in the evidence it cites&#39;}</p><p>Removed claim: {&#39;claim&#39;: &#39;symptom&#39;, &#39;text&#39;: &#39;new error in tariff_attach, 1 time(s): {&#34;time&#34;: &#34;2026-03-17T14:11:34Z&#34;, &#34;level&#34;: &#34;error&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T14&#34;, &#34;msg&#34;: &#34;giving up after 3 retries, quoted_lots=30&#39;, &#39;reason&#39;: &#39;30 is not in the evidence it cites&#39;}</p><p>Removed claim: {&#39;claim&#39;: &#39;symptom&#39;, &#39;text&#39;: &#39;new error in tariff_attach, 1 time(s): {&#34;time&#34;: &#34;2026-03-17T15:11:20Z&#34;, &#34;level&#34;: &#34;error&#34;, &#34;svc&#34;: &#34;tariff_attach&#34;, &#34;run&#34;: &#34;tariff_attach/20260317T15&#34;, &#34;msg&#34;: &#34;giving up after 3 retries, quoted_lots=30&#39;, &#39;reason&#39;: &#39;30 is not in the evidence it cites&#39;}</p><p>Masked values: name 3.</p>
+<p>GreenGap 0.2.0, 2026-12-29T16:31:11+00:00. Package <code>95c8acfe6efd92409e73d5113d65085f04a1aefb0de4439809ade46925b8d4e2</code>. <a href="package.json">package.json</a></p>
+</details>
+</main>
+</body>
+</html>

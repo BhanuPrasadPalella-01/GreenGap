@@ -1,0 +1,8 @@
+--- a/deploy/invoice_lines.yaml
++++ b/deploy/invoice_lines.yaml
+@@ -1,4 +1,4 @@
+ name: invoice_lines
+ schedule: "12 * * * *"
+-log_level: debug
++log_level: info
+ replicas: 1

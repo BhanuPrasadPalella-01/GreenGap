@@ -1,0 +1,22 @@
+{
+  "incident_id": "GS-0B9Y",
+  "signal": {
+    "type": "row_count",
+    "source": "trend-check",
+    "message": "capacity_board pallet count well below last week",
+    "ts": "2026-08-19T09:20:00Z"
+  },
+  "window": {
+    "start": "2026-08-19T04:30:00Z",
+    "end": "2026-08-19T11:30:00Z"
+  },
+  "business": {
+    "unit": "pallets",
+    "sla": {
+      "completeness_pct": 98.5
+    },
+    "criticality": {
+      "capacity_board": "medium"
+    }
+  }
+}

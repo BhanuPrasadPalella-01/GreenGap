@@ -1,0 +1,23 @@
+{
+  "incident_id": "RB-C60W",
+  "signal": {
+    "type": "row_count",
+    "source": "finance-recon",
+    "message": "invoice_feed lines do not match partner_manifests",
+    "ts": "2026-09-17T07:30:00Z"
+  },
+  "window": {
+    "start": "2026-09-14T00:00:00Z",
+    "end": "2026-09-17T08:30:00Z"
+  },
+  "business": {
+    "unit": "manifest_lines",
+    "sla": {
+      "completeness_pct": 99.5
+    },
+    "criticality": {
+      "invoice_feed": "high",
+      "hub_sla": "medium"
+    }
+  }
+}

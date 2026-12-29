@@ -1,0 +1,1003 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "QJ-3V7E",
+  "generated_at": "2026-12-29T16:31:12+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "no open change with a recorded edit was left for the model to judge",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "69863 of 193693 gps pings went missing at route_rollup. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV1",
+    "severity_justification": "69863 gps pings affected (records missing or in excess, 36.1% of input); SLA unknown: an SLA was provided but the data to check it was not; 4 downstream component(s): route_pings, eta_refresh, eta_live, driver_app; critical: eta_live=high. Score 6.",
+    "first_affected_component": "route_rollup",
+    "onset": "2026-02-11 18:22:57Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "route_rollup: 69863 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "handheld_sub undelivered_messages reached 371307, usual range 0 to 0",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      },
+      {
+        "text": "ingress_puller cpu_pct reached 9, usual range 30.8805 to 53.1195",
+        "evidence": [
+          "EV-METRIC-0002"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [
+      "ingress_puller: a run took 4.5 minutes; the baseline median is 1.8 minutes"
+    ],
+    "domain_scores": {
+      "data_pipeline_failure": 2
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "q-71"
+      ],
+      "components": [
+        "eta_live"
+      ],
+      "messages": [
+        "share of active routes with an ETA under 60%"
+      ],
+      "first": "2026-02-11 18:50:00Z",
+      "last": "2026-02-11 18:50:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "route_rollup",
+    "abnormal_records": 69863,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "ingress_puller",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 385089,
+        "n_out": 385089,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 12,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 6,
+          "median_in": 62526.0,
+          "median_out": 62526.0
+        },
+        "volume": {
+          "median_in": 22569.0,
+          "baseline_median_in": 62526.0,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            31,
+            31
+          ],
+          [
+            36,
+            36
+          ],
+          [
+            41,
+            41
+          ],
+          [
+            46,
+            46
+          ],
+          [
+            51,
+            51
+          ],
+          [
+            56,
+            56
+          ],
+          [
+            61,
+            61
+          ],
+          [
+            66,
+            66
+          ],
+          [
+            71,
+            71
+          ],
+          [
+            76,
+            76
+          ],
+          [
+            81,
+            81
+          ],
+          [
+            86,
+            86
+          ]
+        ]
+      },
+      {
+        "name": "shape_check",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 385089,
+        "n_out": 384773,
+        "logged": {
+          "rejected": 316
+        },
+        "missing": 316,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 316
+        },
+        "runs_checked": 12,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 6,
+          "median_in": 62526.0,
+          "median_out": 62484.5
+        },
+        "volume": {
+          "median_in": 22569.0,
+          "baseline_median_in": 62526.0,
+          "unusual": true
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            32,
+            32
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            42,
+            42
+          ],
+          [
+            47,
+            47
+          ],
+          [
+            52,
+            52
+          ],
+          [
+            57,
+            57
+          ],
+          [
+            62,
+            62
+          ],
+          [
+            67,
+            67
+          ],
+          [
+            72,
+            72
+          ],
+          [
+            77,
+            77
+          ],
+          [
+            82,
+            82
+          ],
+          [
+            87,
+            87
+          ]
+        ]
+      },
+      {
+        "name": "gps_snap",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 384773,
+        "n_out": 374739,
+        "logged": {
+          "filtered": 10034
+        },
+        "missing": 10034,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "filtered": 10034
+        },
+        "runs_checked": 12,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 6,
+          "median_in": 62484.5,
+          "median_out": 60581.5
+        },
+        "volume": {
+          "median_in": 22551.0,
+          "baseline_median_in": 62484.5,
+          "unusual": true
+        },
+        "notes": [
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            33,
+            33
+          ],
+          [
+            38,
+            38
+          ],
+          [
+            43,
+            43
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            53,
+            53
+          ],
+          [
+            58,
+            58
+          ],
+          [
+            63,
+            63
+          ],
+          [
+            68,
+            68
+          ],
+          [
+            73,
+            73
+          ],
+          [
+            78,
+            78
+          ],
+          [
+            83,
+            83
+          ],
+          [
+            88,
+            88
+          ]
+        ]
+      },
+      {
+        "name": "route_rollup",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 193693,
+        "n_out": 123830,
+        "logged": {
+          "filtered": 69863
+        },
+        "missing": 69863,
+        "unexplained": 0,
+        "anomalous": {
+          "filtered": 69863
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 12,
+        "runs_abnormal": 9,
+        "onset": "2026-02-11 18:22:57Z",
+        "onset_end": null,
+        "last_healthy": "2026-02-11 18:07:54Z",
+        "baseline": {
+          "runs": 6,
+          "median_in": 60581.5,
+          "median_out": 59837.0
+        },
+        "volume": {
+          "median_in": 21949.0,
+          "baseline_median_in": 60581.5,
+          "unusual": true
+        },
+        "notes": [
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered rate is 36.22%, baseline median is 1.34%",
+          "filtered rate is 34.73%, baseline median is 1.34%",
+          "filtered rate is 35.43%, baseline median is 1.34%",
+          "filtered rate is 33.34%, baseline median is 1.34%",
+          "filtered rate is 33.65%, baseline median is 1.34%",
+          "filtered rate is 37.17%, baseline median is 1.34%",
+          "filtered rate is 39.59%, baseline median is 1.34%",
+          "filtered rate is 40.71%, baseline median is 1.34%",
+          "filtered rate is 33.64%, baseline median is 1.34%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            49,
+            49
+          ],
+          [
+            54,
+            54
+          ],
+          [
+            59,
+            59
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            69,
+            69
+          ],
+          [
+            74,
+            74
+          ],
+          [
+            79,
+            79
+          ],
+          [
+            84,
+            84
+          ],
+          [
+            89,
+            89
+          ]
+        ]
+      },
+      {
+        "name": "eta_refresh",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 302137,
+        "n_out": 302137,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 12,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 6,
+          "median_in": 59837.0,
+          "median_out": 59837.0
+        },
+        "volume": {
+          "median_in": 14026.5,
+          "baseline_median_in": 59837.0,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            35,
+            35
+          ],
+          [
+            40,
+            40
+          ],
+          [
+            45,
+            45
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            55,
+            55
+          ],
+          [
+            60,
+            60
+          ],
+          [
+            65,
+            65
+          ],
+          [
+            70,
+            70
+          ],
+          [
+            75,
+            75
+          ],
+          [
+            80,
+            80
+          ],
+          [
+            85,
+            85
+          ],
+          [
+            90,
+            90
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "0be2c67",
+      "ts": "2026-02-11 17:46:00Z",
+      "type": "commit",
+      "components": [
+        "route_rollup"
+      ],
+      "summary": "route_rollup: note who owns the threshold",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches route_rollup, where the fault first shows; it was made at 2026-02-11 17:46:00Z, but a healthy run started later, at 2026-02-11 18:07:54Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "f3a11d8",
+      "ts": "2026-02-10 09:20:00Z",
+      "type": "commit",
+      "components": [
+        "gps_snap"
+      ],
+      "summary": "gps_snap: refresh road tiles for Friesland",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches gps_snap, upstream of route_rollup; it was made at 2026-02-10 09:20:00Z, but a healthy run started later, at 2026-02-11 18:07:54Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "rel-5.2.1",
+      "ts": "2026-02-11 18:04:00Z",
+      "type": "deploy",
+      "components": [
+        "eta_refresh"
+      ],
+      "summary": "eta_refresh 5.2.1, new base image",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches eta_refresh, which is not route_rollup or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change 0be2c67 caused the incident: route_rollup: note who owns the threshold",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change f3a11d8 caused the incident: gps_snap: refresh road tiles for Friesland",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change rel-5.2.1 caused the incident: eta_refresh 5.2.1, new base image",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "The cause is unknown. What is known: 69863 of 193693 records missing or in excess at route_rollup",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0004"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-02-10 09:20:00Z",
+      "event": "change f3a11d8: gps_snap: refresh road tiles for Friesland",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-02-11 17:46:00Z",
+      "event": "change 0be2c67: route_rollup: note who owns the threshold",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-02-11 18:22:57Z",
+      "event": "first abnormal run at route_rollup",
+      "evidence": [
+        "EV-LEDGER-0004"
+      ]
+    },
+    {
+      "ts": "2026-02-11 18:50:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "route_rollup: 69863 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "handheld_sub undelivered_messages reached 371307, usual range 0 to 0",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      },
+      {
+        "text": "ingress_puller cpu_pct reached 9, usual range 30.8805 to 53.1195",
+        "evidence": [
+          "EV-METRIC-0002"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change 0be2c67 caused the incident: route_rollup: note who owns the threshold",
+      "Not settled: Change f3a11d8 caused the incident: gps_snap: refresh road tiles for Friesland",
+      "Not settled: The cause is unknown. What is known: 69863 of 193693 records missing or in excess at route_rollup"
+    ],
+    "could_not_check": [
+      "Change 0be2c67 could not be cleared or confirmed: it touches route_rollup, where the fault first shows; it was made at 2026-02-11 17:46:00Z, but a healthy run started later, at 2026-02-11 18:07:54Z; nothing we have links this change to a number of records",
+      "Change f3a11d8 could not be cleared or confirmed: it touches gps_snap, upstream of route_rollup; it was made at 2026-02-10 09:20:00Z, but a healthy run started later, at 2026-02-11 18:07:54Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at route_rollup.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "route_rollup",
+        "route_pings",
+        "eta_refresh",
+        "eta_live",
+        "driver_app"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at route_rollup on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0004",
+        "EV-CHANGE-0001",
+        "EV-CHANGE-0002"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-02-11 18:22:57Z until the fix is live.",
+        "Recover 69863 records that route_rollup removed as filtered. Read them again from pings_on_road.",
+        "Merge the recovered records of route_rollup into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: route_pings, eta_refresh, eta_live, driver_app."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that route_rollup can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 69863 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at route_rollup on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0004"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "2dd83a6c6c2a2fab65c216e7108c2ad691c5e296bb767de078356cdad496d8b5",
+    "bundle_hash_after": "2dd83a6c6c2a2fab65c216e7108c2ad691c5e296bb767de078356cdad496d8b5",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "slo-bot",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-02-11T18:50:00Z volume: eta_live covers far fewer active routes than normal [signal time 2026-02-11 18:50:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        31,
+        86
+      ],
+      "excerpt_masked": "ingress_puller: status balanced; in=385089 out=385089 missing=0 unexplained=0 abnormal=0; runs checked 12, abnormal 0; baseline of 6 runs, median in 62526, median out 62526; unusual input volume: about 22569 records per run, baseline 62526"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        32,
+        87
+      ],
+      "excerpt_masked": "shape_check: status balanced; in=385089 out=384773 rejected=316 missing=316 unexplained=0 abnormal=0; runs checked 12, abnormal 0; baseline of 6 runs, median in 62526, median out 62484.5; unusual input volume: about 22569 records per run, baseline 62526; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        33,
+        88
+      ],
+      "excerpt_masked": "gps_snap: status balanced; in=384773 out=374739 filtered=10034 missing=10034 unexplained=0 abnormal=0; runs checked 12, abnormal 0; baseline of 6 runs, median in 62484.5, median out 60581.5; unusual input volume: about 22551 records per run, baseline 62484.5; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        49,
+        89
+      ],
+      "excerpt_masked": "route_rollup: status logged_loss; in=193693 out=123830 filtered=69863 missing=69863 unexplained=0 abnormal=69863; runs checked 12, abnormal 9; onset 2026-02-11 18:22:57Z; baseline of 6 runs, median in 60581.5, median out 59837; unusual input volume: about 21949 records per run, baseline 60581.5; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered rate is 36.22%, baseline median is 1.34%; filtered rate is 34.73%, baseline median is 1.34%; filtered rate is 35.43%, baseline median is 1.34%; filtered rate is 33.34%, baseline median is 1.34%; filtered rate is 33.65%, baseline median is 1.34%; filtered rate is 37.17%, baseline median is 1.34%; filtered rate is 39.59%, baseline median is 1.34%; filtered rate is 40.71%, baseline median is 1.34%; filtered rate is 33.64%, baseline median is 1.34%"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        35,
+        90
+      ],
+      "excerpt_masked": "eta_refresh: status balanced; in=302137 out=302137 missing=0 unexplained=0 abnormal=0; runs checked 12, abnormal 0; baseline of 6 runs, median in 59837, median out 59837; unusual input volume: about 14026.5 records per run, baseline 59837"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) q-71 on eta_live, from 2026-02-11 18:50:00Z to 2026-02-11 18:50:00Z, 0 duplicate(s), still open. Messages: share of active routes with an ETA under 60%"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "handheld_sub",
+      "path": "metrics.csv",
+      "lines": [
+        37,
+        37
+      ],
+      "excerpt_masked": "handheld_sub undelivered_messages: furthest value 371307, normal range 0 to 0 from 6 earlier point(s), outside the range, first outside at 2026-02-11 18:29:00Z"
+    },
+    {
+      "id": "EV-METRIC-0002",
+      "kind": "METRIC",
+      "source": "ingress_puller",
+      "path": "metrics.csv",
+      "lines": [
+        53,
+        53
+      ],
+      "excerpt_masked": "ingress_puller cpu_pct: furthest value 9, normal range 30.8805 to 53.1195 from 6 earlier point(s), outside the range, first outside at 2026-02-11 18:29:00Z"
+    },
+    {
+      "id": "EV-METRIC-0003",
+      "kind": "METRIC",
+      "source": "handheld_sub",
+      "path": "metrics.csv",
+      "lines": [
+        14,
+        14
+      ],
+      "excerpt_masked": "handheld_sub messages_published: furthest value 65463, normal range 56273.4 to 68778.6 from 6 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-RUN-0001",
+      "kind": "RUN",
+      "source": "ingress_puller",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "ingress_puller: a run took 4.5 minutes; the baseline median is 1.8 minutes"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA unknown: an SLA was provided but the data to check it was not"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "0be2c67 at 2026-02-11 17:46:00Z: route_rollup: note who owns the threshold [unknown; location yes, timing unknown, size unknown; it touches route_rollup, where the fault first shows; it was made at 2026-02-11 17:46:00Z, but a healthy run started later, at 2026-02-11 18:07:54Z; nothing we have links this change to a number of records]\nLines removed (-) and added (+) by this change:\n-min_pings = 8\n+min_pings = 8  # agreed with route planning"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "f3a11d8 at 2026-02-10 09:20:00Z: gps_snap: refresh road tiles for Friesland [unknown; location yes, timing unknown, size unknown; it touches gps_snap, upstream of route_rollup; it was made at 2026-02-10 09:20:00Z, but a healthy run started later, at 2026-02-11 18:07:54Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "rel-5.2.1 at 2026-02-11 18:04:00Z: eta_refresh 5.2.1, new base image [cleared; location no, timing unknown, size unknown; it touches eta_refresh, which is not route_rollup or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "12 components from lineage data; fault first shows at route_rollup; upstream ['pings_on_road', 'gps_snap', 'handheld_ok', 'shape_check', 'handheld_raw', 'ingress_puller', 'handheld_sub']; downstream 4: ['route_pings', 'eta_refresh', 'eta_live', 'driver_app']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

@@ -1,0 +1,22 @@
+2026-09-07 02:40:07 | INFO | weight_band | started, partition 2026-09-07
+2026-09-07 02:43:28 | INFO | weight_band | finished, read 409183 wrote 409183
+2026-09-08 02:40:03 | INFO | weight_band | started, partition 2026-09-08
+2026-09-08 02:44:02 | INFO | weight_band | finished, read 403708 wrote 403708
+2026-09-09 02:40:08 | INFO | weight_band | started, partition 2026-09-09
+2026-09-09 02:43:57 | INFO | weight_band | finished, read 399387 wrote 399387
+2026-09-10 02:40:04 | INFO | weight_band | started, partition 2026-09-10
+2026-09-10 02:43:28 | INFO | weight_band | finished, read 398883 wrote 398883
+2026-09-11 02:40:09 | INFO | weight_band | started, partition 2026-09-11
+2026-09-11 02:44:04 | INFO | weight_band | finished, read 404822 wrote 404822
+2026-09-12 02:40:05 | INFO | weight_band | started, partition 2026-09-12
+2026-09-12 02:43:38 | INFO | weight_band | finished, read 227338 wrote 227338
+2026-09-13 02:40:04 | INFO | weight_band | started, partition 2026-09-13
+2026-09-13 02:43:53 | INFO | weight_band | finished, read 224670 wrote 224670
+2026-09-14 02:40:02 | INFO | weight_band | started, partition 2026-09-14
+2026-09-14 02:43:23 | INFO | weight_band | finished, read 401247 wrote 401247
+2026-09-15 02:40:04 | INFO | weight_band | started, partition 2026-09-15
+2026-09-15 02:43:37 | INFO | weight_band | finished, read 357295 wrote 357295
+2026-09-16 02:40:08 | INFO | weight_band | started, partition 2026-09-16
+2026-09-16 02:43:30 | INFO | weight_band | finished, read 366389 wrote 366389
+2026-09-17 02:40:04 | INFO | weight_band | started, partition 2026-09-17
+2026-09-17 02:43:09 | INFO | weight_band | finished, read 356477 wrote 356477

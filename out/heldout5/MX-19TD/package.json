@@ -1,0 +1,1135 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "MX-19TD",
+  "generated_at": "2026-12-29T16:31:12+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "no open change with a recorded edit was left for the model to judge",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "100017 of 321870 locker events went missing at locker_clock_align. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV1",
+    "severity_justification": "100017 locker events affected (records missing or in excess, 31.1% of input); SLA met: last successful run ended 2 minutes before the signal, limit 30 minutes (met); 8 downstream component(s): locker_timed, state_change_filter, locker_changes, stop_sequence_builder, stop_sequences, locker_status_sink; critical: locker_availability=high. Score 7.",
+    "first_affected_component": "locker_clock_align",
+    "onset": "2026-05-06 13:01:48Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "locker_clock_align: 100017 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "stop_sequence_builder: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "new error in stop_sequence_builder, 8 time(s): 06-May-2026 13:35:50.169 ERROR [main] c.p.lockers.SequenceJob - Job aborted due to stage failure: Task 11 in stage 3.0 failed 4 times",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "new error in stop_sequence_builder, 8 time(s): org.apache.spark.SparkException: Job aborted due to stage failure: ExecutorLostFailure (executor 2 exited)",
+        "evidence": [
+          "EV-ERROR-0002"
+        ]
+      },
+      {
+        "text": "new error in stop_sequence_builder, 8 time(s): Caused by: java.lang.OutOfMemoryError: Java heap space",
+        "evidence": [
+          "EV-ERROR-0003"
+        ]
+      },
+      {
+        "text": "locker_status_sink: no run started after 2026-05-06 13:22:49Z; it normally starts every 15 minutes",
+        "evidence": [
+          "EV-RUN-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [
+      {
+        "text": "all 2 metric(s) with a baseline stayed inside their usual range",
+        "evidence": [
+          "EV-METRIC-0001",
+          "EV-METRIC-0002"
+        ]
+      }
+    ],
+    "notes": [],
+    "domain_scores": {
+      "data_pipeline_failure": 2,
+      "framework_app_code_defect": 1
+    }
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "locker_clock_align",
+    "abnormal_records": 100017,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "locker_feed_in",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 383636,
+        "n_out": 383636,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 12,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 8,
+          "median_in": 31996.5,
+          "median_out": 31996.5
+        },
+        "volume": {
+          "median_in": 31852.5,
+          "baseline_median_in": 31996.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            41,
+            41
+          ],
+          [
+            46,
+            46
+          ],
+          [
+            51,
+            51
+          ],
+          [
+            56,
+            56
+          ],
+          [
+            61,
+            61
+          ],
+          [
+            65,
+            65
+          ],
+          [
+            69,
+            69
+          ],
+          [
+            73,
+            73
+          ],
+          [
+            77,
+            77
+          ],
+          [
+            81,
+            81
+          ],
+          [
+            85,
+            85
+          ],
+          [
+            89,
+            89
+          ]
+        ]
+      },
+      {
+        "name": "locker_clock_align",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 321870,
+        "n_out": 221853,
+        "logged": {
+          "rejected": 100017
+        },
+        "missing": 100017,
+        "unexplained": 0,
+        "anomalous": {
+          "rejected": 100017
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 12,
+        "runs_abnormal": 10,
+        "onset": "2026-05-06 13:01:48Z",
+        "onset_end": null,
+        "last_healthy": "2026-05-06 12:46:41Z",
+        "baseline": {
+          "runs": 8,
+          "median_in": 31996.5,
+          "median_out": 31928.0
+        },
+        "volume": {
+          "median_in": 31852.5,
+          "baseline_median_in": 31996.5,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected rate is 31.94%, baseline median is 0.19%",
+          "rejected rate is 31.75%, baseline median is 0.19%",
+          "rejected rate is 30.99%, baseline median is 0.19%",
+          "rejected rate is 30.72%, baseline median is 0.19%",
+          "rejected rate is 30.45%, baseline median is 0.19%",
+          "rejected rate is 29.76%, baseline median is 0.19%",
+          "rejected rate is 30.52%, baseline median is 0.19%",
+          "rejected rate is 32.07%, baseline median is 0.19%",
+          "rejected rate is 30.21%, baseline median is 0.19%",
+          "rejected rate is 32.20%, baseline median is 0.19%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            52,
+            52
+          ],
+          [
+            57,
+            57
+          ],
+          [
+            62,
+            62
+          ],
+          [
+            66,
+            66
+          ],
+          [
+            70,
+            70
+          ],
+          [
+            74,
+            74
+          ],
+          [
+            78,
+            78
+          ],
+          [
+            82,
+            82
+          ],
+          [
+            86,
+            86
+          ],
+          [
+            90,
+            90
+          ]
+        ]
+      },
+      {
+        "name": "state_change_filter",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 283495,
+        "n_out": 164569,
+        "logged": {
+          "filtered": 118926
+        },
+        "missing": 118926,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "filtered": 118926
+        },
+        "runs_checked": 12,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 8,
+          "median_in": 31928.0,
+          "median_out": 18435.0
+        },
+        "volume": {
+          "median_in": 22485.5,
+          "baseline_median_in": 31928.0,
+          "unusual": false
+        },
+        "notes": [
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            43,
+            43
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            53,
+            53
+          ],
+          [
+            58,
+            58
+          ],
+          [
+            63,
+            63
+          ],
+          [
+            67,
+            67
+          ],
+          [
+            71,
+            71
+          ],
+          [
+            75,
+            75
+          ],
+          [
+            79,
+            79
+          ],
+          [
+            83,
+            83
+          ],
+          [
+            87,
+            87
+          ],
+          [
+            91,
+            91
+          ]
+        ]
+      },
+      {
+        "name": "stop_sequence_builder",
+        "kind": "job",
+        "status": "zero_output_job_failed",
+        "statuses": [
+          "zero_output_job_failed"
+        ],
+        "n_in": 102986,
+        "n_out": 0,
+        "logged": {},
+        "missing": 102986,
+        "unexplained": null,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 12,
+        "runs_abnormal": 8,
+        "onset": "2026-05-06 13:33:50Z",
+        "onset_end": null,
+        "last_healthy": "2026-05-06 13:18:51Z",
+        "baseline": {
+          "runs": 8,
+          "median_in": 18435.0,
+          "median_out": 18435.0
+        },
+        "volume": {
+          "median_in": 12989.5,
+          "baseline_median_in": 18435.0,
+          "unusual": false
+        },
+        "notes": [
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            64,
+            64
+          ],
+          [
+            68,
+            68
+          ],
+          [
+            72,
+            72
+          ],
+          [
+            76,
+            76
+          ],
+          [
+            80,
+            80
+          ],
+          [
+            84,
+            84
+          ],
+          [
+            88,
+            88
+          ],
+          [
+            92,
+            92
+          ]
+        ]
+      },
+      {
+        "name": "locker_status_sink",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 61583,
+        "n_out": 61583,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 8,
+          "median_in": 18435.0,
+          "median_out": 18435.0
+        },
+        "volume": {
+          "median_in": 15532.0,
+          "baseline_median_in": 18435.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            45,
+            45
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            55,
+            55
+          ],
+          [
+            60,
+            60
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "e7710ac",
+      "ts": "2026-05-06 12:48:00Z",
+      "type": "commit",
+      "components": [
+        "locker_clock_align"
+      ],
+      "summary": "ClockAlign: rename local variable, no behaviour change",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches locker_clock_align, where the fault first shows; it was made 14 minutes before the onset at 2026-05-06 13:01:48Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "CONF-3318",
+      "ts": "2026-05-06 13:21:00Z",
+      "type": "config",
+      "components": [
+        "stop_sequence_builder"
+      ],
+      "summary": "Right-size executors after the monthly cost review",
+      "fit": {
+        "location": "no",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches stop_sequence_builder, which is not locker_clock_align or upstream of it; it was made at 2026-05-06 13:21:00Z, after the onset at 2026-05-06 13:01:48Z",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "DEP-902",
+      "ts": "2026-05-06 08:15:00Z",
+      "type": "deploy",
+      "components": [
+        "locker_status_sink"
+      ],
+      "summary": "locker_status_sink 4.11.2, dependency updates only",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches locker_status_sink, which is not locker_clock_align or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change e7710ac caused the incident: ClockAlign: rename local variable, no behaviour change",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change CONF-3318 caused the incident: Right-size executors after the monthly cost review",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "Change DEP-902 caused the incident: locker_status_sink 4.11.2, dependency updates only",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "The cause is unknown. What is known: 100017 of 321870 records missing or in excess at locker_clock_align",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-05-06 12:48:00Z",
+      "event": "change e7710ac: ClockAlign: rename local variable, no behaviour change",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-05-06 13:01:48Z",
+      "event": "first abnormal run at locker_clock_align",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    {
+      "ts": "2026-05-06 13:35:50Z",
+      "event": "first new error in stop_sequence_builder",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-05-06 14:57:40Z",
+      "event": "first new error in locker_clock_align",
+      "evidence": [
+        "EV-ERROR-0004"
+      ]
+    },
+    {
+      "ts": "2026-05-06 15:12:40Z",
+      "event": "first new error in locker_clock_align",
+      "evidence": [
+        "EV-ERROR-0005"
+      ]
+    },
+    {
+      "ts": "2026-05-06 15:20:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "locker_clock_align: 100017 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "stop_sequence_builder: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "new error in stop_sequence_builder, 8 time(s): 06-May-2026 13:35:50.169 ERROR [main] c.p.lockers.SequenceJob - Job aborted due to stage failure: Task 11 in stage 3.0 failed 4 times",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "new error in stop_sequence_builder, 8 time(s): org.apache.spark.SparkException: Job aborted due to stage failure: ExecutorLostFailure (executor 2 exited)",
+        "evidence": [
+          "EV-ERROR-0002"
+        ]
+      },
+      {
+        "text": "new error in stop_sequence_builder, 8 time(s): Caused by: java.lang.OutOfMemoryError: Java heap space",
+        "evidence": [
+          "EV-ERROR-0003"
+        ]
+      },
+      {
+        "text": "locker_status_sink: no run started after 2026-05-06 13:22:49Z; it normally starts every 15 minutes",
+        "evidence": [
+          "EV-RUN-0001"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [
+      {
+        "component": "stop_sequence_builder",
+        "change_id": "CONF-3318",
+        "text": "stop_sequence_builder has a second, separate fault, failed with no output. Cause: change CONF-3318: Right-size executors after the monthly cost review (it touches stop_sequence_builder, where the fault first shows; it was made 13 minutes before the onset at 2026-05-06 13:33:50Z; no records were lost, but the change and the error share executor, spark; it edits \"spark.executor.memory=8g\", and the new error is about memory; the amount is not proven)",
+        "evidence": [
+          "EV-OTHERFAULT-0001",
+          "EV-LEDGER-0004",
+          "EV-CHANGE-0002"
+        ],
+        "fix": "Revert change CONF-3318 in stop_sequence_builder, then roll it forward again once the problem is corrected.",
+        "proposed_diff": "--- a/conf/stop_sequence_builder.properties\n+++ b/conf/stop_sequence_builder.properties\n@@ -1,5 +1,5 @@\n job=stop_sequence_builder\n spark.executor.instances=4\n-spark.executor.memory=3g\n+spark.executor.memory=8g\n spark.executor.cores=2\n spark.sql.shuffle.partitions=64\n"
+      }
+    ],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change e7710ac caused the incident: ClockAlign: rename local variable, no behaviour change",
+      "Not settled: The cause is unknown. What is known: 100017 of 321870 records missing or in excess at locker_clock_align"
+    ],
+    "could_not_check": [
+      "no alerts provided",
+      "Change e7710ac could not be cleared or confirmed: it touches locker_clock_align, where the fault first shows; it was made 14 minutes before the onset at 2026-05-06 13:01:48Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at locker_clock_align. Check these changes first: e7710ac.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "locker_clock_align",
+        "locker_timed",
+        "state_change_filter",
+        "locker_changes",
+        "stop_sequence_builder",
+        "stop_sequences",
+        "locker_status_sink",
+        "locker_availability",
+        "customer_app"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at locker_clock_align on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0002"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-05-06 13:01:48Z until the fix is live.",
+        "Recover 100017 rejected records at locker_clock_align. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from locker_raw.",
+        "Merge the recovered records of locker_clock_align into the destination on the business key. Do not append them.",
+        "Rerun stop_sequence_builder from locker_changes for the failed runs, writing to a staging table first.",
+        "Rerun what depends on it, in this order: locker_timed, state_change_filter, locker_changes, stop_sequence_builder, stop_sequences, locker_status_sink, locker_availability, customer_app."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that locker_clock_align can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 100017 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at locker_clock_align on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0004"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "c8b04bc25273b14b0a44d2bfeb316d6555657d88877c7ba695ca1cd1e999a78f",
+    "bundle_hash_after": "c8b04bc25273b14b0a44d2bfeb316d6555657d88877c7ba695ca1cd1e999a78f",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.2
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "app-slo",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-05-06T15:20:00Z freshness: locker_availability is more than 60 minutes old [signal time 2026-05-06 15:20:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        41,
+        89
+      ],
+      "excerpt_masked": "locker_feed_in: status balanced; in=383636 out=383636 missing=0 unexplained=0 abnormal=0; runs checked 12, abnormal 0; baseline of 8 runs, median in 31996.5, median out 31996.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        52,
+        90
+      ],
+      "excerpt_masked": "locker_clock_align: status logged_loss; in=321870 out=221853 rejected=100017 missing=100017 unexplained=0 abnormal=100017; runs checked 12, abnormal 10; onset 2026-05-06 13:01:48Z; baseline of 8 runs, median in 31996.5, median out 31928; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected rate is 31.94%, baseline median is 0.19%; rejected rate is 31.75%, baseline median is 0.19%; rejected rate is 30.99%, baseline median is 0.19%; rejected rate is 30.72%, baseline median is 0.19%; rejected rate is 30.45%, baseline median is 0.19%; rejected rate is 29.76%, baseline median is 0.19%; rejected rate is 30.52%, baseline median is 0.19%; rejected rate is 32.07%, baseline median is 0.19%; rejected rate is 30.21%, baseline median is 0.19%; rejected rate is 32.20%, baseline median is 0.19%"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        43,
+        91
+      ],
+      "excerpt_masked": "state_change_filter: status balanced; in=283495 out=164569 filtered=118926 missing=118926 unexplained=0 abnormal=0; runs checked 12, abnormal 0; baseline of 8 runs, median in 31928, median out 18435; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        64,
+        92
+      ],
+      "excerpt_masked": "stop_sequence_builder: status zero_output_job_failed; in=102986 out=0 missing=102986 unexplained=None abnormal=0; runs checked 12, abnormal 8; onset 2026-05-06 13:33:50Z; baseline of 8 runs, median in 18435, median out 18435; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        45,
+        60
+      ],
+      "excerpt_masked": "locker_status_sink: status balanced; in=61583 out=61583 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 8 runs, median in 18435, median out 18435"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "stop_sequence_builder",
+      "path": "logs/stop_sequence_builder.log",
+      "lines": [
+        39,
+        39
+      ],
+      "excerpt_masked": "ERROR seen 8 time(s) in the window (first 2026-05-06 13:35:50Z, last 2026-05-06 15:20:59Z), 0 before it. Example: 06-May-2026 13:35:50.169 ERROR [main] c.p.lockers.SequenceJob - Job aborted due to stage failure: Task 11 in stage 3.0 failed 4 times"
+    },
+    {
+      "id": "EV-ERROR-0002",
+      "kind": "ERROR",
+      "source": "stop_sequence_builder",
+      "path": "logs/stop_sequence_builder.log",
+      "lines": [
+        40,
+        40
+      ],
+      "excerpt_masked": "ERROR seen 8 time(s) in the window (no timestamps), 0 before it. Example: org.apache.spark.SparkException: Job aborted due to stage failure: ExecutorLostFailure (executor 2 exited)"
+    },
+    {
+      "id": "EV-ERROR-0003",
+      "kind": "ERROR",
+      "source": "stop_sequence_builder",
+      "path": "logs/stop_sequence_builder.log",
+      "lines": [
+        43,
+        43
+      ],
+      "excerpt_masked": "ERROR seen 8 time(s) in the window (no timestamps), 0 before it. Example: Caused by: java.lang.OutOfMemoryError: Java heap space"
+    },
+    {
+      "id": "EV-ERROR-0004",
+      "kind": "ERROR",
+      "source": "locker_clock_align",
+      "path": "logs/locker_clock_align.log",
+      "lines": [
+        22,
+        22
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-05-06 14:57:40Z, last 2026-05-06 14:57:40Z), 0 before it. Example: 06-May-2026 13:01:57.542 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S317,BXW-S615 fw=7.2.0 skew=+7194s raw='2026-05-06T14:57:40'"
+    },
+    {
+      "id": "EV-ERROR-0005",
+      "kind": "ERROR",
+      "source": "locker_clock_align",
+      "path": "logs/locker_clock_align.log",
+      "lines": [
+        26,
+        26
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-05-06 15:12:40Z, last 2026-05-06 15:12:40Z), 0 before it. Example: 06-May-2026 13:16:55.131 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S290,BXW-S544 fw=7.2.0 skew=+7195s raw='2026-05-06T15:12:40'"
+    },
+    {
+      "id": "EV-ERROR-0006",
+      "kind": "ERROR",
+      "source": "locker_clock_align",
+      "path": "logs/locker_clock_align.log",
+      "lines": [
+        30,
+        30
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-05-06 15:27:40Z, last 2026-05-06 15:27:40Z), 0 before it. Example: 06-May-2026 13:31:58.381 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S448,BXW-S741 fw=7.2.0 skew=+7195s raw='2026-05-06T15:27:40'"
+    },
+    {
+      "id": "EV-ERROR-0007",
+      "kind": "ERROR",
+      "source": "locker_clock_align",
+      "path": "logs/locker_clock_align.log",
+      "lines": [
+        34,
+        34
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-05-06 15:42:40Z, last 2026-05-06 15:42:40Z), 0 before it. Example: 06-May-2026 13:46:54.102 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S271,BXW-S561 fw=7.2.0 skew=+7203s raw='2026-05-06T15:42:40'"
+    },
+    {
+      "id": "EV-ERROR-0008",
+      "kind": "ERROR",
+      "source": "locker_clock_align",
+      "path": "logs/locker_clock_align.log",
+      "lines": [
+        38,
+        38
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-05-06 15:57:40Z, last 2026-05-06 15:57:40Z), 0 before it. Example: 06-May-2026 14:01:57.461 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S356,BXW-S823 fw=7.2.0 skew=+7196s raw='2026-05-06T15:57:40'"
+    },
+    {
+      "id": "EV-ERROR-0009",
+      "kind": "ERROR",
+      "source": "locker_clock_align",
+      "path": "logs/locker_clock_align.log",
+      "lines": [
+        42,
+        42
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-05-06 16:12:40Z, last 2026-05-06 16:12:40Z), 0 before it. Example: 06-May-2026 14:16:55.846 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S426,BXW-S506 fw=7.2.0 skew=+7191s raw='2026-05-06T16:12:40'"
+    },
+    {
+      "id": "EV-ERROR-0010",
+      "kind": "ERROR",
+      "source": "locker_clock_align",
+      "path": "logs/locker_clock_align.log",
+      "lines": [
+        46,
+        46
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-05-06 16:27:40Z, last 2026-05-06 16:27:40Z), 0 before it. Example: 06-May-2026 14:31:52.043 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S320,BXW-S873 fw=7.2.0 skew=+7191s raw='2026-05-06T16:27:40'"
+    },
+    {
+      "id": "EV-ERROR-0011",
+      "kind": "ERROR",
+      "source": "locker_clock_align",
+      "path": "logs/locker_clock_align.log",
+      "lines": [
+        50,
+        50
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-05-06 16:42:40Z, last 2026-05-06 16:42:40Z), 0 before it. Example: 06-May-2026 14:46:49.074 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S304,BXW-S742 fw=7.2.0 skew=+7191s raw='2026-05-06T16:42:40'"
+    },
+    {
+      "id": "EV-ERROR-0012",
+      "kind": "ERROR",
+      "source": "locker_clock_align",
+      "path": "logs/locker_clock_align.log",
+      "lines": [
+        54,
+        54
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-05-06 16:57:40Z, last 2026-05-06 16:57:40Z), 0 before it. Example: 06-May-2026 15:01:54.492 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S317,BXW-S518 fw=7.2.0 skew=+7199s raw='2026-05-06T16:57:40'"
+    },
+    {
+      "id": "EV-ERROR-0013",
+      "kind": "ERROR",
+      "source": "locker_clock_align",
+      "path": "logs/locker_clock_align.log",
+      "lines": [
+        58,
+        58
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-05-06 17:12:40Z, last 2026-05-06 17:12:40Z), 0 before it. Example: 06-May-2026 15:16:54.207 WARN  [main] c.p.lockers.ClockAlign - event_time ahead of receive time: lockers=BXW-S244,BXW-S809 fw=7.2.0 skew=+7191s raw='2026-05-06T17:12:40'"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "locker_feed_in",
+      "path": "metrics.csv",
+      "lines": [
+        21,
+        21
+      ],
+      "excerpt_masked": "locker_feed_in messages_in: furthest value 33269, normal range 25269.2025 to 38723.7975 from 8 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-METRIC-0002",
+      "kind": "METRIC",
+      "source": "stop_sequence_builder",
+      "path": "metrics.csv",
+      "lines": [
+        33,
+        33
+      ],
+      "excerpt_masked": "stop_sequence_builder duration_s: furthest value 176, normal range 87.4025 to 198.5975 from 8 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-RUN-0001",
+      "kind": "RUN",
+      "source": "locker_status_sink",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "locker_status_sink: no run started after 2026-05-06 13:22:49Z; it normally starts every 15 minutes"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: last successful run ended 2 minutes before the signal, limit 30 minutes (met)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "e7710ac at 2026-05-06 12:48:00Z: ClockAlign: rename local variable, no behaviour change [unknown; location yes, timing yes, size unknown; it touches locker_clock_align, where the fault first shows; it was made 14 minutes before the onset at 2026-05-06 13:01:48Z; nothing we have links this change to a number of records]\nLines removed (-) and added (+) by this change:\n-        long d = Times.parseUtcDefault(e.rawTime()) - e.receivedAt();\n-        return Math.abs(d) <= TOLERANCE_S;\n+        long skew = Times.parseUtcDefault(e.rawTime()) - e.receivedAt();\n+        return Math.abs(skew) <= TOLERANCE_S;"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "CONF-3318 at 2026-05-06 13:21:00Z: Right-size executors after the monthly cost review [cleared; location no, timing no, size unknown; it touches stop_sequence_builder, which is not locker_clock_align or upstream of it; it was made at 2026-05-06 13:21:00Z, after the onset at 2026-05-06 13:01:48Z]\nLines removed (-) and added (+) by this change:\n-spark.executor.memory=8g\n+spark.executor.memory=3g"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "DEP-902 at 2026-05-06 08:15:00Z: locker_status_sink 4.11.2, dependency updates only [cleared; location no, timing unknown, size unknown; it touches locker_status_sink, which is not locker_clock_align or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "12 components from lineage data; fault first shows at locker_clock_align; upstream ['locker_raw', 'locker_feed_in', 'locker_mqtt_bridge']; downstream 8: ['locker_timed', 'state_change_filter', 'locker_changes', 'stop_sequence_builder', 'stop_sequences', 'locker_status_sink', 'locker_availability', 'customer_app']"
+    },
+    {
+      "id": "EV-OTHERFAULT-0001",
+      "kind": "OTHERFAULT",
+      "source": "stop_sequence_builder",
+      "path": "runs.jsonl",
+      "lines": null,
+      "excerpt_masked": "stop_sequence_builder, failed with no output. Cause: change CONF-3318: Right-size executors after the monthly cost review (it touches stop_sequence_builder, where the fault first shows; it was made 13 minutes before the onset at 2026-05-06 13:33:50Z; no records were lost, but the change and the error share executor, spark; it edits \"spark.executor.memory=8g\", and the new error is about memory; the amount is not proven)"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

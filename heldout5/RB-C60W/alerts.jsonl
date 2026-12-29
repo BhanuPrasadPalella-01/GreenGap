@@ -1,0 +1,2 @@
+{"id": "9001", "ts": "2026-09-16T02:52:10Z", "source": "dag-runner", "name": "task_failed", "severity": "high", "component": "invoice_feed_writer", "message": "invoice_feed_writer exit status 1", "status": "open"}
+{"id": "9007", "ts": "2026-09-17T02:52:12Z", "source": "dag-runner", "name": "task_failed", "severity": "high", "component": "invoice_feed_writer", "message": "invoice_feed_writer exit status 1", "status": "open"}

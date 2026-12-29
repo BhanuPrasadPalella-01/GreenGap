@@ -1,0 +1,116 @@
+06-May-2026 10:33:51.340 INFO  [main] c.p.lockers.SequenceJob - Batch 10:30 opened, 17851 records
+06-May-2026 10:33:55.940 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=8g
+06-May-2026 10:36:10.179 INFO  [main] c.p.lockers.SequenceJob - stop_sequences written: 17851, peak heap 5.5g
+06-May-2026 10:48:56.240 INFO  [main] c.p.lockers.SequenceJob - Batch 10:45 opened, 18710 records
+06-May-2026 10:49:00.554 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=8g
+06-May-2026 10:51:13.232 INFO  [main] c.p.lockers.SequenceJob - stop_sequences written: 18710, peak heap 5.4g
+06-May-2026 11:03:58.526 INFO  [main] c.p.lockers.SequenceJob - Batch 11:00 opened, 18929 records
+06-May-2026 11:04:02.555 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=8g
+06-May-2026 11:06:12.222 INFO  [main] c.p.lockers.SequenceJob - stop_sequences written: 18929, peak heap 5.9g
+06-May-2026 11:18:56.263 INFO  [main] c.p.lockers.SequenceJob - Batch 11:15 opened, 18327 records
+06-May-2026 11:19:00.249 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=8g
+06-May-2026 11:21:24.839 INFO  [main] c.p.lockers.SequenceJob - stop_sequences written: 18327, peak heap 5.5g
+06-May-2026 11:33:51.690 INFO  [main] c.p.lockers.SequenceJob - Batch 11:30 opened, 18513 records
+06-May-2026 11:33:55.347 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=8g
+06-May-2026 11:36:50.211 INFO  [main] c.p.lockers.SequenceJob - stop_sequences written: 18513, peak heap 5.4g
+06-May-2026 11:48:58.049 INFO  [main] c.p.lockers.SequenceJob - Batch 11:45 opened, 19915 records
+06-May-2026 11:49:02.404 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=8g
+06-May-2026 11:51:25.702 INFO  [main] c.p.lockers.SequenceJob - stop_sequences written: 19915, peak heap 5.6g
+06-May-2026 12:03:51.958 INFO  [main] c.p.lockers.SequenceJob - Batch 12:00 opened, 18357 records
+06-May-2026 12:03:55.083 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=8g
+06-May-2026 12:06:01.118 INFO  [main] c.p.lockers.SequenceJob - stop_sequences written: 18357, peak heap 5.7g
+06-May-2026 12:18:51.651 INFO  [main] c.p.lockers.SequenceJob - Batch 12:15 opened, 17925 records
+06-May-2026 12:18:55.273 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=8g
+06-May-2026 12:21:32.644 INFO  [main] c.p.lockers.SequenceJob - stop_sequences written: 17925, peak heap 5.5g
+06-May-2026 12:33:59.600 INFO  [main] c.p.lockers.SequenceJob - Batch 12:30 opened, 17792 records
+06-May-2026 12:34:03.705 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=8g
+06-May-2026 12:36:29.203 INFO  [main] c.p.lockers.SequenceJob - stop_sequences written: 17792, peak heap 5.5g
+06-May-2026 12:48:54.415 INFO  [main] c.p.lockers.SequenceJob - Batch 12:45 opened, 17848 records
+06-May-2026 12:48:58.683 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=8g
+06-May-2026 12:51:41.939 INFO  [main] c.p.lockers.SequenceJob - stop_sequences written: 17848, peak heap 5.2g
+06-May-2026 13:03:59.949 INFO  [main] c.p.lockers.SequenceJob - Batch 13:00 opened, 12671 records
+06-May-2026 13:04:03.245 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=8g
+06-May-2026 13:06:08.625 INFO  [main] c.p.lockers.SequenceJob - stop_sequences written: 12671, peak heap 5.1g
+06-May-2026 13:18:51.516 INFO  [main] c.p.lockers.SequenceJob - Batch 13:15 opened, 13272 records
+06-May-2026 13:18:55.315 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=8g
+06-May-2026 13:21:47.666 INFO  [main] c.p.lockers.SequenceJob - stop_sequences written: 13272, peak heap 5.5g
+06-May-2026 13:33:50.012 INFO  [main] c.p.lockers.SequenceJob - Batch 13:30 opened, 13028 records
+06-May-2026 13:33:54.009 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=3g
+06-May-2026 13:35:50.169 ERROR [main] c.p.lockers.SequenceJob - Job aborted due to stage failure: Task 11 in stage 3.0 failed 4 times
+org.apache.spark.SparkException: Job aborted due to stage failure: ExecutorLostFailure (executor 2 exited)
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at com.parcelhaus.lockers.SequenceJob.buildSequences(SequenceJob.java:88)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3537)
+	at com.parcelhaus.lockers.StopBuffer.grow(StopBuffer.java:41)
+	... 14 more
+06-May-2026 13:48:59.174 INFO  [main] c.p.lockers.SequenceJob - Batch 13:45 opened, 12757 records
+06-May-2026 13:49:03.179 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=3g
+06-May-2026 13:51:18.731 ERROR [main] c.p.lockers.SequenceJob - Job aborted due to stage failure: Task 11 in stage 3.0 failed 4 times
+org.apache.spark.SparkException: Job aborted due to stage failure: ExecutorLostFailure (executor 2 exited)
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at com.parcelhaus.lockers.SequenceJob.buildSequences(SequenceJob.java:88)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3537)
+	at com.parcelhaus.lockers.StopBuffer.grow(StopBuffer.java:41)
+	... 14 more
+06-May-2026 14:03:58.329 INFO  [main] c.p.lockers.SequenceJob - Batch 14:00 opened, 12750 records
+06-May-2026 14:04:02.233 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=3g
+06-May-2026 14:06:11.867 ERROR [main] c.p.lockers.SequenceJob - Job aborted due to stage failure: Task 11 in stage 3.0 failed 4 times
+org.apache.spark.SparkException: Job aborted due to stage failure: ExecutorLostFailure (executor 2 exited)
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at com.parcelhaus.lockers.SequenceJob.buildSequences(SequenceJob.java:88)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3537)
+	at com.parcelhaus.lockers.StopBuffer.grow(StopBuffer.java:41)
+	... 14 more
+06-May-2026 14:18:58.422 INFO  [main] c.p.lockers.SequenceJob - Batch 14:15 opened, 13001 records
+06-May-2026 14:19:02.641 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=3g
+06-May-2026 14:20:57.977 ERROR [main] c.p.lockers.SequenceJob - Job aborted due to stage failure: Task 11 in stage 3.0 failed 4 times
+org.apache.spark.SparkException: Job aborted due to stage failure: ExecutorLostFailure (executor 2 exited)
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at com.parcelhaus.lockers.SequenceJob.buildSequences(SequenceJob.java:88)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3537)
+	at com.parcelhaus.lockers.StopBuffer.grow(StopBuffer.java:41)
+	... 14 more
+06-May-2026 14:33:55.279 INFO  [main] c.p.lockers.SequenceJob - Batch 14:30 opened, 12542 records
+06-May-2026 14:33:59.150 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=3g
+06-May-2026 14:36:24.742 ERROR [main] c.p.lockers.SequenceJob - Job aborted due to stage failure: Task 11 in stage 3.0 failed 4 times
+org.apache.spark.SparkException: Job aborted due to stage failure: ExecutorLostFailure (executor 2 exited)
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at com.parcelhaus.lockers.SequenceJob.buildSequences(SequenceJob.java:88)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3537)
+	at com.parcelhaus.lockers.StopBuffer.grow(StopBuffer.java:41)
+	... 14 more
+06-May-2026 14:48:51.941 INFO  [main] c.p.lockers.SequenceJob - Batch 14:45 opened, 12978 records
+06-May-2026 14:48:55.012 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=3g
+06-May-2026 14:50:45.462 ERROR [main] c.p.lockers.SequenceJob - Job aborted due to stage failure: Task 11 in stage 3.0 failed 4 times
+org.apache.spark.SparkException: Job aborted due to stage failure: ExecutorLostFailure (executor 2 exited)
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at com.parcelhaus.lockers.SequenceJob.buildSequences(SequenceJob.java:88)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3537)
+	at com.parcelhaus.lockers.StopBuffer.grow(StopBuffer.java:41)
+	... 14 more
+06-May-2026 15:03:58.627 INFO  [main] c.p.lockers.SequenceJob - Batch 15:00 opened, 12512 records
+06-May-2026 15:04:02.575 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=3g
+06-May-2026 15:06:03.812 ERROR [main] c.p.lockers.SequenceJob - Job aborted due to stage failure: Task 11 in stage 3.0 failed 4 times
+org.apache.spark.SparkException: Job aborted due to stage failure: ExecutorLostFailure (executor 2 exited)
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at com.parcelhaus.lockers.SequenceJob.buildSequences(SequenceJob.java:88)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3537)
+	at com.parcelhaus.lockers.StopBuffer.grow(StopBuffer.java:41)
+	... 14 more
+06-May-2026 15:18:55.465 INFO  [main] c.p.lockers.SequenceJob - Batch 15:15 opened, 13418 records
+06-May-2026 15:18:59.242 INFO  [main] c.p.lockers.SequenceJob - Spark session up, executors=4 executor.memory=3g
+06-May-2026 15:20:59.169 ERROR [main] c.p.lockers.SequenceJob - Job aborted due to stage failure: Task 11 in stage 3.0 failed 4 times
+org.apache.spark.SparkException: Job aborted due to stage failure: ExecutorLostFailure (executor 2 exited)
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at com.parcelhaus.lockers.SequenceJob.buildSequences(SequenceJob.java:88)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3537)
+	at com.parcelhaus.lockers.StopBuffer.grow(StopBuffer.java:41)
+	... 14 more

@@ -1,0 +1,3 @@
+{"id": "77e0b1", "ts": "2026-10-07T10:12:00Z", "type": "commit", "author": "Diego Salcedo", "component": "volumetric_pricer", "files": ["pricer/price.py"], "summary": "pricer: type hints"}
+{"id": "cc93d4", "ts": "2026-10-08T11:03:00Z", "type": "commit", "author": "Diego Salcedo", "component": "revenue_snapshot", "files": ["snapshot/run.py"], "summary": "snapshot: write currency code in upper case"}
+{"id": "SCH-208", "ts": "2026-10-08T14:05:00Z", "type": "schema", "author": "Ewa Zielinska", "component": "belt_sensors", "files": ["schemas/belt_reading.avsc"], "summary": "belt_reading v5: weight with explicit unit, rolled out on line 2 first", "diff_path": "repo_snapshot/changes/SCH-208.diff"}

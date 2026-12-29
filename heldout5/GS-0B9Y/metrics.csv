@@ -1,0 +1,17 @@
+ts,component,metric,value
+2026-08-18T20:00:00Z,pallet_moves,records_produced_last_hour,9641
+2026-08-18T21:00:00Z,pallet_moves,records_produced_last_hour,9600
+2026-08-18T22:00:00Z,pallet_moves,records_produced_last_hour,10120
+2026-08-18T23:00:00Z,pallet_moves,records_produced_last_hour,9558
+2026-08-19T00:00:00Z,pallet_moves,records_produced_last_hour,9654
+2026-08-19T01:00:00Z,pallet_moves,records_produced_last_hour,9237
+2026-08-19T02:00:00Z,pallet_moves,records_produced_last_hour,9789
+2026-08-19T03:00:00Z,pallet_moves,records_produced_last_hour,10135
+2026-08-19T04:00:00Z,pallet_moves,records_produced_last_hour,10002
+2026-08-19T05:00:00Z,pallet_moves,records_produced_last_hour,9446
+2026-08-19T06:00:00Z,pallet_moves,records_produced_last_hour,9401
+2026-08-19T07:00:00Z,pallet_moves,records_produced_last_hour,9231
+2026-08-19T08:00:00Z,pallet_moves,records_produced_last_hour,9681
+2026-08-19T09:00:00Z,pallet_moves,records_produced_last_hour,9132
+2026-08-19T10:00:00Z,pallet_moves,records_produced_last_hour,9364
+2026-08-19T11:00:00Z,pallet_moves,records_produced_last_hour,9694

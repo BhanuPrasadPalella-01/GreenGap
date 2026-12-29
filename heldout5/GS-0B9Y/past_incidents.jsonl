@@ -1,0 +1,2 @@
+{"id": "R-12", "date": "2026-04-02", "component": "lane_balance", "title": "Lane loads doubled after a manual rerun", "resolution": "Deleted the extra hour"}
+{"id": "R-19", "date": "2026-06-30", "component": "pallet_consumer", "title": "Consumer stopped after VM reboot", "resolution": "Restarted"}

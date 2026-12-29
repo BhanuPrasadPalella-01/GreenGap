@@ -1,0 +1,22 @@
+{
+  "incident_id": "QJ-3V7E",
+  "signal": {
+    "type": "volume",
+    "source": "slo-bot",
+    "message": "eta_live covers far fewer active routes than normal",
+    "ts": "2026-02-11T18:50:00Z"
+  },
+  "window": {
+    "start": "2026-02-11T17:30:00Z",
+    "end": "2026-02-11T20:30:00Z"
+  },
+  "business": {
+    "unit": "gps_pings",
+    "sla": {
+      "route_coverage_pct": 95
+    },
+    "criticality": {
+      "eta_live": "high"
+    }
+  }
+}

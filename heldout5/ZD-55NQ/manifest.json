@@ -1,0 +1,21 @@
+{
+  "incident_id": "ZD-55NQ",
+  "signal": {
+    "type": "complaint",
+    "source": "customs-desk",
+    "message": "Brokers miss parcels in the queue, clearance board shows some parcels twice",
+    "ts": "2026-06-23T13:20:00Z"
+  },
+  "window": {
+    "start": "2026-06-23T07:00:00Z",
+    "end": "2026-06-23T14:00:00Z"
+  },
+  "business": {
+    "unit": "cross_border_parcels",
+    "sla": {},
+    "criticality": {
+      "broker_queue": "high",
+      "clearance_facts": "high"
+    }
+  }
+}

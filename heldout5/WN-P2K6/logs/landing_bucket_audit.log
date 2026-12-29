@@ -1,0 +1,13 @@
+2026-10-28T20:52:00Z principal=svc-handheld-upload method=objects.create prefix=incoming/ result=OK
+2026-10-29T20:50:00Z principal=svc-handheld-upload method=objects.create prefix=incoming/ result=OK
+2026-10-30T20:54:00Z principal=svc-handheld-upload method=objects.create prefix=incoming/ result=OK
+2026-10-31T20:51:00Z principal=svc-handheld-upload method=objects.create prefix=incoming/ result=OK
+2026-11-01T20:52:00Z principal=svc-handheld-upload method=objects.create prefix=incoming/ result=OK
+2026-11-02T21:26:00Z principal=svc-handheld-upload method=objects.create prefix=incoming/ result=OK
+2026-11-03T20:56:00Z principal=svc-handheld-upload method=objects.create prefix=incoming/ result=OK
+2026-11-04T21:28:00Z principal=svc-handheld-upload method=objects.create prefix=incoming/ result=OK
+2026-11-04T23:15:00Z principal=casper.nygaard@parcelco.example client=console method=objects.delete prefix=incoming/north/ count=17672 result=OK
+2026-11-05T21:21:00Z principal=svc-handheld-upload method=objects.create prefix=incoming/ result=OK
+2026-11-05T23:12:00Z principal=casper.nygaard@parcelco.example client=console method=objects.delete prefix=incoming/north/ count=17935 result=OK
+2026-11-06T21:19:00Z principal=svc-handheld-upload method=objects.create prefix=incoming/ result=OK
+2026-11-06T23:11:00Z principal=casper.nygaard@parcelco.example client=console method=objects.delete prefix=incoming/north/ count=18067 result=OK

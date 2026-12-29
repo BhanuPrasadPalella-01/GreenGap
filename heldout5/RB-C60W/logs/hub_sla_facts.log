@@ -1,0 +1,22 @@
+2026-09-07 02:10:08 | INFO | hub_sla_facts | started, partition 2026-09-07
+2026-09-07 02:15:58 | INFO | hub_sla_facts | finished, read 413023 wrote 413023
+2026-09-08 02:10:04 | INFO | hub_sla_facts | started, partition 2026-09-08
+2026-09-08 02:15:56 | INFO | hub_sla_facts | finished, read 406630 wrote 406630
+2026-09-09 02:10:08 | INFO | hub_sla_facts | started, partition 2026-09-09
+2026-09-09 02:15:32 | INFO | hub_sla_facts | finished, read 402200 wrote 402200
+2026-09-10 02:10:03 | INFO | hub_sla_facts | started, partition 2026-09-10
+2026-09-10 02:15:29 | INFO | hub_sla_facts | finished, read 402065 wrote 402065
+2026-09-11 02:10:07 | INFO | hub_sla_facts | started, partition 2026-09-11
+2026-09-11 02:15:37 | INFO | hub_sla_facts | finished, read 408389 wrote 408389
+2026-09-12 02:10:07 | INFO | hub_sla_facts | started, partition 2026-09-12
+2026-09-12 02:15:02 | INFO | hub_sla_facts | finished, read 229510 wrote 229510
+2026-09-13 02:10:05 | INFO | hub_sla_facts | started, partition 2026-09-13
+2026-09-13 02:15:38 | INFO | hub_sla_facts | finished, read 226143 wrote 226143
+2026-09-14 02:10:00 | INFO | hub_sla_facts | started, partition 2026-09-14
+2026-09-14 02:15:15 | INFO | hub_sla_facts | finished, read 403840 wrote 403840
+2026-09-15 02:10:07 | INFO | hub_sla_facts | started, partition 2026-09-15
+2026-09-15 02:15:53 | INFO | hub_sla_facts | finished, read 404320 wrote 404320
+2026-09-16 02:10:01 | INFO | hub_sla_facts | started, partition 2026-09-16
+2026-09-16 02:15:11 | INFO | hub_sla_facts | finished, read 416844 wrote 416844
+2026-09-17 02:10:04 | INFO | hub_sla_facts | started, partition 2026-09-17
+2026-09-17 02:14:43 | INFO | hub_sla_facts | finished, read 404872 wrote 404872

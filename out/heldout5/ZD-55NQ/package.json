@@ -1,0 +1,1314 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "ZD-55NQ",
+  "generated_at": "2026-12-29T16:31:12+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the rules settled it without the model",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "6937 cross border parcels went missing, first at doc_fetch. Cause: change iam-2207, Quarterly access review: remove grants listed as unused",
+    "is_real_incident": true,
+    "failure_domain": "infra_config_change",
+    "severity": "SEV1",
+    "severity_justification": "6937 cross border parcels affected (records missing or in excess, 46.2% of input); SLA unknown: no SLA was provided; 11 downstream component(s): xb_docs, broker_export, hub_calendar_join, broker_queue, xb_scheduled, broker_api; critical: broker_queue=high, clearance_facts=high. Score 6.",
+    "first_affected_component": "doc_fetch",
+    "onset": "2026-06-23 08:04:02Z",
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "doc_fetch: 5776 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "hub_calendar_join: 1161 records missing or in excess (excess)",
+        "evidence": [
+          "EV-LEDGER-0006"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "infra_config_change": 3,
+      "auth_permissions_connectivity": 2
+    }
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "doc_fetch",
+    "abnormal_records": 6937,
+    "unexplained_pct_before_attribution": 16.74,
+    "notes": [],
+    "hops": [
+      {
+        "name": "intake_gate",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 17706,
+        "n_out": 17706,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 7,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 7,
+          "median_in": 2601,
+          "median_out": 2601
+        },
+        "volume": {
+          "median_in": 2557,
+          "baseline_median_in": 2601,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            57,
+            57
+          ],
+          [
+            65,
+            65
+          ],
+          [
+            73,
+            73
+          ],
+          [
+            81,
+            81
+          ],
+          [
+            89,
+            89
+          ],
+          [
+            97,
+            97
+          ],
+          [
+            105,
+            105
+          ]
+        ]
+      },
+      {
+        "name": "signature_load",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 15041,
+        "n_out": 15041,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 7,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 7,
+          "median_in": 2177,
+          "median_out": 2177
+        },
+        "volume": {
+          "median_in": 2129,
+          "baseline_median_in": 2177,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            58,
+            58
+          ],
+          [
+            66,
+            66
+          ],
+          [
+            74,
+            74
+          ],
+          [
+            82,
+            82
+          ],
+          [
+            90,
+            90
+          ],
+          [
+            98,
+            98
+          ],
+          [
+            106,
+            106
+          ]
+        ]
+      },
+      {
+        "name": "xb_rules",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 17706,
+        "n_out": 17602,
+        "logged": {
+          "rejected": 104
+        },
+        "missing": 104,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 104
+        },
+        "runs_checked": 7,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 7,
+          "median_in": 2601,
+          "median_out": 2587
+        },
+        "volume": {
+          "median_in": 2557,
+          "baseline_median_in": 2601,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            59,
+            59
+          ],
+          [
+            67,
+            67
+          ],
+          [
+            75,
+            75
+          ],
+          [
+            83,
+            83
+          ],
+          [
+            91,
+            91
+          ],
+          [
+            99,
+            99
+          ],
+          [
+            107,
+            107
+          ]
+        ]
+      },
+      {
+        "name": "doc_fetch",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 15017,
+        "n_out": 9241,
+        "logged": {
+          "filtered": 5776
+        },
+        "missing": 5776,
+        "unexplained": 0,
+        "anomalous": {
+          "filtered": 5776
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 7,
+        "runs_abnormal": 6,
+        "onset": "2026-06-23 08:04:02Z",
+        "onset_end": null,
+        "last_healthy": "2026-06-23 07:04:08Z",
+        "baseline": {
+          "runs": 7,
+          "median_in": 2587,
+          "median_out": 2563
+        },
+        "volume": {
+          "median_in": 2542,
+          "baseline_median_in": 2587,
+          "unusual": false
+        },
+        "notes": [
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered rate is 37.23%, baseline median is 1.08%",
+          "filtered rate is 39.56%, baseline median is 1.08%",
+          "filtered rate is 37.14%, baseline median is 1.08%",
+          "filtered rate is 39.79%, baseline median is 1.08%",
+          "filtered rate is 38.26%, baseline median is 1.08%",
+          "filtered rate is 38.83%, baseline median is 1.08%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            68,
+            68
+          ],
+          [
+            76,
+            76
+          ],
+          [
+            84,
+            84
+          ],
+          [
+            92,
+            92
+          ],
+          [
+            100,
+            100
+          ],
+          [
+            108,
+            108
+          ]
+        ]
+      },
+      {
+        "name": "broker_export",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 11801,
+        "n_out": 11801,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 7,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 7,
+          "median_in": 2563,
+          "median_out": 2563
+        },
+        "volume": {
+          "median_in": 1554,
+          "baseline_median_in": 2563,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            61,
+            61
+          ],
+          [
+            69,
+            69
+          ],
+          [
+            77,
+            77
+          ],
+          [
+            85,
+            85
+          ],
+          [
+            93,
+            93
+          ],
+          [
+            101,
+            101
+          ],
+          [
+            109,
+            109
+          ]
+        ]
+      },
+      {
+        "name": "hub_calendar_join",
+        "kind": "job",
+        "status": "excess",
+        "statuses": [
+          "excess"
+        ],
+        "n_in": 6304,
+        "n_out": 7465,
+        "logged": {},
+        "missing": -1161,
+        "unexplained": -1161,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 7,
+        "runs_abnormal": 4,
+        "onset": "2026-06-23 10:08:07Z",
+        "onset_end": null,
+        "last_healthy": "2026-06-23 09:08:05Z",
+        "baseline": {
+          "runs": 7,
+          "median_in": 2563,
+          "median_out": 2563
+        },
+        "volume": {
+          "median_in": 1554,
+          "baseline_median_in": 2563,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            86,
+            86
+          ],
+          [
+            94,
+            94
+          ],
+          [
+            102,
+            102
+          ],
+          [
+            110,
+            110
+          ]
+        ]
+      },
+      {
+        "name": "signature_merge",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 12962,
+        "n_out": 12962,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 7,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 7,
+          "median_in": 2563,
+          "median_out": 2563
+        },
+        "volume": {
+          "median_in": 1832,
+          "baseline_median_in": 2563,
+          "unusual": false
+        },
+        "notes": [
+          "counted against xb_scheduled, the input that the output usually follows"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            63,
+            63
+          ],
+          [
+            71,
+            71
+          ],
+          [
+            79,
+            79
+          ],
+          [
+            87,
+            87
+          ],
+          [
+            95,
+            95
+          ],
+          [
+            103,
+            103
+          ],
+          [
+            111,
+            111
+          ]
+        ]
+      },
+      {
+        "name": "clearance_rollup",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 12962,
+        "n_out": 12962,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 7,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 7,
+          "median_in": 2563,
+          "median_out": 2563
+        },
+        "volume": {
+          "median_in": 1832,
+          "baseline_median_in": 2563,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            64,
+            64
+          ],
+          [
+            72,
+            72
+          ],
+          [
+            80,
+            80
+          ],
+          [
+            88,
+            88
+          ],
+          [
+            96,
+            96
+          ],
+          [
+            104,
+            104
+          ],
+          [
+            112,
+            112
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "iam-2207",
+      "ts": "2026-06-23 07:26:00Z",
+      "type": "iam",
+      "components": [
+        "customs-docs-eu"
+      ],
+      "summary": "Quarterly access review: remove grants listed as unused",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches customs-docs-eu, upstream of doc_fetch; it was made 38 minutes before the onset at 2026-06-23 08:04:02Z; nothing we have links this change to a number of records; it edits \"role   = \"roles/storage.objectViewer\"\", and the new error is about permissions; the amount is not proven",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "c41b8",
+      "ts": "2026-06-23 11:34:00Z",
+      "type": "commit",
+      "components": [
+        "clearance_rollup"
+      ],
+      "summary": "Add unit test for empty hour",
+      "fit": {
+        "location": "no",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches clearance_rollup, which is not doc_fetch or upstream of it; it was made at 2026-06-23 11:34:00Z, after the onset at 2026-06-23 08:04:02Z",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "a90f3",
+      "ts": "2026-06-22 13:10:00Z",
+      "type": "commit",
+      "components": [
+        "broker_export"
+      ],
+      "summary": "broker_export: pad HS codes to ten digits",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches broker_export, which is not doc_fetch or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change iam-2207 caused the incident: Quarterly access review: remove grants listed as unused. Effect: 5776 of 15017 records missing or in excess at doc_fetch",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0004"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change c41b8 caused the incident: Add unit test for empty hour",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "Change a90f3 caused the incident: broker_export: pad HS codes to ten digits",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-06-23 07:04:38Z",
+      "event": "first new error in customs-docs-uk",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-06-23 07:26:00Z",
+      "event": "change iam-2207: Quarterly access review: remove grants listed as unused",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-06-23 08:04:02Z",
+      "event": "first abnormal run at doc_fetch",
+      "evidence": [
+        "EV-LEDGER-0004"
+      ]
+    },
+    {
+      "ts": "2026-06-23 08:04:22Z",
+      "event": "first new error in customs-docs-eu",
+      "evidence": [
+        "EV-ERROR-0002"
+      ]
+    },
+    {
+      "ts": "2026-06-23 08:04:39Z",
+      "event": "first new error in customs-docs-eu",
+      "evidence": [
+        "EV-ERROR-0003"
+      ]
+    },
+    {
+      "ts": "2026-06-23 08:04:56Z",
+      "event": "first new error in customs-docs-eu",
+      "evidence": [
+        "EV-ERROR-0004"
+      ]
+    },
+    {
+      "ts": "2026-06-23 09:04:22Z",
+      "event": "first new error in customs-docs-eu",
+      "evidence": [
+        "EV-ERROR-0005"
+      ]
+    },
+    {
+      "ts": "2026-06-23 13:20:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": {
+      "component": "customs-docs-eu",
+      "change_id": "iam-2207",
+      "mechanism": "Quarterly access review: remove grants listed as unused. Effect: 5776 of 15017 records missing or in excess at doc_fetch",
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0004"
+      ]
+    },
+    "symptoms": [
+      {
+        "text": "doc_fetch: 5776 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "hub_calendar_join: 1161 records missing or in excess (excess)",
+        "evidence": [
+          "EV-LEDGER-0006"
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "from": "change iam-2207: Quarterly access review: remove grants listed as unused",
+        "to": "5776 of 15017 records missing or in excess at doc_fetch",
+        "evidence": [
+          "EV-CHANGE-0001",
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "from": "doc_fetch",
+        "to": "downstream: xb_docs, broker_export, hub_calendar_join, broker_queue, xb_scheduled",
+        "evidence": [
+          "EV-LINEAGE-0001"
+        ]
+      }
+    ],
+    "other_faults": [],
+    "confidence": "Medium",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 2 independent source types agree (changes, run records).",
+      "Limit Medium: 16.74% of the affected records are unexplained, although change iam-2207 edits a line that can cause this.",
+      "Limit Medium: nothing shows that a change is large enough to explain the loss.",
+      "Result: Medium."
+    ],
+    "independent_sources": [
+      "changes",
+      "run records"
+    ],
+    "unexplained_pct": 16.74,
+    "uncertainties": [
+      "16.74% of the affected records have no explanation yet."
+    ],
+    "could_not_check": [
+      "no alerts provided",
+      "no metrics provided",
+      "Change iam-2207 could not be cleared or confirmed: it touches customs-docs-eu, upstream of doc_fetch; it was made 38 minutes before the onset at 2026-06-23 08:04:02Z; nothing we have links this change to a number of records; it edits \"role   = \"roles/storage.objectViewer\"\", and the new error is about permissions; the amount is not proven"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "infra_config_change",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "permission",
+      "repo": null,
+      "file": "terraform/buckets.tf",
+      "change_summary": "Revert change iam-2207 in customs-docs-eu, then roll it forward again once the problem is corrected.",
+      "proposed_diff": "--- a/terraform/buckets.tf\n+++ b/terraform/buckets.tf\n@@ -1,5 +1,11 @@\n resource \"google_storage_bucket_iam_member\" \"doc_fetch_uk\" {\n   bucket = \"customs-docs-uk\"\n+  role   = \"roles/storage.objectViewer\"\n+  member = \"serviceAccount:<EMAIL_1>\"\n+}\n+\n+resource \"google_storage_bucket_iam_member\" \"doc_fetch_eu\" {\n+  bucket = \"customs-docs-eu\"\n   role   = \"roles/storage.objectViewer\"\n   member = \"serviceAccount:<EMAIL_1>\"\n }\n",
+      "tried_on_copy": [
+        {
+          "check": "applies",
+          "passed": true,
+          "detail": "The diff fits the current terraform/buckets.tf in exactly one place."
+        }
+      ],
+      "diff_note": "This is the exact reverse of the recorded change. It was not run. It contains masked values, so it cannot be applied as it stands.",
+      "risks": [
+        "Reverting also removes any other improvement that was part of the same change."
+      ],
+      "impacted_components": [
+        "customs-docs-eu",
+        "doc_fetch",
+        "xb_docs",
+        "broker_export",
+        "hub_calendar_join",
+        "broker_queue",
+        "xb_scheduled",
+        "broker_api",
+        "signature_merge",
+        "xb_signed",
+        "clearance_rollup",
+        "clearance_facts",
+        "clearance_board"
+      ],
+      "validation": [
+        "Try the fix on a copy of the affected input, away from production.",
+        "customs-docs-eu runs at its usual load without restarts, evictions or loss.",
+        "The running value matches the value in the repository.",
+        "The ledger balances at doc_fetch on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "Return the setting of customs-docs-eu to the value it has now."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0004",
+        "EV-CODE-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-06-23 08:04:02Z until the fix is live.",
+        "Recover 5776 records that doc_fetch removed as filtered. Read them again from xb_valid.",
+        "Merge the recovered records of doc_fetch into the destination on the business key. Do not append them.",
+        "Remove 1161 surplus records at hub_calendar_join. List them by business key in a staging table, have someone check the list, and only then delete them.",
+        "Rerun what depends on it, in this order: xb_docs, broker_export, hub_calendar_join, broker_queue, xb_scheduled, broker_api, signature_merge, xb_signed, clearance_rollup, clearance_facts."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that doc_fetch can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them.",
+        "Deleting by the wrong key would remove real records."
+      ],
+      "validation": [
+        "The recovery accounts for all 6937 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at doc_fetch on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0004",
+        "EV-LEDGER-0006"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "change",
+      "passed": true,
+      "detail": "the change it names is real, was not cleared and is connected to the effect"
+    },
+    {
+      "guard": "upstream",
+      "passed": true,
+      "detail": "the root cause is at or upstream of the place where the fault first shows"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2,
+    "email": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "ed6e681f2731c8d7539da1935ee3e8a56c0e6cfc7fcbfbb2452e2157aca136f2",
+    "bundle_hash_after": "ed6e681f2731c8d7539da1935ee3e8a56c0e6cfc7fcbfbb2452e2157aca136f2",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "customs-desk",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-06-23T13:20:00Z complaint: Brokers miss parcels in the queue, clearance board shows some parcels twice [signal time 2026-06-23 13:20:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        57,
+        105
+      ],
+      "excerpt_masked": "intake_gate: status balanced; in=17706 out=17706 missing=0 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 7 runs, median in 2601, median out 2601"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        58,
+        106
+      ],
+      "excerpt_masked": "signature_load: status balanced; in=15041 out=15041 missing=0 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 7 runs, median in 2177, median out 2177"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        59,
+        107
+      ],
+      "excerpt_masked": "xb_rules: status balanced; in=17706 out=17602 rejected=104 missing=104 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 7 runs, median in 2601, median out 2587; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        68,
+        108
+      ],
+      "excerpt_masked": "doc_fetch: status logged_loss; in=15017 out=9241 filtered=5776 missing=5776 unexplained=0 abnormal=5776; runs checked 7, abnormal 6; onset 2026-06-23 08:04:02Z; baseline of 7 runs, median in 2587, median out 2563; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered rate is 37.23%, baseline median is 1.08%; filtered rate is 39.56%, baseline median is 1.08%; filtered rate is 37.14%, baseline median is 1.08%; filtered rate is 39.79%, baseline median is 1.08%; filtered rate is 38.26%, baseline median is 1.08%; filtered rate is 38.83%, baseline median is 1.08%"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        61,
+        109
+      ],
+      "excerpt_masked": "broker_export: status balanced; in=11801 out=11801 missing=0 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 7 runs, median in 2563, median out 2563; unusual input volume: about 1554 records per run, baseline 2563"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        86,
+        110
+      ],
+      "excerpt_masked": "hub_calendar_join: status excess; in=6304 out=7465 missing=-1161 unexplained=-1161 abnormal=1161; runs checked 7, abnormal 4; onset 2026-06-23 10:08:07Z; baseline of 7 runs, median in 2563, median out 2563; unusual input volume: about 1554 records per run, baseline 2563"
+    },
+    {
+      "id": "EV-LEDGER-0007",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        63,
+        111
+      ],
+      "excerpt_masked": "signature_merge: status balanced; in=12962 out=12962 missing=0 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 7 runs, median in 2563, median out 2563; counted against xb_scheduled, the input that the output usually follows"
+    },
+    {
+      "id": "EV-LEDGER-0008",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        64,
+        112
+      ],
+      "excerpt_masked": "clearance_rollup: status balanced; in=12962 out=12962 missing=0 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 7 runs, median in 2563, median out 2563"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "customs-docs-uk",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        23,
+        23
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 07:04:38Z, last 2026-06-23 07:04:38Z), 0 before it. Example: W0623 07:04:38.968268 doc_fetch] GET gs://customs-docs-uk/2026/06/50437176.pdf -> 404"
+    },
+    {
+      "id": "EV-ERROR-0002",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        26,
+        26
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 08:04:22Z, last 2026-06-23 08:04:22Z), 0 before it. Example: W0623 08:04:22.664994 doc_fetch] GET gs://customs-docs-eu/2026/06/79966311.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0003",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        27,
+        27
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 08:04:39Z, last 2026-06-23 08:04:39Z), 0 before it. Example: W0623 08:04:39.938053 doc_fetch] GET gs://customs-docs-eu/2026/06/13035107.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0004",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        28,
+        28
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 08:04:56Z, last 2026-06-23 08:04:56Z), 0 before it. Example: W0623 08:04:56.958360 doc_fetch] GET gs://customs-docs-eu/2026/06/63783624.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0005",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        32,
+        32
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 09:04:22Z, last 2026-06-23 09:04:22Z), 0 before it. Example: W0623 09:04:22.672441 doc_fetch] GET gs://customs-docs-eu/2026/06/19167909.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0006",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        33,
+        33
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 09:04:39Z, last 2026-06-23 09:04:39Z), 0 before it. Example: W0623 09:04:39.735250 doc_fetch] GET gs://customs-docs-eu/2026/06/10006407.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0007",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        34,
+        34
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 09:04:56Z, last 2026-06-23 09:04:56Z), 0 before it. Example: W0623 09:04:56.270540 doc_fetch] GET gs://customs-docs-eu/2026/06/52068307.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0008",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        38,
+        38
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 10:04:24Z, last 2026-06-23 10:04:24Z), 0 before it. Example: W0623 10:04:24.874848 doc_fetch] GET gs://customs-docs-eu/2026/06/66891947.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0009",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        39,
+        39
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 10:04:41Z, last 2026-06-23 10:04:41Z), 0 before it. Example: W0623 10:04:41.313980 doc_fetch] GET gs://customs-docs-eu/2026/06/48228094.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0010",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        40,
+        40
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 10:04:58Z, last 2026-06-23 10:04:58Z), 0 before it. Example: W0623 10:04:58.016309 doc_fetch] GET gs://customs-docs-eu/2026/06/68013801.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0011",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        44,
+        44
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 11:04:26Z, last 2026-06-23 11:04:26Z), 0 before it. Example: W0623 11:04:26.542597 doc_fetch] GET gs://customs-docs-eu/2026/06/62196511.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0012",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        45,
+        45
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 11:04:43Z, last 2026-06-23 11:04:43Z), 0 before it. Example: W0623 11:04:43.504819 doc_fetch] GET gs://customs-docs-eu/2026/06/12769573.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0013",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        46,
+        46
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 11:05:00Z, last 2026-06-23 11:05:00Z), 0 before it. Example: W0623 11:05:00.308063 doc_fetch] GET gs://customs-docs-eu/2026/06/30474938.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0014",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        50,
+        50
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 12:04:20Z, last 2026-06-23 12:04:20Z), 0 before it. Example: W0623 12:04:20.705668 doc_fetch] GET gs://customs-docs-eu/2026/06/33576245.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0015",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        51,
+        51
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 12:04:37Z, last 2026-06-23 12:04:37Z), 0 before it. Example: W0623 12:04:37.972804 doc_fetch] GET gs://customs-docs-eu/2026/06/93352864.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0016",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        52,
+        52
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 12:04:54Z, last 2026-06-23 12:04:54Z), 0 before it. Example: W0623 12:04:54.975534 doc_fetch] GET gs://customs-docs-eu/2026/06/70842559.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0017",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        56,
+        56
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 13:04:25Z, last 2026-06-23 13:04:25Z), 0 before it. Example: W0623 13:04:25.653523 doc_fetch] GET gs://customs-docs-eu/2026/06/60728035.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0018",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        57,
+        57
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 13:04:42Z, last 2026-06-23 13:04:42Z), 0 before it. Example: W0623 13:04:42.032609 doc_fetch] GET gs://customs-docs-eu/2026/06/56049584.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-ERROR-0019",
+      "kind": "ERROR",
+      "source": "customs-docs-eu",
+      "path": "logs/doc_fetch.log",
+      "lines": [
+        58,
+        58
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-06-23 13:04:59Z, last 2026-06-23 13:04:59Z), 0 before it. Example: W0623 13:04:59.785200 doc_fetch] GET gs://customs-docs-eu/2026/06/17603957.pdf -> 403 svc-doc-fetch does not have storage.objects.get access"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA unknown: no SLA was provided"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "iam",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "iam-2207 at 2026-06-23 07:26:00Z: Quarterly access review: remove grants listed as unused [unknown; location yes, timing yes, size unknown; it touches customs-docs-eu, upstream of doc_fetch; it was made 38 minutes before the onset at 2026-06-23 08:04:02Z; nothing we have links this change to a number of records; it edits \"role   = \"roles/storage.objectViewer\"\", and the new error is about permissions; the amount is not proven]\nLines removed (-) and added (+) by this change:\n-  role   = \"roles/storage.objectViewer\"\n-  member = \"serviceAccount:<EMAIL_1>\"\n-}\n-\n-resource \"google_storage_bucket_iam_member\" \"doc_fetch_eu\" {\n-  bucket = \"customs-docs-eu\""
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "c41b8 at 2026-06-23 11:34:00Z: Add unit test for empty hour [cleared; location no, timing no, size unknown; it touches clearance_rollup, which is not doc_fetch or upstream of it; it was made at 2026-06-23 11:34:00Z, after the onset at 2026-06-23 08:04:02Z]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "a90f3 at 2026-06-22 13:10:00Z: broker_export: pad HS codes to ten digits [cleared; location no, timing unknown, size unknown; it touches broker_export, which is not doc_fetch or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "23 components from lineage data; fault first shows at doc_fetch; upstream ['xb_valid', 'customs-docs-eu', 'customs-docs-uk', 'xb_rules', 'xb_events', 'intake_gate', 'border_events']; downstream 11: ['xb_docs', 'broker_export', 'hub_calendar_join', 'broker_queue', 'xb_scheduled', 'broker_api', 'signature_merge', 'xb_signed', 'clearance_rollup', 'clearance_facts', 'clearance_board']"
+    },
+    {
+      "id": "EV-CODE-0001",
+      "kind": "CODE",
+      "source": "repo_snapshot/changes/iam-2207.diff",
+      "path": "repo_snapshot/changes/iam-2207.diff",
+      "lines": [
+        1,
+        15
+      ],
+      "excerpt_masked": "--- a/terraform/buckets.tf\n+++ b/terraform/buckets.tf\n@@ -1,11 +1,5 @@\n resource \"google_storage_bucket_iam_member\" \"doc_fetch_uk\" {\n   bucket = \"customs-docs-uk\"\n-  role   = \"roles/storage.objectViewer\"\n-  member = \"serviceAccount:<EMAIL_1>\"\n-}\n-\n-resource \"google_storage_bucket_iam_member\" \"doc_fetch_eu\" {\n-  bucket = \"customs-docs-eu\"\n   role   = \"roles/storage.objectViewer\"\n   member = \"serviceAccount:<EMAIL_1>\"\n }\n"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

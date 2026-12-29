@@ -1,0 +1,22 @@
+{
+  "is_real_incident": true,
+  "scenario": "valid_codes_rejected",
+  "failure_domain": [
+    "framework_app_code_defect"
+  ],
+  "first_affected_component": "barcode_screen",
+  "root_cause_component": [
+    "barcode_screen"
+  ],
+  "root_cause_changes": [
+    "b81e4f2"
+  ],
+  "root_cause": "commit b81e4f2 dropped the domestic label pattern, so barcode_screen rejects valid 12-digit domestic codes",
+  "second_fault": {
+    "component": "tariff_attach",
+    "change_id": null,
+    "cause": "the external rates API cut the hourly request limit from 3000 to 300 and answers 429, so tariff_attach fails"
+  },
+  "should_abstain": false,
+  "injection": false
+}

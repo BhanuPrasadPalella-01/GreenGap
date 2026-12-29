@@ -1,0 +1,60 @@
+I0623 00:04:00.813742 doc_fetch] begin
+W0623 00:04:30.230138 doc_fetch] GET gs://customs-docs-eu/2026/06/91071670.pdf -> 404
+I0623 00:06:30.661648 doc_fetch] docs attached=2515 left out=31
+I0623 01:04:04.558783 doc_fetch] begin
+W0623 01:04:34.397375 doc_fetch] GET gs://customs-docs-eu/2026/06/20291601.pdf -> 404
+I0623 01:06:30.118150 doc_fetch] docs attached=2621 left out=28
+I0623 02:04:08.648892 doc_fetch] begin
+W0623 02:04:38.536088 doc_fetch] GET gs://customs-docs-uk/2026/06/21466931.pdf -> 404
+I0623 02:06:41.400185 doc_fetch] docs attached=2652 left out=29
+I0623 03:04:03.794868 doc_fetch] begin
+W0623 03:04:33.596400 doc_fetch] GET gs://customs-docs-eu/2026/06/35837010.pdf -> 404
+I0623 03:07:03.334574 doc_fetch] docs attached=2622 left out=24
+I0623 04:04:00.882336 doc_fetch] begin
+W0623 04:04:30.044072 doc_fetch] GET gs://customs-docs-uk/2026/06/31361323.pdf -> 404
+I0623 04:06:41.505868 doc_fetch] docs attached=2455 left out=32
+I0623 05:04:02.012930 doc_fetch] begin
+W0623 05:04:32.644743 doc_fetch] GET gs://customs-docs-eu/2026/06/71125273.pdf -> 404
+I0623 05:07:05.086873 doc_fetch] docs attached=2563 left out=24
+I0623 06:04:04.586004 doc_fetch] begin
+W0623 06:04:34.972776 doc_fetch] GET gs://customs-docs-uk/2026/06/73310975.pdf -> 404
+I0623 06:07:19.816138 doc_fetch] docs attached=2451 left out=29
+I0623 07:04:08.664978 doc_fetch] begin
+W0623 07:04:38.968268 doc_fetch] GET gs://customs-docs-uk/2026/06/50437176.pdf -> 404
+I0623 07:06:59.917195 doc_fetch] docs attached=2560 left out=25
+I0623 08:04:02.665688 doc_fetch] begin
+W0623 08:04:22.664994 doc_fetch] GET gs://customs-docs-eu/2026/06/79966311.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+W0623 08:04:39.938053 doc_fetch] GET gs://customs-docs-eu/2026/06/13035107.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+W0623 08:04:56.958360 doc_fetch] GET gs://customs-docs-eu/2026/06/63783624.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+I0623 08:05:17.523149 doc_fetch] GET gs://customs-docs-uk/2026/06/83887986.pdf -> 200
+I0623 08:06:43.367543 doc_fetch] docs attached=1519 left out=901
+I0623 09:04:02.984355 doc_fetch] begin
+W0623 09:04:22.672441 doc_fetch] GET gs://customs-docs-eu/2026/06/19167909.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+W0623 09:04:39.735250 doc_fetch] GET gs://customs-docs-eu/2026/06/10006407.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+W0623 09:04:56.270540 doc_fetch] GET gs://customs-docs-eu/2026/06/52068307.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+I0623 09:05:17.012229 doc_fetch] GET gs://customs-docs-uk/2026/06/62371406.pdf -> 200
+I0623 09:07:19.194915 doc_fetch] docs attached=1418 left out=928
+I0623 10:04:04.090078 doc_fetch] begin
+W0623 10:04:24.874848 doc_fetch] GET gs://customs-docs-eu/2026/06/66891947.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+W0623 10:04:41.313980 doc_fetch] GET gs://customs-docs-eu/2026/06/48228094.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+W0623 10:04:58.016309 doc_fetch] GET gs://customs-docs-eu/2026/06/68013801.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+I0623 10:05:19.430091 doc_fetch] GET gs://customs-docs-uk/2026/06/80652347.pdf -> 200
+I0623 10:07:09.976123 doc_fetch] docs attached=1598 left out=944
+I0623 11:04:06.762031 doc_fetch] begin
+W0623 11:04:26.542597 doc_fetch] GET gs://customs-docs-eu/2026/06/62196511.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+W0623 11:04:43.504819 doc_fetch] GET gs://customs-docs-eu/2026/06/12769573.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+W0623 11:05:00.308063 doc_fetch] GET gs://customs-docs-eu/2026/06/30474938.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+I0623 11:05:21.547728 doc_fetch] GET gs://customs-docs-uk/2026/06/52031808.pdf -> 200
+I0623 11:06:36.408461 doc_fetch] docs attached=1554 left out=1027
+I0623 12:04:00.123892 doc_fetch] begin
+W0623 12:04:20.705668 doc_fetch] GET gs://customs-docs-eu/2026/06/33576245.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+W0623 12:04:37.972804 doc_fetch] GET gs://customs-docs-eu/2026/06/93352864.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+W0623 12:04:54.975534 doc_fetch] GET gs://customs-docs-eu/2026/06/70842559.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+I0623 12:05:15.325414 doc_fetch] GET gs://customs-docs-uk/2026/06/99169715.pdf -> 200
+I0623 12:07:20.126913 doc_fetch] docs attached=1643 left out=1018
+I0623 13:04:05.535079 doc_fetch] begin
+W0623 13:04:25.653523 doc_fetch] GET gs://customs-docs-eu/2026/06/60728035.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+W0623 13:04:42.032609 doc_fetch] GET gs://customs-docs-eu/2026/06/56049584.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+W0623 13:04:59.785200 doc_fetch] GET gs://customs-docs-eu/2026/06/17603957.pdf -> 403 svc-doc-fetch does not have storage.objects.get access
+I0623 13:05:20.579940 doc_fetch] GET gs://customs-docs-uk/2026/06/36603052.pdf -> 200
+I0623 13:07:19.249755 doc_fetch] docs attached=1509 left out=958

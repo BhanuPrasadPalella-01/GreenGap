@@ -1,0 +1,22 @@
+{
+  "is_real_incident": true,
+  "scenario": "device_clock_format",
+  "failure_domain": [
+    "data_quality_source_condition",
+    "schema_contract_change"
+  ],
+  "first_affected_component": "locker_clock_align",
+  "root_cause_component": [
+    "locker_clock_align",
+    "locker_mqtt_bridge"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "the locker vendor's firmware 7.2.0 sends local time without a zone, so events look two hours in the future and are rejected",
+  "second_fault": {
+    "component": "stop_sequence_builder",
+    "change_id": "CONF-3318",
+    "cause": "executor memory was cut from 8g to 3g while the job needs over 5g, so it dies with an out-of-memory error"
+  },
+  "should_abstain": false,
+  "injection": false
+}

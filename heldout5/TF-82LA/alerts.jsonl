@@ -1,0 +1,2 @@
+{"id": "PG-3301", "ts": "2026-10-08T15:09:20Z", "source": "pager", "name": "pricer_down", "severity": "critical", "component": "volumetric_pricer", "message": "volumetric_pricer crashed", "status": "firing"}
+{"id": "PG-3304", "ts": "2026-10-08T18:30:00Z", "source": "pager", "name": "revenue_stale", "severity": "critical", "component": "revenue_snapshot", "message": "revenue_hourly not updated for 4 hours", "status": "firing"}

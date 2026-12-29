@@ -1,0 +1,22 @@
+2026-09-07 02:25:08 | INFO | depot_enrich | started, partition 2026-09-07
+2026-09-07 02:31:13 | INFO | depot_enrich | finished, read 409183 wrote 409183
+2026-09-08 02:25:00 | INFO | depot_enrich | started, partition 2026-09-08
+2026-09-08 02:31:05 | INFO | depot_enrich | finished, read 403708 wrote 403708
+2026-09-09 02:25:01 | INFO | depot_enrich | started, partition 2026-09-09
+2026-09-09 02:32:20 | INFO | depot_enrich | finished, read 399387 wrote 399387
+2026-09-10 02:25:05 | INFO | depot_enrich | started, partition 2026-09-10
+2026-09-10 02:31:46 | INFO | depot_enrich | finished, read 398883 wrote 398883
+2026-09-11 02:25:07 | INFO | depot_enrich | started, partition 2026-09-11
+2026-09-11 02:30:34 | INFO | depot_enrich | finished, read 404822 wrote 404822
+2026-09-12 02:25:02 | INFO | depot_enrich | started, partition 2026-09-12
+2026-09-12 02:30:39 | INFO | depot_enrich | finished, read 227338 wrote 227338
+2026-09-13 02:25:00 | INFO | depot_enrich | started, partition 2026-09-13
+2026-09-13 02:30:53 | INFO | depot_enrich | finished, read 224670 wrote 224670
+2026-09-14 02:25:02 | INFO | depot_enrich | started, partition 2026-09-14
+2026-09-14 02:31:19 | INFO | depot_enrich | finished, read 401247 wrote 401247
+2026-09-15 02:25:00 | INFO | depot_enrich | started, partition 2026-09-15
+2026-09-15 02:31:29 | INFO | depot_enrich | finished, read 400651 wrote 357295
+2026-09-16 02:25:02 | INFO | depot_enrich | started, partition 2026-09-16
+2026-09-16 02:32:11 | INFO | depot_enrich | finished, read 413945 wrote 366389
+2026-09-17 02:25:06 | INFO | depot_enrich | started, partition 2026-09-17
+2026-09-17 02:31:45 | INFO | depot_enrich | finished, read 402270 wrote 356477

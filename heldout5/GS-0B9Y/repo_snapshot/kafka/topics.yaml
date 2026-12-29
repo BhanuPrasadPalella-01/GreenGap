@@ -1,0 +1,10 @@
+topics:
+  - name: pallet_moves
+    partitions: 3
+    config:
+      retention.ms: 1800000
+      segment.ms: 60000
+  - name: dock_doors
+    partitions: 1
+    config:
+      retention.ms: 86400000

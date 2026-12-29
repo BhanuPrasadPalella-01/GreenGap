@@ -1,0 +1,22 @@
+2026-09-07 01:55:04 | INFO | manifest_typed | started, partition 2026-09-07
+2026-09-07 02:02:11 | INFO | manifest_typed | finished, read 413738 wrote 413023
+2026-09-08 01:55:09 | INFO | manifest_typed | started, partition 2026-09-08
+2026-09-08 02:03:12 | INFO | manifest_typed | finished, read 407284 wrote 406630
+2026-09-09 01:55:08 | INFO | manifest_typed | started, partition 2026-09-09
+2026-09-09 02:01:45 | INFO | manifest_typed | finished, read 402685 wrote 402200
+2026-09-10 01:55:06 | INFO | manifest_typed | started, partition 2026-09-10
+2026-09-10 02:01:43 | INFO | manifest_typed | finished, read 402597 wrote 402065
+2026-09-11 01:55:03 | INFO | manifest_typed | started, partition 2026-09-11
+2026-09-11 02:01:02 | INFO | manifest_typed | finished, read 409013 wrote 408389
+2026-09-12 01:55:07 | INFO | manifest_typed | started, partition 2026-09-12
+2026-09-12 02:03:12 | INFO | manifest_typed | finished, read 229919 wrote 229510
+2026-09-13 01:55:06 | INFO | manifest_typed | started, partition 2026-09-13
+2026-09-13 02:03:19 | INFO | manifest_typed | finished, read 226460 wrote 226143
+2026-09-14 01:55:09 | INFO | manifest_typed | started, partition 2026-09-14
+2026-09-14 02:01:16 | INFO | manifest_typed | finished, read 404550 wrote 403840
+2026-09-15 01:55:01 | INFO | manifest_typed | started, partition 2026-09-15
+2026-09-15 02:01:47 | INFO | manifest_typed | finished, read 404827 wrote 404320
+2026-09-16 01:55:07 | INFO | manifest_typed | started, partition 2026-09-16
+2026-09-16 02:02:54 | INFO | manifest_typed | finished, read 417413 wrote 416844
+2026-09-17 01:55:02 | INFO | manifest_typed | started, partition 2026-09-17
+2026-09-17 02:01:48 | INFO | manifest_typed | finished, read 405446 wrote 404872

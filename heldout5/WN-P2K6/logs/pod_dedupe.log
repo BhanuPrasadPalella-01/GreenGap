@@ -1,0 +1,20 @@
+2026-10-29T00:15:08Z pod_dedupe: START
+2026-10-29T00:19:24Z pod_dedupe: END read=85197 written=84174 dropped=1023
+2026-10-30T00:15:03Z pod_dedupe: START
+2026-10-30T00:18:33Z pod_dedupe: END read=84817 written=83659 dropped=1158
+2026-10-31T00:15:08Z pod_dedupe: START
+2026-10-31T00:19:53Z pod_dedupe: END read=86615 written=85670 dropped=945
+2026-11-01T00:15:06Z pod_dedupe: START
+2026-11-01T00:18:31Z pod_dedupe: END read=86874 written=85629 dropped=1245
+2026-11-02T00:15:02Z pod_dedupe: START
+2026-11-02T00:18:51Z pod_dedupe: END read=84750 written=83899 dropped=851
+2026-11-03T00:15:01Z pod_dedupe: START
+2026-11-03T00:19:37Z pod_dedupe: END read=85130 written=83915 dropped=1215
+2026-11-04T00:15:09Z pod_dedupe: START
+2026-11-04T00:19:08Z pod_dedupe: END read=84017 written=83006 dropped=1011
+2026-11-05T00:15:01Z pod_dedupe: START
+2026-11-05T00:19:07Z pod_dedupe: END read=67294 written=66429 dropped=865
+2026-11-06T00:15:05Z pod_dedupe: START
+2026-11-06T00:18:55Z pod_dedupe: END read=68026 written=61855 dropped=6171
+2026-11-07T00:15:04Z pod_dedupe: START
+2026-11-07T00:19:24Z pod_dedupe: END read=67369 written=61217 dropped=6152

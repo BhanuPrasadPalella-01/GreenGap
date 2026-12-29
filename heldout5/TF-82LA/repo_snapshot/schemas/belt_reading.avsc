@@ -1,0 +1,40 @@
+{
+  "type": "record",
+  "name": "belt_reading",
+  "version": 5,
+  "fields": [
+    {
+      "name": "parcel",
+      "type": "string"
+    },
+    {
+      "name": "line",
+      "type": "int"
+    },
+    {
+      "name": "gross_weight",
+      "type": {
+        "type": "record",
+        "name": "weight",
+        "fields": [
+          {
+            "name": "value",
+            "type": "long"
+          },
+          {
+            "name": "unit",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "volume_cm3",
+      "type": "long"
+    },
+    {
+      "name": "read_at",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+I0623 00:08:06.578510 hub_calendar_join] begin
+I0623 00:08:11.455162 hub_calendar_join] hub_calendar.csv from port association, received 2026-06-22 09:46, rows=412 distinct hubs=412
+I0623 00:08:37.585663 hub_calendar_join] events in=2515 rows out=2515
+I0623 01:08:03.811201 hub_calendar_join] begin
+I0623 01:08:08.963334 hub_calendar_join] hub_calendar.csv from port association, received 2026-06-22 09:46, rows=412 distinct hubs=412
+I0623 01:08:30.140123 hub_calendar_join] events in=2621 rows out=2621
+I0623 02:08:00.027840 hub_calendar_join] begin
+I0623 02:08:05.348168 hub_calendar_join] hub_calendar.csv from port association, received 2026-06-22 09:46, rows=412 distinct hubs=412
+I0623 02:08:28.205769 hub_calendar_join] events in=2652 rows out=2652
+I0623 03:08:09.441344 hub_calendar_join] begin
+I0623 03:08:14.889441 hub_calendar_join] hub_calendar.csv from port association, received 2026-06-22 09:46, rows=412 distinct hubs=412
+I0623 03:08:39.345465 hub_calendar_join] events in=2622 rows out=2622
+I0623 04:08:08.748217 hub_calendar_join] begin
+I0623 04:08:13.627270 hub_calendar_join] hub_calendar.csv from port association, received 2026-06-22 09:46, rows=412 distinct hubs=412
+I0623 04:08:41.690171 hub_calendar_join] events in=2455 rows out=2455
+I0623 05:08:05.324341 hub_calendar_join] begin
+I0623 05:08:10.250701 hub_calendar_join] hub_calendar.csv from port association, received 2026-06-22 09:46, rows=412 distinct hubs=412
+I0623 05:08:40.553633 hub_calendar_join] events in=2563 rows out=2563
+I0623 06:08:03.635290 hub_calendar_join] begin
+I0623 06:08:08.881618 hub_calendar_join] hub_calendar.csv from port association, received 2026-06-22 09:46, rows=412 distinct hubs=412
+I0623 06:08:38.244668 hub_calendar_join] events in=2451 rows out=2451
+I0623 07:08:00.419482 hub_calendar_join] begin
+I0623 07:08:05.388167 hub_calendar_join] hub_calendar.csv from port association, received 2026-06-22 09:46, rows=412 distinct hubs=412
+I0623 07:08:29.544934 hub_calendar_join] events in=2560 rows out=2560
+I0623 08:08:01.012284 hub_calendar_join] begin
+I0623 08:08:06.939164 hub_calendar_join] hub_calendar.csv from port association, received 2026-06-22 09:46, rows=412 distinct hubs=412
+I0623 08:08:29.166040 hub_calendar_join] events in=1519 rows out=1519
+I0623 09:08:05.757427 hub_calendar_join] begin
+I0623 09:08:10.482412 hub_calendar_join] hub_calendar.csv from port association, received 2026-06-22 09:46, rows=412 distinct hubs=412
+I0623 09:08:33.658419 hub_calendar_join] events in=1418 rows out=1418
+I0623 10:08:07.121361 hub_calendar_join] begin
+I0623 10:08:12.664634 hub_calendar_join] hub_calendar.csv from port association, received 2026-06-23 09:47, rows=416 distinct hubs=412
+D0623 10:08:13.490752 hub_calendar_join] most rows per hub: LGG=2 CVG=2 HHN=2 EMA=2 ANR=1 BRU=1
+I0623 10:08:33.397854 hub_calendar_join] events in=1598 rows out=1888
+I0623 11:08:02.834319 hub_calendar_join] begin
+I0623 11:08:07.250070 hub_calendar_join] hub_calendar.csv from port association, received 2026-06-23 09:47, rows=416 distinct hubs=412
+D0623 11:08:08.624606 hub_calendar_join] most rows per hub: LGG=2 CVG=2 HHN=2 EMA=2 ANR=1 BRU=1
+I0623 11:08:35.901113 hub_calendar_join] events in=1554 rows out=1832
+I0623 12:08:00.053747 hub_calendar_join] begin
+I0623 12:08:05.153698 hub_calendar_join] hub_calendar.csv from port association, received 2026-06-23 09:47, rows=416 distinct hubs=412
+D0623 12:08:06.640411 hub_calendar_join] most rows per hub: LGG=2 CVG=2 HHN=2 EMA=2 ANR=1 BRU=1
+I0623 12:08:35.081999 hub_calendar_join] events in=1643 rows out=1955
+I0623 13:08:07.017976 hub_calendar_join] begin
+I0623 13:08:12.037349 hub_calendar_join] hub_calendar.csv from port association, received 2026-06-23 09:47, rows=416 distinct hubs=412
+D0623 13:08:13.179903 hub_calendar_join] most rows per hub: LGG=2 CVG=2 HHN=2 EMA=2 ANR=1 BRU=1
+I0623 13:08:34.127343 hub_calendar_join] events in=1509 rows out=1790

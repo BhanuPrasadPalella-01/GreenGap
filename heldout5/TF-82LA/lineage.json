@@ -1,0 +1,40 @@
+{
+  "edges": [
+    [
+      "belt_sensors",
+      "belt_collect"
+    ],
+    [
+      "belt_collect",
+      "belt_raw"
+    ],
+    [
+      "belt_raw",
+      "weigh_normaliser"
+    ],
+    [
+      "weigh_normaliser",
+      "belt_weighed"
+    ],
+    [
+      "belt_weighed",
+      "volumetric_pricer"
+    ],
+    [
+      "volumetric_pricer",
+      "parcel_prices"
+    ],
+    [
+      "parcel_prices",
+      "revenue_snapshot"
+    ],
+    [
+      "revenue_snapshot",
+      "revenue_hourly"
+    ],
+    [
+      "revenue_hourly",
+      "pricing_dashboard"
+    ]
+  ]
+}

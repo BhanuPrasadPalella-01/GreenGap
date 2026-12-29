@@ -18,6 +18,8 @@ SETS = [
     ("heldout2_no_model", "Second held-out set without a model"),
     ("heldout3_no_model", "Third held-out set without a model"),
     ("heldout4", "Fourth held-out set, rules first and model for open changes"),
+    ("heldout5", "Fifth held-out set, rules first and model for open changes"),
+    ("heldout6", "Sixth held-out set, rules first and model for open changes"),
 ]
 
 

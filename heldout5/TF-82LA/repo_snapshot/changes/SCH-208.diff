@@ -1,0 +1,35 @@
+--- a/schemas/belt_reading.avsc
++++ b/schemas/belt_reading.avsc
+@@ -1,7 +1,7 @@
+ {
+   "type": "record",
+   "name": "belt_reading",
+-  "version": 4,
++  "version": 5,
+   "fields": [
+     {
+       "name": "parcel",
+@@ -12,8 +12,21 @@
+       "type": "int"
+     },
+     {
+-      "name": "gross_weight_g",
+-      "type": "long"
++      "name": "gross_weight",
++      "type": {
++        "type": "record",
++        "name": "weight",
++        "fields": [
++          {
++            "name": "value",
++            "type": "long"
++          },
++          {
++            "name": "unit",
++            "type": "string"
++          }
++        ]
++      }
+     },
+     {
+       "name": "volume_cm3",

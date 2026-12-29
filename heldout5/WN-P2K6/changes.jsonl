@@ -1,0 +1,5 @@
+{"id": "MR-1479", "ts": "2026-11-03T12:44:00Z", "type": "commit", "author": "Rosalind Achterberg", "component": "claims_extract", "files": ["claims/extract.rb"], "summary": "claims_extract: sort output by claim date"}
+{"id": "OPSLOG-640", "ts": "2026-11-04T23:05:00Z", "type": "event", "author": "Casper Nygaard", "component": "landing_bucket", "files": [], "summary": "Storage near quota, cleared some old folders by hand"}
+{"id": "MR-1482", "ts": "2026-11-05T10:05:00Z", "type": "config", "author": "Rosalind Achterberg", "component": "pod_dedupe", "files": ["config/pod_dedupe.toml"], "summary": "pod_dedupe: shorter key to save sort memory", "diff_path": "repo_snapshot/changes/MR-1482.diff"}
+{"id": "OPSLOG-643", "ts": "2026-11-05T23:05:00Z", "type": "event", "author": "Casper Nygaard", "component": "landing_bucket", "files": [], "summary": "Storage near quota, cleared some old folders by hand"}
+{"id": "OPSLOG-646", "ts": "2026-11-06T23:05:00Z", "type": "event", "author": "Casper Nygaard", "component": "landing_bucket", "files": [], "summary": "Storage near quota, cleared some old folders by hand"}

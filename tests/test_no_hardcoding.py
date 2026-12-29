@@ -20,7 +20,7 @@ SOURCES = [
 ]
 KEYS = sorted(
     p
-    for folder in ("incidents", "heldout", "heldout2", "heldout3", "heldout4")
+    for folder in ("incidents", "heldout", "heldout2", "heldout3", "heldout4", "heldout5", "heldout6")
     for p in (ROOT / folder).glob("*/answer.json")
 )
 

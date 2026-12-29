@@ -1,0 +1,60 @@
+2026-10-28T23:30:01Z landing_compact: START
+2026-10-28T23:30:21Z landing_compact: list incoming/east/ -> 21784 objects
+2026-10-28T23:30:30Z landing_compact: list incoming/north/ -> 17713 objects
+2026-10-28T23:30:39Z landing_compact: list incoming/south/ -> 26383 objects
+2026-10-28T23:30:48Z landing_compact: list incoming/west/ -> 19470 objects
+2026-10-28T23:39:32Z landing_compact: END read=85350 written=85350
+2026-10-29T23:30:01Z landing_compact: START
+2026-10-29T23:30:21Z landing_compact: list incoming/east/ -> 21004 objects
+2026-10-29T23:30:30Z landing_compact: list incoming/north/ -> 18435 objects
+2026-10-29T23:30:39Z landing_compact: list incoming/south/ -> 26621 objects
+2026-10-29T23:30:48Z landing_compact: list incoming/west/ -> 18907 objects
+2026-10-29T23:38:49Z landing_compact: END read=84967 written=84967
+2026-10-30T23:30:01Z landing_compact: START
+2026-10-30T23:30:21Z landing_compact: list incoming/east/ -> 21836 objects
+2026-10-30T23:30:30Z landing_compact: list incoming/north/ -> 18418 objects
+2026-10-30T23:30:39Z landing_compact: list incoming/south/ -> 27185 objects
+2026-10-30T23:30:48Z landing_compact: list incoming/west/ -> 19379 objects
+2026-10-30T23:38:50Z landing_compact: END read=86818 written=86818
+2026-10-31T23:30:08Z landing_compact: START
+2026-10-31T23:30:28Z landing_compact: list incoming/east/ -> 21841 objects
+2026-10-31T23:30:37Z landing_compact: list incoming/north/ -> 18409 objects
+2026-10-31T23:30:46Z landing_compact: list incoming/south/ -> 27204 objects
+2026-10-31T23:30:55Z landing_compact: list incoming/west/ -> 19611 objects
+2026-10-31T23:39:30Z landing_compact: END read=87065 written=87065
+2026-11-01T23:30:07Z landing_compact: START
+2026-11-01T23:30:27Z landing_compact: list incoming/east/ -> 21314 objects
+2026-11-01T23:30:36Z landing_compact: list incoming/north/ -> 17638 objects
+2026-11-01T23:30:45Z landing_compact: list incoming/south/ -> 26806 objects
+2026-11-01T23:30:54Z landing_compact: list incoming/west/ -> 19172 objects
+2026-11-01T23:38:48Z landing_compact: END read=84930 written=84930
+2026-11-02T23:30:00Z landing_compact: START
+2026-11-02T23:30:20Z landing_compact: list incoming/east/ -> 20838 objects
+2026-11-02T23:30:29Z landing_compact: list incoming/north/ -> 17880 objects
+2026-11-02T23:30:38Z landing_compact: list incoming/south/ -> 27219 objects
+2026-11-02T23:30:47Z landing_compact: list incoming/west/ -> 19393 objects
+2026-11-02T23:40:57Z landing_compact: END read=85330 written=85330
+2026-11-03T23:30:03Z landing_compact: START
+2026-11-03T23:30:23Z landing_compact: list incoming/east/ -> 21834 objects
+2026-11-03T23:30:32Z landing_compact: list incoming/north/ -> 17536 objects
+2026-11-03T23:30:41Z landing_compact: list incoming/south/ -> 26236 objects
+2026-11-03T23:30:50Z landing_compact: list incoming/west/ -> 18585 objects
+2026-11-03T23:40:53Z landing_compact: END read=84191 written=84191
+2026-11-04T23:30:07Z landing_compact: START
+2026-11-04T23:30:27Z landing_compact: list incoming/east/ -> 21453 objects
+2026-11-04T23:30:36Z landing_compact: list incoming/north/ -> 0 objects
+2026-11-04T23:30:45Z landing_compact: list incoming/south/ -> 27401 objects
+2026-11-04T23:30:54Z landing_compact: list incoming/west/ -> 18548 objects
+2026-11-04T23:38:51Z landing_compact: END read=67402 written=67402
+2026-11-05T23:30:06Z landing_compact: START
+2026-11-05T23:30:26Z landing_compact: list incoming/east/ -> 21884 objects
+2026-11-05T23:30:35Z landing_compact: list incoming/north/ -> 0 objects
+2026-11-05T23:30:44Z landing_compact: list incoming/south/ -> 27311 objects
+2026-11-05T23:30:53Z landing_compact: list incoming/west/ -> 18988 objects
+2026-11-05T23:41:33Z landing_compact: END read=68183 written=68183
+2026-11-06T23:30:04Z landing_compact: START
+2026-11-06T23:30:24Z landing_compact: list incoming/east/ -> 21744 objects
+2026-11-06T23:30:33Z landing_compact: list incoming/north/ -> 0 objects
+2026-11-06T23:30:42Z landing_compact: list incoming/south/ -> 26629 objects
+2026-11-06T23:30:51Z landing_compact: list incoming/west/ -> 19140 objects
+2026-11-06T23:39:53Z landing_compact: END read=67513 written=67513
