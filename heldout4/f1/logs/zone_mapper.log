@@ -1,6 +1,0 @@
-[2026-10-25 20:10:00,476] INFO [zone_mapper] batch started
-[2026-10-25 20:11:00,445] INFO [zone_mapper] batch finished, target parcels_zoned
-[2026-10-25 21:10:00,995] INFO [zone_mapper] starting hourly run
-[2026-10-25 21:11:00,487] INFO [zone_mapper] batch finished, target parcels_zoned
-[2026-10-25 22:10:00,108] INFO [zone_mapper] starting hourly run
-[2026-10-25 22:11:00,839] INFO [zone_mapper] batch finished, target parcels_zoned

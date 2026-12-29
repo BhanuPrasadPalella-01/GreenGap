@@ -1,2 +1,0 @@
-{"id": "MR-611", "ts": "2026-07-16T09:00:00Z", "type": "commit", "author": "Beatriz Falcao", "component": "tracking_api_refresh", "files": [], "summary": "Javadoc for the refresh loop"}
-{"id": "MR-618", "ts": "2026-07-21T13:12:00Z", "type": "config", "author": "Joaquim Teles", "component": "status_dedupe", "files": ["dedupe/dedupe.properties"], "summary": "Log level of status_dedupe from DEBUG to INFO", "diff_path": "repo_snapshot/changes/MR-618.diff"}

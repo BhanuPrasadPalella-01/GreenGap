@@ -1,8 +1,0 @@
---- a/services/rounds/assign.ts
-+++ b/services/rounds/assign.ts
-@@ -1,4 +1,4 @@
--const MAX_STOPS_PER_ROUND = 120;
-+const MAX_STOPS_PER_ROUND = 140;
- 
- export function assign(labels: Label[], rounds: Round[]): Round[] {
-   for (const label of labels) {

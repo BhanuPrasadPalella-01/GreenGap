@@ -1,3 +1,0 @@
-{"id": "b2204fe", "ts": "2026-07-30T14:20:00Z", "type": "commit", "author": "Calum Reith", "component": "geocode_addresses", "files": [], "summary": "Spelling in a comment"}
-{"id": "7c1e0aa", "ts": "2026-08-04T09:42:00Z", "type": "config", "author": "Shona Birrell", "component": "assign_round", "files": ["services/rounds/assign.ts"], "summary": "Up to 140 stops per round for the summer rounds", "diff_path": "repo_snapshot/changes/7c1e0aa.diff"}
-{"id": "03f7d65", "ts": "2026-08-04T11:30:00Z", "type": "commit", "author": "Calum Reith", "component": "driver_app_push", "files": [], "summary": "Unit test for empty rounds"}

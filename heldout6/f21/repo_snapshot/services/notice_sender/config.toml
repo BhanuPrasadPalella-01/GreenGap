@@ -1,7 +1,0 @@
-[quiet_hours]
-start = "21:30"
-end = "07:00"
-
-[channels]
-sms = true
-push = true

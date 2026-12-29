@@ -1,4 +1,0 @@
-{"id": "p-120", "ts": "2026-07-21T13:35:00Z", "source": "scheduler", "name": "run failed", "severity": "medium", "component": "parcel_state_merge", "message": "parcel_state_merge failed", "status": "open"}
-{"id": "p-121", "ts": "2026-07-21T13:53:00Z", "source": "scheduler", "name": "run failed", "severity": "medium", "component": "parcel_state_merge", "message": "parcel_state_merge failed", "status": "open"}
-{"id": "p-122", "ts": "2026-07-21T14:08:00Z", "source": "scheduler", "name": "run failed", "severity": "high", "component": "parcel_state_merge", "message": "parcel_state_merge failed 3 times in a row", "status": "open"}
-{"id": "p-129", "ts": "2026-07-21T15:58:00Z", "source": "statuspage-probe", "name": "stale cache", "severity": "high", "component": "tracking_api_refresh", "message": "tracking_cache older than 45 min", "status": "open"}
