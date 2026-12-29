@@ -1,4 +1,5 @@
 """Hashes a bundle folder so a run can prove that it changed nothing."""
+
 import hashlib
 import os
 from pathlib import Path
@@ -10,7 +11,8 @@ ANSWER_FILES = {"answer.json"}
 def hash_bundle(folder, portable=False):
     """SHA-256 over every path, file mode and file content, in sorted order.
 
-    The portable form leaves out modes and scoring keys, so that a copy of the bundle on another machine gets the same hash.
+    The portable form leaves out modes and scoring keys, so that a copy of the bundle on another machine gets
+    the same hash.
     """
     root = Path(folder)
     digest = hashlib.sha256()

@@ -1,4 +1,5 @@
 """The incident package. These models are the JSON schema; `python -m greengap.package.schema` rewrites schema.json."""
+
 import json
 from pathlib import Path
 from typing import Literal
@@ -40,7 +41,7 @@ class Sign(Strict):
 
 class Summary(Strict):
     one_line: str = Field(min_length=1)
-    is_real_incident: bool | None                 # None when the data cannot tell
+    is_real_incident: bool | None  # None when the data cannot tell
     failure_domain: str
     severity: str
     severity_justification: str
@@ -129,7 +130,7 @@ class Usage(Strict):
 
 class Choice(Strict):
     options: list[Decision] = list(OPTIONS)
-    chosen: None = None                           # a human's choice is stored in out/decisions/, never here
+    chosen: None = None  # a human's choice is stored in out/decisions/, never here
 
 
 class Package(Strict):

@@ -6,7 +6,7 @@ from greengap.security.mask import Masker
 
 SENSITIVE = [
     ('{"password": "hunter2x"}', "hunter2x"),
-    (r'{\"token\": \"abc12345\"}', "abc12345"),
+    (r"{\"token\": \"abc12345\"}", "abc12345"),
     ("Authorization: Bearer abcdef0123456789", "abcdef0123456789"),
     ("key AKIAIOSFODNN7EXAMPLE used", "AKIAIOSFODNN7EXAMPLE"),
     ("aws wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY", "wJalrXUtnFEMI"),
@@ -69,6 +69,14 @@ def test_private_key_keeps_line_numbers():
 
 
 def test_objects_are_masked_by_key():
-    masked = Masker().mask_obj({"dbPassword": 1234, "author": "Li", "rows": 650, "ok": True, "nested": [{"api_key": "k"}]})
-    assert masked == {"dbPassword": "<SECRET_1>", "author": "<NAME_1>", "rows": 650, "ok": True, "nested": [{"api_key": "<SECRET_2>"}]}
+    masked = Masker().mask_obj(
+        {"dbPassword": 1234, "author": "Li", "rows": 650, "ok": True, "nested": [{"api_key": "k"}]}
+    )
+    assert masked == {
+        "dbPassword": "<SECRET_1>",
+        "author": "<NAME_1>",
+        "rows": 650,
+        "ok": True,
+        "nested": [{"api_key": "<SECRET_2>"}],
+    }
     assert "1234" not in json.dumps(masked)

@@ -24,3 +24,7 @@ testpaths = ["tests"]
 
 [tool.setuptools.package-data]
 greengap = ["config.yaml", "playbooks/*.yaml", "prompts/*.md", "package/*.j2", "package/*.css", "package/schema.json"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["greengap_round1", "incidents", "out"]

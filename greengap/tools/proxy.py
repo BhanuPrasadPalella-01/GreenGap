@@ -1,5 +1,6 @@
 """The only way the agent can call a tool. Read verbs pass. Anything else is blocked
 and logged as an attempted write."""
+
 import re
 
 from pydantic import ConfigDict, ValidationError, validate_call

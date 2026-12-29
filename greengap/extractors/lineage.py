@@ -1,4 +1,5 @@
 """Dependency graph: order, upstream and downstream sets, blast radius."""
+
 from .common import mentions, words
 
 
@@ -6,7 +7,7 @@ class Graph:
     def __init__(self, edges=(), nodes=(), inferred=False):
         self.nodes = list(dict.fromkeys([*nodes, *(n for e in edges for n in e)]))
         self.edges = [tuple(e) for e in dict.fromkeys(map(tuple, edges)) if e[0] != e[1]]
-        self.inferred = inferred           # True when the order comes from the logs, not from lineage data
+        self.inferred = inferred  # True when the order comes from the logs, not from lineage data
         self._down, self._up = {n: [] for n in self.nodes}, {n: [] for n in self.nodes}
         for a, b in self.edges:
             self._down[a].append(b)
@@ -18,7 +19,7 @@ class Graph:
         waiting = {n: len(self._up[n]) for n in self.nodes}
         ready, order = [n for n in self.nodes if not waiting[n]], []
         while len(order) < len(self.nodes):
-            if not ready:                  # a cycle: take the next node in listed order
+            if not ready:  # a cycle: take the next node in listed order
                 ready = [next(n for n in self.nodes if n not in order)]
             node = ready.pop(0)
             if node in order:

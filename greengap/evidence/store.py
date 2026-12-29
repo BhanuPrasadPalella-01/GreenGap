@@ -1,4 +1,5 @@
 """Evidence items. Every claim in a package must cite one of these IDs."""
+
 from pydantic import BaseModel
 
 
@@ -26,7 +27,9 @@ class EvidenceStore:
         key = (kind, source, path, lines, excerpt)
         if key not in self._seen:
             number = sum(1 for item in self._items.values() if item.kind == kind) + 1
-            item = Evidence(id=f"EV-{kind}-{number:04d}", kind=kind, source=source, path=path, lines=lines, excerpt_masked=excerpt)
+            item = Evidence(
+                id=f"EV-{kind}-{number:04d}", kind=kind, source=source, path=path, lines=lines, excerpt_masked=excerpt
+            )
             self._items[item.id] = self._seen[key] = item
         return self._seen[key]
 

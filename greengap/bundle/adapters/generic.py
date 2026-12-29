@@ -1,4 +1,5 @@
 """Best guess for an unknown folder layout, from file and folder names."""
+
 import re
 
 NAME = "generic"
@@ -26,7 +27,7 @@ def section(path):
     if path.lower().endswith(".log"):
         return "logs"
     parts = path.lower().split("/")
-    for part in [parts[-1], *reversed(parts[:-1])]:     # the file name is a better hint than its folder
+    for part in [parts[-1], *reversed(parts[:-1])]:  # the file name is a better hint than its folder
         for name, pattern in HINTS:
             if re.search(rf"(?:^|[^a-z])(?:{pattern})", part):
                 if CODE.search(path) and name not in ("lineage", "changes"):

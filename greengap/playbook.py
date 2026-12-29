@@ -1,4 +1,5 @@
 """Loads the playbooks. Each failure class is one YAML file, and adding a class needs no code change."""
+
 import re
 from functools import cache
 from pathlib import Path
@@ -45,9 +46,10 @@ class Signals(Strict):
 
 class Fix(Strict):
     """Used when every condition holds and every placeholder has a value. The first match in the file wins."""
-    when: Regex | None = None                # must match the text of the change or the error
-    when_change: bool = False                # the root cause must be a change that can be undone
-    ledger: list[str] = []                   # one of these must hold at the first abnormal step
+
+    when: Regex | None = None  # must match the text of the change or the error
+    when_change: bool = False  # the root cause must be a change that can be undone
+    ledger: list[str] = []  # one of these must hold at the first abnormal step
     observation: str | None = None
     type: FixType
     summary: Template
@@ -57,7 +59,7 @@ class Fix(Strict):
 class Playbook(Strict):
     name: str
     version: int
-    symptom_only: bool = False               # its signals describe the effect, so a clear match in another class wins
+    symptom_only: bool = False  # its signals describe the effect, so a clear match in another class wins
     signals: Signals
     checklist: Annotated[list[str], Field(min_length=1)]
     typical_evidence: Annotated[list[str], Field(min_length=1)]

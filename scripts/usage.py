@@ -1,11 +1,19 @@
 """Writes USAGE_DECLARATION.md from the usage.json and trace.jsonl of every committed run."""
+
 import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SETS = [("first_live", "First live run: practice, hidden cause and repeats"), ("practice", "Final practice run"), ("hidden_cause", "Final run with the true cause hidden"),
-        ("repeat", "Final repeats"), ("interrupted", "Runs interrupted by sleep, then run again"), ("no_model", "Practice without a model"), ("heldout", "Held-out set")]
+SETS = [
+    ("first_live", "First live run: practice, hidden cause and repeats"),
+    ("practice", "Final practice run"),
+    ("hidden_cause", "Final run with the true cause hidden"),
+    ("repeat", "Final repeats"),
+    ("interrupted", "Runs interrupted by sleep, then run again"),
+    ("no_model", "Practice without a model"),
+    ("heldout", "Held-out set"),
+]
 
 
 def runs(folder, seen):
@@ -26,14 +34,26 @@ def main():
         if not found:
             continue
         models |= {(u["provider"], u["model"]) for u in found if u["model"]}
-        numbers = [len(found), *(sum(u[k] for u in found) for k in ("llm_calls", "tool_calls", "tokens_in", "tokens_out", "wall_clock_s"))]
+        numbers = [
+            len(found),
+            *(sum(u[k] for u in found) for k in ("llm_calls", "tool_calls", "tokens_in", "tokens_out", "wall_clock_s")),
+        ]
         total = [a + b for a, b in zip(total, numbers)]
         rows.append((title, numbers))
     line = lambda title, n: f"| {title} | " + " | ".join(f"{x:,}" for x in n[:5]) + f" | {n[5] / 60:,.1f} |"
     text = (ROOT / "scripts" / "usage.md").read_text(encoding="utf-8")
-    table = "\n".join(["| Runs | Incidents | Model calls | Tool calls | Tokens in | Tokens out | Minutes |", "|---|---|---|---|---|---|---|", *(line(*r) for r in rows), line("**Total**", total)])
+    table = "\n".join(
+        [
+            "| Runs | Incidents | Model calls | Tool calls | Tokens in | Tokens out | Minutes |",
+            "|---|---|---|---|---|---|---|",
+            *(line(*r) for r in rows),
+            line("**Total**", total),
+        ]
+    )
     names = ", ".join(f"`{m}` through {p}" for p, m in sorted(models))
-    (ROOT / "USAGE_DECLARATION.md").write_text(text.replace("{table}", table).replace("{models}", names), encoding="utf-8")
+    (ROOT / "USAGE_DECLARATION.md").write_text(
+        text.replace("{table}", table).replace("{models}", names), encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":

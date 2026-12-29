@@ -1,4 +1,5 @@
 """Runs every extractor and stores each finding as evidence with an ID."""
+
 from dataclasses import dataclass, field
 
 from ..config import settings
@@ -26,7 +27,7 @@ class Cards:
     fault: dict = field(default_factory=dict)
     changes: list = field(default_factory=list)
     past: list = field(default_factory=list)
-    ids: dict = field(default_factory=dict)          # (card, key) -> evidence ID
+    ids: dict = field(default_factory=dict)  # (card, key) -> evidence ID
 
 
 def build_cards(bundle, config=None):
@@ -53,22 +54,48 @@ def _locate(cards):
     order = lambda name: cards.graph.order.get(name, 1e9)
     hop = cards.ledger.first
     if hop:
-        return {"component": hop.between[1] if hop.kind == "transfer" else hop.name, "basis": "ledger", "onset": hop.onset, "onset_end": hop.onset_end, "last_healthy": hop.last_healthy}
-    found = [(e["component"], e["first"]) for e in cards.errors if e["level"] == "ERROR" and e["new"] and e["component"]]
+        return {
+            "component": hop.between[1] if hop.kind == "transfer" else hop.name,
+            "basis": "ledger",
+            "onset": hop.onset,
+            "onset_end": hop.onset_end,
+            "last_healthy": hop.last_healthy,
+        }
+    found = [
+        (e["component"], e["first"]) for e in cards.errors if e["level"] == "ERROR" and e["new"] and e["component"]
+    ]
     basis = "errors"
     if not found:
-        found, basis = [(r["job"], r["ts"]) for r in cards.freshness["runs"] if r["problem"] == "missing_run"], "missing run"
+        found, basis = (
+            [(r["job"], r["ts"]) for r in cards.freshness["runs"] if r["problem"] == "missing_run"],
+            "missing run",
+        )
     if not found:
         found, basis = [(h.name, None) for h in cards.ledger.hops if h.volume.get("unusual")], "input volume"
     if not found:
-        found, basis = [(m["component"], m["first"]) for m in cards.metrics if m["status"] == "outside" and m["component"]], "metrics"
+        found, basis = (
+            [(m["component"], m["first"]) for m in cards.metrics if m["status"] == "outside" and m["component"]],
+            "metrics",
+        )
     if not found:
         found, basis = [(g["most_upstream"], g["first"]) for g in cards.alerts if g["most_upstream"]], "alerts"
     times = [e["first"] for e in cards.errors if e["level"] == "ERROR" and e["new"] and e["first"]]
     if not found:
-        return {"component": None, "basis": "none", "onset": min(times, default=cards.signal_ts), "onset_end": None, "last_healthy": None}
+        return {
+            "component": None,
+            "basis": "none",
+            "onset": min(times, default=cards.signal_ts),
+            "onset_end": None,
+            "last_healthy": None,
+        }
     component, onset = min(found, key=lambda f: order(f[0]))
-    return {"component": component, "basis": basis, "onset": onset or min(times, default=cards.signal_ts), "onset_end": None, "last_healthy": None}
+    return {
+        "component": component,
+        "basis": basis,
+        "onset": onset or min(times, default=cards.signal_ts),
+        "onset_end": None,
+        "last_healthy": None,
+    }
 
 
 def _edited(bundle, change, limit=800):
@@ -76,7 +103,11 @@ def _edited(bundle, change, limit=800):
     file = next((f for f in bundle.files if change["diff_path"] and f.path == change["diff_path"]), None)
     lines = [line for hunk in hunks(file.lines) for line in hunk if line[:1] in ("+", "-")] if file else []
     text = "\n".join(lines)
-    return f"\nLines removed (-) and added (+) by this change:\n{text[:limit]}" + ("\n[cut]" if len(text) > limit else "") if lines else ""
+    return (
+        f"\nLines removed (-) and added (+) by this change:\n{text[:limit]}" + ("\n[cut]" if len(text) > limit else "")
+        if lines
+        else ""
+    )
 
 
 def _store(cards):
@@ -87,16 +118,44 @@ def _store(cards):
 
     if bundle.signal:
         s = bundle.signal
-        put("signal", 0, str(s.get("source") or "signal"), f"{s.get('ts') or ''} {s.get('type') or ''}: {s.get('message') or ''}".strip() + (f" [signal time {show(cards.signal_ts)}]" if cards.signal_ts else ""))
+        put(
+            "signal",
+            0,
+            str(s.get("source") or "signal"),
+            f"{s.get('ts') or ''} {s.get('type') or ''}: {s.get('message') or ''}".strip()
+            + (f" [signal time {show(cards.signal_ts)}]" if cards.signal_ts else ""),
+        )
     for h in cards.ledger.hops:
         text = f"{h.name}: status {', '.join(h.statuses)}; in={h.n_in} out={h.n_out}"
-        text += "".join(f" {k}={v}" for k, v in h.logged.items()) + f" missing={h.missing} unexplained={h.unexplained} abnormal={h.abnormal}"
-        text += f"; runs checked {h.runs_checked}, abnormal {h.runs_abnormal}" + (f"; onset {show(h.onset)}" if h.onset else "")
-        text += f"; baseline of {h.baseline['runs']} runs, median in {plain(h.baseline['median_in'])}, median out {plain(h.baseline['median_out'])}" if h.baseline else ""
+        text += (
+            "".join(f" {k}={v}" for k, v in h.logged.items())
+            + f" missing={h.missing} unexplained={h.unexplained} abnormal={h.abnormal}"
+        )
+        text += f"; runs checked {h.runs_checked}, abnormal {h.runs_abnormal}" + (
+            f"; onset {show(h.onset)}" if h.onset else ""
+        )
+        text += (
+            (
+                f"; baseline of {h.baseline['runs']} runs, median in {plain(h.baseline['median_in'])}, median out "
+                f"{plain(h.baseline['median_out'])}"
+            )
+            if h.baseline
+            else ""
+        )
         if h.volume.get("unusual"):
-            text += f"; unusual input volume: about {plain(h.volume['median_in'])} records per run, baseline {plain(h.volume['baseline_median_in'])}"
+            text += (
+                f"; unusual input volume: about {plain(h.volume['median_in'])} records per run, baseline "
+                f"{plain(h.volume['baseline_median_in'])}"
+            )
         spans = [n for span in h.lines for n in span]
-        put("ledger", h.name, "ledger", text + "".join(f"; {n}" for n in h.notes), h.path or None, (min(spans), max(spans)) if spans else None)
+        put(
+            "ledger",
+            h.name,
+            "ledger",
+            text + "".join(f"; {n}" for n in h.notes),
+            h.path or None,
+            (min(spans), max(spans)) if spans else None,
+        )
     for i, e in enumerate(cards.errors):
         put("error", i, e["component"] or e["path"], errors.describe(e), e["path"], (e["line"], e["line"]))
     for i, g in enumerate(cards.alerts):
@@ -108,11 +167,26 @@ def _store(cards):
     put("sla", 0, "sla", f"SLA {cards.freshness['sla']['status']}: {cards.freshness['sla']['detail']}")
     late = cards.freshness["lateness"]
     if late["late_records"] or late["settings"]:
-        rules = ", ".join(f"{s['name']} {plain(s['minutes'])} minutes" + ("" if s["unit_stated"] else " (unit not stated)") + f" at {s['path']}:{s['line']}" for s in late["settings"]) or "no lateness setting found"
+        rules = (
+            ", ".join(
+                f"{s['name']} {plain(s['minutes'])} minutes"
+                + ("" if s["unit_stated"] else " (unit not stated)")
+                + f" at {s['path']}:{s['line']}"
+                for s in late["settings"]
+            )
+            or "no lateness setting found"
+        )
         put("late", 0, "freshness", f"{late['late_records']} late record(s), outcome {late['outcome']}; {rules}")
     for c in cards.changes:
         fit = ", ".join(f"{k} {v}" for k, v in c["fit"].items())
-        put("change", c["id"], c["type"], f"{c['id']} at {show(c['ts'])}: {c['summary']} [{c['verdict']}; {fit}; {c['reason']}]" + _edited(bundle, c), c["path"], (c["line"], c["line"]))
+        put(
+            "change",
+            c["id"],
+            c["type"],
+            f"{c['id']} at {show(c['ts'])}: {c['summary']} [{c['verdict']}; {fit}; {c['reason']}]" + _edited(bundle, c),
+            c["path"],
+            (c["line"], c["line"]),
+        )
         for path, line in c["proof"]:
             text = next((f.lines[line - 1] for f in bundle.files if f.path == path and line <= len(f.lines)), None)
             if text:
@@ -121,6 +195,21 @@ def _store(cards):
     if cards.graph.nodes:
         up, down = (cards.graph.upstream(first), cards.graph.downstream(first)) if first else ([], [])
         origin = "inferred from the order of log lines" if cards.graph.inferred else "from lineage data"
-        put("lineage", 0, "lineage", f"{len(cards.graph.nodes)} components {origin}; fault first shows at {first or 'unknown'}; upstream {up or 'none'}; downstream {len(down)}: {down or 'none'}")
+        put(
+            "lineage",
+            0,
+            "lineage",
+            (
+                f"{len(cards.graph.nodes)} components {origin}; fault first shows at {first or 'unknown'}; upstream "
+                f"{up or 'none'}; downstream {len(down)}: {down or 'none'}"
+            ),
+        )
     for p in cards.past:
-        put("past", p["id"], "past incidents", f"{p['id']} shares {', '.join(p['shared'][:8])}: {p['text']}", p["path"], (p["line"], p["line"]))
+        put(
+            "past",
+            p["id"],
+            "past incidents",
+            f"{p['id']} shares {', '.join(p['shared'][:8])}: {p['text']}",
+            p["path"],
+            (p["line"], p["line"]),
+        )

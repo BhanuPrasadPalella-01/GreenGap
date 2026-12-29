@@ -1,9 +1,10 @@
 """Fit test for every recent change: right place, right time, right size?
 
-  prime_suspect  yes on all three
-  cleared        location or timing is "no", or the change's own counter is 0
-  unknown        anything else
+prime_suspect  yes on all three
+cleared        location or timing is "no", or the change's own counter is 0
+unknown        anything else
 """
+
 import re
 from datetime import timedelta
 
@@ -11,9 +12,22 @@ from .common import hunks, mentions, parse_ts, show
 from .counts import _line_counts
 
 TOKEN = re.compile(r"[A-Za-z][\w\-]{2,}")
-FIELD_NAME = re.compile(r"(?<!\bin )(?<!\bby )(?<!\bfrom )(?<![\w.\-])[\"']?(?![\w\-]+(?:\.[\w\-]+)+:\d{2,5}\b)[\w.\-]+[\"']?\s?(?:=|:(?=\s?[\"'\d]))")      # `carrier` in carrier=X says nothing about X, but host.name:5432 is a name, and so is X in "error in X: 'text'"
+FIELD_NAME = re.compile(
+    (
+        r"(?<!\bin )(?<!\bby )(?<!\bfrom )(?<![\w.\-])[\"']?(?![\w\-]+(?:\.[\w\-]+)+:\d{2,5}\b)[\w.\-]+[\"']?\s?(?:="
+        r"|:(?=\s?[\"'\d]))"
+    )
+)  # `carrier` in carrier=X says nothing about X, but host.name:5432 is a name, and so is X in "error in X: 'text'"
 COMMENT = re.compile(r"\s*(?:#|--|//|/?\*)")
-REVERSIBLE = {"commit", "code", "deploy", "schema", "config", "iam", "infra"}      # an event such as maintenance cannot be undone
+REVERSIBLE = {
+    "commit",
+    "code",
+    "deploy",
+    "schema",
+    "config",
+    "iam",
+    "infra",
+}  # an event such as maintenance cannot be undone
 
 
 def fit_changes(bundle, graph, ledger, errors, fault, window, config):
@@ -29,7 +43,9 @@ def fit_changes(bundle, graph, ledger, errors, fault, window, config):
         fit, reasons = {}, {}
         fit["location"], reasons["location"] = _location(places, change, graph, fault["component"])
         fit["timing"], reasons["timing"] = _timing(ts, fault, config["changes"]["max_lag_hours"])
-        fit["size"], reasons["size"], explained, logged, proof = _size(bundle, texts[i], change.get("diff_path"), others, places, ledger, errors, fault, graph, window, config)
+        fit["size"], reasons["size"], explained, logged, proof = _size(
+            bundle, texts[i], change.get("diff_path"), others, places, ledger, errors, fault, graph, window, config
+        )
         idle = _idle_counter(texts[i], places, ledger, config)
         if fit["location"] == "no" or fit["timing"] == "no":
             verdict = "cleared"
@@ -37,20 +53,47 @@ def fit_changes(bundle, graph, ledger, errors, fault, window, config):
             verdict, reasons["size"] = "cleared", idle
         else:
             verdict = "prime_suspect" if all(v == "yes" for v in fit.values()) else "unknown"
-        why = {"cleared": [k for k in ("location", "timing") if fit[k] == "no"] or ["size"], "prime_suspect": list(fit), "unknown": list(fit)}[verdict]
-        result.append({"id": str(change.get("id") or f"{change['_path']}:{change['_line']}"), "ts": ts, "type": str(change.get("type") or "unknown"),
-                       "components": places, "summary": str(change.get("summary") or "")[:500], "fit": fit, "verdict": verdict,
-                       "reason": "; ".join(reasons[k] for k in why), "explained_records": explained, "explains_unlogged": explained if not logged else 0,
-                       "link": _link(bundle, change, places, ledger, fault, fit, config), "files": change.get("files", []), "diff_path": change.get("diff_path"), "proof": proof, "path": change["_path"], "line": change["_line"]})
+        why = {
+            "cleared": [k for k in ("location", "timing") if fit[k] == "no"] or ["size"],
+            "prime_suspect": list(fit),
+            "unknown": list(fit),
+        }[verdict]
+        result.append(
+            {
+                "id": str(change.get("id") or f"{change['_path']}:{change['_line']}"),
+                "ts": ts,
+                "type": str(change.get("type") or "unknown"),
+                "components": places,
+                "summary": str(change.get("summary") or "")[:500],
+                "fit": fit,
+                "verdict": verdict,
+                "reason": "; ".join(reasons[k] for k in why),
+                "explained_records": explained,
+                "explains_unlogged": explained if not logged else 0,
+                "link": _link(bundle, change, places, ledger, fault, fit, config),
+                "files": change.get("files", []),
+                "diff_path": change.get("diff_path"),
+                "proof": proof,
+                "path": change["_path"],
+                "line": change["_line"],
+            }
+        )
     for c in result:
         if c["link"]:
             c["reason"] += f"; {c['link']}"
     ids = [c["id"] for c in result]
-    for c in result:                       # two changes with one ID must not share evidence
+    for c in result:  # two changes with one ID must not share evidence
         if ids.count(c["id"]) > 1:
             c["id"] += f" ({c['path']}:{c['line']})"
     rank = {"prime_suspect": 0, "unknown": 1, "cleared": 2}
-    return sorted(result, key=lambda c: (rank[c["verdict"]], -sum(v == "yes" for v in c["fit"].values()), -(c["ts"].timestamp() if c["ts"] else 0)))
+    return sorted(
+        result,
+        key=lambda c: (
+            rank[c["verdict"]],
+            -sum(v == "yes" for v in c["fit"].values()),
+            -(c["ts"].timestamp() if c["ts"] else 0),
+        ),
+    )
 
 
 def connected(change):
@@ -67,7 +110,9 @@ def suspects(changes):
 
 
 def _text(bundle, change):
-    parts = [str(change.get(k) or "") for k in ("summary", "message", "description", "component")] + change.get("files", [])
+    parts = [str(change.get(k) or "") for k in ("summary", "message", "description", "component")] + change.get(
+        "files", []
+    )
     return " ".join(parts + change_lines(bundle, change.get("diff_path")))
 
 
@@ -78,14 +123,26 @@ def _link(bundle, change, places, ledger, fault, fit, config):
         return None
     hop, shapes = ledger.first, config["changes"]["effects"]
     edited = [line for line in change_lines(bundle, change.get("diff_path")) if not COMMENT.match(line)]
-    if hop and hop.unexplained:              # a summary that mentions a join does not show that the join was edited
-        effect, text = ("lost", "can remove rows without a log entry") if hop.unexplained > 0 else ("extra", "can write rows more than once")
+    if hop and hop.unexplained:  # a summary that mentions a join does not show that the join was edited
+        effect, text = (
+            ("lost", "can remove rows without a log entry")
+            if hop.unexplained > 0
+            else ("extra", "can write rows more than once")
+        )
     elif not hop and fault["basis"] == "missing run":
-        effect, text, edited = "stopped", "can stop the runs", [*edited, str(change.get("summary") or "")]      # the shape is an action, such as pause
+        effect, text, edited = (
+            "stopped",
+            "can stop the runs",
+            [*edited, str(change.get("summary") or "")],
+        )  # the shape is an action, such as pause
     else:
         return None
     match = next((m for line in edited if (m := re.search(shapes[effect], line, re.I))), None)
-    return f"it edits \"{match[0].strip()[:40]}\" in {fault['component']}, which {text}; the amount is not proven" if match else None
+    return (
+        f'it edits "{match[0].strip()[:40]}" in {fault["component"]}, which {text}; the amount is not proven'
+        if match
+        else None
+    )
 
 
 def change_lines(bundle, path):
@@ -111,7 +168,9 @@ def _location(places, change, graph, component):
     above = set(graph.upstream(component))
     hit = next((p for p in places if p == component), None) or next((p for p in places if p in above), None)
     if hit:
-        return "yes", f"it touches {hit}, " + ("where the fault first shows" if hit == component else f"upstream of {component}")
+        return "yes", f"it touches {hit}, " + (
+            "where the fault first shows" if hit == component else f"upstream of {component}"
+        )
     return "no", f"it touches {', '.join(places)}, which is not {component} or upstream of it"
 
 
@@ -122,17 +181,27 @@ def _timing(ts, fault, max_lag):
     if ts > (fault["onset_end"] or onset):
         return "no", f"it was made at {show(ts)}, after the onset at {show(onset)}"
     if fault["last_healthy"] and ts < fault["last_healthy"]:
-        return "unknown", f"it was made at {show(ts)}, but a healthy run started later, at {show(fault['last_healthy'])}"
+        return (
+            "unknown",
+            f"it was made at {show(ts)}, but a healthy run started later, at {show(fault['last_healthy'])}",
+        )
     lag = onset - ts
     if lag > timedelta(hours=max_lag):
-        return "unknown", f"it was made {lag.total_seconds() / 3600:.1f} hours before the onset, longer than the {max_lag}-hour limit"
+        return (
+            "unknown",
+            f"it was made {lag.total_seconds() / 3600:.1f} hours before the onset, longer than the {max_lag}-hour limit",
+        )
     return "yes", f"it was made {max(lag.total_seconds(), 0) / 60:.0f} minutes before the onset at {show(onset)}"
 
 
 def distinctive(text, config, exclude=""):
     """Names in the text that are specific enough to link it to a log line."""
     common = set(config["changes"]["common_words"])
-    return {t.lower() for t in TOKEN.findall(text) if t.lower() not in common and not re.search(rf"(?<![\w\-]){re.escape(t.lower())}(?![\w\-])", exclude)}
+    return {
+        t.lower()
+        for t in TOKEN.findall(text)
+        if t.lower() not in common and not re.search(rf"(?<![\w\-]){re.escape(t.lower())}(?![\w\-])", exclude)
+    }
 
 
 def _size(bundle, text, diff_path, others, places, ledger, errors, fault, graph, window, config):
@@ -143,21 +212,36 @@ def _size(bundle, text, diff_path, others, places, ledger, errors, fault, graph,
         for e in errors:
             shared = sorted(names & distinctive(FIELD_NAME.sub(" ", e["sample"]), config))
             if shared and e["level"] == "ERROR":
-                return "yes", f"no records were lost, but the change and the error share {', '.join(shared[:3])}", 0, True, [(e["path"], e["line"])]
+                return (
+                    "yes",
+                    f"no records were lost, but the change and the error share {', '.join(shared[:3])}",
+                    0,
+                    True,
+                    [(e["path"], e["line"])],
+                )
         return "unknown", "there is no record loss to compare it with", 0, True, []
     loss, share = hop.abnormal, config["changes"]["size_min_share"]
 
-    if hop.name in places:                 # the change edits the very step whose counter is off
+    if hop.name in places:  # the change edits the very step whose counter is off
         edited = [line for line in change_lines(bundle, diff_path) if not COMMENT.match(line)]
         evidence = "\n".join(edited) if re.search(config["changes"]["text_only"], text, re.I) else text
         for group in (hop.anomalous, hop.not_removed):
             for category, count in group.items():
                 if re.search(config["category_words"][category], evidence, re.I):
-                    return _judge(count, loss, share, f"it changes the {category} step, which accounts for {count} of {loss} records", True, [(hop.path, n[0]) for n in hop.lines])
+                    return _judge(
+                        count,
+                        loss,
+                        share,
+                        f"it changes the {category} step, which accounts for {count} of {loss} records",
+                        True,
+                        [(hop.path, n[0]) for n in hop.lines],
+                    )
 
     known = [hop.name, *graph.nodes]
     logged, unlogged, proof_logged, proof_unlogged, shared_words = 0, 0, [], [], set()
-    about = {kind: [] for kind in hop.anomalous}         # category -> (names the change, path, line) for each log line on it without a count
+    about = {
+        kind: [] for kind in hop.anomalous
+    }  # category -> (names the change, path, line) for each log line on it without a count
     for file in bundle.files:
         if file.section != "logs":
             continue
@@ -172,7 +256,11 @@ def _size(bundle, text, diff_path, others, places, ledger, errors, fault, graph,
                         about[kind].append((shared, file.path, number))
             if not shared:
                 continue
-            counts = [(kind, n) for stage, kind, n in _line_counts(line, config, known, file.path) if kind in hop.anomalous and (graph.find(stage) or stage) == hop.name]
+            counts = [
+                (kind, n)
+                for stage, kind, n in _line_counts(line, config, known, file.path)
+                if kind in hop.anomalous and (graph.find(stage) or stage) == hop.name
+            ]
             if counts:
                 logged += sum(n for _, n in counts)
                 proof_logged.append((file.path, number))
@@ -185,15 +273,37 @@ def _size(bundle, text, diff_path, others, places, ledger, errors, fault, graph,
                     proof_unlogged.append((file.path, number))
                     shared_words |= shared
     if 0 < logged <= loss:
-        return _judge(logged, loss, share, f"log lines naming {', '.join(sorted(shared_words)[:3])} account for {logged} of {loss} records", True, proof_logged[:5])
+        return _judge(
+            logged,
+            loss,
+            share,
+            f"log lines naming {', '.join(sorted(shared_words)[:3])} account for {logged} of {loss} records",
+            True,
+            proof_logged[:5],
+        )
     if 0 < unlogged <= loss:
-        return _judge(unlogged, loss, share, f"log lines naming {', '.join(sorted(shared_words)[:3])} account for {unlogged} of {loss} records", False, proof_unlogged[:5])
-    for kind, lines in about.items():      # the logs give a reason but no amount: the run records hold the amount
+        return _judge(
+            unlogged,
+            loss,
+            share,
+            f"log lines naming {', '.join(sorted(shared_words)[:3])} account for {unlogged} of {loss} records",
+            False,
+            proof_unlogged[:5],
+        )
+    for kind, lines in about.items():  # the logs give a reason but no amount: the run records hold the amount
         naming = [x for x in lines if x[0]]
         if naming and len(naming) >= config["changes"]["link_line_share"] * len(lines):
             words = sorted(set().union(*(x[0] for x in naming)))
-            return _judge(hop.anomalous[kind], loss, share, f"{len(naming)} of {len(lines)} log lines about {kind.replace('_', ' ')} records in {hop.name} name {', '.join(words[:3])}, "
-                          f"and the run records count {hop.anomalous[kind]} of {loss}", True, [(path, n) for _, path, n in naming[:5]])
+            return _judge(
+                hop.anomalous[kind],
+                loss,
+                share,
+                f"{len(naming)} of {len(lines)} log lines about {kind.replace('_', ' ')} records in {hop.name} "
+                f"name {', '.join(words[:3])}, "
+                f"and the run records count {hop.anomalous[kind]} of {loss}",
+                True,
+                [(path, n) for _, path, n in naming[:5]],
+            )
     return "unknown", "nothing we have links this change to a number of records", 0, True, []
 
 

@@ -1,4 +1,5 @@
 """Runs one incident from start to finish and writes the results to out/<incident_id>/."""
+
 import json
 import time
 from pathlib import Path
@@ -31,9 +32,19 @@ def run_incident(folder, out="out", provider=None, replay_from=None, config=None
     bundle, content_hash = load(folder), hash_bundle(folder, portable=True)
     if provider == "replay" and llm.content_hash != content_hash:
         raise LLMError("the recording belongs to a different version of this incident")
-    target = Path(out) / bundle.incident_id / ("replay" if provider == "replay" else "")      # a replay never overwrites its recording
+    target = (
+        Path(out) / bundle.incident_id / ("replay" if provider == "replay" else "")
+    )  # a replay never overwrites its recording
     trace = Trace(bundle.masker, target)
-    trace.log("run_start", incident_id=bundle.incident_id, bundle_hash=bundle.hash_before, content_hash=content_hash, provider=provider, model=llm.model if llm else None, version=__version__)
+    trace.log(
+        "run_start",
+        incident_id=bundle.incident_id,
+        bundle_hash=bundle.hash_before,
+        content_hash=content_hash,
+        provider=provider,
+        model=llm.model if llm else None,
+        version=__version__,
+    )
     if problem:
         trace.log("llm_error", error=problem)
     cards = build_cards(bundle, config)
@@ -46,18 +57,31 @@ def run_incident(folder, out="out", provider=None, replay_from=None, config=None
 
     usage = {**outcome.usage, "wall_clock_s": round(time.monotonic() - started, 1)}
     mode = "replay" if provider == "replay" else "live" if llm else "no_llm"
-    run = {"mode": mode, "provider": provider, "model": llm.model if llm else None, "temperature": config["llm"]["temperature"], "seed": _setting(config, provider, "seed"),
-           "reasoning_effort": _setting(config, provider, "reasoning_effort"), "prompt_versions": outcome.prompt_versions, "decided_by": outcome.decided_by, "note": outcome.model_note,
-           "provider_switches": llm.switches if llm else [], "recorded": getattr(llm, "recorded", None)}
+    run = {
+        "mode": mode,
+        "provider": provider,
+        "model": llm.model if llm else None,
+        "temperature": config["llm"]["temperature"],
+        "seed": _setting(config, provider, "seed"),
+        "reasoning_effort": _setting(config, provider, "reasoning_effort"),
+        "prompt_versions": outcome.prompt_versions,
+        "decided_by": outcome.decided_by,
+        "note": outcome.model_note,
+        "provider_switches": llm.switches if llm else [],
+        "recorded": getattr(llm, "recorded", None),
+    }
     data = build(cards, verdict, outcome, run, usage, after)
     masked = bundle.masker.mask_obj(json.loads(json.dumps(data, default=str)))
-    masked["masking_summary"] = bundle.masker.summary()         # its keys, such as "secret", would get their own counts masked
+    masked["masking_summary"] = bundle.masker.summary()  # its keys, such as "secret", would get their own counts masked
     package = Package.model_validate(masked).model_dump(mode="json", by_alias=True)
     trace.log("run_end", usage=usage, bundle_hash=after, unchanged=after == bundle.hash_before)
-    for name, content in (("package.json", package), ("usage.json", {"provider": provider, "model": run["model"], "mode": mode, **usage})):
+    for name, content in (
+        ("package.json", package),
+        ("usage.json", {"provider": provider, "model": run["model"], "mode": mode, **usage}),
+    ):
         (target / name).write_text(json.dumps(content, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     write_report(out, target)
-    return package                      # the run ends here. A human decides.
+    return package  # the run ends here. A human decides.
 
 
 def _setting(config, provider, key):

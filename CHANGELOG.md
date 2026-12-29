@@ -6,6 +6,7 @@
 - The report server answers a request with a malformed `Content-Length` with status 413. Before, it dropped the connection.
 - The README now has the problem, how it works, the settings and the next steps. `PLAN.md` became `docs/DECISIONS.md`, without the finished schedule and questions.
 - The fourth Level 1 sample moved from `misleading_change/` to the other three in `greengap_round1/incidents/`.
+- The Python code now has short lines, formatted with ruff. The settings are in `pyproject.toml`.
 - The diagnosis did not change.
 
 ## Easier reports and one command to run them (28 Dec 2026)

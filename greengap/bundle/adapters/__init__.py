@@ -6,10 +6,23 @@
 
 The first match wins. To support a new format, add a module and put it at the front.
 """
+
 from . import generic, level1, native
 
-SECTIONS = ("manifest", "signal", "alerts", "logs", "metrics", "runs", "changes", "lineage",
-            "past_incidents", "code", "tickets", "other")
+SECTIONS = (
+    "manifest",
+    "signal",
+    "alerts",
+    "logs",
+    "metrics",
+    "runs",
+    "changes",
+    "lineage",
+    "past_incidents",
+    "code",
+    "tickets",
+    "other",
+)
 ADAPTERS = [native, level1, generic]
 
 

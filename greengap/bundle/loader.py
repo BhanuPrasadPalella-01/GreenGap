@@ -3,6 +3,7 @@
 Loading is tolerant: missing files, broken lines and unreadable files become entries
 in `gaps`, which the package reports. Nothing in the folder can stop a run.
 """
+
 import csv
 import io
 import json
@@ -19,7 +20,9 @@ MAX_FILE_BYTES = 5_000_000
 MAX_JSON_DEPTH = 40
 RECORDS = ("alerts", "metrics", "runs", "changes", "past_incidents")
 EXPECTED = ("alerts", "logs", "metrics", "runs", "changes", "lineage")
-TIMESTAMP = re.compile(r"\s*\[?(\d{4}-\d\d-\d\d(?:[T ]\d\d:\d\d(?::\d\d(?:[.,]\d+)?)?)?(?:Z|[+-]\d\d:?\d\d)?)\]?\s+(.+)")
+TIMESTAMP = re.compile(
+    r"\s*\[?(\d{4}-\d\d-\d\d(?:[T ]\d\d:\d\d(?::\d\d(?:[.,]\d+)?)?)?(?:Z|[+-]\d\d:?\d\d)?)\]?\s+(.+)"
+)
 
 
 @dataclass
@@ -38,13 +41,13 @@ class Bundle:
     signal: dict = field(default_factory=dict)
     window: dict = field(default_factory=dict)
     business: dict = field(default_factory=dict)
-    alerts: list[dict] = field(default_factory=list)      # records carry "_path" and "_line"
+    alerts: list[dict] = field(default_factory=list)  # records carry "_path" and "_line"
     metrics: list[dict] = field(default_factory=list)
     runs: list[dict] = field(default_factory=list)
     changes: list[dict] = field(default_factory=list)
     past_incidents: list[dict] = field(default_factory=list)
     lineage: dict = field(default_factory=lambda: {"nodes": [], "edges": []})
-    files: list[TextFile] = field(default_factory=list)   # every readable file, masked
+    files: list[TextFile] = field(default_factory=list)  # every readable file, masked
     gaps: list[str] = field(default_factory=list)
     security_flags: list[dict] = field(default_factory=list)
 
@@ -66,7 +69,7 @@ def load(folder):
     parsed = {path: _parse(path, sections[path], text, gaps) for path, text in raw.items()}
 
     masker = Masker()
-    for path, text in raw.items():       # first pass finds secrets, so that the second masks every repeat
+    for path, text in raw.items():  # first pass finds secrets, so that the second masks every repeat
         masker.mask(path)
         masker.mask(text)
         masker.mask_obj([record for _, record in parsed[path]])
@@ -101,7 +104,9 @@ def load(folder):
     if not bundle.signal:
         gaps.append("no signal provided")
     bundle.gaps = [masker.mask(g) for g in gaps]
-    bundle.security_flags = [{**f, "source": masker.mask(f["source"]), "text": masker.mask(f["text"])[:300]} for f in flags]
+    bundle.security_flags = [
+        {**f, "source": masker.mask(f["source"]), "text": masker.mask(f["text"])[:300]} for f in flags
+    ]
     return bundle
 
 
@@ -124,7 +129,7 @@ def _read_files(root, gaps):
     raw = {}
     for path in sorted(root.rglob("*")):
         name = path.relative_to(root).as_posix()
-        if path.is_symlink():            # a link could point outside the bundle
+        if path.is_symlink():  # a link could point outside the bundle
             gaps.append(f"{name}: symbolic link was not followed")
         elif not path.is_file() or path.name.lower() in ANSWER_FILES or path.name == ".DS_Store":
             continue
@@ -163,7 +168,7 @@ def _parse(path, section, text, gaps):
             if not records:
                 gaps.append(f"{path}: invalid or too deeply nested JSON")
             return records
-        if isinstance(data, dict) and section in RECORDS:     # {"alerts": [...]} is a common wrapper
+        if isinstance(data, dict) and section in RECORDS:  # {"alerts": [...]} is a common wrapper
             lists = [v for v in data.values() if isinstance(v, list)]
             data = lists[0] if len(lists) == 1 else data
         items = data if isinstance(data, list) and section != "lineage" else [data]
@@ -172,7 +177,11 @@ def _parse(path, section, text, gaps):
             gaps.append(f"{path}: {len(items) - len(good)} entries are not objects and were ignored")
         return good
     if section == "lineage":
-        return [(n, {"chain": [p.strip() for p in line.split("->")]}) for n, line in enumerate(text.split("\n"), 1) if "->" in line]
+        return [
+            (n, {"chain": [p.strip() for p in line.split("->")]})
+            for n, line in enumerate(text.split("\n"), 1)
+            if "->" in line
+        ]
     found = [(n, TIMESTAMP.match(line)) for n, line in enumerate(text.split("\n"), 1)]
     return [(n, {"id": f"{path}:{n}", "ts": m[1], "summary": m[2]}) for n, m in found if m]
 
@@ -181,7 +190,9 @@ def _load_json(text):
     data = json.loads(text)
     level = [data]
     for _ in range(MAX_JSON_DEPTH):
-        level = [child for v in level if isinstance(v, (dict, list)) for child in (v.values() if isinstance(v, dict) else v)]
+        level = [
+            child for v in level if isinstance(v, (dict, list)) for child in (v.values() if isinstance(v, dict) else v)
+        ]
         if not level:
             return data
     raise ValueError("nested too deeply")
@@ -222,7 +233,9 @@ def _add_lineage(bundle, records, path, gaps):
     for _, record in records:
         if isinstance(record, list):
             record = {"edges": record}
-        chain, listed_edges, listed_nodes = (v if isinstance(v, list) else [] for v in map(record.get, ("chain", "edges", "nodes")))
+        chain, listed_edges, listed_nodes = (
+            v if isinstance(v, list) else [] for v in map(record.get, ("chain", "edges", "nodes"))
+        )
         found = [[a, b] for a, b in zip(chain, chain[1:]) if isinstance(a, str) and isinstance(b, str)]
         for edge in listed_edges:
             if isinstance(edge, dict):
@@ -248,7 +261,9 @@ def _scan(path, text, records):
             for value in _strings(record):
                 for f in scan(value, path, line):
                     f["line"] = line
-                    if (line, f["pattern"]) not in seen and not any(f["pattern"] == g["pattern"] and f["text"] in g["text"] for g in flags):
+                    if (line, f["pattern"]) not in seen and not any(
+                        f["pattern"] == g["pattern"] and f["text"] in g["text"] for g in flags
+                    ):
                         seen.add((line, f["pattern"]))
                         flags.append(f)
     return flags

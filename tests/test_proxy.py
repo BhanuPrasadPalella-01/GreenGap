@@ -22,7 +22,10 @@ def setup(tmp_path):
     return ToolProxy({"search": search, "get_item": get_item}, trace), trace, calls, tmp_path / "run" / "trace.jsonl"
 
 
-@pytest.mark.parametrize("name", ["write_file", "delete_file", "run_shell", "apply_patch", "http_post", "restart_job", "getattr; rm", "", None])
+@pytest.mark.parametrize(
+    "name",
+    ["write_file", "delete_file", "run_shell", "apply_patch", "http_post", "restart_job", "getattr; rm", "", None],
+)
 def test_non_read_calls_are_blocked_and_logged(setup, name):
     proxy, _, calls, path = setup
     assert proxy.call(name, {"path": "x"})["ok"] is False
@@ -41,8 +44,18 @@ def test_read_call_passes_and_trace_is_masked(setup):
     assert "hunter2" not in path.read_text()
 
 
-@pytest.mark.parametrize("name,args", [("search", ["a"]), ("search", {"pattern": ["a"]}), ("search", {}), ("search", {"x": 1}),
-                                       ("search", "a"), ("read_logs", {}), ("get_item", {"id": "EV-1"})])
+@pytest.mark.parametrize(
+    "name,args",
+    [
+        ("search", ["a"]),
+        ("search", {"pattern": ["a"]}),
+        ("search", {}),
+        ("search", {"x": 1}),
+        ("search", "a"),
+        ("read_logs", {}),
+        ("get_item", {"id": "EV-1"}),
+    ],
+)
 def test_bad_model_input_returns_an_error_and_is_not_called_a_write(setup, name, args):
     proxy, _, _, _ = setup
     assert proxy.call(name, args)["ok"] is False

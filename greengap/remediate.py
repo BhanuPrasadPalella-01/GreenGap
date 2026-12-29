@@ -1,4 +1,5 @@
 """Drafts a fix and a recovery plan. Nothing here is ever applied, and no function here writes a file."""
+
 import ast
 import difflib
 import json
@@ -20,7 +21,15 @@ from .verify.claims import support
 
 NOT_APPLIED = Literal["NOT APPLIED"]
 Lines = Annotated[list[str], Field(min_length=1)]
-CHANGE_TYPE_TO_FIX = {"commit": "code", "code": "code", "deploy": "code", "schema": "code", "config": "configuration", "iam": "permission", "infra": "infrastructure"}
+CHANGE_TYPE_TO_FIX = {
+    "commit": "code",
+    "code": "code",
+    "deploy": "code",
+    "schema": "code",
+    "config": "configuration",
+    "iam": "permission",
+    "infra": "infrastructure",
+}
 SNAPSHOT = "repo_snapshot/"
 MODEL_EDIT = "A model drafted this edit."
 
@@ -42,7 +51,7 @@ class StopTheLeak(BaseModel):
 
 class Recover(BaseModel):
     status: NOT_APPLIED = "NOT APPLIED"
-    needed: bool | None                  # None when the data cannot tell
+    needed: bool | None  # None when the data cannot tell
     plan: Lines
     risks: Lines
     validation: Lines
@@ -71,25 +80,54 @@ def draft(cards, triage, diagnosis, confidence, config, ask=None):
     values = _values(cards, cause, change)
     fix = _choose(book, cards, change, cause, values)
     fill = lambda texts: [t.format(**values) for t in texts]
-    summary, kind = fix.summary.format(**values), CHANGE_TYPE_TO_FIX.get(change["type"].lower(), fix.type) if fix.when_change and change else fix.type
+    summary, kind = (
+        fix.summary.format(**values),
+        CHANGE_TYPE_TO_FIX.get(change["type"].lower(), fix.type) if fix.when_change and change else fix.type,
+    )
     file, diff, note, evidence = _diff(cards, cause, change, fix, summary, kind, values, config, ask)
     below = [n for n in dict.fromkeys([values["component"], values["step"], *_downstream(cards, cause)]) if n]
     below.sort(key=lambda n: cards.graph.order.get(n, -1))
     if "{lateness" in fix.summary:
         evidence = [*evidence, cards.ids["late", 0]]
-    cautions = ["Confidence is Low. Confirm the cause before anyone acts on this draft."] if confidence["level"] == "Low" else []
+    cautions = (
+        ["Confidence is Low. Confirm the cause before anyone acts on this draft."]
+        if confidence["level"] == "Low"
+        else []
+    )
     if note.startswith(MODEL_EDIT):
-        cautions.append("A model wrote the proposed edit, and such edits are often wrong. Do not apply it as it stands. An engineer must check or rewrite it first.")
+        cautions.append(
+            (
+                "A model wrote the proposed edit, and such edits are often wrong. Do not apply it as it stands. An "
+                "engineer must check or rewrite it first."
+            )
+        )
     return Remediation(
-        playbook=book.name, caution=" ".join(cautions) or None,
+        playbook=book.name,
+        caution=" ".join(cautions) or None,
         recommended_decision="REQUEST_MORE_INVESTIGATION" if cautions else "APPROVE",
-        stop_the_leak=StopTheLeak(type=kind, repo=_repo(cards, change), file=file, change_summary=summary, proposed_diff=diff, diff_note=note, risks=fill(fix.risks), impacted_components=below,
-                                  validation=["Try the fix on a copy of the affected input, away from production.", *fill(book.validation), _balance(cards, config)],
-                                  rollback=fill(book.rollback), evidence=list(dict.fromkeys([*support(diagnosis), *evidence]))),
-        recover=_recover(cards, config))
+        stop_the_leak=StopTheLeak(
+            type=kind,
+            repo=_repo(cards, change),
+            file=file,
+            change_summary=summary,
+            proposed_diff=diff,
+            diff_note=note,
+            risks=fill(fix.risks),
+            impacted_components=below,
+            validation=[
+                "Try the fix on a copy of the affected input, away from production.",
+                *fill(book.validation),
+                _balance(cards, config),
+            ],
+            rollback=fill(book.rollback),
+            evidence=list(dict.fromkeys([*support(diagnosis), *evidence])),
+        ),
+        recover=_recover(cards, config),
+    )
 
 
 # --- choosing a fix
+
 
 def _values(cards, cause, change):
     lateness = cards.freshness["lateness"]["settings"]
@@ -98,24 +136,47 @@ def _values(cards, cause, change):
     first = cards.ledger.first
     late = bool(first and first.anomalous.get("late"))
     enough = late and now and seen and max(seen) > now[-1]["minutes"]
-    return {"component": cause.component, "step": cards.fault["component"] or cause.component, "change": change["id"] if change else None,
-            "lateness_now": plain(now[-1]["minutes"]) if enough else None, "lateness_needed": plain(math.ceil(max(seen))) if enough else None}
+    return {
+        "component": cause.component,
+        "step": cards.fault["component"] or cause.component,
+        "change": change["id"] if change else None,
+        "lateness_now": plain(now[-1]["minutes"]) if enough else None,
+        "lateness_needed": plain(math.ceil(max(seen))) if enough else None,
+    }
 
 
 def _choose(book, cards, change, cause, values):
     first = cards.ledger.first
-    states = {*first.statuses, *(k for k, v in first.anomalous.items() if v), *("excess" for v in first.not_removed.values() if v)} if first else set()
+    states = (
+        {
+            *first.statuses,
+            *(k for k, v in first.anomalous.items() if v),
+            *("excess" for v in first.not_removed.values() if v),
+        }
+        if first
+        else set()
+    )
     observed = {"volume"} if not first and any(h.volume.get("unusual") for h in cards.ledger.hops) else set()
-    text = " ".join([change["summary"] if change else "", cause.mechanism, *(e["sample"] for e in cards.errors if e["new"])])
+    text = " ".join(
+        [change["summary"] if change else "", cause.mechanism, *(e["sample"] for e in cards.errors if e["new"])]
+    )
     for fix in [*book.fixes, *playbooks()["unclassified"].fixes]:
         needed = {name for t in (fix.summary, *fix.risks) for _, name, _, _ in Formatter().parse(t) if name}
-        if (all(values[n] is not None for n in needed) and (not fix.when or re.search(fix.when, text, re.I)) and (not fix.ledger or states & set(fix.ledger))
-                and (not fix.observation or fix.observation in observed) and (not fix.when_change or (change and change["type"].lower() in REVERSIBLE))):
+        if (
+            all(values[n] is not None for n in needed)
+            and (not fix.when or re.search(fix.when, text, re.I))
+            and (not fix.ledger or states & set(fix.ledger))
+            and (not fix.observation or fix.observation in observed)
+            and (not fix.when_change or (change and change["type"].lower() in REVERSIBLE))
+        ):
             return fix
 
 
 def _repo(cards, change):
-    record = next((c for c in cards.bundle.changes if change and c["_path"] == change["path"] and c["_line"] == change["line"]), {})
+    record = next(
+        (c for c in cards.bundle.changes if change and c["_path"] == change["path"] and c["_line"] == change["line"]),
+        {},
+    )
     name = record.get("repo") or cards.bundle.business.get("repo")
     return name if isinstance(name, str) else None
 
@@ -127,17 +188,33 @@ def _downstream(cards, cause):
 
 # --- the diff
 
+
 def _diff(cards, cause, change, fix, summary, kind, values, config, ask):
     """Return (file, diff, note, evidence IDs). Facts come first, a model's suggestion last."""
     edited = _snapshot_files(cards, change["files"]) if change else []
     named = _repo_path(edited[0].path) if edited else change["files"][0] if change and change["files"] else None
     if kind in ("waiting", "escalation", "data correction"):
         return None, None, "No file needs to change for this step.", []
-    if change and fix.when_change and (found := next((f for f in cards.bundle.files if f.path == change["diff_path"]), None)):
+    if (
+        change
+        and fix.when_change
+        and (found := next((f for f in cards.bundle.files if f.path == change["diff_path"]), None))
+    ):
         if diff := reverse_diff(found.lines):
             path = re.search(r"(?m)^\+\+\+ (?:b/)?(\S+)", diff)
-            item = cards.store.add("code", found.path, "\n".join(found.lines[:60]), found.path, (1, min(len(found.lines), 60)))
-            return path[1] if path else named, _cut(diff), _masked("This is the exact reverse of the recorded change. It was not tested." + _doubts(diff, edited, config), diff), [item.id]
+            item = cards.store.add(
+                "code", found.path, "\n".join(found.lines[:60]), found.path, (1, min(len(found.lines), 60))
+            )
+            return (
+                path[1] if path else named,
+                _cut(diff),
+                _masked(
+                    "This is the exact reverse of the recorded change. It was not tested."
+                    + _doubts(diff, edited, config),
+                    diff,
+                ),
+                [item.id],
+            )
     if values["lateness_needed"] and "{lateness_needed}" in fix.summary:
         for s in cards.freshness["lateness"]["settings"]:
             file = next((f for f in cards.bundle.files if f.path == s["path"] and f.section == "code"), None)
@@ -146,28 +223,80 @@ def _diff(cards, cause, change, fix, summary, kind, values, config, ask):
                 m = next(m for m in LATENESS.finditer(line) if m[1] == s["name"])
                 value = math.ceil(float(values["lateness_needed"]) * int(m[2]) / s["minutes"]) if s["minutes"] else None
                 if value:
-                    new = [*file.lines[:s["line"] - 1], line[:m.start(2)] + str(value) + line[m.end(2):], *file.lines[s["line"]:]]
+                    new = [
+                        *file.lines[: s["line"] - 1],
+                        line[: m.start(2)] + str(value) + line[m.end(2) :],
+                        *file.lines[s["line"] :],
+                    ]
                     item = cards.store.add("code", file.path, line.strip(), file.path, (s["line"], s["line"]))
                     diff = make_diff(file.path, file.lines, new)
-                    return _repo_path(file.path), diff, _masked("Only the limit changes. It was not tested.", diff), [item.id]
-    files = list({f.path: f for f in [*edited, *code_about(cards.bundle, cause.component)] if len(f.lines) <= config["fix"]["max_file_lines"]}.values())[:3]
+                    return (
+                        _repo_path(file.path),
+                        diff,
+                        _masked("Only the limit changes. It was not tested.", diff),
+                        [item.id],
+                    )
+    files = list(
+        {
+            f.path: f
+            for f in [*edited, *code_about(cards.bundle, cause.component)]
+            if len(f.lines) <= config["fix"]["max_file_lines"]
+        }.values()
+    )[:3]
     if not files:
-        return named, None, "No diff: the incident data does not hold the file that must change." if not edited else "No diff: the file is too long to draft a small edit safely.", []
-    edit, reason = ask(files, summary) if ask else (None, "no model was used, and the incident data does not hold the change's own diff")
+        return (
+            named,
+            None,
+            "No diff: the incident data does not hold the file that must change."
+            if not edited
+            else "No diff: the file is too long to draft a small edit safely.",
+            [],
+        )
+    edit, reason = (
+        ask(files, summary)
+        if ask
+        else (None, "no model was used, and the incident data does not hold the change's own diff")
+    )
     if edit:
         file = next((f for f in files if edit["path"] in (f.path, _repo_path(f.path))), None)
-        diff, reason = check_edit(edit, file, config, known=" ".join([change["summary"] if change else "", *("\n".join(f.lines) for f in cards.bundle.files if f.section in ("code", "logs"))]),
-                                  losing=_losing(cards))
+        diff, reason = check_edit(
+            edit,
+            file,
+            config,
+            known=" ".join(
+                [
+                    change["summary"] if change else "",
+                    *("\n".join(f.lines) for f in cards.bundle.files if f.section in ("code", "logs")),
+                ]
+            ),
+            losing=_losing(cards),
+        )
         if diff:
             start = "\n".join(file.lines).index(edit["find"])
             line = "\n".join(file.lines)[:start].count("\n") + 1
             item = cards.store.add("code", file.path, edit["find"], file.path, (line, line + edit["find"].count("\n")))
-            return _repo_path(file.path), diff, _masked(f"{MODEL_EDIT} Code checked that it matches the current file. Nobody has tested it, so review its logic.", diff), [item.id]
+            return (
+                _repo_path(file.path),
+                diff,
+                _masked(
+                    (
+                        f"{MODEL_EDIT} Code checked that it matches the current file. Nobody has tested it, so "
+                        f"review its logic."
+                    ),
+                    diff,
+                ),
+                [item.id],
+            )
     return named, None, f"No diff: {reason}.", []
 
 
 def _snapshot_files(cards, names):
-    return [f for n in names for f in cards.bundle.files if f.section == "code" and n and (f.path == n or f.path.endswith("/" + n.lstrip("/")))]
+    return [
+        f
+        for n in names
+        for f in cards.bundle.files
+        if f.section == "code" and n and (f.path == n or f.path.endswith("/" + n.lstrip("/")))
+    ]
 
 
 def _repo_path(path):
@@ -175,7 +304,9 @@ def _repo_path(path):
 
 
 def _masked(note, diff):
-    return note + (" It contains masked values, so it cannot be applied as it stands." if re.search(r"<[A-Z]+_\d+>", diff) else "")
+    return note + (
+        " It contains masked values, so it cannot be applied as it stands." if re.search(r"<[A-Z]+_\d+>", diff) else ""
+    )
 
 
 def _doubts(diff, files, config):
@@ -187,13 +318,20 @@ def _doubts(diff, files, config):
     if current and not all(any(b in text for text in current) for b in before):
         notes += " The current file no longer matches the recorded change, so the diff may not apply cleanly."
     if m := re.search(config["fix"]["unsafe"], "\n".join(x for h in parts for x in h if x[:1] == "+"), re.I):
-        notes += f" It would bring back text that weakens security or destroys data ({m[0][:40]}). Ask the security owner first."
+        notes += (
+            f" It would bring back text that weakens security or destroys data ({m[0][:40]}). Ask the security "
+            f"owner first."
+        )
     return notes
 
 
 def _cut(diff, limit=120):
     lines = diff.split("\n")
-    return diff if len(lines) <= limit else "\n".join(lines[:limit]) + f"\n[{len(lines) - limit} more lines; see the recorded change]"
+    return (
+        diff
+        if len(lines) <= limit
+        else "\n".join(lines[:limit]) + f"\n[{len(lines) - limit} more lines; see the recorded change]"
+    )
 
 
 def make_diff(path, old, new):
@@ -279,7 +417,9 @@ def check_edit(edit, file, config, known="", losing=False):
 
 
 def _parses(path, text):
-    check = {"py": ast.parse, "json": json.loads, "yaml": yaml.safe_load, "yml": yaml.safe_load}.get(path.lower().rsplit(".", 1)[-1])
+    check = {"py": ast.parse, "json": json.loads, "yaml": yaml.safe_load, "yml": yaml.safe_load}.get(
+        path.lower().rsplit(".", 1)[-1]
+    )
     try:
         return bool(check) and (check(text), True)[1]
     except (ValueError, SyntaxError, RecursionError, MemoryError, yaml.YAMLError):
@@ -287,6 +427,7 @@ def _parses(path, text):
 
 
 # --- recovery
+
 
 def _balance(cards, config):
     first, limit = cards.ledger.first, plain(config["fix"]["max_unexplained_pct_after"])
@@ -300,35 +441,88 @@ def _balance(cards, config):
 def _recover(cards, config):
     ledger, first = cards.ledger, cards.ledger.first
     ids = [cards.ids["ledger", h.name] for h in ledger.hops if h.divergent][:5]
-    rollback = ["Keep a copy of the affected destination data before the first write.", "If the counts do not match, restore that copy and delete the staging data."]
+    rollback = [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data.",
+    ]
     if not first:
         volume = next((h for h in ledger.hops if h.volume.get("unusual")), None)
         if volume:
-            plan = [f"Ask the source whether it holds records that {volume.name} never received.", "If it does, have them sent again for the affected time only."]
-            return Recover(needed=None, plan=plan, risks=["Asking for everything again would create duplicates."], validation=["The input volume matches the count that the source reports."], rollback=rollback, evidence=[cards.ids["ledger", volume.name]])
-        plan = ["Count the records at the source and at the destination for the affected time. The incident data does not hold these counts, so the loss is unknown.",
-                "If records are missing, rerun the failed job for that time after the fix, writing to a staging table first."]
-        return Recover(needed=None, plan=plan, risks=["A rerun can add records twice if part of the output was already written."], validation=["The two counts match after the rerun."], rollback=rollback, evidence=[cards.ids["signal", 0]] if ("signal", 0) in cards.ids else [])
+            plan = [
+                f"Ask the source whether it holds records that {volume.name} never received.",
+                "If it does, have them sent again for the affected time only.",
+            ]
+            return Recover(
+                needed=None,
+                plan=plan,
+                risks=["Asking for everything again would create duplicates."],
+                validation=["The input volume matches the count that the source reports."],
+                rollback=rollback,
+                evidence=[cards.ids["ledger", volume.name]],
+            )
+        plan = [
+            (
+                "Count the records at the source and at the destination for the affected time. The incident data "
+                "does not hold these counts, so the loss is unknown."
+            ),
+            (
+                "If records are missing, rerun the failed job for that time after the fix, writing to a staging "
+                "table first."
+            ),
+        ]
+        return Recover(
+            needed=None,
+            plan=plan,
+            risks=["A rerun can add records twice if part of the output was already written."],
+            validation=["The two counts match after the rerun."],
+            rollback=rollback,
+            evidence=[cards.ids["signal", 0]] if ("signal", 0) in cards.ids else [],
+        )
 
-    since = f"from {show(first.onset)} until the fix is live" if first.onset else "for the affected time (the start is not known)"
+    since = (
+        f"from {show(first.onset)} until the fix is live"
+        if first.onset
+        else "for the affected time (the start is not known)"
+    )
     plan, risks = [f"Wait until the fix is live and confirmed. The affected time runs {since}."], []
     for hop in [h for h in ledger.hops if h.divergent][:4]:
         plan += _steps(cards, hop)
     copies = any(h.status == "excess" or h.not_removed or (h.unexplained or 0) < 0 for h in ledger.hops if h.divergent)
     job = first.between[1] if first.kind == "transfer" else first.name
-    safe = any(re.search(r"(?i)\b(?:merge\s+into|upsert|on\s+conflict|dedup\w*|idempoten\w*)\b", line) for f in code_about(cards.bundle, job) for line in f.lines)
-    risks.append(f"The code of {job} mentions a merge or deduplication step. Confirm that it covers a rerun, or records are added twice." if safe
-                 else f"Nothing in the incident data shows that {job} can be rerun safely, so a rerun could add records twice.")
+    safe = any(
+        re.search(r"(?i)\b(?:merge\s+into|upsert|on\s+conflict|dedup\w*|idempoten\w*)\b", line)
+        for f in code_about(cards.bundle, job)
+        for line in f.lines
+    )
+    risks.append(
+        (
+            f"The code of {job} mentions a merge or deduplication step. Confirm that it covers a rerun, or records "
+            f"are added twice."
+        )
+        if safe
+        else f"Nothing in the incident data shows that {job} can be rerun safely, so a rerun could add records twice."
+    )
     below = cards.graph.downstream(job)
     if below:
-        plan.append(f"Rerun what depends on it, in this order: {', '.join(sorted(below, key=lambda n: cards.graph.order.get(n, 0))[:10])}.")
+        plan.append(
+            (
+                f"Rerun what depends on it, in this order: "
+                f"{', '.join(sorted(below, key=lambda n: cards.graph.order.get(n, 0))[:10])}."
+            )
+        )
         risks.append("Reports built from the affected time will change. Tell the people who use them.")
     if copies:
         risks.append("Deleting by the wrong key would remove real records.")
     total = ledger.abnormal_total
     checks = [_balance(cards, config)]
     if total:
-        checks.insert(0, f"The recovery accounts for all {total} affected records found so far, plus any from runs after this analysis.")
+        checks.insert(
+            0,
+            (
+                f"The recovery accounts for all {total} affected records found so far, plus any from runs after "
+                f"this analysis."
+            ),
+        )
         checks.append("No business key appears twice in the destination for the affected time.")
     return Recover(needed=True, plan=plan, risks=risks, validation=checks, rollback=rollback, evidence=ids)
 
@@ -344,43 +538,137 @@ def _steps(cards, hop):
     steps, late = [], cards.freshness["lateness"]["outcome"]
     for kind, count in hop.anomalous.items():
         if kind == "late":
-            where = {"recoverable": "They were sent to a side output, so replay them from there.", "dropped": f"They were dropped and not stored, so read them again {origin}."}.get(
-                late, f"The data does not show whether they were stored. Look for a side output first, and otherwise read them again {origin}.")
+            where = {
+                "recoverable": "They were sent to a side output, so replay them from there.",
+                "dropped": f"They were dropped and not stored, so read them again {origin}.",
+            }.get(
+                late,
+                (
+                    f"The data does not show whether they were stored. Look for a side output first, and otherwise "
+                    f"read them again {origin}."
+                ),
+            )
             steps.append(f"Recover {count} late records at {job}. {where}")
         elif kind == "rejected":
-            where = f"Replay them from {side} through the corrected step." if side else f"The data does not show where they were stored. Look for a reject table first, and otherwise read them again {origin}."
+            where = (
+                f"Replay them from {side} through the corrected step."
+                if side
+                else (
+                    f"The data does not show where they were stored. Look for a reject table first, and otherwise "
+                    f"read them again {origin}."
+                )
+            )
             steps.append(f"Recover {count} rejected records at {job}. {where}")
         else:
-            steps.append(f"Recover {count} records that {job} removed as {'duplicates' if kind == 'dedup_removed' else 'filtered'}. Read them again {origin}.")
+            steps.append(
+                (
+                    f"Recover {count} records that {job} removed as "
+                    f"{'duplicates' if kind == 'dedup_removed' else 'filtered'}. Read them again {origin}."
+                )
+            )
     if hop.unexplained and hop.unexplained > 0:
-        steps.append(f"Recover {hop.unexplained} records that disappeared at {hop.name} without a log entry. Read the affected time again {origin} into a staging table, and compare keys to find them.")
+        steps.append(
+            (
+                f"Recover {hop.unexplained} records that disappeared at {hop.name} without a log entry. Read the "
+                f"affected time again {origin} into a staging table, and compare keys to find them."
+            )
+        )
     extra = max(-(hop.unexplained or 0), 0) + sum(hop.not_removed.values())
     if extra:
-        steps.append(f"Remove {extra} surplus records at {hop.name}. List them by business key in a staging table, have someone check the list, and only then delete them.")
+        steps.append(
+            (
+                f"Remove {extra} surplus records at {hop.name}. List them by business key in a staging table, have "
+                f"someone check the list, and only then delete them."
+            )
+        )
     else:
-        steps.append(f"Merge the recovered records of {hop.name} into the destination on the business key. Do not append them.")
+        steps.append(
+            f"Merge the recovered records of {hop.name} into the destination on the business key. Do not append them."
+        )
     return steps
 
 
 # --- nothing to fix, or nothing certain
 
+
 def _false_alarm(cards, triage, diagnosis):
     ids = support(diagnosis)
-    return Remediation(playbook="none", recommended_decision="APPROVE", stop_the_leak=StopTheLeak(
-        type="waiting", change_summary="Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.", diff_note="No file needs to change for this step.",
-        risks=["If the triage is wrong, a real problem stays open. Check the signs it lists before you close the alert."], impacted_components=[],
-        validation=["The next runs stay within their usual range."], rollback=["Reopen the alert. Nothing was changed, so nothing needs to be undone."], evidence=ids),
-        recover=Recover(needed=False, plan=["Nothing to recover. The evidence shows no unintended loss of records."], risks=["None, because no data changes."], validation=["The source and destination counts still match."], rollback=["None needed."], evidence=ids))
+    return Remediation(
+        playbook="none",
+        recommended_decision="APPROVE",
+        stop_the_leak=StopTheLeak(
+            type="waiting",
+            change_summary=(
+                "Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind "
+                "of event."
+            ),
+            diff_note="No file needs to change for this step.",
+            risks=[
+                (
+                    "If the triage is wrong, a real problem stays open. Check the signs it lists before you close "
+                    "the alert."
+                )
+            ],
+            impacted_components=[],
+            validation=["The next runs stay within their usual range."],
+            rollback=["Reopen the alert. Nothing was changed, so nothing needs to be undone."],
+            evidence=ids,
+        ),
+        recover=Recover(
+            needed=False,
+            plan=["Nothing to recover. The evidence shows no unintended loss of records."],
+            risks=["None, because no data changes."],
+            validation=["The source and destination counts still match."],
+            rollback=["None needed."],
+            evidence=ids,
+        ),
+    )
 
 
 def _undecided(cards, triage, diagnosis, config):
-    suspects = [c for c in cards.changes if c["verdict"] != "cleared" and c["fit"]["location"] == "yes" and c["fit"]["timing"] == "yes"][:3]
-    where = f" It first shows at {cards.fault['component']}." if cards.fault["component"] and triage["status"] == "real_incident" else ""
+    suspects = [
+        c
+        for c in cards.changes
+        if c["verdict"] != "cleared" and c["fit"]["location"] == "yes" and c["fit"]["timing"] == "yes"
+    ][:3]
+    where = (
+        f" It first shows at {cards.fault['component']}."
+        if cards.fault["component"] and triage["status"] == "real_incident"
+        else ""
+    )
     first_check = f" Check these changes first: {', '.join(c['id'] for c in suspects)}." if suspects else ""
-    ids = [cards.ids["change", c["id"]] for c in suspects] + ([cards.ids["ledger", cards.ledger.first.name]] if cards.ledger.first else [])
+    ids = [cards.ids["change", c["id"]] for c in suspects] + (
+        [cards.ids["ledger", cards.ledger.first.name]] if cards.ledger.first else []
+    )
     ids += [i for h in diagnosis.hypotheses for i in h.evidence_for if i not in ids][:10]
-    stop = StopTheLeak(type="escalation", change_summary=f"No fix is proposed, because the cause is not established.{where}{first_check}", diff_note="No diff: the cause is not established.",
-                       risks=["A fix based on a guess could make the damage worse or hide the evidence.", *(["Records may continue to go missing while the investigation goes on."] if cards.ledger.first else [])],
-                       impacted_components=[c for c in dict.fromkeys([cards.fault["component"], *(cards.graph.downstream(cards.fault["component"]) if cards.fault["component"] else [])]) if c][:20],
-                       validation=["One hypothesis is confirmed by at least two independent kinds of evidence.", _balance(cards, config)], rollback=["None needed, because no change is proposed."], evidence=ids)
-    return Remediation(playbook=triage["domain"] if triage["domain"] in playbooks() else "unclassified", recommended_decision="REQUEST_MORE_INVESTIGATION", stop_the_leak=stop, recover=_recover(cards, config))
+    stop = StopTheLeak(
+        type="escalation",
+        change_summary=f"No fix is proposed, because the cause is not established.{where}{first_check}",
+        diff_note="No diff: the cause is not established.",
+        risks=[
+            "A fix based on a guess could make the damage worse or hide the evidence.",
+            *(["Records may continue to go missing while the investigation goes on."] if cards.ledger.first else []),
+        ],
+        impacted_components=[
+            c
+            for c in dict.fromkeys(
+                [
+                    cards.fault["component"],
+                    *(cards.graph.downstream(cards.fault["component"]) if cards.fault["component"] else []),
+                ]
+            )
+            if c
+        ][:20],
+        validation=[
+            "One hypothesis is confirmed by at least two independent kinds of evidence.",
+            _balance(cards, config),
+        ],
+        rollback=["None needed, because no change is proposed."],
+        evidence=ids,
+    )
+    return Remediation(
+        playbook=triage["domain"] if triage["domain"] in playbooks() else "unclassified",
+        recommended_decision="REQUEST_MORE_INVESTIGATION",
+        stop_the_leak=stop,
+        recover=_recover(cards, config),
+    )

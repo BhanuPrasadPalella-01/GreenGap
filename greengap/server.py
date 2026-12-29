@@ -1,4 +1,5 @@
 """Shows the reports on this computer and records decisions. It can write only out/decisions/ and the reports."""
+
 import hmac
 import json
 import secrets
@@ -13,8 +14,14 @@ from .package.render import ENV, LABELS, render, write_report
 
 FILES = {"package.json": "application/json", "usage.json": "application/json", "trace.jsonl": "text/plain"}
 MAX_BODY = 20_000
-HEADERS = {"Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
-           "X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin", "Cache-Control": "no-store"}
+HEADERS = {
+    "Content-Security-Policy": (
+        "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+    ),
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "same-origin",
+    "Cache-Control": "no-store",
+}
 
 
 def make_server(out="out", port=8080):
@@ -36,7 +43,14 @@ def make_server(out="out", port=8080):
             try:
                 action(urlsplit(self.path).path.split("/"))
             except decisions.DecisionError as error:
-                self._send(400, "text/html", f"<!DOCTYPE html><title>Not recorded</title><p>Nothing was recorded: {escape(str(error))}.</p><p><a href=\"/\">All incidents</a></p>")
+                self._send(
+                    400,
+                    "text/html",
+                    (
+                        f"<!DOCTYPE html><title>Not recorded</title><p>Nothing was recorded: "
+                        f'{escape(str(error))}.</p><p><a href="/">All incidents</a></p>'
+                    ),
+                )
 
         def _hosts(self):
             return {f"{name}:{self.server.server_port}" for name in ("127.0.0.1", "localhost")}
@@ -44,7 +58,11 @@ def make_server(out="out", port=8080):
         def _get(self, parts):
             if parts == ["", ""]:
                 rows = incidents(out)
-                return self._send(200, "text/html", ENV.get_template("index.html.j2").render(groups=groups(rows), picks=picks(rows), labels=LABELS))
+                return self._send(
+                    200,
+                    "text/html",
+                    ENV.get_template("index.html.j2").render(groups=groups(rows), picks=picks(rows), labels=LABELS),
+                )
             if len(parts) == 4 and parts[1] == "incident" and (parts[3] in FILES or not parts[3]):
                 folder = decisions.package_folder(out, parts[2])
                 if not parts[3]:
@@ -61,10 +79,19 @@ def make_server(out="out", port=8080):
                 return self._send(413, "text/plain", "the request is too large")
             form = {k: v[0] for k, v in parse_qs(self.rfile.read(int(size)).decode("utf-8", "replace")).items()}
             origin = self.headers.get("Origin")
-            if (origin and origin not in {f"http://{h}" for h in self._hosts()}) or not hmac.compare_digest(form.get("token", "").encode(), token.encode()):
+            if (origin and origin not in {f"http://{h}" for h in self._hosts()}) or not hmac.compare_digest(
+                form.get("token", "").encode(), token.encode()
+            ):
                 return self._send(403, "text/plain", "this form is out of date. Reload the page and decide again.")
             with lock:
-                decisions.record(out, parts[2], form.get("decision", ""), form.get("by", ""), form.get("comment", ""), form.get("package", ""))
+                decisions.record(
+                    out,
+                    parts[2],
+                    form.get("decision", ""),
+                    form.get("by", ""),
+                    form.get("comment", ""),
+                    form.get("package", ""),
+                )
                 write_report(out, decisions.package_folder(out, parts[2]))
             self.send_response(303)
             self.send_header("Location", f"/incident/{parts[2]}/")
@@ -74,7 +101,12 @@ def make_server(out="out", port=8080):
         def _send(self, status, kind, text):
             body = text.encode("utf-8", "replace")
             self.send_response(status)
-            for name, value in {**HEADERS, "Content-Type": f"{kind}; charset=utf-8", "Content-Length": str(len(body)), "Connection": "close"}.items():
+            for name, value in {
+                **HEADERS,
+                "Content-Type": f"{kind}; charset=utf-8",
+                "Content-Length": str(len(body)),
+                "Connection": "close",
+            }.items():
                 self.send_header(name, value)
             self.end_headers()
             self.wfile.write(body)
@@ -95,29 +127,51 @@ def incidents(out):
             package = json.loads((home / "package.json").read_text(encoding="utf-8"))
             decision = decisions.load(out, folder.name)
             valid = bool(decision and decision.get("package_sha256") == decisions.fingerprint(home))
-            rows.append({"id": folder.name, "summary": package["summary"], "confidence": package["diagnosis"]["confidence"], "decision": decision["decision"] if valid else None,
-                         "cause": bool(package["diagnosis"]["root_cause"]), "flags": len(package["security_flags"])})
+            rows.append(
+                {
+                    "id": folder.name,
+                    "summary": package["summary"],
+                    "confidence": package["diagnosis"]["confidence"],
+                    "decision": decision["decision"] if valid else None,
+                    "cause": bool(package["diagnosis"]["root_cause"]),
+                    "flags": len(package["security_flags"]),
+                }
+            )
         except (decisions.DecisionError, OSError, ValueError, KeyError, TypeError):
             continue
-    return sorted(rows, key=lambda r: (r["decision"] is not None, not r["summary"]["is_real_incident"], r["summary"]["severity"]))
+    return sorted(
+        rows, key=lambda r: (r["decision"] is not None, not r["summary"]["is_real_incident"], r["summary"]["severity"])
+    )
 
 
 def groups(rows):
     """The rows under three headings, without empty ones."""
     alarm, named = [r for r in rows if r["summary"]["is_real_incident"] is False], [r for r in rows if r["cause"]]
     other = [r for r in rows if r not in alarm and r not in named]
-    found = [("named", "Cause named", "GreenGap found a cause and drafted a fix.", [r for r in named if r not in alarm]),
-             ("open", "Cause not established", "The evidence was not enough, so GreenGap names no cause and asks for more investigation.", other),
-             ("alarms", "False alarms", "An alert was raised, but the data shows no fault.", alarm)]
+    found = [
+        ("named", "Cause named", "GreenGap found a cause and drafted a fix.", [r for r in named if r not in alarm]),
+        (
+            "open",
+            "Cause not established",
+            "The evidence was not enough, so GreenGap names no cause and asks for more investigation.",
+            other,
+        ),
+        ("alarms", "False alarms", "An alert was raised, but the data shows no fault.", alarm),
+    ]
     return [{"id": i, "title": title, "about": about, "rows": part} for i, title, about, part in found if part]
 
 
 def picks(rows):
     """One example of each kind of result, for someone who is new to the page."""
-    kinds = [("A clear cause, with High confidence.", lambda r: r["cause"] and r["confidence"] == "High" and not r["flags"]),
-             ("No cause could be shown, so it stops instead of guessing.", lambda r: r["summary"]["is_real_incident"] and not r["cause"]),
-             ("The incident data tries to give the AI orders. They are flagged and ignored.", lambda r: r["flags"]),
-             ("An alert that turned out to be a false alarm.", lambda r: r["summary"]["is_real_incident"] is False)]
+    kinds = [
+        ("A clear cause, with High confidence.", lambda r: r["cause"] and r["confidence"] == "High" and not r["flags"]),
+        (
+            "No cause could be shown, so it stops instead of guessing.",
+            lambda r: r["summary"]["is_real_incident"] and not r["cause"],
+        ),
+        ("The incident data tries to give the AI orders. They are flagged and ignored.", lambda r: r["flags"]),
+        ("An alert that turned out to be a false alarm.", lambda r: r["summary"]["is_real_incident"] is False),
+    ]
     rows = sorted(rows, key=lambda r: r["id"])  # the same examples after a decision reorders the list
     found = [(next((r["id"] for r in rows if test(r)), None), why) for why, test in kinds]
     return [{"id": i, "why": why} for i, why in found if i]

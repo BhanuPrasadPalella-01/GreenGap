@@ -1,11 +1,14 @@
 """The answer the model must give. Extra fields, such as a self-rated confidence, are ignored."""
+
 import json
 import re
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, BeforeValidator, Field
 
-Ids = Annotated[list[str], BeforeValidator(lambda v: [v] if isinstance(v, str) else [] if v is None else v), Field(max_length=30)]
+Ids = Annotated[
+    list[str], BeforeValidator(lambda v: [v] if isinstance(v, str) else [] if v is None else v), Field(max_length=30)
+]
 Text = Annotated[str, Field(min_length=1, max_length=1500)]
 Name = Annotated[str, Field(min_length=1, max_length=200)]
 
@@ -80,8 +83,12 @@ def schema():
             return node
         if "$ref" in node:
             return expand(definitions[node["$ref"].rsplit("/", 1)[-1]])
-        return {k: expand(v) for k, v in node.items() if k not in ("title", "default", "description", "maxLength", "minLength")
-                or (k == "title" and isinstance(v, dict))}
+        return {
+            k: expand(v)
+            for k, v in node.items()
+            if k not in ("title", "default", "description", "maxLength", "minLength")
+            or (k == "title" and isinstance(v, dict))
+        }
 
     result = expand(full)
     result["required"] = list(result["properties"])

@@ -25,7 +25,18 @@ def test_native_bundle(bundle_dir):
     assert [len(x) for x in (b.alerts, b.runs, b.changes, b.metrics, b.past_incidents)] == [1] * 5
     assert b.lineage["edges"] == [["a", "stage"], ["stage", "b"]]
     assert b.runs[0]["_path"] == "runs.jsonl" and b.metrics[0]["_line"] == 2
-    assert {f.section for f in b.files} == {"manifest", "alerts", "runs", "changes", "past_incidents", "metrics", "lineage", "logs", "code", "tickets"}
+    assert {f.section for f in b.files} == {
+        "manifest",
+        "alerts",
+        "runs",
+        "changes",
+        "past_incidents",
+        "metrics",
+        "lineage",
+        "logs",
+        "code",
+        "tickets",
+    }
 
 
 def test_everything_in_memory_is_masked_across_files(bundle_dir):
@@ -76,13 +87,14 @@ def test_answer_key_is_never_opened(bundle_dir, monkeypatch):
         def wrapper(file, *args, **kwargs):
             opened.append(str(file))
             return real(file, *args, **kwargs)
+
         return wrapper
 
     monkeypatch.setattr(builtins, "open", spy(builtins.open))
     monkeypatch.setattr(io, "open", spy(io.open))
     monkeypatch.setattr(os, "open", spy(os.open))
     b = load(bundle_dir)
-    assert any(p.endswith("manifest.json") for p in opened)      # proves the spy sees pathlib reads
+    assert any(p.endswith("manifest.json") for p in opened)  # proves the spy sees pathlib reads
     assert not [p for p in opened if p.endswith("answer.json")]
     assert "DO-NOT-READ" not in everything(b)
 
@@ -99,8 +111,16 @@ def test_broken_files_become_gaps(bundle_dir):
     b = load(bundle_dir)
     assert len(b.alerts) == 1 and len(b.metrics) == 1
     text = "\n".join(b.gaps)
-    for part in ("alerts.jsonl line 2", "alerts.jsonl line 3", "lineage.json: invalid", "metrics.csv line 2", "'signal' is not an object",
-                 "bin.log: binary", "no runs provided", "no signal provided"):
+    for part in (
+        "alerts.jsonl line 2",
+        "alerts.jsonl line 3",
+        "lineage.json: invalid",
+        "metrics.csv line 2",
+        "'signal' is not an object",
+        "bin.log: binary",
+        "no runs provided",
+        "no signal provided",
+    ):
         assert part in text
 
 
@@ -129,13 +149,32 @@ def test_unknown_layout_uses_the_generic_adapter(tmp_path):
     assert {f.path: f.section for f in b.files}["job.sql"] == "code"
 
 
-@pytest.mark.parametrize("text,expected", [("../../etc/x", "etc_x"), ("decisions", "decisions_"), ("..", "incident"), ("a/b\\c", "a_b_c"), ("INC-7", "INC-7")])
+@pytest.mark.parametrize(
+    "text,expected",
+    [
+        ("../../etc/x", "etc_x"),
+        ("decisions", "decisions_"),
+        ("..", "incident"),
+        ("a/b\\c", "a_b_c"),
+        ("INC-7", "INC-7"),
+    ],
+)
 def test_incident_id_is_a_safe_folder_name(text, expected):
     assert safe_id(text) == expected
 
 
-@pytest.mark.parametrize("lineage", ['{"chain": 5, "edges": 7, "nodes": 1.5}', '{"chain": [["a"], "b", "c"], "edges": [[1, 2], null], "nodes": [{"id": [1]}, null]}',
-                                     "[" * 3000 + "]" * 3000, '{"a":' * 900 + "1" + "}" * 900, "[]", "null", "3"])
+@pytest.mark.parametrize(
+    "lineage",
+    [
+        '{"chain": 5, "edges": 7, "nodes": 1.5}',
+        '{"chain": [["a"], "b", "c"], "edges": [[1, 2], null], "nodes": [{"id": [1]}, null]}',
+        "[" * 3000 + "]" * 3000,
+        '{"a":' * 900 + "1" + "}" * 900,
+        "[]",
+        "null",
+        "3",
+    ],
+)
 def test_malformed_lineage_never_crashes(bundle_dir, lineage):
     (bundle_dir / "lineage.json").write_text(lineage)
     (bundle_dir / "runs.jsonl").write_text(lineage)
@@ -144,7 +183,9 @@ def test_malformed_lineage_never_crashes(bundle_dir, lineage):
 
 
 def test_wrongly_typed_fields_are_dropped(bundle_dir):
-    (bundle_dir / "changes.jsonl").write_text('{"id": 7, "component": true, "files": "a.sql"}\n{"id": [], "component": 5, "files": [1, "b.sql"]}\n')
+    (bundle_dir / "changes.jsonl").write_text(
+        '{"id": 7, "component": true, "files": "a.sql"}\n{"id": [], "component": 5, "files": [1, "b.sql"]}\n'
+    )
     first, second = load(bundle_dir).changes
     assert first["id"] == "7" and "component" not in first and first["files"] == ["a.sql"]
     assert "id" not in second and second["component"] == "5" and second["files"] == ["b.sql"]

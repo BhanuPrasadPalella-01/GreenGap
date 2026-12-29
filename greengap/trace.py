@@ -1,4 +1,5 @@
 """Step-by-step trace of one run, written to out/<incident_id>/trace.jsonl. Always masked."""
+
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,8 +16,12 @@ class Trace:
             self._path.write_text("", encoding="utf-8")
 
     def log(self, event, **fields):
-        record = {"step": len(self.events) + 1, "ts": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
-                  "event": event, **self._masker.mask_obj(json.loads(json.dumps(fields, default=str)))}
+        record = {
+            "step": len(self.events) + 1,
+            "ts": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
+            "event": event,
+            **self._masker.mask_obj(json.loads(json.dumps(fields, default=str))),
+        }
         self.events.append(record)
         if self._path:
             with self._path.open("a", encoding="utf-8") as handle:

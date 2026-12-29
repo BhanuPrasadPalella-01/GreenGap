@@ -1,4 +1,5 @@
 """Records what a human decided. Only the decide command and the local server call this. A run never does."""
+
 import hashlib
 import json
 import os
@@ -54,9 +55,17 @@ def record(out, incident_id, decision, by, comment="", seen=None):
     earlier = load(out, incident_id)
     if earlier is None and target.exists():
         raise DecisionError(f"{target} exists but cannot be read, so nothing was changed")
-    entry = {"incident_id": incident_id, "decision": decision, "decided_by": by, "decided_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "comment": Masker().mask(comment),
-             "recommended_decision": package["summary"]["recommended_decision"], "package_sha256": current, "fix_applied": False,
-             "earlier_decisions": [*earlier.pop("earlier_decisions", []), earlier] if earlier else []}
+    entry = {
+        "incident_id": incident_id,
+        "decision": decision,
+        "decided_by": by,
+        "decided_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "comment": Masker().mask(comment),
+        "recommended_decision": package["summary"]["recommended_decision"],
+        "package_sha256": current,
+        "fix_applied": False,
+        "earlier_decisions": [*earlier.pop("earlier_decisions", []), earlier] if earlier else [],
+    }
     target.parent.mkdir(parents=True, exist_ok=True)
     draft = target.with_suffix(".tmp")
     draft.write_text(json.dumps(entry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

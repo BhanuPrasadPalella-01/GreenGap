@@ -1,10 +1,15 @@
 """Removes claims that cite missing evidence or state numbers that the cited evidence does not contain."""
+
 import re
 
-NOT_NUMBERS = re.compile(r"EV-[A-Z]+-\d+|<[A-Z]+_\d+>|[\w./\-]+\.[A-Za-z]\w*:\d+(?:-\d+)?")      # evidence IDs, masks, file:line
+NOT_NUMBERS = re.compile(
+    r"EV-[A-Z]+-\d+|<[A-Z]+_\d+>|[\w./\-]+\.[A-Za-z]\w*:\d+(?:-\d+)?"
+)  # evidence IDs, masks, file:line
 DATE = re.compile(r"\b(\d{4})[-/](\d\d)[-/](\d\d)(?=\b|T)")
 CLOCK = re.compile(r"(?<![\d:])(\d{1,2}):(\d\d)(?::(\d\d)(?:[.,]\d+)?)?(?![\d:])")
-NUMBER = re.compile(r"(?<![A-Za-z0-9_.])(?<![A-Za-z_]-)(\d{1,3}(?:,\d{3})+(?!\d)|\d+)(\.\d+)?(k|K|M|B)?(?![A-Za-z0-9_]*[0-9_])")
+NUMBER = re.compile(
+    r"(?<![A-Za-z0-9_.])(?<![A-Za-z_]-)(\d{1,3}(?:,\d{3})+(?!\d)|\d+)(\.\d+)?(k|K|M|B)?(?![A-Za-z0-9_]*[0-9_])"
+)
 SCALE = {"k": 1e3, "K": 1e3, "M": 1e6, "B": 1e9}
 WORDS = re.compile(r"(?i)\b(hundreds?|thousands?|millions?|billions?|dozens?|half|twice|double|triple)\b")
 
@@ -33,7 +38,13 @@ def ungrounded(text, items):
 
 
 def _show(value):
-    return f"{value:g}" if isinstance(value, float) and value < 1e6 else str(int(value)) if isinstance(value, float) else value
+    return (
+        f"{value:g}"
+        if isinstance(value, float) and value < 1e6
+        else str(int(value))
+        if isinstance(value, float)
+        else value
+    )
 
 
 def check(diagnosis, store):
@@ -62,17 +73,33 @@ def check(diagnosis, store):
             h.status = "unsupported"
     kept = [h for h in result.hypotheses if h.status != "unsupported"]
     lost = [h for h in result.hypotheses if h.status == "unsupported"]
-    for h in lost:                      # keep the idea visible, but never as a result
-        h.status, h.statement = "open", h.statement if not ungrounded(h.statement, [store.get(i) for i in (*h.evidence_for, *h.evidence_against)]) else "(removed: it stated numbers that its evidence does not contain)"
+    for h in lost:  # keep the idea visible, but never as a result
+        h.status, h.statement = (
+            "open",
+            h.statement
+            if not ungrounded(h.statement, [store.get(i) for i in (*h.evidence_for, *h.evidence_against)])
+            else "(removed: it stated numbers that its evidence does not contain)",
+        )
     result.hypotheses = kept + lost
 
     if cause := result.root_cause:
         ids = supported("root cause", f"{cause.component}. {cause.mechanism}", cause.evidence, support(result))
         result.root_cause = None if ids is None else cause.model_copy(update={"evidence": ids})
-    result.causal_chain = [link.model_copy(update={"evidence": ids}) for link in result.causal_chain
-                           if (ids := supported("causal chain", f"{link.from_} -> {link.to}", link.evidence))]
-    result.timeline = [e.model_copy(update={"evidence": ids}) for e in result.timeline if (ids := supported("timeline", f"{e.ts} {e.event}", e.evidence))]
-    result.symptoms = [s.model_copy(update={"evidence": ids}) for s in result.symptoms if (ids := supported("symptom", s.text, s.evidence))]
+    result.causal_chain = [
+        link.model_copy(update={"evidence": ids})
+        for link in result.causal_chain
+        if (ids := supported("causal chain", f"{link.from_} -> {link.to}", link.evidence))
+    ]
+    result.timeline = [
+        e.model_copy(update={"evidence": ids})
+        for e in result.timeline
+        if (ids := supported("timeline", f"{e.ts} {e.event}", e.evidence))
+    ]
+    result.symptoms = [
+        s.model_copy(update={"evidence": ids})
+        for s in result.symptoms
+        if (ids := supported("symptom", s.text, s.evidence))
+    ]
     return result, removed
 
 

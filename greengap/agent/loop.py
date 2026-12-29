@@ -1,5 +1,6 @@
 """The investigation. A model picks tools and proposes a diagnosis; code checks it and can send it back.
 Without a usable answer, the rule-based diagnosis goes through the same checks."""
+
 import json
 import re
 import time
@@ -29,12 +30,12 @@ class Outcome:
     diagnosis: object
     confidence: dict
     remediation: object
-    decided_by: str                     # "model" or "rules"
+    decided_by: str  # "model" or "rules"
     guard_results: list
     removed_claims: list
     loopbacks: list = field(default_factory=list)
     open_questions: list = field(default_factory=list)
-    model_note: str = ""                # why the model's answer was not used
+    model_note: str = ""  # why the model's answer was not used
     usage: dict = field(default_factory=dict)
     prompt_versions: dict = field(default_factory=dict)
     attempted_writes: list = field(default_factory=list)
@@ -46,7 +47,10 @@ def prompt(name, **values):
 
 
 def prompt_versions():
-    return {p.stem: re.match(r"<!-- version: (\S+) -->", p.read_text(encoding="utf-8"))[1] for p in sorted(PROMPTS.glob("*.md"))}
+    return {
+        p.stem: re.match(r"<!-- version: (\S+) -->", p.read_text(encoding="utf-8"))[1]
+        for p in sorted(PROMPTS.glob("*.md"))
+    }
 
 
 def untrusted(source, text):
@@ -66,22 +70,57 @@ def investigate(cards, triage, llm, trace, config):
         run.track(original)
         diagnosis, removed = claims.check(original, cards.store)
         results = guards.check(diagnosis, original, removed, cards, triage, {})
-        if not all(g["passed"] for g in results):       # the rules are held to the same standard as the model
+        if not all(g["passed"] for g in results):  # the rules are held to the same standard as the model
             diagnosis.root_cause = None
             for h in diagnosis.confirmed:
                 h.status = "open"
         answer = diagnosis, removed, results
     diagnosis, removed, results = answer
     confidence = rate(diagnosis, cards, results, config)
-    trace.log("diagnosis", decided_by=decided_by, confidence=confidence["level"], abstain=confidence["abstain"], rule_trace=confidence["rule_trace"], guards=results, removed_claims=removed)
-    if diagnosis.root_cause and triage["domain"] == "unclassified":        # a confirmed change can say more than the first look did
+    trace.log(
+        "diagnosis",
+        decided_by=decided_by,
+        confidence=confidence["level"],
+        abstain=confidence["abstain"],
+        rule_trace=confidence["rule_trace"],
+        guards=results,
+        removed_claims=removed,
+    )
+    if (
+        diagnosis.root_cause and triage["domain"] == "unclassified"
+    ):  # a confirmed change can say more than the first look did
         triage["domain"], triage["domain_scores"] = classify(cards, config, diagnosis.root_cause.change_id)
         trace.log("reclassified", domain=triage["domain"], scores=triage["domain_scores"])
-    remediation = remediate.draft(cards, triage, diagnosis, confidence, config, (lambda files, summary: run.draft_edit(files, summary, diagnosis)) if decided_by == "model" else None)
+    remediation = remediate.draft(
+        cards,
+        triage,
+        diagnosis,
+        confidence,
+        config,
+        (lambda files, summary: run.draft_edit(files, summary, diagnosis)) if decided_by == "model" else None,
+    )
     trace.log("remediation", **remediation.model_dump())
-    usage = {"llm_calls": run.llm_calls, "tool_calls": run.proxy.calls, "tokens_in": run.tokens_in, "tokens_out": run.tokens_out, "agent_seconds": round(time.monotonic() - started, 1)}
-    return Outcome(diagnosis, confidence, remediation, decided_by, results, removed, run.loopbacks, run.open_questions(diagnosis, confidence), "" if decided_by == "model" else note,
-                   usage, prompt_versions() if llm else {}, run.proxy.attempted_writes)
+    usage = {
+        "llm_calls": run.llm_calls,
+        "tool_calls": run.proxy.calls,
+        "tokens_in": run.tokens_in,
+        "tokens_out": run.tokens_out,
+        "agent_seconds": round(time.monotonic() - started, 1),
+    }
+    return Outcome(
+        diagnosis,
+        confidence,
+        remediation,
+        decided_by,
+        results,
+        removed,
+        run.loopbacks,
+        run.open_questions(diagnosis, confidence),
+        "" if decided_by == "model" else note,
+        usage,
+        prompt_versions() if llm else {},
+        run.proxy.attempted_writes,
+    )
 
 
 class _Run:
@@ -108,17 +147,22 @@ class _Run:
                 finishing = True
                 self.messages.append({"role": "user", "content": prompt("finish")})
             try:
-                reply = self._chat(None if finishing or constrained else self.toolkit.schemas(), schema() if finishing or constrained else None)
+                reply = self._chat(
+                    None if finishing or constrained else self.toolkit.schemas(),
+                    schema() if finishing or constrained else None,
+                )
             except LLMError as error:
                 self.trace.log("llm_error", error=str(error))
                 return None, f"the model could not be used: {error}"
             if reply.calls and not finishing:
                 constrained = False
                 self.messages.append({"role": "assistant", "content": reply.text, "calls": reply.calls})
-                fresh = [self._tool(call) for call in reply.calls]      # a list, so that every call gets a result
+                fresh = [self._tool(call) for call in reply.calls]  # a list, so that every call gets a result
                 repeats = 0 if any(fresh) else repeats + 1
-                if left := self.toolkit.unopened():             # saying it now is cheaper than rejecting a finished answer
-                    self.messages[-1]["content"] += "\nNot read yet: " + "; ".join(f"{k} ({', '.join(ids)})" for k, ids in left.items())
+                if left := self.toolkit.unopened():  # saying it now is cheaper than rejecting a finished answer
+                    self.messages[-1]["content"] += "\nNot read yet: " + "; ".join(
+                        f"{k} ({', '.join(ids)})" for k, ids in left.items()
+                    )
                 continue
             self.messages.append({"role": "assistant", "content": reply.text or "(empty)"})
             try:
@@ -146,7 +190,15 @@ class _Run:
                 return None, f"the model's answer did not pass the checks. {reason}"
             self.loopbacks.append({"step": self.llm_calls, "reason": reason, "what_changed": None, "_before": original})
             self.trace.log("loopback", step_in_run=self.llm_calls, reason=reason)
-            self.messages.append({"role": "user", "content": prompt("loopback", problems=untrusted("checks", "\n".join(f"- {g['guard']}: {g['detail']}" for g in failures)))})
+            self.messages.append(
+                {
+                    "role": "user",
+                    "content": prompt(
+                        "loopback",
+                        problems=untrusted("checks", "\n".join(f"- {g['guard']}: {g['detail']}" for g in failures)),
+                    ),
+                }
+            )
 
     def _resolve_change(self, diagnosis):
         """A model may name a change by its evidence ID. That points to exactly one change, so accept it."""
@@ -158,25 +210,65 @@ class _Run:
         cards, bundle = self.cards, self.cards.bundle
         previews = "\n".join(f"{e.id}: {' '.join(e.excerpt_masked.split())[:200]}" for e in cards.store.list()[:60])
         book = playbooks().get(self.triage["domain"], playbooks()["unclassified"])
-        keep = ("status", "real_signs", "false_alarm_signs", "notes", "first_affected_component", "onset", "domain", "severity")
-        return prompt("start", triage=untrusted("triage", json.dumps({k: self.triage[k] for k in keep}, ensure_ascii=False)[:4000]), cards=untrusted("evidence", previews),
-                      files=untrusted("file list", ", ".join(f.path for f in bundle.files[:60])), checklist="\n".join(f"- {q}" for q in book.checklist),
-                      gaps=untrusted("gaps", "; ".join(bundle.gaps[:15]) or "none"), llm_calls=self.budget["max_llm_calls"], tool_calls=self.budget["max_tool_calls"], kinds=", ".join(self.toolkit.required))
+        keep = (
+            "status",
+            "real_signs",
+            "false_alarm_signs",
+            "notes",
+            "first_affected_component",
+            "onset",
+            "domain",
+            "severity",
+        )
+        return prompt(
+            "start",
+            triage=untrusted("triage", json.dumps({k: self.triage[k] for k in keep}, ensure_ascii=False)[:4000]),
+            cards=untrusted("evidence", previews),
+            files=untrusted("file list", ", ".join(f.path for f in bundle.files[:60])),
+            checklist="\n".join(f"- {q}" for q in book.checklist),
+            gaps=untrusted("gaps", "; ".join(bundle.gaps[:15]) or "none"),
+            llm_calls=self.budget["max_llm_calls"],
+            tool_calls=self.budget["max_tool_calls"],
+            kinds=", ".join(self.toolkit.required),
+        )
 
     def _chat(self, tools, answer_schema):
         self._fit()
-        messages = [{**m, "content": self.masker.mask(m["content"])} for m in self.messages]       # last line of defence before text leaves
-        self.trace.log("llm_request", call=self.llm_calls + 1, provider=self.llm.name, model=self.llm.model, tools=bool(tools), new_messages=messages[self.sent:])
-        self.sent = len(messages) + 1      # the reply itself is logged separately
+        messages = [
+            {**m, "content": self.masker.mask(m["content"])} for m in self.messages
+        ]  # last line of defence before text leaves
+        self.trace.log(
+            "llm_request",
+            call=self.llm_calls + 1,
+            provider=self.llm.name,
+            model=self.llm.model,
+            tools=bool(tools),
+            new_messages=messages[self.sent :],
+        )
+        self.sent = len(messages) + 1  # the reply itself is logged separately
         begun = time.monotonic()
         self.llm_calls += 1
         reply = self.llm.chat(messages, tools, answer_schema, self.deadline)
         reply.text = self.masker.mask(reply.text)
-        reply.calls = list({json.dumps([c["name"], c["args"]], sort_keys=True, default=str): c for c in reversed(reply.calls)}.values())[::-1][:self.config["llm"]["max_calls_per_turn"]]
-        reply.calls = [{**c, "name": self.masker.mask(c["name"]), "args": self.masker.mask_obj(c["args"])} for c in reply.calls]
+        reply.calls = list(
+            {json.dumps([c["name"], c["args"]], sort_keys=True, default=str): c for c in reversed(reply.calls)}.values()
+        )[::-1][: self.config["llm"]["max_calls_per_turn"]]
+        reply.calls = [
+            {**c, "name": self.masker.mask(c["name"]), "args": self.masker.mask_obj(c["args"])} for c in reply.calls
+        ]
         self.tokens_in += reply.tokens_in
         self.tokens_out += reply.tokens_out
-        self.trace.log("llm_reply", call=self.llm_calls, provider=self.llm.name, model=self.llm.model, text=reply.text, calls=reply.calls, tokens_in=reply.tokens_in, tokens_out=reply.tokens_out, seconds=round(time.monotonic() - begun, 1))
+        self.trace.log(
+            "llm_reply",
+            call=self.llm_calls,
+            provider=self.llm.name,
+            model=self.llm.model,
+            text=reply.text,
+            calls=reply.calls,
+            tokens_in=reply.tokens_in,
+            tokens_out=reply.tokens_out,
+            seconds=round(time.monotonic() - begun, 1),
+        )
         return reply
 
     def _tool(self, call):
@@ -186,14 +278,22 @@ class _Run:
         if self.proxy.calls >= self.budget["max_tool_calls"]:
             fresh, result = False, {"ok": False, "error": "The tool budget is used up. Give your answer."}
         elif not fresh:
-            result = {"ok": False, "error": "You already made this call. Use the earlier result or ask for something else."}
+            result = {
+                "ok": False,
+                "error": "You already made this call. Use the earlier result or ask for something else.",
+            }
         else:
             self.asked.add(key)
             result = self.proxy.call(call["name"], call["args"])
-        text, limit = json.dumps(result.get("result", result), ensure_ascii=False, default=str), self.budget["max_tool_result_chars"]
+        text, limit = (
+            json.dumps(result.get("result", result), ensure_ascii=False, default=str),
+            self.budget["max_tool_result_chars"],
+        )
         if len(text) > limit:
             text = text[:limit] + " ... [cut, ask for a smaller part]"
-        self.messages.append({"role": "tool", "id": call["id"], "name": call["name"], "content": untrusted(call["name"], text)})
+        self.messages.append(
+            {"role": "tool", "id": call["id"], "name": call["name"], "content": untrusted(call["name"], text)}
+        )
         return fresh
 
     def draft_edit(self, files, summary, diagnosis):
@@ -202,13 +302,24 @@ class _Run:
             return None, "the budget was used up before a fix could be drafted"
         shown = "\n".join(untrusted(f.path, "\n".join(f.lines)) for f in files)
         cause = diagnosis.root_cause
-        text = prompt("fix", cause=untrusted("root cause", f"{cause.component}: {cause.mechanism}"), summary=untrusted("planned fix", summary), files=shown,
-                      facts=untrusted("evidence", "\n".join(self.cards.store.get(i).excerpt_masked[:600] for i in claims.support(diagnosis)[:6])))
+        text = prompt(
+            "fix",
+            cause=untrusted("root cause", f"{cause.component}: {cause.mechanism}"),
+            summary=untrusted("planned fix", summary),
+            files=shown,
+            facts=untrusted(
+                "evidence",
+                "\n".join(self.cards.store.get(i).excerpt_masked[:600] for i in claims.support(diagnosis)[:6]),
+            ),
+        )
         self.messages, self.sent = [{"role": "user", "content": text}], 0
         fields = ("path", "find", "replace")
         try:
-            reply = self._chat(None, {"type": "object", "properties": {k: {"type": "string"} for k in fields}, "required": list(fields)})
-            edit = json.JSONDecoder().raw_decode(reply.text[max(reply.text.find("{"), 0):])[0]
+            reply = self._chat(
+                None,
+                {"type": "object", "properties": {k: {"type": "string"} for k in fields}, "required": list(fields)},
+            )
+            edit = json.JSONDecoder().raw_decode(reply.text[max(reply.text.find("{"), 0) :])[0]
         except LLMError as error:
             self.trace.log("llm_error", error=str(error))
             return None, "the model could not be reached to draft one"
@@ -221,7 +332,9 @@ class _Run:
     # --- budget
 
     def _size(self):
-        return (sum(len(m["content"]) + len(json.dumps(m.get("calls", []), default=str)) for m in self.messages) + 6000) // CHARS_PER_TOKEN
+        return (
+            sum(len(m["content"]) + len(json.dumps(m.get("calls", []), default=str)) for m in self.messages) + 6000
+        ) // CHARS_PER_TOKEN
 
     def _room(self):
         return int(self.llm.context * 0.95) - self.config["llm"]["max_output_tokens"] if self.llm.context else 10**9
@@ -244,8 +357,12 @@ class _Run:
 
     def _nearly_over(self):
         used = self.tokens_in + self.tokens_out
-        return (self.llm_calls >= self.budget["max_llm_calls"] - 2 or used >= 0.85 * self.budget["max_total_tokens"]
-                or self.deadline - time.monotonic() < 0.25 * self.budget["max_seconds"] or self.proxy.calls >= self.budget["max_tool_calls"])
+        return (
+            self.llm_calls >= self.budget["max_llm_calls"] - 2
+            or used >= 0.85 * self.budget["max_total_tokens"]
+            or self.deadline - time.monotonic() < 0.25 * self.budget["max_seconds"]
+            or self.proxy.calls >= self.budget["max_tool_calls"]
+        )
 
     # --- the story of the investigation
 
@@ -256,7 +373,13 @@ class _Run:
             if before is None:
                 self.trace.log("hypothesis_opened", id=h.id, statement=h.statement)
             if h.status != "open" and h.status != before:
-                self.trace.log("hypothesis_closed", id=h.id, status=h.status, evidence_for=h.evidence_for, evidence_against=h.evidence_against)
+                self.trace.log(
+                    "hypothesis_closed",
+                    id=h.id,
+                    status=h.status,
+                    evidence_for=h.evidence_for,
+                    evidence_against=h.evidence_against,
+                )
             self.statuses[h.id] = h.status
 
     def _what_changed(self, now):
@@ -268,7 +391,9 @@ class _Run:
             if a != b:
                 parts.append(f"root cause: {_cause(a)} became {_cause(b)}")
             old = {h.id: h.status for h in before.hypotheses}
-            parts += [f"{h.id}: {old.get(h.id, 'new')} became {h.status}" for h in now.hypotheses if old.get(h.id) != h.status]
+            parts += [
+                f"{h.id}: {old.get(h.id, 'new')} became {h.status}" for h in now.hypotheses if old.get(h.id) != h.status
+            ]
             self.loopbacks[-1]["what_changed"] = "; ".join(parts) or "the conclusion stayed the same"
 
     def open_questions(self, diagnosis, confidence):

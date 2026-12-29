@@ -1,10 +1,11 @@
 """Conservation ledger: how many records entered and left each hop, and where the rest went.
 
-  logged_loss  = rejected + late + dedup_removed + filtered
-  expected_out = in - logged_loss
-  unexplained  = expected_out - out     positive: vanished without a log, negative: excess
-  missing      = in - out
+logged_loss  = rejected + late + dedup_removed + filtered
+expected_out = in - logged_loss
+unexplained  = expected_out - out     positive: vanished without a log, negative: excess
+missing      = in - out
 """
+
 import math
 import re
 from dataclasses import asdict, dataclass, field
@@ -20,16 +21,16 @@ DIVERGENT = ("logged_loss", "unlogged_leak", "excess", "zero_output_job_failed")
 @dataclass
 class Hop:
     name: str
-    kind: str = "job"                    # "job", or "transfer" between two jobs
+    kind: str = "job"  # "job", or "transfer" between two jobs
     status: str = "unknown"
     statuses: list = field(default_factory=list)
     n_in: int | None = None
     n_out: int | None = None
     logged: dict = field(default_factory=dict)
     missing: int | None = None
-    unexplained: int | None = None       # raw, before any of it is attributed to a change
-    anomalous: dict = field(default_factory=dict)       # category -> records outside the normal rate
-    not_removed: dict = field(default_factory=dict)     # category -> records it normally removes but did not
+    unexplained: int | None = None  # raw, before any of it is attributed to a change
+    anomalous: dict = field(default_factory=dict)  # category -> records outside the normal rate
+    not_removed: dict = field(default_factory=dict)  # category -> records it normally removes but did not
     legitimate: dict = field(default_factory=dict)
     runs_checked: int = 0
     runs_abnormal: int = 0
@@ -57,7 +58,7 @@ class Hop:
 
 @dataclass
 class Ledger:
-    status: str                          # divergent, balanced, job_failed, not_applicable, unavailable
+    status: str  # divergent, balanced, job_failed, not_applicable, unavailable
     hops: list
     first_divergent: str | None = None
     notes: list = field(default_factory=list)
@@ -76,14 +77,28 @@ class Ledger:
     def unexplained_pct(self, attributed=0):
         """Share of the abnormal records with neither a log category nor an attributed cause."""
         total = self.abnormal_total
-        unlogged = sum(abs(h.unexplained or 0) for h in self.hops if h.divergent and h.status != "zero_output_job_failed")
+        unlogged = sum(
+            abs(h.unexplained or 0) for h in self.hops if h.divergent and h.status != "zero_output_job_failed"
+        )
         return round(100 * max(unlogged - attributed, 0) / total, 2) if total else 0.0
 
     def to_dict(self):
-        return {"status": self.status, "first_divergent_hop": self.first_divergent, "abnormal_records": self.abnormal_total,
-                "unexplained_pct_before_attribution": self.unexplained_pct(), "notes": self.notes,
-                "hops": [{**asdict(h), "onset": show(h.onset) if h.onset else None, "onset_end": None,
-                          "last_healthy": show(h.last_healthy) if h.last_healthy else None} for h in self.hops]}
+        return {
+            "status": self.status,
+            "first_divergent_hop": self.first_divergent,
+            "abnormal_records": self.abnormal_total,
+            "unexplained_pct_before_attribution": self.unexplained_pct(),
+            "notes": self.notes,
+            "hops": [
+                {
+                    **asdict(h),
+                    "onset": show(h.onset) if h.onset else None,
+                    "onset_end": None,
+                    "last_healthy": show(h.last_healthy) if h.last_healthy else None,
+                }
+                for h in self.hops
+            ],
+        }
 
 
 def build_ledger(bundle, runs, graph, window, config):
@@ -146,23 +161,40 @@ def _above(a, b, graph):
 
 
 def _failed_hop(run):
-    return Hop(run.job, status="zero_output_job_failed", statuses=["zero_output_job_failed"], n_in=run.n_in, n_out=run.n_out or 0, runs_checked=1,
-               runs_abnormal=1, onset=run.start or run.end, onset_end=run.end, path=run.path, lines=[run.lines] if run.lines else [],
-               notes=["the job failed and wrote nothing, so records are undelivered, not lost"])
+    return Hop(
+        run.job,
+        status="zero_output_job_failed",
+        statuses=["zero_output_job_failed"],
+        n_in=run.n_in,
+        n_out=run.n_out or 0,
+        runs_checked=1,
+        runs_abnormal=1,
+        onset=run.start or run.end,
+        onset_end=run.end,
+        path=run.path,
+        lines=[run.lines] if run.lines else [],
+        notes=["the job failed and wrote nothing, so records are undelivered, not lost"],
+    )
 
 
 def _rates(runs, category):
-    return [r.logged.get(category, 0) / r.n_in for r in runs if r.n_in and (category in r.logged or r.logged or r.n_out is not None)]
+    return [
+        r.logged.get(category, 0) / r.n_in
+        for r in runs
+        if r.n_in and (category in r.logged or r.logged or r.n_out is not None)
+    ]
 
 
 def _job_hop(job, current, earlier, bundle, config, rules):
-    healthy = [r for r in earlier if r.n_in and r.n_out is not None and not r.failed][-rules["baseline_runs"]:]
+    healthy = [r for r in earlier if r.n_in and r.n_out is not None and not r.failed][-rules["baseline_runs"] :]
     enough = len(healthy) >= rules["min_baseline_runs"]
     files = code_about(bundle, job)
     reshapes = any(re.search(config["reshaping_words"], line, re.I) for f in files for line in f.lines)
     hop = Hop(job, runs_checked=len(current), path=current[-1].path)
     if not enough:
-        hop.notes.append("no baseline available" if not healthy else f"only {len(healthy)} earlier runs, too few for a baseline")
+        hop.notes.append(
+            "no baseline available" if not healthy else f"only {len(healthy)} earlier runs, too few for a baseline"
+        )
 
     results = []
     for run in current:
@@ -170,8 +202,12 @@ def _job_hop(job, current, earlier, bundle, config, rules):
         results.append((run, result))
     abnormal = [(r, x) for r, x in results if x["statuses"] and x["statuses"][0] in DIVERGENT]
     # a failed run whose retry succeeded delivered its records after all
-    recovered = [id(r) for r, x in abnormal if x["statuses"] == ["zero_output_job_failed"]
-                 and any(o.when and r.when and o.when > r.when and not o.failed and o.n_out for o, _ in results)]
+    recovered = [
+        id(r)
+        for r, x in abnormal
+        if x["statuses"] == ["zero_output_job_failed"]
+        and any(o.when and r.when and o.when > r.when and not o.failed and o.n_out for o, _ in results)
+    ]
     if recovered:
         abnormal = [(r, x) for r, x in abnormal if id(r) not in recovered]
         results = [(r, x) for r, x in results if id(r) not in recovered]
@@ -198,7 +234,15 @@ def _job_hop(job, current, earlier, bundle, config, rules):
         hop.missing = hop.n_in - hop.n_out
     if all(x["unexplained"] is not None for _, x in shown):
         hop.unexplained = sum(x["unexplained"] for _, x in shown)
-    order = ["unlogged_leak", "excess", "logged_loss", "zero_output_job_failed", "balanced", "not_applicable", "unknown"]
+    order = [
+        "unlogged_leak",
+        "excess",
+        "logged_loss",
+        "zero_output_job_failed",
+        "balanced",
+        "not_applicable",
+        "unknown",
+    ]
     hop.statuses = sorted({s for _, x in shown for s in x["statuses"]}, key=order.index) or ["unknown"]
     hop.status = hop.statuses[0]
     if hop.divergent and len(abnormal) < len(results):
@@ -208,7 +252,11 @@ def _job_hop(job, current, earlier, bundle, config, rules):
         if times:
             first = min(times, key=lambda r: r.when)
             hop.onset, hop.onset_end = first.when, first.end or first.when
-            good = [r.when for r in (*healthy, *(r for r, x in results if x["statuses"] == ["balanced"])) if r.when and r.when < first.when]
+            good = [
+                r.when
+                for r in (*healthy, *(r for r, x in results if x["statuses"] == ["balanced"]))
+                if r.when and r.when < first.when
+            ]
             hop.last_healthy = max(good, default=None)
     if enough:
         volumes = [r.n_in for r in healthy]
@@ -217,7 +265,11 @@ def _job_hop(job, current, earlier, bundle, config, rules):
         seen = [r.n_in for r, _ in results if r.n_in is not None]
         if seen:
             typical = median(seen)
-            hop.volume = {"median_in": typical, "baseline_median_in": centre, "unusual": abs(typical - centre) > allowed}
+            hop.volume = {
+                "median_in": typical,
+                "baseline_median_in": centre,
+                "unusual": abs(typical - centre) > allowed,
+            }
     return hop
 
 
@@ -236,28 +288,48 @@ def _assess(run, healthy, files, reshapes, bundle, config, rules, hop):
         if healthy and run.n_in:
             rates = _rates(healthy, category)
             centre, allowed = band(rates, rules["mad_k"], max(floor, 0.5 * median(rates))) if rates else (0, floor)
-            if any(rates):                # small counts vary by about their square root
+            if any(rates):  # small counts vary by about their square root
                 allowed = max(allowed, 4 * math.sqrt(max(sum(rates) / len(rates) * run.n_in, 1)) / run.n_in)
             rate = (count or 0) / run.n_in
-            if category in ("dedup_removed", "filtered") and count is not None and centre > floor and rate < centre - max(allowed, 0.8 * centre):
+            if (
+                category in ("dedup_removed", "filtered")
+                and count is not None
+                and centre > floor
+                and rate < centre - max(allowed, 0.8 * centre)
+            ):
                 result["not_removed"][category] = round(centre * run.n_in) - count
-                hop.notes.append(f"{category} normally removes about {centre:.2%} of input but removed {rate:.2%}; the excess is an estimate")
+                hop.notes.append(
+                    (
+                        f"{category} normally removes about {centre:.2%} of input but removed {rate:.2%}; the "
+                        f"excess is an estimate"
+                    )
+                )
             if not count:
                 continue
             if rate > centre + allowed:
                 result["anomalous"][category] = count
                 hop.notes.append(f"{category} rate is {rate:.2%}, baseline median is {centre:.2%}")
-            elif files and not any(re.search(config["category_words"][category], line, re.I) for f in files for line in f.lines):
+            elif files and not any(
+                re.search(config["category_words"][category], line, re.I) for f in files for line in f.lines
+            ):
                 result["anomalous"][category] = count
-                hop.notes.append(f"{category} is at its usual rate, but the code and config we have for this job do not declare it")
+                hop.notes.append(
+                    f"{category} is at its usual rate, but the code and config we have for this job do not declare it"
+                )
             else:
                 result["legitimate"][category] = count
-                hop.notes.append(f"{category} is inside its baseline" + ("" if files else "; no code or config was available to confirm that it is declared"))
+                hop.notes.append(
+                    f"{category} is inside its baseline"
+                    + ("" if files else "; no code or config was available to confirm that it is declared")
+                )
         elif count:
             touched = _touched_by_change(bundle, run.job, category, config)
             if category in ("rejected", "late") or touched:
                 result["anomalous"][category] = count
-                hop.notes.append(f"{category} > 0 with no baseline available" + (f", and change {touched} touches it" if touched else ""))
+                hop.notes.append(
+                    f"{category} > 0 with no baseline available"
+                    + (f", and change {touched} touches it" if touched else "")
+                )
             else:
                 result["legitimate"][category] = count
                 hop.notes.append(f"{category} accepted as intended, but there is no baseline to check its rate")
@@ -283,10 +355,14 @@ def _assess(run, healthy, files, reshapes, bundle, config, rules, hop):
             unexplained = expected - run.n_out
             if abs(unexplained) <= max(allowed, rules["ratio_tolerance"] * centre) * run.n_in:
                 unexplained = 0
-            hop.notes.append(f"this job usually writes {centre:.3f} rows per input row, so its gap is an estimate from that ratio")
+            hop.notes.append(
+                f"this job usually writes {centre:.3f} rows per input row, so its gap is an estimate from that ratio"
+            )
     elif reshapes or len(run.inputs) > 1 or len(run.outputs) > 1:
         result["statuses"] = ["logged_loss"] if result["anomalous"] else ["not_applicable"]
-        hop.notes.append("this job joins, aggregates or fans out, and there is no baseline, so in and out cannot be compared")
+        hop.notes.append(
+            "this job joins, aggregates or fans out, and there is no baseline, so in and out cannot be compared"
+        )
         return result
     else:
         unexplained = raw
@@ -304,7 +380,9 @@ def _assess(run, healthy, files, reshapes, bundle, config, rules, hop):
 def _touched_by_change(bundle, job, category, config):
     for change in bundle.changes:
         text = f"{change.get('summary', '')} {change.get('files', '')}"
-        if (mentions(str(change.get("component", "")), job) or mentions(text, job)) and re.search(config["category_words"][category], text, re.I):
+        if (mentions(str(change.get("component", "")), job) or mentions(text, job)) and re.search(
+            config["category_words"][category], text, re.I
+        ):
             return change.get("id")
     return None
 
@@ -334,12 +412,16 @@ def _carry_between_stages(runs, graph, bundle):
                     count = before.n_out if before.n_out is not None else before.n_in if not before.logged else None
                     if run.n_in is None and count is not None:
                         run.n_in = count
-                        run.notes.append(f"input count taken from {'the output of ' if before.n_out is not None else ''}{before.job}")
+                        run.notes.append(
+                            f"input count taken from {'the output of ' if before.n_out is not None else ''}{before.job}"
+                        )
                     if before.n_out is None and run.n_in is not None:
                         before.n_out = run.n_in
                         before.notes.append(f"output count taken from the input of {run.job}")
     ends = [j for j in order if not neighbours(j, 1)]
-    stated = re.search(r"(?i)\b(?:destination|target|sink|written|loaded)\s*[=:]\s*(\d[\d,]*)", str(bundle.signal.get("message", "")))
+    stated = re.search(
+        r"(?i)\b(?:destination|target|sink|written|loaded)\s*[=:]\s*(\d[\d,]*)", str(bundle.signal.get("message", ""))
+    )
     if stated and len(ends) == 1 and by_job[ends[0]][-1].n_out is None:
         by_job[ends[0]][-1].n_out = int(stated[1].replace(",", ""))
         by_job[ends[0]][-1].notes.append("output count taken from the signal")
@@ -353,7 +435,11 @@ def _transfer_hops(runs, window, rules):
         for dataset, read in run.inputs.items():
             if read is None or run.failed:
                 continue
-            before = [(w, n) for w, d, n in writers if d == dataset and w.when and run.when and w.when <= run.when and w.job != run.job]
+            before = [
+                (w, n)
+                for w, d, n in writers
+                if d == dataset and w.when and run.when and w.when <= run.when and w.job != run.job
+            ]
             if not before:
                 continue
             writer, wrote = max(before, key=lambda x: x[0].when)
@@ -365,12 +451,28 @@ def _transfer_hops(runs, window, rules):
             if wrote != read and (not history or sum(history) / len(history) >= 0.8):
                 gap = wrote - read
                 status = "unlogged_leak" if gap > 0 else "excess"
-                hops.append(Hop(f"{dataset} ({writer.job} to {run.job})", "transfer", status, [status], wrote, read, missing=gap, unexplained=gap,
-                                runs_checked=1, runs_abnormal=1, onset=run.when, onset_end=run.end or run.when, between=[writer.job, run.job],
-                                path=run.path, lines=[x for x in (writer.lines, run.lines) if x],
-                                notes=[] if history else ["no baseline available for this dataset"]))
+                hops.append(
+                    Hop(
+                        f"{dataset} ({writer.job} to {run.job})",
+                        "transfer",
+                        status,
+                        [status],
+                        wrote,
+                        read,
+                        missing=gap,
+                        unexplained=gap,
+                        runs_checked=1,
+                        runs_abnormal=1,
+                        onset=run.when,
+                        onset_end=run.end or run.when,
+                        between=[writer.job, run.job],
+                        path=run.path,
+                        lines=[x for x in (writer.lines, run.lines) if x],
+                        notes=[] if history else ["no baseline available for this dataset"],
+                    )
+                )
     merged = {}
-    for hop in hops:                       # one row per dataset link, summed over the window
+    for hop in hops:  # one row per dataset link, summed over the window
         if hop.name in merged:
             first = merged[hop.name]
             for name in ("n_in", "n_out", "missing", "unexplained", "runs_checked", "runs_abnormal"):

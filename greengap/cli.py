@@ -39,7 +39,9 @@ def main(argv=None):
     decide.add_argument("decision", choices=OPTIONS)
     decide.add_argument("--by", required=True, help="the name of the person who decides")
     decide.add_argument("--comment", default="")
-    decide.add_argument("--package", metavar="HASH", help="start of the hash of the package that you read. The report shows it")
+    decide.add_argument(
+        "--package", metavar="HASH", help="start of the hash of the package that you read. The report shows it"
+    )
     decide.add_argument("--out", default="out")
     args = parser.parse_args(argv)
     if args.command == "serve":
@@ -55,21 +57,40 @@ def main(argv=None):
     for folder in incidents:
         try:
             r = run_incident(folder, args.out, args.provider, args.replay)
-        except Exception as error:              # one broken incident must not stop the others
+        except Exception as error:  # one broken incident must not stop the others
             failed += 1
-            print(f"{folder.name}: failed, {type(error).__name__}: {error if isinstance(error, (LLMError, OSError)) else 'see the traceback with python -X dev'}", file=sys.stderr)
+            print(
+                (
+                    f"{folder.name}: failed, {type(error).__name__}: "
+                    f"{error if isinstance(error, (LLMError, OSError)) else 'see the traceback with python -X dev'}"
+                ),
+                file=sys.stderr,
+            )
             if sys.flags.dev_mode:
                 raise
             continue
         d, s = r["diagnosis"], r["summary"]
         print(f"{r['incident_id']}: {STATUS[s['is_real_incident']]}, {s['failure_domain']}, {s['severity']}")
         print(f"  {s['one_line']}")
-        print(f"  confidence: {d['confidence']} ({d['status']}), decided by {r['run']['decided_by']}" + (f" because {r['run']['note']}" if r["run"]["note"] else ""))
+        print(
+            f"  confidence: {d['confidence']} ({d['status']}), decided by {r['run']['decided_by']}"
+            + (f" because {r['run']['note']}" if r["run"]["note"] else "")
+        )
         fix = r["remediation"]
         print(f"  fix ({fix['status']}): {fix['stop_the_leak']['change_summary']}")
-        print(f"  {r['usage']['llm_calls']} model calls, {r['usage']['tool_calls']} tool calls, {r['usage']['wall_clock_s']} s, bundle unchanged: {r['readonly_proof']['unchanged']}")
+        print(
+            (
+                f"  {r['usage']['llm_calls']} model calls, {r['usage']['tool_calls']} tool calls, "
+                f"{r['usage']['wall_clock_s']} s, bundle unchanged: {r['readonly_proof']['unchanged']}"
+            )
+        )
     if failed < len(incidents):
-        print(f"No fix was applied. To review and decide: greengap serve{'' if args.out == 'out' else ' --out ' + shlex.quote(args.out)}")
+        print(
+            (
+                f"No fix was applied. To review and decide: greengap "
+                f"serve{'' if args.out == 'out' else ' --out ' + shlex.quote(args.out)}"
+            )
+        )
     return 1 if failed else 0
 
 

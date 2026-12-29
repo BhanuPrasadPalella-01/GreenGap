@@ -1,4 +1,5 @@
 """Confidence from fixed rules. The model's own rating is never read."""
+
 from ..extractors.changes import connected
 from ..security.injection import scan
 from .claims import main_hypothesis, support
@@ -6,8 +7,23 @@ from .claims import main_hypothesis, support
 LEVELS = ("Low", "Medium", "High")
 # These describe the symptom, or are worked out from other evidence, so they prove nothing on their own
 NOT_INDEPENDENT = {"SIGNAL", "ALERT", "LINEAGE", "PAST", "LATE", "SLA"}
-SECTION_SOURCE = {"logs": "logs", "code": "code and config", "changes": "changes", "metrics": "metrics", "runs": "run records"}
-KIND_SOURCE = {"LEDGER": "run records", "RUN": "run records", "CHANGE": "changes", "METRIC": "metrics", "ERROR": "logs", "LOG": "logs", "CODE": "code and config", "CALENDAR": "calendar"}
+SECTION_SOURCE = {
+    "logs": "logs",
+    "code": "code and config",
+    "changes": "changes",
+    "metrics": "metrics",
+    "runs": "run records",
+}
+KIND_SOURCE = {
+    "LEDGER": "run records",
+    "RUN": "run records",
+    "CHANGE": "changes",
+    "METRIC": "metrics",
+    "ERROR": "logs",
+    "LOG": "logs",
+    "CODE": "code and config",
+    "CALENDAR": "calendar",
+}
 
 
 def source_type(item, bundle):
@@ -24,8 +40,13 @@ def rate(diagnosis, cards, guard_results, config):
     rules, trace = config["confidence"], []
     main = main_hypothesis(diagnosis)
     if not main:
-        return {"level": "Low", "abstain": True, "sources": [], "unexplained_pct": cards.ledger.unexplained_pct(),
-                "rule_trace": ["No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."]}
+        return {
+            "level": "Low",
+            "abstain": True,
+            "sources": [],
+            "unexplained_pct": cards.ledger.unexplained_pct(),
+            "rule_trace": ["No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."],
+        }
     items = [cards.store.get(i) for i in support(diagnosis)]
     sources = sorted({s for s in (source_type(i, cards.bundle) for i in items) if s})
     ledger, level, cap = cards.ledger, 0, 2
@@ -40,11 +61,21 @@ def rate(diagnosis, cards, guard_results, config):
     credited = [c for c in cards.changes if cards.ids["change", c["id"]] in confirmed and c["verdict"] != "cleared"]
     pct = ledger.unexplained_pct(sum(c["explains_unlogged"] for c in credited))
     cause = diagnosis.root_cause
-    change = next((c for c in cards.changes if cause and c["id"] == cause.change_id), None) or next((c for c in credited), None)
+    change = next((c for c in cards.changes if cause and c["id"] == cause.change_id), None) or next(
+        (c for c in credited), None
+    )
     failed = [g["guard"] for g in guard_results if not g["passed"]]
     against = bool(main.evidence_against)
-    rival = [c["id"] for c in cards.changes if c["verdict"] == "prime_suspect" and c not in credited and cards.ids["change", c["id"]] not in
-             {i for h in diagnosis.hypotheses if h.status == "rejected" for i in (*h.evidence_for, *h.evidence_against)}]
+    rival = [
+        c["id"]
+        for c in cards.changes
+        if c["verdict"] == "prime_suspect"
+        and c not in credited
+        and cards.ids["change", c["id"]]
+        not in {
+            i for h in diagnosis.hypotheses if h.status == "rejected" for i in (*h.evidence_for, *h.evidence_against)
+        }
+    ]
 
     if len(sources) >= 2:
         level = 1
@@ -59,7 +90,13 @@ def rate(diagnosis, cards, guard_results, config):
         if pct <= rules["max_unexplained_pct_for_high"]:
             trace.append(f"The ledger explains the loss: {pct:g}% is unexplained.")
         elif change and change["link"]:
-            limit(1, f"{pct:g}% of the affected records are unexplained, although change {change['id']} edits a line that can cause this")
+            limit(
+                1,
+                (
+                    f"{pct:g}% of the affected records are unexplained, although change {change['id']} edits a line "
+                    f"that can cause this"
+                ),
+            )
         elif pct > rules["max_unexplained_pct_for_medium"]:
             limit(0, f"{pct:g}% of the affected records are unexplained")
         else:
@@ -76,7 +113,12 @@ def rate(diagnosis, cards, guard_results, config):
         limit(1, "there are not enough record counts to build a ledger")
     elif len(sources) >= 3 and clean:
         level = 2
-        trace.append("Raise to High: no records are missing from the ledger, three independent source types agree, and nothing contradicts them.")
+        trace.append(
+            (
+                "Raise to High: no records are missing from the ledger, three independent source types agree, and "
+                "nothing contradicts them."
+            )
+        )
     else:
         limit(1, "the ledger shows no record loss to measure against, and fewer than three source types agree")
 

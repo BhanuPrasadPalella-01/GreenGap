@@ -1,19 +1,35 @@
 """Groups error lines from the logs by their shape, so 5,000 lines become a few signatures."""
+
 import re
 
 from .common import parse_ts, show
 
-LEVEL = re.compile(r"\b(ERROR|FATAL|CRITICAL|SEVERE|WARN(?:ING)?|INFO|DEBUG|NOTICE|TRACE)\b|(?i:\"?(?:level|severity)\"?\s*[=:]\s*\"?(\w+))")
+LEVEL = re.compile(
+    (
+        r"\b(ERROR|FATAL|CRITICAL|SEVERE|WARN(?:ING)?|INFO|DEBUG|NOTICE|TRACE)\b|(?i:\"?(?:level"
+        r"|severity)\"?\s*[=:]\s*\"?(\w+))"
+    )
+)
 TROUBLE = re.compile(
     r"\b[A-Za-z_.]*(?:Error|Exception)\b"
-    r"|(?i:(?<![0-9a-z_] )\b(?:error|failed|failure|denied|refused|timed out|timeout|unavailable|exceeded|unauthorized|forbidden)\b(?!\s*[=:]\s*(?:0|false|none)\b))")
+    r"|(?i:(?<![0-9a-z_] )\b(?:error|failed|failure|denied|refused|timed out|timeout|unavailable|exceeded"
+    r"|unauthorized|forbidden)\b(?!\s*[=:]\s*(?:0|false|none)\b))"
+)
 NEGATED = re.compile(r"(?i)\b(?:no|0|zero|without)\s+(?:\w+\s+)?(?:errors?|failed|failures?|exceptions?|timeouts?)\b")
 HTTP = re.compile(r"(?i)\b(?:status(?:[_ ]?code)?|http(?:/\d(?:\.\d)?)?|code|response)\W{0,3}[45]\d\d\b")
 NOISE = re.compile(r"^\s*(?:Traceback \(most recent|File \"|at [\w.$]+\()")
-SHAPE = [(re.compile(p), r) for p, r in (
-    (r"\d{4}[-/]\d\d[-/]\d\d(?:[T _]\d\d:\d\d(?::\d\d(?:[.,]\d+)?)?)?(?:Z|[+-]\d\d:?\d\d)?", "<time>"), (r"\b\d\d:\d\d(?::\d\d(?:[.,]\d+)?)?\b", "<time>"),
-    (r"<[A-Z]+_\d+>", "<masked>"), (r"\b[0-9a-f]{8}-[0-9a-f\-]{27}\b", "<id>"), (r"\b(?=[a-f]*\d)[0-9a-f]{7,}\b", "<id>"),
-    (r"(?<![\w.])(?![45]\d\d\b)\d[\d,.]*(?![\w.])", "<n>"), (r"\s+", " "))]
+SHAPE = [
+    (re.compile(p), r)
+    for p, r in (
+        (r"\d{4}[-/]\d\d[-/]\d\d(?:[T _]\d\d:\d\d(?::\d\d(?:[.,]\d+)?)?)?(?:Z|[+-]\d\d:?\d\d)?", "<time>"),
+        (r"\b\d\d:\d\d(?::\d\d(?:[.,]\d+)?)?\b", "<time>"),
+        (r"<[A-Z]+_\d+>", "<masked>"),
+        (r"\b[0-9a-f]{8}-[0-9a-f\-]{27}\b", "<id>"),
+        (r"\b(?=[a-f]*\d)[0-9a-f]{7,}\b", "<id>"),
+        (r"(?<![\w.])(?![45]\d\d\b)\d[\d,.]*(?![\w.])", "<n>"),
+        (r"\s+", " "),
+    )
+]
 
 
 def cluster_errors(bundle, graph, window):
@@ -32,9 +48,21 @@ def cluster_errors(bundle, graph, window):
             named = graph.named_in(re.sub(r"\S+\.(?:py|java|sql|scala)\b", " ", line))
             component = (named[0] if named else None) or graph.find(file.path.rsplit("/", 1)[-1].rsplit(".", 1)[0])
             ts = parse_ts(line, window[1])
-            found = clusters.setdefault((shape, component), {
-                "signature": shape, "level": level, "component": component, "count": 0, "count_before_window": 0,
-                "first": None, "last": None, "path": file.path, "line": None, "sample": None})
+            found = clusters.setdefault(
+                (shape, component),
+                {
+                    "signature": shape,
+                    "level": level,
+                    "component": component,
+                    "count": 0,
+                    "count_before_window": 0,
+                    "first": None,
+                    "last": None,
+                    "path": file.path,
+                    "line": None,
+                    "sample": None,
+                },
+            )
             if ts and window[0] and ts < window[0]:
                 found["count_before_window"] += 1
                 continue
@@ -47,7 +75,9 @@ def cluster_errors(bundle, graph, window):
     result = [c for c in clusters.values() if c["count"]]
     for c in result:
         c["new"] = c["count_before_window"] == 0
-    return sorted(result, key=lambda c: (c["level"] != "ERROR", not c["new"], c["first"] is None, c["first"] or 0, -c["count"]))
+    return sorted(
+        result, key=lambda c: (c["level"] != "ERROR", not c["new"], c["first"] is None, c["first"] or 0, -c["count"])
+    )
 
 
 def _level(line):
@@ -68,4 +98,7 @@ def _level(line):
 
 def describe(c):
     seen = f"first {show(c['first'])}, last {show(c['last'])}" if c["first"] else "no timestamps"
-    return f"{c['level']} seen {c['count']} time(s) in the window ({seen}), {c['count_before_window']} before it. Example: {c['sample']}"
+    return (
+        f"{c['level']} seen {c['count']} time(s) in the window ({seen}), {c['count_before_window']} before it. "
+        f"Example: {c['sample']}"
+    )

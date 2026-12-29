@@ -1,11 +1,14 @@
 """Small helpers shared by the extractors: time, numbers, robust statistics, names."""
+
 import re
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from statistics import median
 
 MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
-ISO = re.compile(r"(\d{4})[-/](\d\d)[-/](\d\d)(?:[T _](\d\d):(\d\d)(?::(\d\d)(?:[.,](\d{1,9}))?)?\s?(Z|UTC|[+-]\d\d:?\d\d)?)?")
+ISO = re.compile(
+    r"(\d{4})[-/](\d\d)[-/](\d\d)(?:[T _](\d\d):(\d\d)(?::(\d\d)(?:[.,](\d{1,9}))?)?\s?(Z|UTC|[+-]\d\d:?\d\d)?)?"
+)
 APACHE = re.compile(r"(\d\d)/([A-Z][a-z]{2})/(\d{4}):(\d\d):(\d\d):(\d\d)(?: ([+-]\d{4}))?")
 SYSLOG = re.compile(r"\b([A-Z][a-z]{2}) {1,2}(\d{1,2}) (\d\d):(\d\d):(\d\d)\b")
 CLOCK = re.compile(r"^\W{0,2}(\d\d):(\d\d)(?::(\d\d))?(?=\W|$)")
@@ -71,7 +74,7 @@ def real(value):
         found = float(str(value).replace(",", ""))
     except ValueError:
         return None
-    return found if abs(found) < 1e300 else None      # also drops nan and inf
+    return found if abs(found) < 1e300 else None  # also drops nan and inf
 
 
 def band(values, k, floor):
@@ -100,7 +103,9 @@ def count_kind(key, table):
 
 
 def hunks(lines):
-    """The hunks of a unified diff as lists of lines. It counts lines, because a removed SQL comment looks like a file header."""
+    """The hunks of a unified diff as lists of lines. It counts lines, because a removed SQL comment looks like a
+    file header.
+    """
     found, left, right = [], 0, 0
     for line in lines:
         if left > 0 or right > 0:

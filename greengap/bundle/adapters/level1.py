@@ -1,4 +1,5 @@
 """Level 1 format: signal.txt plus loose text files in one folder."""
+
 from . import generic
 
 NAME = "level1"
