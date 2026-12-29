@@ -2,12 +2,14 @@
 
 import shutil
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from greengap.bundle.loader import load
 from greengap.config import settings
 from greengap.extractors.cards import build_cards
+from greengap.extractors.changes import cosmetic
 from greengap.extractors.errors import _level
 from greengap.run import run_incident
 from greengap.triage import triage
@@ -132,3 +134,38 @@ def test_each_fault_gets_its_own_fix(tmp_path):
 )
 def test_lines_that_say_a_job_stopped(line, level):
     assert _level(line) == level
+
+
+def edit_file(name, old, new):
+    lines = [f"--- a/{name}", f"+++ b/{name}", "@@ -1,2 +1,2 @@", *("-" + x for x in old), *("+" + x for x in new)]
+    return SimpleNamespace(files=[SimpleNamespace(path="x.diff", lines=lines)])
+
+
+@pytest.mark.parametrize(
+    "name, old, new, same",
+    [
+        (
+            "a.java",
+            ["long d = now - e.at();", "return d <= MAX;"],
+            ["long gap = now - e.at();", "return gap <= MAX;"],
+            True,
+        ),
+        (
+            "a.java",
+            ["long d = now - e.at();", "return d <= MAX;"],
+            ["long d = now - e.at();", "return d <= MIN;"],
+            False,
+        ),
+        ("a.sql", ["ORDER BY ts DESC"], ["ORDER BY ts DESC  -- newest wins"], True),
+        ("a.sql", ["SELECT weight_g, weight_g / 2"], ["SELECT mass_g, mass_g / 2"], False),
+        ("a.sql", ["LEFT JOIN depots AS d"], ["JOIN depots AS d"], False),
+        ("a.yaml", ["let a = 1", "b: a"], ["let c = 1", "b: c"], False),
+    ],
+)
+def test_an_edit_is_cosmetic_only_if_the_code_still_does_the_same(name, old, new, same):
+    assert cosmetic(edit_file(name, old, new), "x.diff") is same
+
+
+def test_a_logged_loss_is_linked_to_an_edit_of_the_same_kind():
+    cards = build_cards(load(SET.parent / "heldout3" / "WU-2CFQ"))
+    assert "removed as duplicates" in next(c for c in cards.changes if c["id"] == "0bd4f3")["link"]

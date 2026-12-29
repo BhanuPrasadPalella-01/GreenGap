@@ -129,6 +129,8 @@ def _link(bundle, change, places, ledger, fault, fit, config, resource=None):
     It gives a mechanism but no amount, so size stays unknown and confidence cannot be High."""
     if fit != {"location": "yes", "timing": "yes", "size": "unknown"} or not (fault["component"] in places or resource):
         return None
+    if cosmetic(bundle, change.get("diff_path")):
+        return None
     hop, shapes = ledger.first, config["changes"]["effects"]
     edited = [line for line in change_lines(bundle, change.get("diff_path")) if not COMMENT.match(line)]
     if hop and hop.unexplained:  # a summary that mentions a join does not show that the join was edited
@@ -137,6 +139,9 @@ def _link(bundle, change, places, ledger, fault, fit, config, resource=None):
             if hop.unexplained > 0
             else ("extra", "can write rows more than once")
         )
+    elif hop and hop.name == fault["component"] and (kind := _one_kind(hop)):
+        effect, shapes = kind, config["changes"]["logged_effects"]
+        text = f"can change how many records are {kind.replace('dedup_removed', 'removed as duplicates')}"
     elif not hop and fault["basis"] == "missing run":
         effect, text, edited = (
             "stopped",
@@ -153,6 +158,12 @@ def _link(bundle, change, places, ledger, fault, fit, config, resource=None):
         if match
         else None
     )
+
+
+def _one_kind(hop):
+    """The kind of logged removal that rose, if there is only one."""
+    kinds = [k for k, n in hop.anomalous.items() if n]
+    return kinds[0] if len(kinds) == 1 else None
 
 
 def _measured(text, others, component, graph, metrics, config):
@@ -204,7 +215,8 @@ def _setting_link(bundle, change, errors, fault, fit, config):
         return None
     edited = [line for line in change_lines(bundle, change.get("diff_path")) if not COMMENT.match(line)]
     for e in errors:
-        if not e["new"] or e["component"] != fault["component"]:
+        # a line in the log of the failing step can name the bucket or table that refused it
+        if not e["new"] or e["component"] != fault["component"] and not mentions(e["path"], fault["component"] or "-"):
             continue
         for name, pair in config["changes"]["settings"].items():
             if re.search(pair["error"], e["sample"], re.I):
@@ -215,6 +227,37 @@ def _setting_link(bundle, change, errors, fault, fit, config):
                         f'it edits "{line.strip()[:40]}", and the new error is about {name}; the amount is not proven'
                     )
     return None
+
+
+TOKENS = re.compile(r"[A-Za-z_]\w*|\d+(?:\.\d+)?|[^\s\w]")
+TRAILING = re.compile(r"\s(?:#|//|--)\s.*$")
+SETTINGS = (".yaml", ".yml", ".toml", ".ini", ".conf", ".cfg", ".properties", ".json", ".tf", ".env", ".avsc", ".proto")
+
+
+def cosmetic(bundle, path):
+    """True if an edit changes only comments, spaces or the name of a local variable, so that the code still does
+    the same. The new name must stand wherever the old one stood, and the edit must hold the line that declares it."""
+    file = next((f for f in bundle.files if isinstance(path, str) and f.path == path), None)
+    if not file:
+        return False
+    sides = {"-": [], "+": []}
+    for hunk in hunks(file.lines):
+        for line in hunk:
+            if line[:1] in sides and not COMMENT.match(line[1:]):
+                sides[line[0]] += TOKENS.findall(TRAILING.sub("", line[1:]))
+    old, new = sides["-"], sides["+"]
+    if old == new:
+        return True
+    pairs = {(a, b) for a, b in zip(old, new) if a != b}
+    if len(old) != len(new) or len(pairs) != 1 or any(line.strip().endswith(SETTINGS) for line in file.lines[:4]):
+        return False
+    a, b = pairs.pop()
+    declared = re.search(
+        rf"\b(?:let|var|const|val|auto|int|long|double|float|String|final)\s+{re.escape(a)}\s*(?::?=|:)", " ".join(old)
+    )
+    return bool(
+        a.isidentifier() and b.isidentifier() and a not in new and b not in old and old.count(a) > 1 and declared
+    )
 
 
 def change_lines(bundle, path):

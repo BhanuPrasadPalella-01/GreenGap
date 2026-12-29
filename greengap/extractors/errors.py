@@ -20,7 +20,8 @@ STOPPED = re.compile(
     r"(?i)\bOOMKilled\b|\bgiving up\b|\bconnection (?:timed out|refused|reset)\b"
     r"|\bexit(?:ed with)?[ _]?(?:code|status)\s?[=: ]\s?[1-9]\d{0,2}\b"
 )
-LETTER = re.compile(r"^\[?[\d\-/:.,TZ+ ]{8,40}\]?\s+([EFWIDN])\s")  # 01-21 14:08:48.000 E name message
+# 01-21 14:08:48.000 E name message, or E0121 14:08:48.000 name] message
+LETTER = re.compile(r"^\[?[\d\-/:.,TZ+ ]{8,40}\]?\s+([EFWIDN])\s|^([EFWI])\d{4} \d\d:\d\d")
 NEGATED = re.compile(r"(?i)\b(?:no|0|zero|without)\s+(?:\w+\s+)?(?:errors?|failed|failures?|exceptions?|timeouts?)\b")
 HTTP = re.compile(r"(?i)\b(?:status(?:[_ ]?code)?|http(?:/\d(?:\.\d)?)?|code|response)\W{0,3}[45]\d\d\b")
 NOISE = re.compile(r"^\s*(?:Traceback \(most recent|File \"|at [\w.$]+\()")
@@ -92,11 +93,12 @@ def _level(line):
     m = LEVEL.search(line)
     level = (m[1] or m[2] or m[3]).upper() if m else ""
     if not m and (letter := LETTER.match(line)):
-        level = {"E": "ERROR", "F": "FATAL", "W": "WARN"}.get(letter[1], "INFO")
+        level = {"E": "ERROR", "F": "FATAL", "W": "WARN"}.get(letter[1] or letter[2], "INFO")
     if level in ("ERROR", "FATAL", "CRITICAL", "SEVERE", "ERR", "CRIT", "EMERG"):
         return "ERROR"
     if level.startswith("WARN"):
-        return "WARN"
+        # a refused call is more than a one-letter warning
+        return "ERROR" if not m and (HTTP.search(line) or TROUBLE.search(line)) else "WARN"
     if HTTP.search(line):
         return "ERROR"
     if level in ("INFO", "DEBUG", "NOTICE", "TRACE") or NEGATED.search(line):

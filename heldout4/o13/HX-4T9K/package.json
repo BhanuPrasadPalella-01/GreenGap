@@ -1,0 +1,752 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "HX-4T9K",
+  "generated_at": "2026-12-29T16:20:34+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "50085 extra invoice lines appeared at tariff_rating. Cause: change c08aa57, rating model: tidy up join, style guide pass",
+    "is_real_incident": true,
+    "failure_domain": "sql_transformation_error",
+    "severity": "SEV1",
+    "severity_justification": "50085 invoice lines affected (records missing or in excess, 81.3% of input); SLA unknown: an SLA was provided but the data to check it was not; 9 downstream component(s): rated_shipments, vat_apply, taxed_shipments, invoice_lines_export, revenue_rollup, invoice_lines; critical: invoice_lines=high. Score 8.",
+    "first_affected_component": "tariff_rating",
+    "onset": "2026-03-17 02:13:08Z",
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "tariff_rating: 50085 records missing or in excess (excess)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "sql_transformation_error": 9,
+      "framework_app_code_defect": 2
+    }
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "tariff_rating",
+    "abnormal_records": 50085,
+    "unexplained_pct_before_attribution": 100.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "billables_extract",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 61828,
+        "n_out": 61591,
+        "logged": {
+          "filtered": 237
+        },
+        "missing": 237,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "filtered": 237
+        },
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 17,
+          "median_in": 60132,
+          "median_out": 59962
+        },
+        "volume": {
+          "median_in": 61828,
+          "baseline_median_in": 60132,
+          "unusual": false
+        },
+        "notes": [
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            86,
+            86
+          ]
+        ]
+      },
+      {
+        "name": "tariff_rating",
+        "kind": "job",
+        "status": "excess",
+        "statuses": [
+          "excess"
+        ],
+        "n_in": 61591,
+        "n_out": 111676,
+        "logged": {},
+        "missing": -50085,
+        "unexplained": -50085,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 1,
+        "onset": "2026-03-17 02:13:08Z",
+        "onset_end": null,
+        "last_healthy": "2026-03-16 02:13:38Z",
+        "baseline": {
+          "runs": 17,
+          "median_in": 59962,
+          "median_out": 59962
+        },
+        "volume": {
+          "median_in": 61591,
+          "baseline_median_in": 59962,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            87,
+            87
+          ]
+        ]
+      },
+      {
+        "name": "vat_apply",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 111676,
+        "n_out": 111676,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 17,
+          "median_in": 59962,
+          "median_out": 59962
+        },
+        "volume": {
+          "median_in": 111676,
+          "baseline_median_in": 59962,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            88,
+            88
+          ]
+        ]
+      },
+      {
+        "name": "invoice_lines_export",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 111676,
+        "n_out": 111676,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 17,
+          "median_in": 59962,
+          "median_out": 59962
+        },
+        "volume": {
+          "median_in": 111676,
+          "baseline_median_in": 59962,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            89,
+            89
+          ]
+        ]
+      },
+      {
+        "name": "revenue_rollup",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 111676,
+        "n_out": 2282,
+        "logged": {},
+        "missing": 109394,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 17,
+          "median_in": 59962,
+          "median_out": 2271
+        },
+        "volume": {
+          "median_in": 111676,
+          "baseline_median_in": 59962,
+          "unusual": true
+        },
+        "notes": [
+          "this job usually writes 0.038 rows per input row, so its gap is an estimate from that ratio"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            90,
+            90
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "c08aa57",
+      "ts": "2026-03-16 13:27:09Z",
+      "type": "commit",
+      "components": [
+        "tariff_rating"
+      ],
+      "summary": "rating model: tidy up join, style guide pass",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches tariff_rating, where the fault first shows; it was made 766 minutes before the onset at 2026-03-17 02:13:08Z; nothing we have links this change to a number of records; it edits \"and c.ship_date between\" in tariff_rating, which can write rows more than once; the amount is not proven",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "4be71d0",
+      "ts": "2026-03-11 10:14:00Z",
+      "type": "commit",
+      "components": [
+        "billables_extract"
+      ],
+      "summary": "Log the watermark at start of extract",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches billables_extract, upstream of tariff_rating; it was made at 2026-03-11 10:14:00Z, but a healthy run started later, at 2026-03-16 02:13:38Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "77d0c4e",
+      "ts": "2026-03-16 20:30:00Z",
+      "type": "infra",
+      "components": [
+        "revenue_rollup"
+      ],
+      "summary": "Renew TLS certificate on the BI gateway",
+      "fit": {
+        "location": "no",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches revenue_rollup, which is not tariff_rating or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "e91f3b2",
+      "ts": "2026-03-16 19:48:31Z",
+      "type": "commit",
+      "components": [
+        "vat_apply"
+      ],
+      "summary": "Add Liechtenstein VAT rate",
+      "fit": {
+        "location": "no",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches vat_apply, which is not tariff_rating or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change c08aa57 caused the incident: rating model: tidy up join, style guide pass. Effect: 50085 of 61591 records missing or in excess at tariff_rating",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change 4be71d0 caused the incident: Log the watermark at start of extract",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change 77d0c4e caused the incident: Renew TLS certificate on the BI gateway",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "Change e91f3b2 caused the incident: Add Liechtenstein VAT rate",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-03-11 10:14:00Z",
+      "event": "change 4be71d0: Log the watermark at start of extract",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-03-16 13:27:09Z",
+      "event": "change c08aa57: rating model: tidy up join, style guide pass",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-03-17 02:13:08Z",
+      "event": "first abnormal run at tariff_rating",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    {
+      "ts": "2026-03-17 06:30:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": {
+      "component": "tariff_rating",
+      "change_id": "c08aa57",
+      "mechanism": "rating model: tidy up join, style guide pass. Effect: 50085 of 61591 records missing or in excess at tariff_rating",
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0002"
+      ]
+    },
+    "symptoms": [
+      {
+        "text": "tariff_rating: 50085 records missing or in excess (excess)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "from": "change c08aa57: rating model: tidy up join, style guide pass",
+        "to": "50085 of 61591 records missing or in excess at tariff_rating",
+        "evidence": [
+          "EV-CHANGE-0001",
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "from": "tariff_rating",
+        "to": "downstream: rated_shipments, vat_apply, taxed_shipments, invoice_lines_export, revenue_rollup",
+        "evidence": [
+          "EV-LINEAGE-0001"
+        ]
+      }
+    ],
+    "other_faults": [],
+    "confidence": "Medium",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 2 independent source types agree (changes, run records).",
+      "Limit Medium: 100% of the affected records are unexplained, although change c08aa57 edits a line that can cause this.",
+      "Limit Medium: nothing shows that a change is large enough to explain the loss.",
+      "Result: Medium."
+    ],
+    "independent_sources": [
+      "changes",
+      "run records"
+    ],
+    "unexplained_pct": 100.0,
+    "uncertainties": [
+      "Not settled: Change 4be71d0 caused the incident: Log the watermark at start of extract",
+      "100% of the affected records have no explanation yet."
+    ],
+    "could_not_check": [
+      "no alerts provided",
+      "no metrics provided",
+      "Change c08aa57 could not be cleared or confirmed: it touches tariff_rating, where the fault first shows; it was made 766 minutes before the onset at 2026-03-17 02:13:08Z; nothing we have links this change to a number of records; it edits \"and c.ship_date between\" in tariff_rating, which can write rows more than once; the amount is not proven",
+      "Change 4be71d0 could not be cleared or confirmed: it touches billables_extract, upstream of tariff_rating; it was made at 2026-03-11 10:14:00Z, but a healthy run started later, at 2026-03-16 02:13:38Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "sql_transformation_error",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "code",
+      "repo": null,
+      "file": "models/billing/tariff_rating.sql",
+      "change_summary": "Revert change c08aa57 in tariff_rating, then roll it forward again once the problem is corrected.",
+      "proposed_diff": "--- a/models/billing/tariff_rating.sql\n+++ b/models/billing/tariff_rating.sql\n@@ -16,3 +16,4 @@\n join {{ source('pricing', 'tariff_book') }} t\n   on t.service_code = c.service_code\n  and t.lane = c.lane\n+ and c.ship_date between t.valid_from and t.valid_to\n",
+      "tried_on_copy": [
+        {
+          "check": "applies",
+          "passed": true,
+          "detail": "The diff fits the current models/billing/tariff_rating.sql in exactly one place."
+        }
+      ],
+      "diff_note": "This is the exact reverse of the recorded change. It was not run.",
+      "risks": [
+        "Reverting also removes any other improvement that was part of the same change."
+      ],
+      "impacted_components": [
+        "tariff_rating",
+        "rated_shipments",
+        "vat_apply",
+        "taxed_shipments",
+        "invoice_lines_export",
+        "revenue_rollup",
+        "invoice_lines",
+        "revenue_by_account",
+        "erp_invoicing",
+        "finance_dashboard"
+      ],
+      "validation": [
+        "Try the fix on a copy of the affected input, away from production.",
+        "Run the old and the corrected query on the same input and compare row counts and key totals.",
+        "A row-count test on tariff_rating fails with the faulty query and passes with the corrected one.",
+        "The ledger balances at tariff_rating on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "Deploy the previous version of the query in tariff_rating."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0002",
+        "EV-CODE-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-03-17 02:13:08Z until the fix is live.",
+        "Remove 50085 surplus records at tariff_rating. List them by business key in a staging table, have someone check the list, and only then delete them.",
+        "Rerun what depends on it, in this order: rated_shipments, vat_apply, taxed_shipments, invoice_lines_export, revenue_rollup, invoice_lines, revenue_by_account, erp_invoicing, finance_dashboard."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that tariff_rating can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them.",
+        "Deleting by the wrong key would remove real records."
+      ],
+      "validation": [
+        "The recovery accounts for all 50085 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at tariff_rating on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "change",
+      "passed": true,
+      "detail": "the change it names is real, was not cleared and is connected to the effect"
+    },
+    {
+      "guard": "upstream",
+      "passed": true,
+      "detail": "the root cause is at or upstream of the place where the fault first shows"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 4
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "0556cb3f8e7fa39f9d86cf098eb1e72dcf642224d4256f798cea94323bb31be7",
+    "bundle_hash_after": "0556cb3f8e7fa39f9d86cf098eb1e72dcf642224d4256f798cea94323bb31be7",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "finance-recon",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-03-17T06:30:00Z volume: invoice_lines for 2026-03-16 is about 80% above a normal weekday [signal time 2026-03-17 06:30:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        86,
+        86
+      ],
+      "excerpt_masked": "billables_extract: status balanced; in=61828 out=61591 filtered=237 missing=237 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 17 runs, median in 60132, median out 59962; filtered is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        87,
+        87
+      ],
+      "excerpt_masked": "tariff_rating: status excess; in=61591 out=111676 missing=-50085 unexplained=-50085 abnormal=50085; runs checked 1, abnormal 1; onset 2026-03-17 02:13:08Z; baseline of 17 runs, median in 59962, median out 59962"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        88,
+        88
+      ],
+      "excerpt_masked": "vat_apply: status balanced; in=111676 out=111676 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 17 runs, median in 59962, median out 59962; unusual input volume: about 111676 records per run, baseline 59962"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        89,
+        89
+      ],
+      "excerpt_masked": "invoice_lines_export: status balanced; in=111676 out=111676 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 17 runs, median in 59962, median out 59962; unusual input volume: about 111676 records per run, baseline 59962"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        90,
+        90
+      ],
+      "excerpt_masked": "revenue_rollup: status balanced; in=111676 out=2282 missing=109394 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 17 runs, median in 59962, median out 2271; unusual input volume: about 111676 records per run, baseline 59962; this job usually writes 0.038 rows per input row, so its gap is an estimate from that ratio"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA unknown: an SLA was provided but the data to check it was not"
+    },
+    {
+      "id": "EV-LATE-0001",
+      "kind": "LATE",
+      "source": "freshness",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "0 late record(s), outcome none; watermark 2026 minutes (unit not stated) at logs/billables_extract.log:1, watermark 2026 minutes (unit not stated) at logs/billables_extract.log:3, watermark 2026 minutes (unit not stated) at logs/billables_extract.log:5, watermark 2026 minutes (unit not stated) at logs/billables_extract.log:7, watermark 2026 minutes (unit not stated) at logs/billables_extract.log:9, watermark 2026 minutes (unit not stated) at logs/billables_extract.log:11, watermark 2026 minutes (unit not stated) at logs/billables_extract.log:13, watermark 2026 minutes (unit not stated) at logs/billables_extract.log:15, watermark 2026 minutes (unit not stated) at logs/billables_extract.log:17, watermark 2026 minutes (unit not stated) at logs/billables_extract.log:19"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "c08aa57 at 2026-03-16 13:27:09Z: rating model: tidy up join, style guide pass [unknown; location yes, timing yes, size unknown; it touches tariff_rating, where the fault first shows; it was made 766 minutes before the onset at 2026-03-17 02:13:08Z; nothing we have links this change to a number of records; it edits \"and c.ship_date between\" in tariff_rating, which can write rows more than once; the amount is not proven]\nLines removed (-) and added (+) by this change:\n- and c.ship_date between t.valid_from and t.valid_to"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "4be71d0 at 2026-03-11 10:14:00Z: Log the watermark at start of extract [unknown; location yes, timing unknown, size unknown; it touches billables_extract, upstream of tariff_rating; it was made at 2026-03-11 10:14:00Z, but a healthy run started later, at 2026-03-16 02:13:38Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "infra",
+      "path": "changes.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "77d0c4e at 2026-03-16 20:30:00Z: Renew TLS certificate on the BI gateway [cleared; location no, timing yes, size unknown; it touches revenue_rollup, which is not tariff_rating or upstream of it]"
+    },
+    {
+      "id": "EV-CHANGE-0004",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "e91f3b2 at 2026-03-16 19:48:31Z: Add Liechtenstein VAT rate [cleared; location no, timing yes, size unknown; it touches vat_apply, which is not tariff_rating or upstream of it]\nLines removed (-) and added (+) by this change:\n+    \"LI\": 0.081,"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "14 components from lineage data; fault first shows at tariff_rating; upstream ['billable_shipments', 'tariff_book', 'billables_extract', 'tms_shipments_closed']; downstream 9: ['rated_shipments', 'vat_apply', 'taxed_shipments', 'invoice_lines_export', 'revenue_rollup', 'invoice_lines', 'revenue_by_account', 'erp_invoicing', 'finance_dashboard']"
+    },
+    {
+      "id": "EV-CODE-0001",
+      "kind": "CODE",
+      "source": "repo_snapshot/changes/c08aa57.diff",
+      "path": "repo_snapshot/changes/c08aa57.diff",
+      "lines": [
+        1,
+        8
+      ],
+      "excerpt_masked": "--- a/models/billing/tariff_rating.sql\n+++ b/models/billing/tariff_rating.sql\n@@ -16,4 +16,3 @@\n join {{ source('pricing', 'tariff_book') }} t\n   on t.service_code = c.service_code\n  and t.lane = c.lane\n- and c.ship_date between t.valid_from and t.valid_to\n"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

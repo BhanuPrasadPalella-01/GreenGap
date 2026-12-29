@@ -1,0 +1,737 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-0C36B",
+  "generated_at": "2026-12-29T16:20:43+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "False alarm: customer_lookup removed more records than usual by its own filter, as planned: 2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, as intended.; a known event covers this date: 2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, as intended..",
+    "is_real_incident": false,
+    "failure_domain": "none",
+    "severity": "none",
+    "severity_justification": "no impact was found",
+    "first_affected_component": null,
+    "onset": null,
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [],
+    "false_alarm_signs": [
+      {
+        "text": "customer_lookup removed more records than usual by its own filter, as planned: 2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, as intended.",
+        "evidence": [
+          "EV-CALENDAR-0001",
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "text": "a known event covers this date: 2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, as intended.",
+        "evidence": [
+          "EV-CALENDAR-0001"
+        ]
+      }
+    ],
+    "notes": [
+      "completeness is 77.44%, target 98% (breached), but the missing records were removed on purpose"
+    ],
+    "domain_scores": {}
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "customer_lookup",
+    "abnormal_records": 13081,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "tracking_intake",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 59066,
+        "n_out": 59066,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 11944.5,
+          "median_out": 11944.5
+        },
+        "volume": {
+          "median_in": 14780.0,
+          "baseline_median_in": 11401.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            157,
+            157
+          ],
+          [
+            163,
+            163
+          ],
+          [
+            169,
+            169
+          ],
+          [
+            175,
+            175
+          ]
+        ]
+      },
+      {
+        "name": "scan_validator",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 59066,
+        "n_out": 58817,
+        "logged": {
+          "rejected": 249
+        },
+        "missing": 249,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 249
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 11944.5,
+          "median_out": 11892.0
+        },
+        "volume": {
+          "median_in": 14780.0,
+          "baseline_median_in": 11401.0,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is inside its baseline",
+          "rejected is inside its baseline",
+          "rejected is inside its baseline",
+          "rejected is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            158,
+            158
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            170,
+            170
+          ],
+          [
+            176,
+            176
+          ]
+        ]
+      },
+      {
+        "name": "repeat_remover",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 58817,
+        "n_out": 58045,
+        "logged": {
+          "dedup_removed": 772
+        },
+        "missing": 772,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "dedup_removed": 772
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 11892.0,
+          "median_out": 11724.0
+        },
+        "volume": {
+          "median_in": 14717.5,
+          "baseline_median_in": 11351.5,
+          "unusual": false
+        },
+        "notes": [
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            159,
+            159
+          ],
+          [
+            165,
+            165
+          ],
+          [
+            171,
+            171
+          ],
+          [
+            177,
+            177
+          ]
+        ]
+      },
+      {
+        "name": "sort_by_event_time",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 58045,
+        "n_out": 57993,
+        "logged": {
+          "late": 52
+        },
+        "missing": 52,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "late": 52
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 11724.0,
+          "median_out": 11713.5
+        },
+        "volume": {
+          "median_in": 14525.0,
+          "baseline_median_in": 11192.5,
+          "unusual": false
+        },
+        "notes": [
+          "late is inside its baseline",
+          "late is inside its baseline",
+          "late is inside its baseline",
+          "late is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            160,
+            160
+          ],
+          [
+            166,
+            166
+          ],
+          [
+            172,
+            172
+          ],
+          [
+            178,
+            178
+          ]
+        ]
+      },
+      {
+        "name": "customer_lookup",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 57993,
+        "n_out": 44912,
+        "logged": {
+          "filtered": 13081
+        },
+        "missing": 13081,
+        "unexplained": 0,
+        "anomalous": {
+          "filtered": 13081
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 4,
+        "onset": "2026-07-12 18:10:00Z",
+        "onset_end": null,
+        "last_healthy": "2026-07-12 17:10:00Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 11713.5,
+          "median_out": 11431.0
+        },
+        "volume": {
+          "median_in": 14512.5,
+          "baseline_median_in": 11182.5,
+          "unusual": false
+        },
+        "notes": [
+          "filtered rate is 22.27%, baseline median is 2.49%",
+          "filtered rate is 22.96%, baseline median is 2.49%",
+          "filtered rate is 22.72%, baseline median is 2.49%",
+          "filtered rate is 22.25%, baseline median is 2.49%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            161,
+            161
+          ],
+          [
+            167,
+            167
+          ],
+          [
+            173,
+            173
+          ],
+          [
+            179,
+            179
+          ]
+        ]
+      },
+      {
+        "name": "eta_publisher",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 44912,
+        "n_out": 44912,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 11431.0,
+          "median_out": 11431.0
+        },
+        "volume": {
+          "median_in": 11231.5,
+          "baseline_median_in": 10892.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            162,
+            162
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            174,
+            174
+          ],
+          [
+            180,
+            180
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "330cbb1",
+      "ts": "2026-07-10 16:00:00Z",
+      "type": "config",
+      "components": [
+        "tracking_intake"
+      ],
+      "summary": "New dashboard colours for tracking_intake",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches tracking_intake, upstream of customer_lookup; it was made at 2026-07-10 16:00:00Z, but a healthy run started later, at 2026-07-12 17:10:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "b9e6e94",
+      "ts": "2026-07-09 07:00:00Z",
+      "type": "commit",
+      "components": [
+        "scan_validator"
+      ],
+      "summary": "Fix typo in the scan_validator README",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches scan_validator, upstream of customer_lookup; it was made at 2026-07-09 07:00:00Z, but a healthy run started later, at 2026-07-12 17:10:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "This is a false alarm: customer_lookup removed more records than usual by its own filter, as planned: 2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, as intended.; a known event covers this date: 2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, as intended.",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-CALENDAR-0001",
+        "EV-LEDGER-0005"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-07-12 18:10:00Z",
+      "event": "first abnormal run at customer_lookup",
+      "evidence": [
+        "EV-LEDGER-0005"
+      ]
+    },
+    {
+      "ts": "2026-07-12 22:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": null,
+    "symptoms": [],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Medium",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 2 independent source types agree (calendar, run records).",
+      "The ledger explains the loss: 0% is unexplained.",
+      "Limit Medium: nothing shows that a change is large enough to explain the loss.",
+      "Result: Medium."
+    ],
+    "independent_sources": [
+      "calendar",
+      "run records"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [],
+    "could_not_check": [
+      "no alerts provided",
+      "no metrics provided",
+      "Change 330cbb1 could not be cleared or confirmed: it touches tracking_intake, upstream of customer_lookup; it was made at 2026-07-10 16:00:00Z, but a healthy run started later, at 2026-07-12 17:10:00Z; nothing we have links this change to a number of records",
+      "Change b9e6e94 could not be cleared or confirmed: it touches scan_validator, upstream of customer_lookup; it was made at 2026-07-09 07:00:00Z, but a healthy run started later, at 2026-07-12 17:10:00Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "none",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "waiting",
+      "repo": null,
+      "file": null,
+      "change_summary": "Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No file needs to change for this step.",
+      "risks": [
+        "If the triage is wrong, a real problem stays open. Check the signs it lists before you close the alert."
+      ],
+      "impacted_components": [],
+      "validation": [
+        "The next runs stay within their usual range."
+      ],
+      "rollback": [
+        "Reopen the alert. Nothing was changed, so nothing needs to be undone."
+      ],
+      "evidence": [
+        "EV-CALENDAR-0001",
+        "EV-LEDGER-0005"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": false,
+      "plan": [
+        "Nothing to recover. The evidence shows no unintended loss of records."
+      ],
+      "risks": [
+        "None, because no data changes."
+      ],
+      "validation": [
+        "The source and destination counts still match."
+      ],
+      "rollback": [
+        "None needed."
+      ],
+      "evidence": [
+        "EV-CALENDAR-0001",
+        "EV-LEDGER-0005"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "feb9b4e6a97d6ef056bc51d72095fe7c826f371192c254668b6506eee0bdca42",
+    "bundle_hash_after": "feb9b4e6a97d6ef056bc51d72095fe7c826f371192c254668b6506eee0bdca42",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.2
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "data-monitor",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-07-12T22:00:00Z filter_rate: customer_lookup filtered far more rows than usual [signal time 2026-07-12 22:00:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        157,
+        175
+      ],
+      "excerpt_masked": "tracking_intake: status balanced; in=59066 out=59066 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 11944.5, median out 11944.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        158,
+        176
+      ],
+      "excerpt_masked": "scan_validator: status balanced; in=59066 out=58817 rejected=249 missing=249 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 11944.5, median out 11892; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        159,
+        177
+      ],
+      "excerpt_masked": "repeat_remover: status balanced; in=58817 out=58045 dedup_removed=772 missing=772 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 11892, median out 11724; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        160,
+        178
+      ],
+      "excerpt_masked": "sort_by_event_time: status balanced; in=58045 out=57993 late=52 missing=52 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 11724, median out 11713.5; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        161,
+        179
+      ],
+      "excerpt_masked": "customer_lookup: status logged_loss; in=57993 out=44912 filtered=13081 missing=13081 unexplained=0 abnormal=13081; runs checked 4, abnormal 4; onset 2026-07-12 18:10:00Z; baseline of 20 runs, median in 11713.5, median out 11431; filtered rate is 22.27%, baseline median is 2.49%; filtered rate is 22.96%, baseline median is 2.49%; filtered rate is 22.72%, baseline median is 2.49%; filtered rate is 22.25%, baseline median is 2.49%"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        162,
+        180
+      ],
+      "excerpt_masked": "eta_publisher: status balanced; in=44912 out=44912 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 11431, median out 11431"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: completeness is 77.44%, target 98% (breached)"
+    },
+    {
+      "id": "EV-LATE-0001",
+      "kind": "LATE",
+      "source": "freshness",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "52 late record(s), outcome unknown; allowed_lateness 45 minutes at repo_snapshot/jobs/sort_by_event_time.yaml:5"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "330cbb1 at 2026-07-10 16:00:00Z: New dashboard colours for tracking_intake [unknown; location yes, timing unknown, size unknown; it touches tracking_intake, upstream of customer_lookup; it was made at 2026-07-10 16:00:00Z, but a healthy run started later, at 2026-07-12 17:10:00Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "b9e6e94 at 2026-07-09 07:00:00Z: Fix typo in the scan_validator README [unknown; location yes, timing unknown, size unknown; it touches scan_validator, upstream of customer_lookup; it was made at 2026-07-09 07:00:00Z, but a healthy run started later, at 2026-07-12 17:10:00Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "15 components from lineage data; fault first shows at customer_lookup; upstream ['parcels_ordered', 'sort_by_event_time', 'scans_unique', 'repeat_remover', 'tracking_checked', 'scan_validator', 'parcel_events', 'tracking_intake', 'depot_drop']; downstream 5: ['parcels_zoned', 'eta_publisher', 'delivery_promise', 'customer_tracking_page', 'hub_planning_sheet']"
+    },
+    {
+      "id": "EV-CALENDAR-0001",
+      "kind": "CALENDAR",
+      "source": "tickets/planned-events.md",
+      "path": "tickets/planned-events.md",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "2026-07-12 planned load test. About 20% of all scans will have scan_type TEST. customer_lookup filters them out, as intended."
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

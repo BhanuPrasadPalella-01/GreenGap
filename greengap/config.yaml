@@ -42,6 +42,12 @@ changes:
     extra: '^\s*(?:on|and|or)\s+[^\n]*(?:[=<>]|\bbetween\b|\blike\b|\bin\b)|\b(?:append\w*|merge|upsert|overwrite|union|join|distinct|dedup\w*|row_number|idempoten\w*)\b'
     starved: '\b(?:retention|lifecycle|expir\w*|ttl|age|delet\w*|purg\w*|paus\w*|disabl\w*|suspend\w*)\b'
     stopped: '\b(?:paus(?:e|es|ed|ing)|disabl\w*|suspend\w*|(?:turn|switch)\w* off)\b'
+  # edits that change how many records a step removes and logs, by the kind of removal
+  logged_effects:
+    filtered: '^\s*(?:on|and|or)\s+[^\n]*(?:[=<>]|\bbetween\b|\blike\b|\bin\b)|\b(?:join|where|having|filter\w*|distinct|limit|qualify|continue)\b'
+    dedup_removed: '\b(?:partition by|distinct|group by|qualify|row_number|unique|de?-?dup\w*|(?:\w+_)?keys?|window)\b'
+    rejected: '\b(?:reg_?exp?\w*|pattern\w*|match\w*|accept\w*|allow\w*|valid\w*|reject\w*|require\w*|(?:max|min)_?\w*|limit\w*|schema|strict\w*)\b'
+    late: '(?:lateness|watermark|grace|max_?delay)'
   # an error on the left points to an edit of the setting on the right
   settings:
     memory: {error: '\b(?:oom\w*|out ?of ?memory\w*|heap space|exit ?code\W{0,2}137|memory limit)\b', edit: '(?:memory|heap|xmx|\bmem)'}

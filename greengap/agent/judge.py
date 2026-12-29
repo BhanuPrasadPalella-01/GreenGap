@@ -6,7 +6,7 @@ directions did not read the edit. An answer counts only if exactly one change fi
 
 import json
 
-from ..extractors.changes import COMMENT, change_lines, suspects
+from ..extractors.changes import COMMENT, change_lines, cosmetic, suspects
 from ..extractors.common import hunks, mentions
 from ..security.injection import scan
 
@@ -60,6 +60,7 @@ def candidates(cards, limit):
             change["verdict"] != "cleared"
             and change["fit"]["location"] == change["fit"]["timing"] == "yes"
             and lines
+            and not cosmetic(cards.bundle, edit_of(change, cards))
             and not scan(change["text"], change["path"])
         ):
             found.append(change)

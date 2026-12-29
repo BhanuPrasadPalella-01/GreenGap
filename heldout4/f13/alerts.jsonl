@@ -1,0 +1,1 @@
+{"id": "AL-10240", "ts": "2026-08-22T10:32:00Z", "source": "monitor", "name": "job failed", "severity": "high", "component": "delivery_mart_load", "message": "delivery_mart_load failed", "status": "open"}

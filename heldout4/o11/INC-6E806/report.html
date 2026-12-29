@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INC-6E806: incident package</title>
+<style>:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
+@media (max-width: 860px) { details { overflow-x: auto; } .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
+</head>
+<body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
+<main>
+<section id="top">
+<div class="facts">
+<b>INC-6E806</b>
+<span class="status false">&#10003; False alarm</span>
+<span>Severity <b>none</b></span>
+<span>Failure domain <b>none</b></span>
+
+<span>Confidence <b>Medium</b> <a href="#confidence">why</a></span>
+</div>
+<h1 class="clamp2">False alarm: every step with counts balances; all 1 metric(s) with a baseline stayed inside their usual range.</h1>
+<div class="grid">
+<div class="card">
+<h2><i class="num">1</i> Records through route_joiner, 4 run(s)</h2>
+<div class="fall">
+<span class="clamp1">In</span><span class="track" title="In: 34,022"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">34,022</span><span class="soft clamp1"></span>
+<span class="clamp1">filtered</span><span class="track" title="filtered: -777"><i class="normal" style="left:97.72%;width:2.28%"></i></span><span class="n">-777</span><span class="soft clamp1">normal</span>
+<span class="clamp1">unexplained</span><span class="track" title="unexplained: 0"></span><span class="n">0</span><span class="soft clamp1"></span>
+<span class="clamp1">Out</span><span class="track" title="Out: 33,245"><i class="total" style="left:0.00%;width:97.72%"></i></span><span class="n">33,245</span><span class="soft clamp1"></span>
+</div>
+<p class="hops clamp1"><span class="soft">tracking_intake &#10003;</span> → <span class="soft">event_quality_check &#10003;</span> → <span class="soft">repeat_remover &#10003;</span> → <span class="soft">sort_by_event_time &#10003;</span> → <span class="soft">route_joiner &#10003;</span> <span class="soft">and 1 more</span> <a href="#ledger">All counts</a></p>
+</div>
+<div class="card">
+<h2><i class="num">2</i> Recent changes</h2>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>20fc56e</b>: Add unit tests for promise_writer</span>
+</div>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>51e7e87</b>: Rename a local variable in event_quality_check</span>
+</div>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>df05679</b>: Raise log retention of repeat_remover to 30 days</span>
+</div>
+<p><a href="#changes">Reasons</a></p></div>
+<div class="card">
+<h2><i class="num">3</i> Impact</h2>
+<p class="clamp3">No impact was found</p>
+<p class="clamp1"><b>Still open:</b> logs/promise_writer.log: binary file was not read</p><p><a href="#open">4 open point(s)</a></p></div>
+<div class="card">
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (waiting)</h2>
+<p class="clamp2">Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.</p>
+<p class="clamp1"><b>Recovery:</b> not needed.</p>
+<p><a href="#fix">Risks, validation and rollback</a></p>
+</div>
+</div>
+<div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
+<div class="row">
+<input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
+<input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
+<input class="pick" type="radio" name="pick" id="c2"><label class="button" for="c2">Investigate more</label>
+<span class="soft">Pick one to see the command that records it, or run <code>greengap serve</code> to decide on the page.</span>
+<pre class="command k0">greengap decide INC-6E806 APPROVE --by &#39;YOUR NAME&#39; --package 49f52d781660 --out heldout4/o11</pre>
+<pre class="command k1">greengap decide INC-6E806 REJECT --by &#39;YOUR NAME&#39; --package 49f52d781660 --out heldout4/o11</pre>
+<pre class="command k2">greengap decide INC-6E806 REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 49f52d781660 --out heldout4/o11</pre>
+</div>
+</div>
+</section>
+
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
+<h3>Stop the leak: NOT APPLIED</h3>
+<p>Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.</p>
+<p>Type: waiting. Repository: not known. File: not known.</p>
+<p>No file needs to change for this step.</p>
+<p>Affected components: none</p>
+<div class="grid"><div><h3>Risks</h3><ul><li>If the triage is wrong, a real problem stays open. Check the signs it lists before you close the alert.</li></ul></div><div><h3>Validation</h3><ul><li>The next runs stay within their usual range.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Reopen the alert. Nothing was changed, so nothing needs to be undone.</li></ul>
+<p>Evidence: <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a> <a href="#EV-METRIC-0001">EV-METRIC-0001</a> <a href="#EV-ALERT-0001">EV-ALERT-0001</a> <a href="#EV-ALERT-0002">EV-ALERT-0002</a></p>
+<h3>Recover the data: NOT APPLIED</h3>
+<ol><li>Nothing to recover. The evidence shows no unintended loss of records.</li></ol>
+<div class="grid"><div><h3>Risks</h3><ul><li>None, because no data changes.</li></ul></div><div><h3>Validation</h3><ul><li>The source and destination counts still match.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>None needed.</li></ul>
+<p>Evidence: <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a> <a href="#EV-METRIC-0001">EV-METRIC-0001</a> <a href="#EV-ALERT-0001">EV-ALERT-0001</a> <a href="#EV-ALERT-0002">EV-ALERT-0002</a></p>
+</details>
+
+<details id="confidence" open><summary>Confidence: Medium <span class="about">Why it is this sure</span></summary>
+<p>Fixed rules set this level. The model does not rate itself.</p>
+<ol><li>Start at Low.</li><li>Raise to Medium: 2 independent source types agree (metrics, run records).</li><li>Limit Medium: the ledger shows no record loss to measure against, and fewer than three source types agree.</li><li>Result: Medium.</li></ol>
+</details>
+
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
+<h3>Could not check</h3><ul><li>logs/promise_writer.log: binary file was not read</li><li>Change 20fc56e could not be cleared or confirmed: it touches promise_writer, where the fault first shows; it was made 103 minutes before the onset at 2026-07-29 02:18:00Z; there is no record loss to compare it with</li><li>Change 51e7e87 could not be cleared or confirmed: it touches event_quality_check, upstream of promise_writer; it was made 32.3 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with</li><li>Change df05679 could not be cleared or confirmed: it touches repeat_remover, upstream of promise_writer; it was made 90.3 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with</li></ul></details>
+
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
+<table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
+<tr><td>H1</td><td>confirmed</td><td>This is a false alarm: every step with counts balances; all 1 metric(s) with a baseline stayed inside their usual range; the alerts resolved on their own; the alerts resolved on their own</td><td><a href="#EV-LEDGER-0001">EV-LEDGER-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a> <a href="#EV-METRIC-0001">EV-METRIC-0001</a> <a href="#EV-ALERT-0001">EV-ALERT-0001</a> <a href="#EV-ALERT-0002">EV-ALERT-0002</a></td><td></td></tr>
+</table>
+</details>
+
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
+<p>No root cause was established.</p><ol></ol>
+<h3>Symptoms</h3>
+<ul></ul>
+</details>
+
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
+<table><tr><td>2026-07-29 05:00:00Z</td><td>signal raised</td><td><a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></td></tr>
+</table>
+</details>
+
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
+<table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>20fc56e</b> (commit, 2026-07-29 00:35:00Z)<br>Add unit tests for promise_writer</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches promise_writer, where the fault first shows; it was made 103 minutes before the onset at 2026-07-29 02:18:00Z; there is no record loss to compare it with</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td><b>51e7e87</b> (commit, 2026-07-27 18:00:00Z)<br>Rename a local variable in event_quality_check</td><td>unknown</td><td>yes</td><td>unknown</td><td>unknown</td><td>it touches event_quality_check, upstream of promise_writer; it was made 32.3 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td><b>df05679</b> (config, 2026-07-25 08:00:00Z)<br>Raise log retention of repeat_remover to 30 days</td><td>unknown</td><td>yes</td><td>unknown</td><td>unknown</td><td>it touches repeat_remover, upstream of promise_writer; it was made 90.3 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+</table>
+</details>
+
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
+<p>balanced. </p>
+<table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
+<tr><td>tracking_intake</td><td>balanced</td><td>34,555</td><td>34,555</td><td></td><td>0</td><td></td></tr>
+<tr><td>event_quality_check</td><td>balanced</td><td>34,555</td><td>34,435</td><td>rejected 120</td><td>0</td><td>rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</td></tr>
+<tr><td>repeat_remover</td><td>balanced</td><td>34,435</td><td>34,045</td><td>dedup removed 390</td><td>0</td><td>dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline</td></tr>
+<tr><td>sort_by_event_time</td><td>balanced</td><td>34,045</td><td>34,022</td><td>late 23</td><td>0</td><td>late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline</td></tr>
+<tr><td>route_joiner</td><td>balanced</td><td>34,022</td><td>33,245</td><td>filtered 777</td><td>0</td><td>filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline</td></tr>
+<tr><td>promise_writer</td><td>balanced</td><td>33,245</td><td>33,245</td><td></td><td>0</td><td></td></tr>
+</table>
+</details>
+
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
+<h3>Signs of a real incident</h3><ul><li>None.</li></ul>
+<h3>Signs of a false alarm</h3><ul><li>every step with counts balances <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></li><li>all 1 metric(s) with a baseline stayed inside their usual range <a href="#EV-METRIC-0001">EV-METRIC-0001</a></li><li>the alerts resolved on their own <a href="#EV-ALERT-0001">EV-ALERT-0001</a></li><li>the alerts resolved on their own <a href="#EV-ALERT-0002">EV-ALERT-0002</a></li></ul>
+<h3>Alert groups</h3><ul><li>1 alert(s) on promise_writer, 2026-07-29 02:18:00Z to 2026-07-29 02:18:00Z, 0 duplicate(s): lag above 45 s <a href="#EV-ALERT-0001">EV-ALERT-0001</a></li><li>1 alert(s) on promise_writer, 2026-07-29 03:25:00Z to 2026-07-29 03:25:00Z, 0 duplicate(s): lag above 45 s <a href="#EV-ALERT-0002">EV-ALERT-0002</a></li></ul>
+</details>
+
+
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
+<div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-monitor</span><pre>2026-07-29T05:00:00Z latency: lag of promise_writer crossed the alert limit for one minute [signal time 2026-07-29 05:00:00Z]</pre></div>
+<div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 157 to 175</span><pre>tracking_intake: status balanced; in=34555 out=34555 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8718, median out 8718</pre></div>
+<div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 158 to 176</span><pre>event_quality_check: status balanced; in=34555 out=34435 rejected=120 missing=120 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8718, median out 8684.5; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0003"><b>EV-LEDGER-0003</b> <span class="soft">runs.jsonl, line 159 to 177</span><pre>repeat_remover: status balanced; in=34435 out=34045 dedup_removed=390 missing=390 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8684.5, median out 8584; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0004"><b>EV-LEDGER-0004</b> <span class="soft">runs.jsonl, line 160 to 178</span><pre>sort_by_event_time: status balanced; in=34045 out=34022 late=23 missing=23 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8584, median out 8578; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0005"><b>EV-LEDGER-0005</b> <span class="soft">runs.jsonl, line 161 to 179</span><pre>route_joiner: status balanced; in=34022 out=33245 filtered=777 missing=777 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8578, median out 8383; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0006"><b>EV-LEDGER-0006</b> <span class="soft">runs.jsonl, line 162 to 180</span><pre>promise_writer: status balanced; in=33245 out=33245 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8383, median out 8383</pre></div>
+<div class="evidence" id="EV-ALERT-0001"><b>EV-ALERT-0001</b> <span class="soft">alerts.jsonl, line 1</span><pre>1 alert(s) AL-00614 on promise_writer, from 2026-07-29 02:18:00Z to 2026-07-29 02:18:00Z, 0 duplicate(s), all resolved on their own. Messages: lag above 45 s</pre></div>
+<div class="evidence" id="EV-ALERT-0002"><b>EV-ALERT-0002</b> <span class="soft">alerts.jsonl, line 2</span><pre>1 alert(s) AL-23986 on promise_writer, from 2026-07-29 03:25:00Z to 2026-07-29 03:25:00Z, 0 duplicate(s), all resolved on their own. Messages: lag above 45 s</pre></div>
+<div class="evidence" id="EV-METRIC-0001"><b>EV-METRIC-0001</b> <span class="soft">metrics.csv, line 30</span><pre>promise_writer lag_seconds: furthest value 41.49, normal range 33.6672 to 45.9728 from 26 earlier point(s), inside the range</pre></div>
+<div class="evidence" id="EV-SLA-0001"><b>EV-SLA-0001</b> <span class="soft">sla</span><pre>SLA met: completeness is 100.00%, target 99% (met)</pre></div>
+<div class="evidence" id="EV-LATE-0001"><b>EV-LATE-0001</b> <span class="soft">freshness</span><pre>23 late record(s), outcome unknown; allowed_lateness 45 minutes at repo_snapshot/jobs/sort_by_event_time.yaml:5</pre></div>
+<div class="evidence" id="EV-CHANGE-0001"><b>EV-CHANGE-0001</b> <span class="soft">changes.jsonl, line 3</span><pre>20fc56e at 2026-07-29 00:35:00Z: Add unit tests for promise_writer [unknown; location yes, timing yes, size unknown; it touches promise_writer, where the fault first shows; it was made 103 minutes before the onset at 2026-07-29 02:18:00Z; there is no record loss to compare it with]</pre></div>
+<div class="evidence" id="EV-CHANGE-0002"><b>EV-CHANGE-0002</b> <span class="soft">changes.jsonl, line 2</span><pre>51e7e87 at 2026-07-27 18:00:00Z: Rename a local variable in event_quality_check [unknown; location yes, timing unknown, size unknown; it touches event_quality_check, upstream of promise_writer; it was made 32.3 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with]</pre></div>
+<div class="evidence" id="EV-CHANGE-0003"><b>EV-CHANGE-0003</b> <span class="soft">changes.jsonl, line 1</span><pre>df05679 at 2026-07-25 08:00:00Z: Raise log retention of repeat_remover to 30 days [unknown; location yes, timing unknown, size unknown; it touches repeat_remover, upstream of promise_writer; it was made 90.3 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with]</pre></div>
+<div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>15 components from lineage data; fault first shows at promise_writer; upstream [&#39;tracking_full&#39;, &#39;route_joiner&#39;, &#39;events_hourly&#39;, &#39;sort_by_event_time&#39;, &#39;parcels_unique&#39;, &#39;repeat_remover&#39;, &#39;scans_valid&#39;, &#39;event_quality_check&#39;, &#39;parcel_events&#39;, &#39;tracking_intake&#39;, &#39;scanner_topic&#39;]; downstream 3: [&#39;delivery_mart&#39;, &#39;ops_dashboard&#39;, &#39;customer_tracking_page&#39;]</pre></div>
+</details>
+
+<details id="trace"><summary>Trace: 8 steps <span class="about">Each step GreenGap took</span></summary>
+<table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;INC-6E806&#34;, &#34;bundle_hash&#34;: &#34;0e90e13c08361b718d1e06debfdc37aa063c8a497a2ec51842a334c09f77f7da&#34;, &#34;content_hash&#34;: &#34;cc6e45fb77ad5b8835c31ff10a9c40b27f89597a2857dc2f04a2e187990814aa&#34;, &#34;provider&#34;: &#34;none&#34;, &#34;model&#34;: null, &#34;version&#34;: &#34;0.2.0&#34;, &#34;quick&#34;: false}</code></td></tr>
+<tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;false_alarm&#34;, &#34;real_signs&#34;: [], &#34;false_alarm_signs&#34;: [{&#34;text&#34;: &#34;every step with counts balances&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0001&#34;, &#34;EV-LEDGER-0002&#34;, &#34;EV-LEDGER-0003&#34;, &#34;EV-LEDGER-0004&#34;, &#34;EV-LEDGER-0005&#34;, &#34;EV-LEDGER-0006&#34;]}, {&#34;text&#34;: &#34;all 1 metric(s) with a baseline stayed inside their usual range&#34;, &#34;evidence&#34;: [&#34;EV-METRIC-0001&#34;]}, {&#34;text&#34;: &#34;the alerts resolved on their own&#34;, &#34;evidence&#34;: [ [cut]</code></td></tr>
+<tr><td>3</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the model is switched off&#34;}</code></td></tr>
+<tr><td>4</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;statement&#34;: &#34;This is a false alarm: every step with counts balances; all 1 metric(s) with a baseline stayed inside their usual range; the alerts resolved on their own; the alerts resolved on their own&#34;}</code></td></tr>
+<tr><td>5</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;status&#34;: &#34;confirmed&#34;, &#34;evidence_for&#34;: [&#34;EV-LEDGER-0001&#34;, &#34;EV-LEDGER-0002&#34;, &#34;EV-LEDGER-0003&#34;, &#34;EV-LEDGER-0004&#34;, &#34;EV-LEDGER-0005&#34;, &#34;EV-LEDGER-0006&#34;, &#34;EV-METRIC-0001&#34;, &#34;EV-ALERT-0001&#34;, &#34;EV-ALERT-0002&#34;], &#34;evidence_against&#34;: []}</code></td></tr>
+<tr><td>6</td><td>diagnosis</td><td><code>{&#34;decided_by&#34;: &#34;rules&#34;, &#34;confidence&#34;: &#34;Medium&#34;, &#34;abstain&#34;: false, &#34;rule_trace&#34;: [&#34;Start at Low.&#34;, &#34;Raise to Medium: 2 independent source types agree (metrics, run records).&#34;, &#34;Limit Medium: the ledger shows no record loss to measure against, and fewer than three source types agree.&#34;, &#34;Result: Medium.&#34;], &#34;guards&#34;: [{&#34;guard&#34;: &#34;coverage&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;every type of evidence was read&#34;},  [cut]</code></td></tr>
+<tr><td>7</td><td>remediation</td><td><code>{&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;playbook&#34;: &#34;none&#34;, &#34;caution&#34;: null, &#34;recommended_decision&#34;: &#34;APPROVE&#34;, &#34;stop_the_leak&#34;: {&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;type&#34;: &#34;waiting&#34;, &#34;repo&#34;: null, &#34;file&#34;: null, &#34;change_summary&#34;: &#34;Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.&#34;, &#34;proposed_diff&#34;: null, &#34;tried_on_copy&#34;: [], &#34;diff_note&#34;: &#34;No file needs to change f [cut]</code></td></tr>
+<tr><td>8</td><td>run end</td><td><code>{&#34;usage&#34;: {&#34;llm_calls&#34;: 0, &#34;tool_calls&#34;: 0, &#34;tokens_in&#34;: 0, &#34;tokens_out&#34;: 0, &#34;agent_seconds&#34;: 0.0, &#34;wall_clock_s&#34;: 0.2}, &#34;bundle_hash&#34;: &#34;0e90e13c08361b718d1e06debfdc37aa063c8a497a2ec51842a334c09f77f7da&#34;, &#34;unchanged&#34;: true}</code></td></tr>
+</table>
+<p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
+</details>
+
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
+<p>Decided by fixed rules, because the model is switched off. Mode: no llm. Provider: none.</p>
+<p>0 model calls, 0 tool calls, 0 tokens in, 0 tokens out, 0.2 seconds.</p>
+<p>Incident files unchanged. Hash before: <code>0e90e13c08361b718d1e06debfdc37aa063c8a497a2ec51842a334c09f77f7da</code>. After: <code>0e90e13c08361b718d1e06debfdc37aa063c8a497a2ec51842a334c09f77f7da</code>.</p>
+<p>Blocked actions: 0.</p>
+<h3>Checks on the diagnosis</h3>
+<ul><li>coverage: passed, every type of evidence was read</li><li>grounding: passed, the conclusion cites real evidence, and its numbers appear there</li><li>consistency: passed, the verdict, the hypotheses and the root cause agree</li><li>suspect: passed, no strong suspect was ignored or left undecided</li></ul>
+<p>Masked values: name 2.</p>
+<p>GreenGap 0.2.0, 2026-12-29T16:20:27+00:00. Package <code>49f52d781660d5224d55c45a63a7872a419cf6a876c2343fa42ac8f5f4ce467a</code>. <a href="package.json">package.json</a></p>
+</details>
+</main>
+</body>
+</html>

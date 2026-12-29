@@ -1,0 +1,942 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "WU-2CFQ",
+  "generated_at": "2026-12-29T16:20:40+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "61510 of 161317 return items went missing at return_dedupe. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV1",
+    "severity_justification": "61510 return items affected (records missing or in excess, 38.1% of input); SLA breached: completeness is 61.87%, target 98.5% (breached); 7 downstream component(s): returns_unique, reason_tagger, returns_tagged, refund_calc, merchant_push, refunds_due; critical: merchant_outbox=high, refunds_due=high. Score 9.",
+    "first_affected_component": "return_dedupe",
+    "onset": "2026-08-05 06:08:17Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "return_dedupe: 61510 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "merchant_push: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "text": "new error in merchant_push, 18 time(s): 2026/08/05 09:17:16 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 1: connection timed out after 60s",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "new error in merchant_push, 6 time(s): 2026/08/05 09:19:22 giving up, exit 4. Name lookup ok. Other host status.retourhub.example:443 also gives no answer",
+        "evidence": [
+          "EV-ERROR-0002"
+        ]
+      },
+      {
+        "text": "completeness is 61.87%, target 98.5% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "framework_app_code_defect": 1
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "PD-611"
+      ],
+      "components": [
+        "return_dedupe"
+      ],
+      "messages": [
+        "share of repeats above 10% for 2 hours"
+      ],
+      "first": "2026-08-05 08:30:00Z",
+      "last": "2026-08-05 08:30:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    },
+    {
+      "alerts": [
+        "PD-618"
+      ],
+      "components": [
+        "merchant_push"
+      ],
+      "messages": [
+        "merchant_push exit code 4"
+      ],
+      "first": "2026-08-05 09:21:00Z",
+      "last": "2026-08-05 09:21:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0002"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "return_dedupe",
+    "abnormal_records": 61510,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "returns_intake",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 171581,
+        "n_out": 171581,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 16938.0,
+          "median_out": 16938.0
+        },
+        "volume": {
+          "median_in": 17623.5,
+          "baseline_median_in": 18222.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            126,
+            126
+          ],
+          [
+            131,
+            131
+          ],
+          [
+            136,
+            136
+          ],
+          [
+            141,
+            141
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            151,
+            151
+          ],
+          [
+            156,
+            156
+          ],
+          [
+            161,
+            161
+          ],
+          [
+            166,
+            166
+          ],
+          [
+            171,
+            171
+          ]
+        ]
+      },
+      {
+        "name": "return_dedupe",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 161317,
+        "n_out": 99807,
+        "logged": {
+          "dedup_removed": 61510
+        },
+        "missing": 61510,
+        "unexplained": 0,
+        "anomalous": {
+          "dedup_removed": 61510
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 9,
+        "onset": "2026-08-05 06:08:17Z",
+        "onset_end": null,
+        "last_healthy": "2026-08-05 05:08:06Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 16938.0,
+          "median_out": 16749.0
+        },
+        "volume": {
+          "median_in": 17623.5,
+          "baseline_median_in": 18222.0,
+          "unusual": false
+        },
+        "notes": [
+          "dedup_removed is inside its baseline",
+          "dedup_removed rate is 38.86%, baseline median is 1.16%",
+          "dedup_removed rate is 36.22%, baseline median is 1.16%",
+          "dedup_removed rate is 40.70%, baseline median is 1.16%",
+          "dedup_removed rate is 36.53%, baseline median is 1.16%",
+          "dedup_removed rate is 40.45%, baseline median is 1.16%",
+          "dedup_removed rate is 37.55%, baseline median is 1.16%",
+          "dedup_removed rate is 38.21%, baseline median is 1.16%",
+          "dedup_removed rate is 35.62%, baseline median is 1.16%",
+          "dedup_removed rate is 39.14%, baseline median is 1.16%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            132,
+            132
+          ],
+          [
+            137,
+            137
+          ],
+          [
+            142,
+            142
+          ],
+          [
+            147,
+            147
+          ],
+          [
+            152,
+            152
+          ],
+          [
+            157,
+            157
+          ],
+          [
+            162,
+            162
+          ],
+          [
+            167,
+            167
+          ],
+          [
+            172,
+            172
+          ]
+        ]
+      },
+      {
+        "name": "reason_tagger",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 109961,
+        "n_out": 109961,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 16749.0,
+          "median_out": 16749.0
+        },
+        "volume": {
+          "median_in": 10812.5,
+          "baseline_median_in": 18002.0,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            128,
+            128
+          ],
+          [
+            133,
+            133
+          ],
+          [
+            138,
+            138
+          ],
+          [
+            143,
+            143
+          ],
+          [
+            148,
+            148
+          ],
+          [
+            153,
+            153
+          ],
+          [
+            158,
+            158
+          ],
+          [
+            163,
+            163
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            173,
+            173
+          ]
+        ]
+      },
+      {
+        "name": "refund_calc",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 109961,
+        "n_out": 109961,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 16749.0,
+          "median_out": 16749.0
+        },
+        "volume": {
+          "median_in": 10812.5,
+          "baseline_median_in": 18002.0,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            129,
+            129
+          ],
+          [
+            135,
+            135
+          ],
+          [
+            139,
+            139
+          ],
+          [
+            144,
+            144
+          ],
+          [
+            150,
+            150
+          ],
+          [
+            154,
+            154
+          ],
+          [
+            159,
+            159
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            170,
+            170
+          ],
+          [
+            174,
+            174
+          ]
+        ]
+      },
+      {
+        "name": "merchant_push",
+        "kind": "job",
+        "status": "zero_output_job_failed",
+        "statuses": [
+          "zero_output_job_failed"
+        ],
+        "n_in": 74675,
+        "n_out": 0,
+        "logged": {},
+        "missing": 74675,
+        "unexplained": null,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 6,
+        "onset": "2026-08-05 09:16:14Z",
+        "onset_end": null,
+        "last_healthy": "2026-08-05 08:16:25Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 16749.0,
+          "median_out": 16749.0
+        },
+        "volume": {
+          "median_in": 10812.5,
+          "baseline_median_in": 18002.0,
+          "unusual": true
+        },
+        "notes": [
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            149,
+            149
+          ],
+          [
+            155,
+            155
+          ],
+          [
+            160,
+            160
+          ],
+          [
+            165,
+            165
+          ],
+          [
+            169,
+            169
+          ],
+          [
+            175,
+            175
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "0bd4f3",
+      "ts": "2026-08-05 05:27:00Z",
+      "type": "commit",
+      "components": [
+        "return_dedupe"
+      ],
+      "summary": "Use one key for returns, simpler to read",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches return_dedupe, where the fault first shows; it was made 41 minutes before the onset at 2026-08-05 06:08:17Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "0bd201",
+      "ts": "2026-08-04 13:33:00Z",
+      "type": "commit",
+      "components": [
+        "refund_calc"
+      ],
+      "summary": "Round only once in the refund unit test",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches refund_calc, which is not return_dedupe or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change 0bd4f3 caused the incident: Use one key for returns, simpler to read",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change 0bd201 caused the incident: Round only once in the refund unit test",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "The cause is unknown. What is known: 61510 of 161317 records missing or in excess at return_dedupe",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-08-05 05:27:00Z",
+      "event": "change 0bd4f3: Use one key for returns, simpler to read",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-08-05 06:08:17Z",
+      "event": "first abnormal run at return_dedupe",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    {
+      "ts": "2026-08-05 09:17:16Z",
+      "event": "first new error in merchant_push",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-08-05 09:19:22Z",
+      "event": "first new error in merchant_push",
+      "evidence": [
+        "EV-ERROR-0002"
+      ]
+    },
+    {
+      "ts": "2026-08-05 15:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "return_dedupe: 61510 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "merchant_push: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "text": "new error in merchant_push, 18 time(s): 2026/08/05 09:17:16 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 1: connection timed out after 60s",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "new error in merchant_push, 6 time(s): 2026/08/05 09:19:22 giving up, exit 4. Name lookup ok. Other host status.retourhub.example:443 also gives no answer",
+        "evidence": [
+          "EV-ERROR-0002"
+        ]
+      },
+      {
+        "text": "completeness is 61.87%, target 98.5% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [
+      {
+        "component": "merchant_push",
+        "change_id": null,
+        "text": "merchant_push has a second, separate fault, failed with no output. Cause: A service that merchant_push depends on is failing or not answering. Its log says: 2026/08/05 09:17:16 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 1: connection timed out after 60s",
+        "evidence": [
+          "EV-OTHERFAULT-0001",
+          "EV-LEDGER-0005",
+          "EV-ERROR-0001"
+        ],
+        "fix": "Contact the owner of the service that merchant_push calls. Keep the failed records and send them when it answers.",
+        "proposed_diff": null
+      }
+    ],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change 0bd4f3 caused the incident: Use one key for returns, simpler to read",
+      "Not settled: The cause is unknown. What is known: 61510 of 161317 records missing or in excess at return_dedupe"
+    ],
+    "could_not_check": [
+      "no metrics provided",
+      "Change 0bd4f3 could not be cleared or confirmed: it touches return_dedupe, where the fault first shows; it was made 41 minutes before the onset at 2026-08-05 06:08:17Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at return_dedupe. Check these changes first: 0bd4f3.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "return_dedupe",
+        "returns_unique",
+        "reason_tagger",
+        "returns_tagged",
+        "refund_calc",
+        "merchant_push",
+        "refunds_due",
+        "merchant_outbox"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at return_dedupe on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0002"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-08-05 06:08:17Z until the fix is live.",
+        "Recover 61510 records that return_dedupe removed as duplicates. Read them again from returns_raw.",
+        "Merge the recovered records of return_dedupe into the destination on the business key. Do not append them.",
+        "Rerun merchant_push from returns_tagged for the failed runs, writing to a staging table first.",
+        "Rerun what depends on it, in this order: returns_unique, reason_tagger, returns_tagged, refund_calc, merchant_push, refunds_due, merchant_outbox."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that return_dedupe can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 61510 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at return_dedupe on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0005"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "41aaff70576ed40647d88bd75f9ca261d31f576ad4ecc5353b8e5c4aee150a65",
+    "bundle_hash_after": "41aaff70576ed40647d88bd75f9ca261d31f576ad4ecc5353b8e5c4aee150a65",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.2
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "merchant-desk",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-08-05T15:00:00Z row_count: merchants see too few returned items this morning, and nothing at all since 09:00 [signal time 2026-08-05 15:00:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        126,
+        171
+      ],
+      "excerpt_masked": "returns_intake: status balanced; in=171581 out=171581 missing=0 unexplained=0 abnormal=0; runs checked 10, abnormal 0; baseline of 20 runs, median in 16938, median out 16938"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        132,
+        172
+      ],
+      "excerpt_masked": "return_dedupe: status logged_loss; in=161317 out=99807 dedup_removed=61510 missing=61510 unexplained=0 abnormal=61510; runs checked 10, abnormal 9; onset 2026-08-05 06:08:17Z; baseline of 20 runs, median in 16938, median out 16749; dedup_removed is inside its baseline; dedup_removed rate is 38.86%, baseline median is 1.16%; dedup_removed rate is 36.22%, baseline median is 1.16%; dedup_removed rate is 40.70%, baseline median is 1.16%; dedup_removed rate is 36.53%, baseline median is 1.16%; dedup_removed rate is 40.45%, baseline median is 1.16%; dedup_removed rate is 37.55%, baseline median is 1.16%; dedup_removed rate is 38.21%, baseline median is 1.16%; dedup_removed rate is 35.62%, baseline median is 1.16%; dedup_removed rate is 39.14%, baseline median is 1.16%"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        128,
+        173
+      ],
+      "excerpt_masked": "reason_tagger: status balanced; in=109961 out=109961 missing=0 unexplained=0 abnormal=0; runs checked 10, abnormal 0; baseline of 20 runs, median in 16749, median out 16749; unusual input volume: about 10812.5 records per run, baseline 18002"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        129,
+        174
+      ],
+      "excerpt_masked": "refund_calc: status balanced; in=109961 out=109961 missing=0 unexplained=0 abnormal=0; runs checked 10, abnormal 0; baseline of 20 runs, median in 16749, median out 16749; unusual input volume: about 10812.5 records per run, baseline 18002"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        149,
+        175
+      ],
+      "excerpt_masked": "merchant_push: status zero_output_job_failed; in=74675 out=0 missing=74675 unexplained=None abnormal=0; runs checked 10, abnormal 6; onset 2026-08-05 09:16:14Z; baseline of 20 runs, median in 16749, median out 16749; unusual input volume: about 10812.5 records per run, baseline 18002; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "merchant_push",
+      "path": "logs/merchant_push.log",
+      "lines": [
+        7,
+        7
+      ],
+      "excerpt_masked": "ERROR seen 18 time(s) in the window (first 2026-08-05 09:17:16Z, last 2026-08-05 14:19:25Z), 0 before it. Example: 2026/08/05 09:17:16 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 1: connection timed out after 60s"
+    },
+    {
+      "id": "EV-ERROR-0002",
+      "kind": "ERROR",
+      "source": "merchant_push",
+      "path": "logs/merchant_push.log",
+      "lines": [
+        10,
+        10
+      ],
+      "excerpt_masked": "ERROR seen 6 time(s) in the window (first 2026-08-05 09:19:22Z, last 2026-08-05 14:19:27Z), 0 before it. Example: 2026/08/05 09:19:22 giving up, exit 4. Name lookup ok. Other host status.retourhub.example:443 also gives no answer"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) PD-611 on return_dedupe, from 2026-08-05 08:30:00Z to 2026-08-05 08:30:00Z, 0 duplicate(s), still open. Messages: share of repeats above 10% for 2 hours"
+    },
+    {
+      "id": "EV-ALERT-0002",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "1 alert(s) PD-618 on merchant_push, from 2026-08-05 09:21:00Z to 2026-08-05 09:21:00Z, 0 duplicate(s), still open. Messages: merchant_push exit code 4"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: completeness is 61.87%, target 98.5% (breached)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "0bd4f3 at 2026-08-05 05:27:00Z: Use one key for returns, simpler to read [unknown; location yes, timing yes, size unknown; it touches return_dedupe, where the fault first shows; it was made 41 minutes before the onset at 2026-08-05 06:08:17Z; nothing we have links this change to a number of records]\nLines removed (-) and added (+) by this change:\n-           PARTITION BY r.return_no, r.item_no, r.event_code\n+           PARTITION BY r.return_no"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "0bd201 at 2026-08-04 13:33:00Z: Round only once in the refund unit test [cleared; location no, timing unknown, size unknown; it touches refund_calc, which is not return_dedupe or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "11 components from lineage data; fault first shows at return_dedupe; upstream ['returns_raw', 'returns_intake', 'return_desks']; downstream 7: ['returns_unique', 'reason_tagger', 'returns_tagged', 'refund_calc', 'merchant_push', 'refunds_due', 'merchant_outbox']"
+    },
+    {
+      "id": "EV-OTHERFAULT-0001",
+      "kind": "OTHERFAULT",
+      "source": "merchant_push",
+      "path": "runs.jsonl",
+      "lines": null,
+      "excerpt_masked": "merchant_push, failed with no output. Cause: A service that merchant_push depends on is failing or not answering. Its log says: 2026/08/05 09:17:16 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 1: connection timed out after 60s"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

@@ -1,0 +1,1159 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "WU-4WHB",
+  "generated_at": "2026-12-29T16:20:31+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "False alarm: every step with counts balances; a known event covers this date: | 1 May | Labour Day | 10 of 58, parcel lockers and airport only |.",
+    "is_real_incident": false,
+    "failure_domain": "none",
+    "severity": "none",
+    "severity_justification": "no impact was found",
+    "first_affected_component": null,
+    "onset": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [],
+    "false_alarm_signs": [
+      {
+        "text": "every step with counts balances",
+        "evidence": [
+          "EV-LEDGER-0001",
+          "EV-LEDGER-0002",
+          "EV-LEDGER-0003",
+          "EV-LEDGER-0004",
+          "EV-LEDGER-0005",
+          "EV-LEDGER-0006",
+          "EV-LEDGER-0007"
+        ]
+      },
+      {
+        "text": "a known event covers this date: | 1 May | Labour Day | 10 of 58, parcel lockers and airport only |",
+        "evidence": [
+          "EV-CALENDAR-0001"
+        ]
+      },
+      {
+        "text": "all 2 metric(s) with a baseline stayed inside their usual range",
+        "evidence": [
+          "EV-METRIC-0001",
+          "EV-METRIC-0002"
+        ]
+      }
+    ],
+    "notes": [
+      "door_scan_intake received about 2039 records per run, baseline 12357; the known event accounts for it"
+    ],
+    "domain_scores": {}
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "VM-90"
+      ],
+      "components": [
+        "door_scan_intake"
+      ],
+      "messages": [
+        "scans at 17% of the same hours yesterday"
+      ],
+      "first": "2026-05-01 08:10:00Z",
+      "last": "2026-05-01 08:10:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "balanced",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "door_scan_intake",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 32641,
+        "n_out": 32641,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 13,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 23103.0,
+          "median_out": 23103.0
+        },
+        "volume": {
+          "median_in": 2039,
+          "baseline_median_in": 12357,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            337,
+            337
+          ],
+          [
+            344,
+            344
+          ],
+          [
+            351,
+            351
+          ],
+          [
+            358,
+            358
+          ],
+          [
+            365,
+            365
+          ],
+          [
+            372,
+            372
+          ],
+          [
+            379,
+            379
+          ],
+          [
+            386,
+            386
+          ],
+          [
+            393,
+            393
+          ],
+          [
+            400,
+            400
+          ],
+          [
+            407,
+            407
+          ],
+          [
+            414,
+            414
+          ],
+          [
+            421,
+            421
+          ]
+        ]
+      },
+      {
+        "name": "scan_parser",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 32641,
+        "n_out": 32581,
+        "logged": {
+          "rejected": 60
+        },
+        "missing": 60,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 60
+        },
+        "runs_checked": 13,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 23103.0,
+          "median_out": 23059.5
+        },
+        "volume": {
+          "median_in": 2039,
+          "baseline_median_in": 12357,
+          "unusual": true
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            338,
+            338
+          ],
+          [
+            345,
+            345
+          ],
+          [
+            352,
+            352
+          ],
+          [
+            359,
+            359
+          ],
+          [
+            366,
+            366
+          ],
+          [
+            373,
+            373
+          ],
+          [
+            380,
+            380
+          ],
+          [
+            387,
+            387
+          ],
+          [
+            394,
+            394
+          ],
+          [
+            401,
+            401
+          ],
+          [
+            408,
+            408
+          ],
+          [
+            415,
+            415
+          ],
+          [
+            422,
+            422
+          ]
+        ]
+      },
+      {
+        "name": "scan_unique",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 32581,
+        "n_out": 32150,
+        "logged": {
+          "dedup_removed": 431
+        },
+        "missing": 431,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "dedup_removed": 431
+        },
+        "runs_checked": 13,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 23059.5,
+          "median_out": 22713.5
+        },
+        "volume": {
+          "median_in": 2036,
+          "baseline_median_in": 12324,
+          "unusual": true
+        },
+        "notes": [
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            339,
+            339
+          ],
+          [
+            346,
+            346
+          ],
+          [
+            353,
+            353
+          ],
+          [
+            360,
+            360
+          ],
+          [
+            367,
+            367
+          ],
+          [
+            374,
+            374
+          ],
+          [
+            381,
+            381
+          ],
+          [
+            388,
+            388
+          ],
+          [
+            395,
+            395
+          ],
+          [
+            402,
+            402
+          ],
+          [
+            409,
+            409
+          ],
+          [
+            416,
+            416
+          ],
+          [
+            423,
+            423
+          ]
+        ]
+      },
+      {
+        "name": "zone_lookup",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 32150,
+        "n_out": 32150,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 13,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 22713.5,
+          "median_out": 22713.5
+        },
+        "volume": {
+          "median_in": 2014,
+          "baseline_median_in": 12127,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            340,
+            340
+          ],
+          [
+            347,
+            347
+          ],
+          [
+            354,
+            354
+          ],
+          [
+            361,
+            361
+          ],
+          [
+            368,
+            368
+          ],
+          [
+            375,
+            375
+          ],
+          [
+            382,
+            382
+          ],
+          [
+            389,
+            389
+          ],
+          [
+            396,
+            396
+          ],
+          [
+            403,
+            403
+          ],
+          [
+            410,
+            410
+          ],
+          [
+            417,
+            417
+          ],
+          [
+            424,
+            424
+          ]
+        ]
+      },
+      {
+        "name": "late_gate",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 32150,
+        "n_out": 31990,
+        "logged": {
+          "late": 160
+        },
+        "missing": 160,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "late": 160
+        },
+        "runs_checked": 13,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 22713.5,
+          "median_out": 22604.5
+        },
+        "volume": {
+          "median_in": 2014,
+          "baseline_median_in": 12127,
+          "unusual": true
+        },
+        "notes": [
+          "late is inside its baseline; no code or config was available to confirm that it is declared",
+          "late is inside its baseline; no code or config was available to confirm that it is declared",
+          "late is inside its baseline; no code or config was available to confirm that it is declared",
+          "late is inside its baseline; no code or config was available to confirm that it is declared",
+          "late is inside its baseline; no code or config was available to confirm that it is declared",
+          "late is inside its baseline; no code or config was available to confirm that it is declared",
+          "late is inside its baseline; no code or config was available to confirm that it is declared",
+          "late is inside its baseline; no code or config was available to confirm that it is declared",
+          "late is inside its baseline; no code or config was available to confirm that it is declared",
+          "late is inside its baseline; no code or config was available to confirm that it is declared",
+          "late is inside its baseline; no code or config was available to confirm that it is declared",
+          "late is inside its baseline; no code or config was available to confirm that it is declared",
+          "late is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            341,
+            341
+          ],
+          [
+            348,
+            348
+          ],
+          [
+            355,
+            355
+          ],
+          [
+            362,
+            362
+          ],
+          [
+            369,
+            369
+          ],
+          [
+            376,
+            376
+          ],
+          [
+            383,
+            383
+          ],
+          [
+            390,
+            390
+          ],
+          [
+            397,
+            397
+          ],
+          [
+            404,
+            404
+          ],
+          [
+            411,
+            411
+          ],
+          [
+            418,
+            418
+          ],
+          [
+            425,
+            425
+          ]
+        ]
+      },
+      {
+        "name": "day_counter",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 31990,
+        "n_out": 31990,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 13,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 22604.5,
+          "median_out": 22604.5
+        },
+        "volume": {
+          "median_in": 2004,
+          "baseline_median_in": 12055,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            342,
+            342
+          ],
+          [
+            349,
+            349
+          ],
+          [
+            356,
+            356
+          ],
+          [
+            363,
+            363
+          ],
+          [
+            370,
+            370
+          ],
+          [
+            377,
+            377
+          ],
+          [
+            384,
+            384
+          ],
+          [
+            391,
+            391
+          ],
+          [
+            398,
+            398
+          ],
+          [
+            405,
+            405
+          ],
+          [
+            412,
+            412
+          ],
+          [
+            419,
+            419
+          ],
+          [
+            426,
+            426
+          ]
+        ]
+      },
+      {
+        "name": "ops_board",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 31990,
+        "n_out": 31990,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 13,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 22604.5,
+          "median_out": 22604.5
+        },
+        "volume": {
+          "median_in": 2004,
+          "baseline_median_in": 12055,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            343,
+            343
+          ],
+          [
+            350,
+            350
+          ],
+          [
+            357,
+            357
+          ],
+          [
+            364,
+            364
+          ],
+          [
+            371,
+            371
+          ],
+          [
+            378,
+            378
+          ],
+          [
+            385,
+            385
+          ],
+          [
+            392,
+            392
+          ],
+          [
+            399,
+            399
+          ],
+          [
+            406,
+            406
+          ],
+          [
+            413,
+            413
+          ],
+          [
+            420,
+            420
+          ],
+          [
+            427,
+            427
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "d4470",
+      "ts": "2026-04-30 23:38:00Z",
+      "type": "commit",
+      "components": [
+        "door_scan_intake"
+      ],
+      "summary": "Intake: name the poll constant",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches door_scan_intake, where the fault first shows; it was made 24 minutes before the onset at 2026-05-01 00:02:00Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "d4431",
+      "ts": "2026-04-28 09:15:00Z",
+      "type": "config",
+      "components": [
+        "ops_board"
+      ],
+      "summary": "Sort the board by depot name",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches ops_board, which is not door_scan_intake or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "(removed: it stated numbers that its evidence does not contain)",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003",
+        "EV-LEDGER-0004",
+        "EV-LEDGER-0005",
+        "EV-LEDGER-0006",
+        "EV-LEDGER-0007",
+        "EV-CALENDAR-0001",
+        "EV-METRIC-0001",
+        "EV-METRIC-0002"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-05-01 13:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: (removed: it stated numbers that its evidence does not contain)"
+    ],
+    "could_not_check": [
+      "Change d4470 could not be cleared or confirmed: it touches door_scan_intake, where the fault first shows; it was made 24 minutes before the onset at 2026-05-01 00:02:00Z; there is no record loss to compare it with"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. Check these changes first: d4470.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence."
+      ],
+      "impacted_components": [
+        "door_scan_intake",
+        "scans_landed",
+        "scan_parser",
+        "scans_parsed",
+        "scan_unique",
+        "scans_once",
+        "zone_lookup",
+        "scans_zoned",
+        "late_gate",
+        "scans_on_time",
+        "day_counter",
+        "day_counts",
+        "ops_board",
+        "board_rows"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "door_scan_intake finishes its next run, and its output count matches its input count."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003",
+        "EV-LEDGER-0004",
+        "EV-LEDGER-0005",
+        "EV-LEDGER-0006",
+        "EV-LEDGER-0007",
+        "EV-CALENDAR-0001",
+        "EV-METRIC-0001",
+        "EV-METRIC-0002"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": null,
+      "plan": [
+        "Ask the source whether it holds records that door_scan_intake never received.",
+        "If it does, have them sent again for the affected time only."
+      ],
+      "risks": [
+        "Asking for everything again would create duplicates."
+      ],
+      "validation": [
+        "The input volume matches the count that the source reports."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": false,
+      "detail": "hypothesis H1 was removed because 2 is not in the evidence it cites"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [
+    {
+      "claim": "hypothesis H1",
+      "text": "This is a false alarm: every step with counts balances; a known event covers this date: | 1 May | Labour Day | 10 of 58, parcel lockers and airport only |; all 2 metric(s) with a baseline stayed inside their usual range",
+      "reason": "2 is not in the evidence it cites"
+    }
+  ],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 3
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "85787bb2cd31fbba00b628fc1521db8779bb09a1a4ce69e94b87d92d7b0e8484",
+    "bundle_hash_after": "85787bb2cd31fbba00b628fc1521db8779bb09a1a4ce69e94b87d92d7b0e8484",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.4
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "volume-monitor",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-05-01T13:00:00Z volume: door scans are at 17% of the same hours yesterday [signal time 2026-05-01 13:00:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        337,
+        421
+      ],
+      "excerpt_masked": "door_scan_intake: status balanced; in=32641 out=32641 missing=0 unexplained=0 abnormal=0; runs checked 13, abnormal 0; baseline of 20 runs, median in 23103, median out 23103; unusual input volume: about 2039 records per run, baseline 12357"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        338,
+        422
+      ],
+      "excerpt_masked": "scan_parser: status balanced; in=32641 out=32581 rejected=60 missing=60 unexplained=0 abnormal=0; runs checked 13, abnormal 0; baseline of 20 runs, median in 23103, median out 23059.5; unusual input volume: about 2039 records per run, baseline 12357; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        339,
+        423
+      ],
+      "excerpt_masked": "scan_unique: status balanced; in=32581 out=32150 dedup_removed=431 missing=431 unexplained=0 abnormal=0; runs checked 13, abnormal 0; baseline of 20 runs, median in 23059.5, median out 22713.5; unusual input volume: about 2036 records per run, baseline 12324; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        340,
+        424
+      ],
+      "excerpt_masked": "zone_lookup: status balanced; in=32150 out=32150 missing=0 unexplained=0 abnormal=0; runs checked 13, abnormal 0; baseline of 20 runs, median in 22713.5, median out 22713.5; unusual input volume: about 2014 records per run, baseline 12127"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        341,
+        425
+      ],
+      "excerpt_masked": "late_gate: status balanced; in=32150 out=31990 late=160 missing=160 unexplained=0 abnormal=0; runs checked 13, abnormal 0; baseline of 20 runs, median in 22713.5, median out 22604.5; unusual input volume: about 2014 records per run, baseline 12127; late is inside its baseline; no code or config was available to confirm that it is declared; late is inside its baseline; no code or config was available to confirm that it is declared; late is inside its baseline; no code or config was available to confirm that it is declared; late is inside its baseline; no code or config was available to confirm that it is declared; late is inside its baseline; no code or config was available to confirm that it is declared; late is inside its baseline; no code or config was available to confirm that it is declared; late is inside its baseline; no code or config was available to confirm that it is declared; late is inside its baseline; no code or config was available to confirm that it is declared; late is inside its baseline; no code or config was available to confirm that it is declared; late is inside its baseline; no code or config was available to confirm that it is declared; late is inside its baseline; no code or config was available to confirm that it is declared; late is inside its baseline; no code or config was available to confirm that it is declared; late is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        342,
+        426
+      ],
+      "excerpt_masked": "day_counter: status balanced; in=31990 out=31990 missing=0 unexplained=0 abnormal=0; runs checked 13, abnormal 0; baseline of 20 runs, median in 22604.5, median out 22604.5; unusual input volume: about 2004 records per run, baseline 12055"
+    },
+    {
+      "id": "EV-LEDGER-0007",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        343,
+        427
+      ],
+      "excerpt_masked": "ops_board: status balanced; in=31990 out=31990 missing=0 unexplained=0 abnormal=0; runs checked 13, abnormal 0; baseline of 20 runs, median in 22604.5, median out 22604.5; unusual input volume: about 2004 records per run, baseline 12055"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) VM-90 on door_scan_intake, from 2026-05-01 08:10:00Z to 2026-05-01 08:10:00Z, 0 duplicate(s), still open. Messages: scans at 17% of the same hours yesterday"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "door_scan_intake",
+      "path": "metrics.csv",
+      "lines": [
+        104,
+        104
+      ],
+      "excerpt_masked": "door_scan_intake terminals_online: furthest value 1287, normal range 1161 to 1419 from 48 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-METRIC-0002",
+      "kind": "METRIC",
+      "source": "door_scan_intake",
+      "path": "metrics.csv",
+      "lines": [
+        103,
+        103
+      ],
+      "excerpt_masked": "door_scan_intake scans_same_date_2025: furthest value 999, normal range -44002.8015 to 79282.8015 from 48 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: completeness is 100.00%, target 98% (met)"
+    },
+    {
+      "id": "EV-LATE-0001",
+      "kind": "LATE",
+      "source": "freshness",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "160 late record(s), outcome unknown; no lateness setting found"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "d4470 at 2026-04-30 23:38:00Z: Intake: name the poll constant [unknown; location yes, timing yes, size unknown; it touches door_scan_intake, where the fault first shows; it was made 24 minutes before the onset at 2026-05-01 00:02:00Z; there is no record loss to compare it with]\nLines removed (-) and added (+) by this change:\n-setInterval(() => pullAll(terminals), 5000);\n+const POLL_MS = 5000;\n+setInterval(() => pullAll(terminals), POLL_MS);"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "d4431 at 2026-04-28 09:15:00Z: Sort the board by depot name [cleared; location no, timing unknown, size unknown; it touches ops_board, which is not door_scan_intake or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "15 components from lineage data; fault first shows at door_scan_intake; upstream ['door_scans']; downstream 13: ['scans_landed', 'scan_parser', 'scans_parsed', 'scan_unique', 'scans_once', 'zone_lookup', 'scans_zoned', 'late_gate', 'scans_on_time', 'day_counter', 'day_counts', 'ops_board', 'board_rows']"
+    },
+    {
+      "id": "EV-CALENDAR-0001",
+      "kind": "CALENDAR",
+      "source": "tickets/operations-calendar.md",
+      "path": "tickets/operations-calendar.md",
+      "lines": [
+        6,
+        6
+      ],
+      "excerpt_masked": "| 1 May | Labour Day | 10 of 58, parcel lockers and airport only |"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

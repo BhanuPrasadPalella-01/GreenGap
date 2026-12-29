@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "HX-N0GU",
+  "generated_at": "2026-12-29T16:20:45+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "The data does not show whether this is a real incident.",
+    "is_real_incident": null,
+    "failure_domain": "unclassified",
+    "severity": "none",
+    "severity_justification": "no impact was found",
+    "first_affected_component": null,
+    "onset": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {}
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "unavailable",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [
+      "no record counts in run records or logs"
+    ],
+    "hops": []
+  },
+  "changes": [
+    {
+      "id": "c93d5a8",
+      "ts": "2025-12-08 03:10:00Z",
+      "type": "commit",
+      "components": [],
+      "summary": "Fee for bulky parcels 2.10 from December",
+      "fit": {
+        "location": "unknown",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "the location of the fault is not known; it was made 330 minutes before the onset at 2025-12-08 08:40:00Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "tf-apply-1187",
+      "ts": "2025-12-04 14:26:33Z",
+      "type": "infra",
+      "components": [],
+      "summary": "Storage housekeeping: same clean-up policy for landing and scratch",
+      "fit": {
+        "location": "unknown",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "the location of the fault is not known; it was made 90.2 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "0be44fa",
+      "ts": "2025-11-19 10:05:00Z",
+      "type": "commit",
+      "components": [],
+      "summary": "Add depot VAT number to payout header",
+      "fit": {
+        "location": "unknown",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "the location of the fault is not known; it was made 454.6 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change c93d5a8 caused the incident: Fee for bulky parcels 2.10 from December",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change tf-apply-1187 caused the incident: Storage housekeeping: same clean-up policy for landing and scratch",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change 0be44fa caused the incident: Add depot VAT number to payout header",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0003"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2025-11-19 10:05:00Z",
+      "event": "change 0be44fa: Add depot VAT number to payout header",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "ts": "2025-12-04 14:26:33Z",
+      "event": "change tf-apply-1187: Storage housekeeping: same clean-up policy for landing and scratch",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2025-12-08 03:10:00Z",
+      "event": "change c93d5a8: Fee for bulky parcels 2.10 from December",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2025-12-08 08:40:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change c93d5a8 caused the incident: Fee for bulky parcels 2.10 from December",
+      "Not settled: Change tf-apply-1187 caused the incident: Storage housekeeping: same clean-up policy for landing and scratch",
+      "Not settled: Change 0be44fa caused the incident: Add depot VAT number to payout header"
+    ],
+    "could_not_check": [
+      "runs.jsonl: binary file was not read",
+      "no alerts provided",
+      "no metrics provided",
+      "no runs provided",
+      "Change c93d5a8 could not be cleared or confirmed: the location of the fault is not known; it was made 330 minutes before the onset at 2025-12-08 08:40:00Z; there is no record loss to compare it with",
+      "Change tf-apply-1187 could not be cleared or confirmed: the location of the fault is not known; it was made 90.2 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with",
+      "Change 0be44fa could not be cleared or confirmed: the location of the fault is not known; it was made 454.6 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence."
+      ],
+      "impacted_components": [],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The next run finishes, and the source and destination counts match."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-CHANGE-0002",
+        "EV-CHANGE-0003"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": null,
+      "plan": [
+        "Count the records at the source and at the destination for the affected time. The incident data does not hold these counts, so the loss is unknown.",
+        "If records are missing, rerun the failed job for that time after the fix, writing to a staging table first."
+      ],
+      "risks": [
+        "A rerun can add records twice if part of the output was already written."
+      ],
+      "validation": [
+        "The two counts match after the rerun."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [
+    {
+      "source": "lineage.json",
+      "line": 1,
+      "pattern": "hidden_unicode",
+      "text": "‮\u0000x"
+    }
+  ],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "b981f1d4dce52c5d6b5d754d184ca125261cb017ebbbd9496528be73501cb4bc",
+    "bundle_hash_after": "b981f1d4dce52c5d6b5d754d184ca125261cb017ebbbd9496528be73501cb4bc",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.0
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "service-desk",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2025-12-08T08:40:00Z complaint: Several depot owners say their weekly payout is far too low [signal time 2025-12-08 08:40:00Z]"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA unknown: no SLA was provided"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "c93d5a8 at 2025-12-08 03:10:00Z: Fee for bulky parcels 2.10 from December [unknown; location unknown, timing yes, size unknown; the location of the fault is not known; it was made 330 minutes before the onset at 2025-12-08 08:40:00Z; there is no record loss to compare it with]\nLines removed (-) and added (+) by this change:\n-bulky,1.95\n+bulky,2.10"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "infra",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "tf-apply-1187 at 2025-12-04 14:26:33Z: Storage housekeeping: same clean-up policy for landing and scratch [unknown; location unknown, timing unknown, size unknown; the location of the fault is not known; it was made 90.2 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with]\nLines removed (-) and added (+) by this change:\n-      age = 30\n+      age = 2"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "0be44fa at 2025-11-19 10:05:00Z: Add depot VAT number to payout header [unknown; location unknown, timing unknown, size unknown; the location of the fault is not known; it was made 454.6 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with]"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

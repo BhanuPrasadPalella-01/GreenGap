@@ -151,7 +151,7 @@ def foreign_service(cards, config):
 
 def own_error(cards, step, config):
     """(kind, index of the error) for a new error of this step that explains itself, else (None, its first new error)."""
-    mine = [(i, e) for i, e in enumerate(cards.errors) if e["new"] and e["level"] == "ERROR" and e["component"] == step]
+    mine = [(i, e) for i, e in enumerate(cards.errors) if e["new"] and e["component"] == step]
     kinds = {**config["triage"]["self_explaining"], "service": config["triage"]["service_failure"]}
     for kind, pattern in kinds.items():
         for i, e in mine:

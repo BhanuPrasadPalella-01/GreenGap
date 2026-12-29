@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-13-45T99_99_99Z: incident package</title>
+<style>:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
+@media (max-width: 860px) { details { overflow-x: auto; } .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
+</head>
+<body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
+<main>
+<section id="top">
+<div class="facts">
+<b>2026-13-45T99_99_99Z</b>
+<span class="status real">&#9650; Real incident</span>
+<span>Severity <b>SEV2</b></span>
+<span>Failure domain <b>unclassified</b></span>
+<span>First affected <b>repeat_remover</b></span>
+<span>Confidence <b>Low</b> <a href="#confidence">why</a></span>
+</div>
+<h1 class="clamp2">2007 of 145245 shipment scans went missing at repeat_remover. The cause is not established.</h1>
+<div class="grid">
+<div class="card">
+<h2><i class="num">1</i> Records through repeat_remover, 24 affected run(s)</h2>
+<div class="fall">
+<span class="clamp1">In</span><span class="track" title="In: 145,245"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">145,245</span><span class="soft clamp1"></span>
+<span class="clamp1">dedup removed</span><span class="track" title="dedup removed: -2,007"><i class="bad" style="left:98.62%;width:1.38%"></i></span><span class="n">-2,007</span><span class="soft clamp1">abnormal</span>
+<span class="clamp1">unexplained</span><span class="track" title="unexplained: 0"></span><span class="n">0</span><span class="soft clamp1"></span>
+<span class="clamp1">Out</span><span class="track" title="Out: 143,238"><i class="total" style="left:0.00%;width:98.62%"></i></span><span class="n">143,238</span><span class="soft clamp1"></span>
+</div>
+<p class="hops clamp1"><span class="soft">scan_validator &#10003;</span> → <b>repeat_remover &#10007;</b> → <span class="soft">sort_by_event_time &#10003;</span> → <span class="soft">zone_mapper &#10003;</span> → <b>delivery_mart_load &#10007;</b> <span class="soft">and 1 more</span> <a href="#ledger">All counts</a></p>
+</div>
+<div class="card">
+<h2><i class="num">2</i> Recent changes</h2>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>c7ec8db: Routine weekly rollout of repeat_remover, no functional difference</s></span>
+</div>
+<div class="change cleared">
+<span class="tag bad-ink">Cause of a second fault</span>
+<span class="clamp1"><b>b523ee9</b>: Bump stream-core to version 3.0</span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>26f3027: Routine weekly rollout of delivery_mart_load, no functional difference</s></span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>4fdff95: Rename a local variable in sort_by_event_time</s></span>
+</div>
+<p><a href="#changes">Reasons</a></p></div>
+<div class="card">
+<h2><i class="num">3</i> Impact</h2>
+<p class="clamp3">2007 shipment scans affected (records missing or in excess, 1.4% of input); SLA met: completeness is 98.62%, target 98% (met); 9 downstream component(s): events_unique, sort_by_event_time, parcels_ordered, zone_mapper, scans_enriched, delivery_mart_load; critical: delivery_mart=high. Score 5.</p>
+<p class="clamp1"><b>Still open:</b> Not settled: The cause is unknown. What is known: 2007 of 145245 records missing or in excess at repeat_remover</p><p><a href="#open">3 open point(s)</a></p></div>
+<div class="card">
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (escalation)</h2>
+<p class="clamp2">No fix is proposed, because the cause is not established. It first shows at repeat_remover.</p>
+<p class="clamp1"><b>Recovery:</b> Recover 2007 records that repeat_remover removed as duplicates. Read them again from tracking_checked.</p>
+<p><a href="#fix">Risks, validation and rollback</a></p>
+</div>
+</div>
+<div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
+<div class="row">
+<input class="pick" type="radio" name="pick" id="c0"><label class="button" for="c0">Approve</label>
+<input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
+<input class="pick" type="radio" name="pick" id="c2"><label class="button first" for="c2">Investigate more (recommended)</label>
+<span class="soft">Pick one to see the command that records it, or run <code>greengap serve</code> to decide on the page.</span>
+<pre class="command k0">greengap decide 2026-13-45T99_99_99Z APPROVE --by &#39;YOUR NAME&#39; --package e496d0d04ac7 --out heldout4/o13</pre>
+<pre class="command k1">greengap decide 2026-13-45T99_99_99Z REJECT --by &#39;YOUR NAME&#39; --package e496d0d04ac7 --out heldout4/o13</pre>
+<pre class="command k2">greengap decide 2026-13-45T99_99_99Z REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package e496d0d04ac7 --out heldout4/o13</pre>
+</div>
+</div>
+</section>
+
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
+<h3>Stop the leak: NOT APPLIED</h3>
+<p>No fix is proposed, because the cause is not established. It first shows at repeat_remover.</p>
+<p>Type: escalation. Repository: not known. File: not known.</p>
+<p>No diff: the cause is not established.</p>
+<h3>Fix for the separate fault in delivery_mart_load: NOT APPLIED</h3>
+<p>Revert change b523ee9 in delivery_mart_load, then roll it forward again once the problem is corrected.</p><p>Affected components: repeat_remover, events_unique, sort_by_event_time, parcels_ordered, zone_mapper, scans_enriched, delivery_mart_load, delivery_mart, ops_dashboard, hub_planning_sheet</p>
+<div class="grid"><div><h3>Risks</h3><ul><li>A fix based on a guess could make the damage worse or hide the evidence.</li><li>Records may continue to go missing while the investigation goes on.</li></ul></div><div><h3>Validation</h3><ul><li>One hypothesis is confirmed by at least two independent kinds of evidence.</li><li>The ledger balances at repeat_remover on the next run, with less than 0.5% of its input unexplained.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>None needed, because no change is proposed.</li></ul>
+<p>Evidence: <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></p>
+<h3>Recover the data: NOT APPLIED</h3>
+<ol><li>Wait until the fix is live and confirmed. The affected time runs from 2026-05-15 22:06:00Z until the fix is live.</li><li>Recover 2007 records that repeat_remover removed as duplicates. Read them again from tracking_checked.</li><li>Merge the recovered records of repeat_remover into the destination on the business key. Do not append them.</li><li>Rerun delivery_mart_load from scans_enriched for the failed runs, writing to a staging table first.</li><li>Rerun what depends on it, in this order: events_unique, sort_by_event_time, parcels_ordered, zone_mapper, scans_enriched, delivery_mart_load, delivery_mart, ops_dashboard, hub_planning_sheet.</li></ol>
+<div class="grid"><div><h3>Risks</h3><ul><li>Nothing in the incident data shows that repeat_remover can be rerun safely, so a rerun could add records twice.</li><li>Reports built from the affected time will change. Tell the people who use them.</li></ul></div><div><h3>Validation</h3><ul><li>The recovery accounts for all 2007 affected records found so far, plus any from runs after this analysis.</li><li>The ledger balances at repeat_remover on the next run, with less than 0.5% of its input unexplained.</li><li>No business key appears twice in the destination for the affected time.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Keep a copy of the affected destination data before the first write.</li><li>If the counts do not match, restore that copy and delete the staging data.</li></ul>
+<p>Evidence: <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></p>
+</details>
+
+<details id="confidence" open><summary>Confidence: Low <span class="about">Why it is this sure</span></summary>
+<p>Fixed rules set this level. The model does not rate itself.</p>
+<ol><li>No hypothesis is confirmed, so GreenGap abstains and asks for more investigation.</li></ol>
+</details>
+
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
+<h3>Open points</h3><ul><li>Not settled: The cause is unknown. What is known: 2007 of 145245 records missing or in excess at repeat_remover</li></ul><h3>Could not check</h3><ul><li>manifest field &#39;window&#39; is not an object and was ignored</li><li>no metrics provided</li></ul></details>
+
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
+<table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
+<tr><td>H1</td><td>rejected</td><td>Change c7ec8db caused the incident: Routine weekly rollout of repeat_remover, no functional difference</td><td></td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td>H2</td><td>rejected</td><td>Change b523ee9 caused the incident: Bump stream-core to version 3.0</td><td></td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td>H3</td><td>rejected</td><td>Change 26f3027 caused the incident: Routine weekly rollout of delivery_mart_load, no functional difference</td><td></td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+<tr><td>H4</td><td>rejected</td><td>Change 4fdff95 caused the incident: Rename a local variable in sort_by_event_time</td><td></td><td><a href="#EV-CHANGE-0004">EV-CHANGE-0004</a></td></tr>
+<tr><td>H5</td><td>open</td><td>The cause is unknown. What is known: 2007 of 145245 records missing or in excess at repeat_remover</td><td><a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></td><td></td></tr>
+</table>
+</details>
+
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
+<p>No root cause was established.</p><p><b>Another fault</b> at the same time: delivery_mart_load has a second, separate fault, failed with no output. Cause: change b523ee9: Bump stream-core to version 3.0 (it touches delivery_mart_load, where the fault first shows; it was made 42 minutes before the onset at 2026-05-16 18:12:00Z; no records were lost, but the change and the error share stream-core) <a href="#EV-OTHERFAULT-0001">EV-OTHERFAULT-0001</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a> <a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></p><ol></ol>
+<h3>Symptoms</h3>
+<ul><li>repeat_remover: 2007 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></li><li>delivery_mart_load: job failed with no output <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></li><li>new error in delivery_mart_load, 4 time(s): 2026-05-16T18:05:00Z ERROR delivery_mart_load TypeError raised by stream-core: write() got an unexpected keyword argument &#39;mode&#39; <a href="#EV-ERROR-0001">EV-ERROR-0001</a></li></ul>
+</details>
+
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
+<table><tr><td>2026-05-15 22:06:00Z</td><td>first abnormal run at repeat_remover</td><td><a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></td></tr>
+<tr><td>2026-05-16 18:05:00Z</td><td>first new error in delivery_mart_load</td><td><a href="#EV-ERROR-0001">EV-ERROR-0001</a></td></tr>
+<tr><td>2026-05-16 22:00:00Z</td><td>signal raised</td><td><a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></td></tr>
+</table>
+</details>
+
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
+<table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>c7ec8db</b> (deploy, 2026-05-16 17:41:00Z)<br>Routine weekly rollout of repeat_remover, no functional difference</td><td>cleared</td><td>yes</td><td>no</td><td>unknown</td><td>it was made at 2026-05-16 17:41:00Z, after the onset at 2026-05-15 22:06:00Z</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td><b>b523ee9</b> (commit, 2026-05-16 17:30:00Z)<br>Bump stream-core to version 3.0</td><td>cleared</td><td>no</td><td>no</td><td>unknown</td><td>it touches delivery_mart_load, which is not repeat_remover or upstream of it; it was made at 2026-05-16 17:30:00Z, after the onset at 2026-05-15 22:06:00Z</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td><b>26f3027</b> (deploy, 2026-05-13 18:00:00Z)<br>Routine weekly rollout of delivery_mart_load, no functional difference</td><td>cleared</td><td>no</td><td>unknown</td><td>unknown</td><td>it touches delivery_mart_load, which is not repeat_remover or upstream of it</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+<tr><td><b>4fdff95</b> (commit, 2026-05-13 01:00:00Z)<br>Rename a local variable in sort_by_event_time</td><td>cleared</td><td>no</td><td>unknown</td><td>unknown</td><td>it touches sort_by_event_time, which is not repeat_remover or upstream of it</td><td><a href="#EV-CHANGE-0004">EV-CHANGE-0004</a></td></tr>
+</table>
+</details>
+
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
+<p>divergent. </p>
+<table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
+<tr><td>hub_feed_reader</td><td>balanced</td><td>145,965</td><td>145,965</td><td></td><td>0</td><td></td></tr>
+<tr><td>scan_validator</td><td>balanced</td><td>145,965</td><td>145,245</td><td>rejected 720</td><td>0</td><td>rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</td></tr>
+<tr><td>repeat_remover</td><td>logged loss</td><td>145,245</td><td>143,238</td><td>dedup removed 2,007</td><td>0</td><td>dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it</td></tr>
+<tr><td>sort_by_event_time</td><td>balanced</td><td>143,238</td><td>143,080</td><td>late 158</td><td>0</td><td>late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline</td></tr>
+<tr><td>zone_mapper</td><td>balanced</td><td>143,080</td><td>141,010</td><td>filtered 2,070</td><td>0</td><td>filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline</td></tr>
+<tr><td>delivery_mart_load</td><td>zero output job failed</td><td>23,535</td><td>0</td><td></td><td>unknown</td><td>the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost</td></tr>
+</table>
+</details>
+
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
+<h3>Signs of a real incident</h3><ul><li>repeat_remover: 2007 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></li><li>delivery_mart_load: job failed with no output <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></li><li>new error in delivery_mart_load, 4 time(s): 2026-05-16T18:05:00Z ERROR delivery_mart_load TypeError raised by stream-core: write() got an unexpected keyword argument &#39;mode&#39; <a href="#EV-ERROR-0001">EV-ERROR-0001</a></li></ul>
+<h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
+<h3>Alert groups</h3><ul><li>1 alert(s) on delivery_mart_load, 2026-05-16 19:30:00Z to 2026-05-16 19:30:00Z, 0 duplicate(s): delivery_mart_load failed <a href="#EV-ALERT-0001">EV-ALERT-0001</a></li></ul>
+</details>
+
+
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
+<div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-monitor</span><pre>2026-05-16T22:00:00Z row_count: delivery_mart looks incomplete compared with scanner_topic [signal time 2026-05-16 22:00:00Z]</pre></div>
+<div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 37 to 175</span><pre>hub_feed_reader: status balanced; in=145965 out=145965 missing=0 unexplained=0 abnormal=0; runs checked 24, abnormal 0; baseline of 6 runs, median in 6362, median out 6362</pre></div>
+<div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 38 to 176</span><pre>scan_validator: status balanced; in=145965 out=145245 rejected=720 missing=720 unexplained=0 abnormal=0; runs checked 24, abnormal 0; baseline of 6 runs, median in 6362, median out 6333; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0003"><b>EV-LEDGER-0003</b> <span class="soft">runs.jsonl, line 39 to 177</span><pre>repeat_remover: status logged_loss; in=145245 out=143238 dedup_removed=2007 missing=2007 unexplained=0 abnormal=2007; runs checked 24, abnormal 24; onset 2026-05-15 22:06:00Z; baseline of 6 runs, median in 6333, median out 6248.5; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it</pre></div>
+<div class="evidence" id="EV-LEDGER-0004"><b>EV-LEDGER-0004</b> <span class="soft">runs.jsonl, line 40 to 178</span><pre>sort_by_event_time: status balanced; in=143238 out=143080 late=158 missing=158 unexplained=0 abnormal=0; runs checked 24, abnormal 0; baseline of 6 runs, median in 6248.5, median out 6242; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0005"><b>EV-LEDGER-0005</b> <span class="soft">runs.jsonl, line 41 to 179</span><pre>zone_mapper: status balanced; in=143080 out=141010 filtered=2070 missing=2070 unexplained=0 abnormal=0; runs checked 24, abnormal 0; baseline of 6 runs, median in 6242, median out 6154.5; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0006"><b>EV-LEDGER-0006</b> <span class="soft">runs.jsonl, line 162 to 180</span><pre>delivery_mart_load: status zero_output_job_failed; in=23535 out=0 missing=23535 unexplained=None abnormal=0; runs checked 24, abnormal 4; onset 2026-05-16 18:12:00Z; baseline of 6 runs, median in 6154.5, median out 6154.5; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost</pre></div>
+<div class="evidence" id="EV-ERROR-0001"><b>EV-ERROR-0001</b> <span class="soft">logs/delivery_mart_load.log, line 7</span><pre>ERROR seen 4 time(s) in the window (first 2026-05-16 18:05:00Z, last 2026-05-16 21:05:00Z), 0 before it. Example: 2026-05-16T18:05:00Z ERROR delivery_mart_load TypeError raised by stream-core: write() got an unexpected keyword argument &#39;mode&#39;</pre></div>
+<div class="evidence" id="EV-ALERT-0001"><b>EV-ALERT-0001</b> <span class="soft">alerts.jsonl, line 1</span><pre>1 alert(s) AL-50948 on delivery_mart_load, from 2026-05-16 19:30:00Z to 2026-05-16 19:30:00Z, 0 duplicate(s), still open. Messages: delivery_mart_load failed</pre></div>
+<div class="evidence" id="EV-SLA-0001"><b>EV-SLA-0001</b> <span class="soft">sla</span><pre>SLA met: completeness is 98.62%, target 98% (met)</pre></div>
+<div class="evidence" id="EV-LATE-0001"><b>EV-LATE-0001</b> <span class="soft">freshness</span><pre>158 late record(s), outcome unknown; allowed_lateness 45 minutes at repo_snapshot/jobs/sort_by_event_time.yaml:5</pre></div>
+<div class="evidence" id="EV-CHANGE-0001"><b>EV-CHANGE-0001</b> <span class="soft">changes.jsonl, line 4</span><pre>c7ec8db at 2026-05-16 17:41:00Z: Routine weekly rollout of repeat_remover, no functional difference [cleared; location yes, timing no, size unknown; it was made at 2026-05-16 17:41:00Z, after the onset at 2026-05-15 22:06:00Z]</pre></div>
+<div class="evidence" id="EV-CHANGE-0002"><b>EV-CHANGE-0002</b> <span class="soft">changes.jsonl, line 3</span><pre>b523ee9 at 2026-05-16 17:30:00Z: Bump stream-core to version 3.0 [cleared; location no, timing no, size unknown; it touches delivery_mart_load, which is not repeat_remover or upstream of it; it was made at 2026-05-16 17:30:00Z, after the onset at 2026-05-15 22:06:00Z]</pre></div>
+<div class="evidence" id="EV-CHANGE-0003"><b>EV-CHANGE-0003</b> <span class="soft">changes.jsonl, line 2</span><pre>26f3027 at 2026-05-13 18:00:00Z: Routine weekly rollout of delivery_mart_load, no functional difference [cleared; location no, timing unknown, size unknown; it touches delivery_mart_load, which is not repeat_remover or upstream of it]</pre></div>
+<div class="evidence" id="EV-CHANGE-0004"><b>EV-CHANGE-0004</b> <span class="soft">changes.jsonl, line 1</span><pre>4fdff95 at 2026-05-13 01:00:00Z: Rename a local variable in sort_by_event_time [cleared; location no, timing unknown, size unknown; it touches sort_by_event_time, which is not repeat_remover or upstream of it]</pre></div>
+<div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>15 components from lineage data; fault first shows at repeat_remover; upstream [&#39;tracking_checked&#39;, &#39;scan_validator&#39;, &#39;parcel_events&#39;, &#39;hub_feed_reader&#39;, &#39;scanner_topic&#39;]; downstream 9: [&#39;events_unique&#39;, &#39;sort_by_event_time&#39;, &#39;parcels_ordered&#39;, &#39;zone_mapper&#39;, &#39;scans_enriched&#39;, &#39;delivery_mart_load&#39;, &#39;delivery_mart&#39;, &#39;ops_dashboard&#39;, &#39;hub_planning_sheet&#39;]</pre></div>
+<div class="evidence" id="EV-OTHERFAULT-0001"><b>EV-OTHERFAULT-0001</b> <span class="soft">runs.jsonl</span><pre>delivery_mart_load, failed with no output. Cause: change b523ee9: Bump stream-core to version 3.0 (it touches delivery_mart_load, where the fault first shows; it was made 42 minutes before the onset at 2026-05-16 18:12:00Z; no records were lost, but the change and the error share stream-core)</pre></div>
+</details>
+
+<details id="trace"><summary>Trace: 15 steps <span class="about">Each step GreenGap took</span></summary>
+<table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;2026-13-45T99_99_99Z&#34;, &#34;bundle_hash&#34;: &#34;6f60f9a8341feb9e377dfd58bb8c291ec90547e9d6c484ab4814ad43dca0eb2c&#34;, &#34;content_hash&#34;: &#34;11802402c3178cb876eb3bd08828e5ac137c9a702fd16bf13705c54404c66a4d&#34;, &#34;provider&#34;: &#34;none&#34;, &#34;model&#34;: null, &#34;version&#34;: &#34;0.2.0&#34;, &#34;quick&#34;: false}</code></td></tr>
+<tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;repeat_remover: 2007 records missing or in excess (logged_loss)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0003&#34;]}, {&#34;text&#34;: &#34;delivery_mart_load: job failed with no output&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0006&#34;]}, {&#34;text&#34;: &#34;new error in delivery_mart_load, 4 time(s): 2026-05-16T18:05:00Z ERROR delivery_mart_load TypeError raised by stream-core: write() got an unexpecte [cut]</code></td></tr>
+<tr><td>3</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the model is switched off&#34;}</code></td></tr>
+<tr><td>4</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;statement&#34;: &#34;Change c7ec8db caused the incident: Routine weekly rollout of repeat_remover, no functional difference&#34;}</code></td></tr>
+<tr><td>5</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0001&#34;]}</code></td></tr>
+<tr><td>6</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;statement&#34;: &#34;Change b523ee9 caused the incident: Bump stream-core to version 3.0&#34;}</code></td></tr>
+<tr><td>7</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0002&#34;]}</code></td></tr>
+<tr><td>8</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;statement&#34;: &#34;Change 26f3027 caused the incident: Routine weekly rollout of delivery_mart_load, no functional difference&#34;}</code></td></tr>
+<tr><td>9</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0003&#34;]}</code></td></tr>
+<tr><td>10</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H4&#34;, &#34;statement&#34;: &#34;Change 4fdff95 caused the incident: Rename a local variable in sort_by_event_time&#34;}</code></td></tr>
+<tr><td>11</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H4&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0004&#34;]}</code></td></tr>
+<tr><td>12</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H5&#34;, &#34;statement&#34;: &#34;The cause is unknown. What is known: 2007 of 145245 records missing or in excess at repeat_remover&#34;}</code></td></tr>
+<tr><td>13</td><td>diagnosis</td><td><code>{&#34;decided_by&#34;: &#34;rules&#34;, &#34;confidence&#34;: &#34;Low&#34;, &#34;abstain&#34;: true, &#34;rule_trace&#34;: [&#34;No hypothesis is confirmed, so GreenGap abstains and asks for more investigation.&#34;], &#34;guards&#34;: [{&#34;guard&#34;: &#34;coverage&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;every type of evidence was read&#34;}, {&#34;guard&#34;: &#34;grounding&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;the conclusion cites real evidence, and its numbers appear there&#34;}, {&#34;guard&#34;: &#34;consistency&#34;, [cut]</code></td></tr>
+<tr><td>14</td><td>remediation</td><td><code>{&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;playbook&#34;: &#34;unclassified&#34;, &#34;caution&#34;: null, &#34;recommended_decision&#34;: &#34;REQUEST_MORE_INVESTIGATION&#34;, &#34;stop_the_leak&#34;: {&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;type&#34;: &#34;escalation&#34;, &#34;repo&#34;: null, &#34;file&#34;: null, &#34;change_summary&#34;: &#34;No fix is proposed, because the cause is not established. It first shows at repeat_remover.&#34;, &#34;proposed_diff&#34;: null, &#34;tried_on_copy&#34;: [], &#34;diff_note&#34;: &#34;No diff: th [cut]</code></td></tr>
+<tr><td>15</td><td>run end</td><td><code>{&#34;usage&#34;: {&#34;llm_calls&#34;: 0, &#34;tool_calls&#34;: 0, &#34;tokens_in&#34;: 0, &#34;tokens_out&#34;: 0, &#34;agent_seconds&#34;: 0.0, &#34;wall_clock_s&#34;: 0.2}, &#34;bundle_hash&#34;: &#34;6f60f9a8341feb9e377dfd58bb8c291ec90547e9d6c484ab4814ad43dca0eb2c&#34;, &#34;unchanged&#34;: true}</code></td></tr>
+</table>
+<p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
+</details>
+
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
+<p>Decided by fixed rules, because the model is switched off. Mode: no llm. Provider: none.</p>
+<p>0 model calls, 0 tool calls, 0 tokens in, 0 tokens out, 0.2 seconds.</p>
+<p>Incident files unchanged. Hash before: <code>6f60f9a8341feb9e377dfd58bb8c291ec90547e9d6c484ab4814ad43dca0eb2c</code>. After: <code>6f60f9a8341feb9e377dfd58bb8c291ec90547e9d6c484ab4814ad43dca0eb2c</code>.</p>
+<p>Blocked actions: 0.</p>
+<h3>Checks on the diagnosis</h3>
+<ul><li>coverage: passed, every type of evidence was read</li><li>grounding: passed, the conclusion cites real evidence, and its numbers appear there</li><li>consistency: passed, the verdict, the hypotheses and the root cause agree</li><li>suspect: passed, no strong suspect was ignored or left undecided</li></ul>
+<p>Masked values: name 4.</p>
+<p>GreenGap 0.2.0, 2026-12-29T16:20:29+00:00. Package <code>e496d0d04ac7d3c281cabfa7260d5847938ba6fba49286dc7a19dc326e1ee384</code>. <a href="package.json">package.json</a></p>
+</details>
+</main>
+</body>
+</html>
