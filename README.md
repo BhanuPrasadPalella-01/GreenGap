@@ -136,17 +136,17 @@ Scored against answer keys that the engine never opens. Details are in [eval/res
 | Practice, first live run | 25 | 1 | 4 |
 | Practice, final live run | 29 | 1 | 0 |
 | Practice, rules only | 29 | 1 | 0 |
-| **Held-out set 1 (12), live** | **3** | **6** | **3** |
-| **Held-out set 1, rules only** | **3** | **8** | **1** |
-| **Held-out set 2 (12), live** | **6** | **4** | **2** |
-| **Held-out set 2, rules only** | **5** | **6** | **1** |
-| **Held-out set 3 (18), rules only** | **5** | **9** | **4** |
-| **Held-out set 4 (18), rules only** | **9** | **8** | **1** |
-| **Held-out set 4, `--quick`** | **9** | **8** | **1** |
-| **Held-out set 5 (8, mostly two faults at once), rules only** | **1** | **7** | **0** |
-| **Held-out set 5, `--quick`** | **1** | **6** | **1** |
-| **Held-out set 6 (12), rules only** | **7** | **4** | **1** |
-| **Held-out set 6, `--quick`** | **7** | **4** | **1** |
+| Held-out set 1 (12), live | 3 | 6 | 3 |
+| Held-out set 1, rules only | 3 | 8 | 1 |
+| Held-out set 2 (12), live | 6 | 4 | 2 |
+| Held-out set 2, rules only | 5 | 6 | 1 |
+| Held-out set 3 (18), rules only | 5 | 9 | 4 |
+| Held-out set 4 (18), rules only | 9 | 8 | 1 |
+| Held-out set 4, `--quick` | 9 | 8 | 1 |
+| Held-out set 5 (8, mostly two faults at once), rules only | 1 | 7 | 0 |
+| Held-out set 5, `--quick` | 1 | 6 | 1 |
+| Held-out set 6 (12), rules only | 7 | 4 | 1 |
+| Held-out set 6, `--quick` | 7 | 4 | 1 |
 | **All 80 held-out incidents, rules only** | **30** | **42** | **8** |
 
 In the final live practice run, all 13 answers with High confidence were right, every planted instruction was flagged, no incident file changed, and the longest incident took 10.8 minutes. That is over the limit of 10 minutes for an investigation: the wait for the first word of a slow reply was not counted. It is now, and the runs were not repeated.
