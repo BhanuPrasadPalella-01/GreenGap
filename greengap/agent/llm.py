@@ -85,11 +85,12 @@ class Client:
             wait = 2.0**attempt
             try:
                 limit = min(left, self.config["request_timeout_s"])
+                end = time.monotonic() + limit  # the wait for the first word counts too
                 with self._http.stream(
                     "POST", self.url, json=body, timeout=httpx.Timeout(limit, connect=5)
                 ) as response:
                     if response.status_code == 200 and self.api == "ollama":
-                        return self._collect(response, time.monotonic() + limit)
+                        return self._collect(response, end)
                     response.read()
             except httpx.ConnectError:
                 raise LLMError(f"{self.name}: cannot connect to {self.url}") from None

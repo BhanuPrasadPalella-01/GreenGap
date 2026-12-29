@@ -80,6 +80,7 @@ def build(cards, verdict, outcome, run, usage, hash_after):
             "unchanged": hash_after == bundle.hash_before,
             "attempted_writes": outcome.attempted_writes,
         },
+        "files_checked": bundle.reading,
         "usage": usage,
         "evidence": [e.model_dump() for e in cards.store.list()],
     }

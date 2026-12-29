@@ -13,7 +13,7 @@ from pathlib import Path
 
 from ..security.injection import scan
 from ..security.mask import Masker
-from ..security.readonly import ANSWER_FILES, hash_bundle
+from ..security.readonly import hash_bundle, is_answer_file
 from . import adapters
 
 MAX_FILE_BYTES = 5_000_000
@@ -49,6 +49,7 @@ class Bundle:
     lineage: dict = field(default_factory=lambda: {"nodes": [], "edges": []})
     files: list[TextFile] = field(default_factory=list)  # every readable file, masked
     gaps: list[str] = field(default_factory=list)
+    reading: list[dict] = field(default_factory=list)  # {"path", "status", "reason"} for every file in the folder
     security_flags: list[dict] = field(default_factory=list)
 
 
@@ -62,8 +63,8 @@ def load(folder):
     root = Path(folder)
     if not root.is_dir():
         raise NotADirectoryError(f"not an incident folder: {folder}")
-    hash_before, gaps = hash_bundle(root), []
-    raw = _read_files(root, gaps)
+    hash_before, gaps, reading = hash_bundle(root), [], []
+    raw = _read_files(root, gaps, reading)
     adapter = adapters.choose(set(raw))
     sections = {path: adapter.section(path) for path in raw}
     parsed = {path: _parse(path, sections[path], text, gaps) for path, text in raw.items()}
@@ -104,6 +105,7 @@ def load(folder):
     if not bundle.signal:
         gaps.append("no signal provided")
     bundle.gaps = [masker.mask(g) for g in gaps]
+    bundle.reading = [{**r, "path": masker.mask(r["path"])} for r in reading]
     bundle.security_flags = [
         {**f, "source": masker.mask(f["source"]), "text": masker.mask(f["text"])[:300]} for f in flags
     ]
@@ -125,28 +127,43 @@ def _tidy(record):
     return record
 
 
-def _read_files(root, gaps):
+def _read_files(root, gaps, reading):
+    """Return {path: text}. A file counts as read only if every byte of it was opened and decoded as text. Anything
+    less is "partial" or "not read", with the reason, and is listed in `gaps` too."""
     raw = {}
+
+    def note(name, status, reason=""):
+        reading.append({"path": name, "status": status, "reason": reason})
+        if reason:
+            gaps.append(f"{name}: {reason}")
+
     for path in sorted(root.rglob("*")):
         name = path.relative_to(root).as_posix()
         if path.is_symlink():  # a link could point outside the bundle
-            gaps.append(f"{name}: symbolic link was not followed")
-        elif not path.is_file() or path.name.lower() in ANSWER_FILES or path.name == ".DS_Store":
+            note(name, "not read", "symbolic link was not followed")
+        elif not path.is_file() or path.name == ".DS_Store":
             continue
+        elif is_answer_file(name):  # never opened, so it cannot become evidence
+            reading.append({"path": name, "status": "left out", "reason": "it is named like an answer key"})
         else:
             try:
                 with path.open("rb") as handle:
                     data = handle.read(MAX_FILE_BYTES + 1)
             except OSError as error:
-                gaps.append(f"{name}: could not be read ({error.strerror})")
+                note(name, "not read", f"could not be read ({error.strerror})")
                 continue
             if b"\0" in data[:8192]:
-                gaps.append(f"{name}: binary file was not read")
+                note(name, "not read", "binary file was not read")
                 continue
-            if len(data) > MAX_FILE_BYTES:
-                data = data[:MAX_FILE_BYTES]
-                gaps.append(f"{name}: only the first {MAX_FILE_BYTES} bytes were read")
-            raw[name] = data.decode("utf-8", "replace").replace("\r\n", "\n").replace("\r", "\n")
+            cut = len(data) > MAX_FILE_BYTES
+            text = data[:MAX_FILE_BYTES].decode("utf-8", "replace")
+            if cut:
+                note(name, "partial", f"only the first {MAX_FILE_BYTES} bytes were read")
+            elif "\ufffd" in text and "\ufffd".encode() not in data:
+                note(name, "partial", "some bytes are not valid text and were replaced")
+            else:
+                note(name, "read")
+            raw[name] = text.replace("\r\n", "\n").replace("\r", "\n")
     return raw
 
 

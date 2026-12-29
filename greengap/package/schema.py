@@ -122,6 +122,12 @@ class Flag(Strict):
     text: str
 
 
+class FileRead(Strict):
+    path: str
+    status: Literal["read", "partial", "not read", "left out"]
+    reason: str
+
+
 class Proof(Strict):
     bundle_hash_before: str
     bundle_hash_after: str
@@ -164,6 +170,7 @@ class Package(Strict):
     security_flags: list[Flag]
     masking_summary: dict[str, int]
     readonly_proof: Proof
+    files_checked: list[FileRead] = []  # every file in the incident folder, and whether all of it was read
     usage: Usage
     evidence: list[Evidence]
     decision: Choice = Choice()

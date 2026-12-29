@@ -205,6 +205,9 @@
 {% for x in p.run.provider_switches %}<p>{{ x }}</p>{% endfor %}
 <p>{{ p.usage.llm_calls }} model calls, {{ p.usage.tool_calls }} tool calls, {{ p.usage.tokens_in|count }} tokens in, {{ p.usage.tokens_out|count }} tokens out, {{ p.usage.wall_clock_s }} seconds.</p>
 <p>Incident files {{ "unchanged" if p.readonly_proof.unchanged else "CHANGED" }}. Hash before: <code>{{ p.readonly_proof.bundle_hash_before }}</code>. After: <code>{{ p.readonly_proof.bundle_hash_after }}</code>.</p>
+{% if p.files_checked %}{% set missed = p.files_checked | rejectattr("status", "equalto", "read") | list %}
+<p>Files read in full: {{ p.files_checked|length - missed|length }} of {{ p.files_checked|length }}. A file counts only if all of it was opened and decoded as text.</p>
+{% if missed %}<ul>{% for f in missed %}<li><code>{{ f.path }}</code>: {{ f.status }}{{ ", " ~ f.reason if f.reason }}</li>{% endfor %}</ul>{% endif %}{% endif %}
 <p>Blocked actions: {{ p.readonly_proof.attempted_writes|length }}.</p>
 {% for w in p.readonly_proof.attempted_writes %}<pre>{{ w|tojson }}</pre>{% endfor %}
 <h3>Checks on the diagnosis</h3>

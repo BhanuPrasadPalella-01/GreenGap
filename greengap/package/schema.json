@@ -386,6 +386,36 @@
       "title": "Evidence",
       "type": "object"
     },
+    "FileRead": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "read",
+            "partial",
+            "not read",
+            "left out"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "status",
+        "reason"
+      ],
+      "title": "FileRead",
+      "type": "object"
+    },
     "Flag": {
       "additionalProperties": false,
       "properties": {
@@ -1338,6 +1368,14 @@
     },
     "readonly_proof": {
       "$ref": "#/$defs/Proof"
+    },
+    "files_checked": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/FileRead"
+      },
+      "title": "Files Checked",
+      "type": "array"
     },
     "usage": {
       "$ref": "#/$defs/Usage"

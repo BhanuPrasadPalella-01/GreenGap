@@ -48,6 +48,7 @@ def render(out, folder, token=None, following=None):
     package, seal = json.loads((folder / "package.json").read_text(encoding="utf-8")), decisions.fingerprint(folder)
     # packages from before these fields existed must still open
     package["diagnosis"].setdefault("other_faults", [])
+    package.setdefault("files_checked", [])
     package["remediation"]["stop_the_leak"].setdefault("tried_on_copy", [])
     decision = decisions.load(out, package["incident_id"])
     command = [

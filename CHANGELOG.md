@@ -1,5 +1,14 @@
 # Changelog
 
+## File coverage and time limit (29 Dec 2026)
+
+- The package lists every file with whether it was read in full. A file with invalid characters was counted as read before. Files that were not read in full limit confidence to Medium.
+- Files and folders named like an answer key, such as `answers.json` or `answer_key.md`, are never opened. Before, only `answer.json` was.
+- The 10-minute limit includes the wait for the first word of a reply. One practice run had taken 10.8 minutes.
+- The Level 1 agent refuses an answer until every file was read. This was added after the Level 1 submission.
+
+The diagnosis scores did not change on any set.
+
 ## Second faults explained, and logged losses linked to edits (29 Dec 2026)
 
 - A second fault is explained by its own change or error, and gets its own draft fix. A failure without such a sign is described as one that may follow from the first.

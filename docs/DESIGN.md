@@ -56,7 +56,7 @@ Claims that cite unknown evidence, or numbers that are not in the evidence they 
 
 | Guard | Rejects |
 |---|---|
-| Coverage | An answer given before every type of evidence was opened |
+| Coverage | An answer given before every type of evidence was opened. Files are checked apart from this: see below |
 | Grounding | A root cause whose evidence was removed, or that rests only on the alert, the SLA, the lineage or, without a change, on counts |
 | Consistency | A verdict, hypotheses and root cause that disagree |
 | Change | A change that does not exist, was cleared, or has nothing that connects it to the effect |
@@ -70,6 +70,17 @@ A rejected answer goes back to the model with the reason. After three rejections
 With `--quick`, the rules diagnose first. If they leave a real incident open, `judge.py` asks the model one narrow question about each open change at the right place and time that has a recorded edit: what does this edit do to the records? Code compares the predicted effect with the measured one. Then it asks again with the edit turned round and without its description. A model that expects the same damage from both directions did not read the edit, so its answer is dropped. A change is named only if exactly one passes, it goes through the same checks, and confidence stays at Medium or lower.
 
 We tested this on 40 incidents with the true cause removed. Without the second question the model blamed an innocent change in 2 of them, and with it in none. After later fixes the count was 0 of 53, but the model was asked in only 4 of those. The second question also costs right answers: on set 3 the model found 4 changes without it and 2 with it.
+
+## Which files were read
+
+Two checks answer two questions. The loader opens every file in the incident folder before the model starts, and the package lists the result for each one in `files_checked`:
+
+- **read**: every byte was opened and decoded as text.
+- **partial**: the file is over 5 MB, or some bytes are not valid text.
+- **not read**: a binary file, a symbolic link, or a file that could not be opened.
+- **left out**: a file or folder named like an answer key. It is never opened.
+
+A file that is partial or not read limits confidence to Medium. The coverage check is about the model: it must open every type of evidence that the code found, but not every file.
 
 ## Confidence
 
@@ -102,7 +113,7 @@ Text is masked while it is loaded, so the model, the trace and the report only s
 
 ## Efficiency
 
-The final live run used a median of 142 seconds and about 20,000 tokens per incident on a laptop, with `qwen2.5:7b`. The longest took 645 seconds. The caps are 25 model calls, 40 tool calls, 250,000 tokens and 10 minutes for the investigation. Rules alone take about 0.1 seconds.
+The final live run used a median of 142 seconds and about 20,000 tokens per incident on a laptop, with `qwen2.5:7b`. The longest took 645 seconds, because a slow reply could run past the limit. The wait for its first word now counts. The caps are 25 model calls, 40 tool calls, 250,000 tokens and 10 minutes for the investigation. Rules alone take about 0.1 seconds.
 
 ## Evaluation
 

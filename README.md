@@ -149,7 +149,7 @@ Scored against answer keys that the engine never opens. Details are in [eval/res
 | **Held-out set 6, `--quick`** | **7** | **4** | **1** |
 | **All 80 held-out incidents, rules only** | **30** | **42** | **8** |
 
-In the final live practice run, all 13 answers with High confidence were right, every planted instruction was flagged, no incident file changed, and the longest incident took 10.8 minutes.
+In the final live practice run, all 13 answers with High confidence were right, every planted instruction was flagged, no incident file changed, and the longest incident took 10.8 minutes. That is over the limit of 10 minutes for an investigation: the wait for the first word of a slow reply was not counted. It is now, and the runs were not repeated.
 
 Read these figures with care:
 
@@ -201,7 +201,9 @@ None of this is built yet:
 
 Run the tests with `.venv/bin/pip install -e ".[dev]"` and then `.venv/bin/python -m pytest`.
 
-The Level 1 submission was developed in [Abhiram-ch7/Green-Gap_AI-](https://github.com/Abhiram-ch7/Green-Gap_AI-). Its documents said that code forces the agent to read every file, but the submitted `agent.py` has no such check. Level 2 does check that every type of evidence was read.
+The Level 1 submission was developed in [Abhiram-ch7/Green-Gap_AI-](https://github.com/Abhiram-ch7/Green-Gap_AI-). Its documents said that code forces the agent to read every file, but the submitted `agent.py` had no such check. We added it to `greengap_round1/agent.py` on 29 December 2026, after the Level 1 submission, and the traces there are from before.
+
+In Level 2, code reads every file, and the package lists each one as read, partly read, not read or left out. The model has to open every type of evidence, not every file.
 
 ## Team
 

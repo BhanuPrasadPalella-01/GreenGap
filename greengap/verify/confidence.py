@@ -89,7 +89,9 @@ def rate(diagnosis, cards, guard_results, config):
         limit(1, f"a model, and not a count or a log line, connects change {change['id']} to the effect")
     if change and change["fit"]["timing"] != "yes":
         limit(1, f"it is not shown that the trouble began right after change {change['id']}")
-    clean = not against and not failed and not rival
+    if missed := [r["path"] for r in cards.bundle.reading if r["status"] in ("partial", "not read")]:
+        limit(1, f"{len(missed)} file(s) were not read in full ({', '.join(missed[:3])})")
+    clean = not against and not failed and not rival and not missed
     if ledger.status == "divergent":
         if pct <= rules["max_unexplained_pct_for_high"]:
             trace.append(f"The ledger explains the loss: {pct:g}% is unexplained.")
