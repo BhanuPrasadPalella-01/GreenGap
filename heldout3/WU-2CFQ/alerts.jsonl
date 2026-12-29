@@ -1,0 +1,2 @@
+{"id": "PD-611", "ts": "2026-08-05T08:30:00Z", "source": "pagerduty", "name": "dedupe rate", "severity": "medium", "component": "return_dedupe", "message": "share of repeats above 10% for 2 hours", "status": "open"}
+{"id": "PD-618", "ts": "2026-08-05T09:21:00Z", "source": "pagerduty", "name": "job failed", "severity": "high", "component": "merchant_push", "message": "merchant_push exit code 4", "status": "open"}

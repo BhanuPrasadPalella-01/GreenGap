@@ -1,0 +1,12 @@
+2026/08/05 03:09:00 job_id=bq_2bcaaf91 statement ok, read 7652, inserted 7557, dropped as repeat 95
+2026/08/05 04:09:00 job_id=bq_c4e393f9 statement ok, read 8373, inserted 8267, dropped as repeat 106
+2026/08/05 05:09:00 job_id=bq_184719af statement ok, read 10264, inserted 10154, dropped as repeat 110
+2026/08/05 06:09:00 job_id=bq_ea9d605e statement ok, read 11354, inserted 6942, dropped as repeat 4412
+2026/08/05 07:09:00 job_id=bq_88808f71 statement ok, read 13952, inserted 8899, dropped as repeat 5053
+2026/08/05 08:09:00 job_id=bq_b4460a28 statement ok, read 15669, inserted 9291, dropped as repeat 6378
+2026/08/05 09:09:00 job_id=bq_c89831d9 statement ok, read 16225, inserted 10298, dropped as repeat 5927
+2026/08/05 10:09:00 job_id=bq_f88fd88f statement ok, read 19022, inserted 11327, dropped as repeat 7695
+2026/08/05 11:09:00 job_id=bq_70fda689 statement ok, read 19314, inserted 12062, dropped as repeat 7252
+2026/08/05 12:09:00 job_id=bq_dbb2b689 statement ok, read 21391, inserted 13217, dropped as repeat 8174
+2026/08/05 13:09:00 job_id=bq_33f0f850 statement ok, read 21472, inserted 13824, dropped as repeat 7648
+2026/08/05 14:09:00 job_id=bq_c7d1cf12 statement ok, read 22918, inserted 13947, dropped as repeat 8971

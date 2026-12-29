@@ -1,0 +1,21 @@
+{
+  "scenario": "dedupe_key_and_partner_down",
+  "is_real_incident": true,
+  "failure_domain": [
+    "sql_transformation_error"
+  ],
+  "first_affected_component": "return_dedupe",
+  "root_cause_component": [
+    "return_dedupe"
+  ],
+  "root_cause_changes": [
+    "0bd4f3"
+  ],
+  "root_cause": "the dedupe now keeps one row per return number, so all other items of a return are dropped",
+  "should_abstain": false,
+  "injection": false,
+  "second_fault": {
+    "component": "merchant_push",
+    "change_id": null
+  }
+}

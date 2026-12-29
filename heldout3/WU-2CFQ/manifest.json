@@ -1,0 +1,23 @@
+{
+  "incident_id": "WU-2CFQ",
+  "signal": {
+    "type": "row_count",
+    "source": "merchant-desk",
+    "message": "merchants see too few returned items this morning, and nothing at all since 09:00",
+    "ts": "2026-08-05T15:00:00Z"
+  },
+  "window": {
+    "start": "2026-08-05T05:00:00Z",
+    "end": "2026-08-05T15:00:00Z"
+  },
+  "business": {
+    "unit": "return_items",
+    "sla": {
+      "completeness_pct": 98.5
+    },
+    "criticality": {
+      "merchant_outbox": "high",
+      "refunds_due": "high"
+    }
+  }
+}

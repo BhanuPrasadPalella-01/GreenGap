@@ -1,0 +1,1 @@
+{"id": "VM-90", "ts": "2026-05-01T08:10:00Z", "source": "volume-monitor", "name": "volume under 40% of yesterday", "severity": "high", "component": "door_scan_intake", "message": "scans at 17% of the same hours yesterday", "status": "open"}

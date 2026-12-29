@@ -1,0 +1,3 @@
+{"id": "tf-608", "ts": "2026-01-28T10:02:00Z", "type": "infra", "author": "Daan Kuiper", "component": "trailer_planner", "files": ["terraform/compute/planner.tf"], "summary": "Add cost labels to the planner VM"}
+{"id": "a90177", "ts": "2026-02-03T09:12:00Z", "type": "deploy", "author": "Yara Benali", "component": "linehaul_prep", "files": ["linehaul_prep/cli.py"], "summary": "linehaul_prep 2.14: new help text on the command line"}
+{"id": "tf-611", "ts": "2026-02-03T15:18:00Z", "type": "infra", "author": "Daan Kuiper", "component": "manifest_staging", "files": ["terraform/storage/manifest_staging.tf"], "summary": "Storage savings, part 2: shorter retention on staging buckets", "diff_path": "repo_snapshot/changes/tf-611.diff"}

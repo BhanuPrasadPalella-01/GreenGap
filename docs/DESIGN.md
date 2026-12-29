@@ -80,13 +80,19 @@ The package lists each rule that was applied.
 
 Each of the nine failure classes is one YAML file with signals, a checklist, fixes, risks, validation and rollback. A tenth file handles unknown classes. A new class needs no code change (see `ADDING_A_CLASS.md`).
 
-A proposed edit comes from the exact reversal of the recorded change, from a corrected lateness limit, or from the model. Code accepts a model's edit only if it matches the current file, stays small, still parses and adds nothing unsafe. That is not enough: in a review by hand, six of seven model edits were useless or harmful. A package that holds one therefore recommends more investigation and tells the engineer to check or rewrite it.
+A proposed edit is the exact reversal of the recorded change or a corrected lateness limit. In a review by hand, six of seven edits written by the model were useless or harmful, so `fix.model_edits` is off. `sandbox.py` tries each diff on a copy of the file in memory: it must fit in exactly one place, and a Python, JSON, YAML or TOML file must still parse. No code is run.
+
+If another step loses records for a reason of its own, the package names that second fault with its evidence, and says that it needs its own fix.
 
 Every fix and recovery plan is marked NOT APPLIED. The run ends when the package is written, and a person approves, rejects or asks for more investigation.
 
 ## Security
 
 Text is masked while it is loaded, so the model, the trace and the report only see masked text. Incident text is wrapped as untrusted data, and lines that look like instructions to an AI are flagged. The main defence against such text is structural, in line with published advice to rely on design patterns [4]: there is no tool that writes, and the model has no part in the approval. `SECURITY.md` has the details.
+
+## Live pipeline
+
+`greengap watch` opens a platform's SQLite database with `mode=ro`, so the database itself refuses writes. It compares the share of records that each job keeps with earlier runs. When a job fails or leaves its usual share, it writes the runs, logs, changes, lineage and job files to an incident folder under `out/live/`, and the normal investigation starts. `scripts/local_platform.py` is a small pipeline with real SQL jobs to try this on.
 
 ## Efficiency
 
@@ -108,13 +114,21 @@ The generator writes 30 scenarios: all nine classes, false alarms, planted instr
 - Three incidents run three times each gave the same conclusion every time.
 - On 300 more generated incidents, the rules got 290 right, stopped on 10 and got none wrong.
 
-The engine was improved between the first and final scores, on incidents by the same author. These are results on known problems. On 12 held-out incidents, written by a separate Claude helper that was not shown the engine, GreenGap got 3 right, stopped in 6 and was wrong in 3 (rules only: 3, 8 and 1). See `eval/heldout.md`.
+The engine was improved between the first and final scores, on incidents by the same author. These are results on known problems. Separate Claude helpers that were not shown the engine wrote three held-out sets. These are the first runs:
+
+| Held-out | Right | Stopped | Wrong |
+|---|---|---|---|
+| Set 1 (12), live model / rules | 3 / 3 | 6 / 8 | 3 / 1 |
+| Set 2 (12), rules | 5 | 6 | 1 |
+| Set 3 (18), rules | 5 | 9 | 4 |
+
+General fixes followed each set, but the engine from before all fixes also got 5 right on set 2 and on set 3. More rules did not help with new incidents.
 
 ## Known limits
 
 - The model adds explanation but has not improved accuracy over the rules. A stronger model might, and we have not tested one.
-- Clock errors are not diagnosed. With the final code, all 11 cases ended in a stop.
-- GreenGap reads files only and has no connection to live platforms. All incidents so far are synthetic.
+- It usually stops when a change only came just before the fault, and nothing else links the two.
+- The live connection reads one SQLite layout. All incidents so far are synthetic.
 - Two independent sources can still be wrong together.
 - Masking and flagging rely on patterns.
 

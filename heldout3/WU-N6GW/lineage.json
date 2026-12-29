@@ -1,0 +1,1 @@
+{"edges": [["locker_units", "locker_poll"], ["locker_poll", "locker_msgs"], ["locker_msgs", "locker_decode"], ["locker_decode", "locker_events"], ["locker_events", "locker_writer"], ["locker_writer", "locker_state"], ["locker_state", "pickup_reminder"], ["pickup_reminder", "reminders"]]}

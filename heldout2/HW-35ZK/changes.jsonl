@@ -1,0 +1,5 @@
+{"id": "c-5510", "ts": "2026-06-05T12:30:00Z", "type": "commit", "author": "Tuva Lindqvist", "component": "repeat_scan_filter", "files": [], "summary": "Remove an unused import"}
+{"id": "c-5524", "ts": "2026-06-09T08:58:00Z", "type": "schema", "author": "Ossian Falk", "component": "handheld_event_schema", "files": ["schemas/scan_event.avsc"], "summary": "scan_event v12: same field names as the address service", "diff_path": "repo_snapshot/changes/c-5524.diff"}
+{"id": "c-5527", "ts": "2026-06-09T09:22:00Z", "type": "commit", "author": "Tuva Lindqvist", "component": "postcode_router", "files": ["src/main/java/flow/PostcodeRouter.java"], "summary": "Count routed events per region", "diff_path": "repo_snapshot/changes/c-5527.diff"}
+{"id": "c-5529", "ts": "2026-06-09T09:35:00Z", "type": "deploy", "author": "Ossian Falk", "component": "handheld_app", "files": [], "summary": "Handheld app 8.4.0 goes out to depots in waves, first wave Malmo"}
+{"id": "c-5533", "ts": "2026-06-09T11:15:00Z", "type": "config", "author": "Bo Hedlund", "component": "depot_board_sync", "files": [], "summary": "Larger font on the board in Lund"}

@@ -1,0 +1,11 @@
+--- a/schemas/scan_event.avsc
++++ b/schemas/scan_event.avsc
+@@ -6,7 +6,7 @@
+     {"name": "parcel_id", "type": "string"},
+     {"name": "scanned_at", "type": "long"},
+     {"name": "depot", "type": "string"},
+-    {"name": "dest_pc", "type": ["null", "string"], "default": null},
++    {"name": "dest_postcode", "type": ["null", "string"], "default": null},
+     {"name": "app_version", "type": "string"}
+   ]
+ }

@@ -1,0 +1,1 @@
+{"edges": [["cash_terminals", "cod_intake"], ["cod_intake", "cod_raw"], ["cod_raw", "cod_normalise"], ["cod_normalise", "cod_clean"], ["cod_clean", "cod_ledger_merge"], ["cod_ledger_merge", "cod_ledger"], ["cod_ledger", "settlement_view"], ["settlement_view", "settlement_open"], ["settlement_open", "finance_cash_desk"]]}

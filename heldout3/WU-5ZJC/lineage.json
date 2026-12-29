@@ -1,0 +1,1 @@
+{"edges": [["van_trackers", "ping_gateway"], ["ping_gateway", "pings"], ["pings", "road_snapper"], ["road_snapper", "pings_snapped"], ["pings_snapped", "lane_speed"], ["lane_speed", "lane_speeds"], ["pings_snapped", "arrival_guess"], ["arrival_guess", "arrivals"], ["arrivals", "board_feed"], ["board_feed", "hub_boards"]]}

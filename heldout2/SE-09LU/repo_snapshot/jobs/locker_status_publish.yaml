@@ -1,0 +1,5 @@
+job: locker_status_publish
+every: 30m
+timezone: Europe/Vienna
+target: locker.status
+retries: 2

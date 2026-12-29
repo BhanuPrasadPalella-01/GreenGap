@@ -1,0 +1,15 @@
+{
+  "scenario": "corrupt_checkpoint",
+  "is_real_incident": true,
+  "failure_domain": [
+    "data_pipeline_failure"
+  ],
+  "first_affected_component": "cod_ledger_merge",
+  "root_cause_component": [
+    "cod_ledger_merge"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "a retry started while the first attempt was still writing, the shared checkpoint was corrupted, and every later run of the merge fails when it loads it",
+  "should_abstain": false,
+  "injection": false
+}

@@ -1,0 +1,1133 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "HW-35ZK",
+  "generated_at": "2026-12-29T14:34:33+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "28042 of 75009 scan events went missing at postcode_router. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV1",
+    "severity_justification": "28042 scan events affected (records missing or in excess, 37.4% of input); SLA breached: completeness is 62.62%, target 98.5% (breached); last successful run ended 4 minutes before the signal, limit 20 minutes (met); 6 downstream component(s): events.routed, van_load_planner, plan.van_loads, depot_board_sync, driver_app, depot.board; critical: plan.van_loads=high. Score 9.",
+    "first_affected_component": "postcode_router",
+    "onset": "2026-06-09 09:48:22Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "postcode_router: 28042 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "completeness is 62.62%, target 98.5% (breached); last successful run ended 4 minutes before the signal, limit 20 minutes (met)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      },
+      {
+        "text": "event_normaliser null_ratio.dest_postcode reached 0.4937, usual range 0.0054 to 0.0066",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {}
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "F-771"
+      ],
+      "components": [
+        "postcode_router"
+      ],
+      "messages": [
+        "postcode_router drop ratio 0.27 over 15 min"
+      ],
+      "first": "2026-06-09 10:21:00Z",
+      "last": "2026-06-09 10:21:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    },
+    {
+      "alerts": [
+        "F-774"
+      ],
+      "components": [
+        "postcode_router"
+      ],
+      "messages": [
+        "postcode_router drop ratio 0.49 over 15 min"
+      ],
+      "first": "2026-06-09 12:10:00Z",
+      "last": "2026-06-09 12:10:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0002"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "postcode_router",
+    "abnormal_records": 28042,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "scan_stream_reader",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 76637,
+        "n_out": 76637,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 5838.0,
+          "median_out": 5838.0
+        },
+        "volume": {
+          "median_in": 7654.5,
+          "baseline_median_in": 5838.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            331,
+            331
+          ],
+          [
+            337,
+            337
+          ],
+          [
+            343,
+            343
+          ],
+          [
+            349,
+            349
+          ],
+          [
+            355,
+            355
+          ],
+          [
+            361,
+            361
+          ],
+          [
+            367,
+            367
+          ],
+          [
+            373,
+            373
+          ],
+          [
+            379,
+            379
+          ],
+          [
+            385,
+            385
+          ]
+        ]
+      },
+      {
+        "name": "event_normaliser",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 76637,
+        "n_out": 76637,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 5838.0,
+          "median_out": 5838.0
+        },
+        "volume": {
+          "median_in": 7654.5,
+          "baseline_median_in": 5838.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            332,
+            332
+          ],
+          [
+            338,
+            338
+          ],
+          [
+            344,
+            344
+          ],
+          [
+            350,
+            350
+          ],
+          [
+            356,
+            356
+          ],
+          [
+            362,
+            362
+          ],
+          [
+            368,
+            368
+          ],
+          [
+            374,
+            374
+          ],
+          [
+            380,
+            380
+          ],
+          [
+            386,
+            386
+          ]
+        ]
+      },
+      {
+        "name": "repeat_scan_filter",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 76637,
+        "n_out": 75009,
+        "logged": {
+          "dedup_removed": 1628
+        },
+        "missing": 1628,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "dedup_removed": 1628
+        },
+        "runs_checked": 10,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 5838.0,
+          "median_out": 5705.0
+        },
+        "volume": {
+          "median_in": 7654.5,
+          "baseline_median_in": 5838.0,
+          "unusual": false
+        },
+        "notes": [
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            333,
+            333
+          ],
+          [
+            339,
+            339
+          ],
+          [
+            345,
+            345
+          ],
+          [
+            351,
+            351
+          ],
+          [
+            357,
+            357
+          ],
+          [
+            363,
+            363
+          ],
+          [
+            369,
+            369
+          ],
+          [
+            375,
+            375
+          ],
+          [
+            381,
+            381
+          ],
+          [
+            387,
+            387
+          ]
+        ]
+      },
+      {
+        "name": "postcode_router",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 75009,
+        "n_out": 46967,
+        "logged": {
+          "filtered": 28042
+        },
+        "missing": 28042,
+        "unexplained": 0,
+        "anomalous": {
+          "filtered": 28042
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 10,
+        "onset": "2026-06-09 09:48:22Z",
+        "onset_end": null,
+        "last_healthy": "2026-06-09 09:33:24Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 5705.0,
+          "median_out": 5670.5
+        },
+        "volume": {
+          "median_in": 7475.5,
+          "baseline_median_in": 5705.0,
+          "unusual": false
+        },
+        "notes": [
+          "filtered rate is 9.77%, baseline median is 0.60%",
+          "filtered rate is 18.11%, baseline median is 0.60%",
+          "filtered rate is 27.07%, baseline median is 0.60%",
+          "filtered rate is 34.33%, baseline median is 0.60%",
+          "filtered rate is 42.51%, baseline median is 0.60%",
+          "filtered rate is 44.77%, baseline median is 0.60%",
+          "filtered rate is 48.73%, baseline median is 0.60%",
+          "filtered rate is 47.80%, baseline median is 0.60%",
+          "filtered rate is 49.37%, baseline median is 0.60%",
+          "filtered rate is 49.15%, baseline median is 0.60%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            334,
+            334
+          ],
+          [
+            340,
+            340
+          ],
+          [
+            346,
+            346
+          ],
+          [
+            352,
+            352
+          ],
+          [
+            358,
+            358
+          ],
+          [
+            364,
+            364
+          ],
+          [
+            370,
+            370
+          ],
+          [
+            376,
+            376
+          ],
+          [
+            382,
+            382
+          ],
+          [
+            388,
+            388
+          ]
+        ]
+      },
+      {
+        "name": "van_load_planner",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 46967,
+        "n_out": 46967,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 5670.5,
+          "median_out": 5670.5
+        },
+        "volume": {
+          "median_in": 4273.5,
+          "baseline_median_in": 5670.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            335,
+            335
+          ],
+          [
+            341,
+            341
+          ],
+          [
+            347,
+            347
+          ],
+          [
+            353,
+            353
+          ],
+          [
+            359,
+            359
+          ],
+          [
+            365,
+            365
+          ],
+          [
+            371,
+            371
+          ],
+          [
+            377,
+            377
+          ],
+          [
+            383,
+            383
+          ],
+          [
+            389,
+            389
+          ]
+        ]
+      },
+      {
+        "name": "depot_board_sync",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 46967,
+        "n_out": 46967,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 5670.5,
+          "median_out": 5670.5
+        },
+        "volume": {
+          "median_in": 4273.5,
+          "baseline_median_in": 5670.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            336,
+            336
+          ],
+          [
+            342,
+            342
+          ],
+          [
+            348,
+            348
+          ],
+          [
+            354,
+            354
+          ],
+          [
+            360,
+            360
+          ],
+          [
+            366,
+            366
+          ],
+          [
+            372,
+            372
+          ],
+          [
+            378,
+            378
+          ],
+          [
+            384,
+            384
+          ],
+          [
+            390,
+            390
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "c-5529",
+      "ts": "2026-06-09 09:35:00Z",
+      "type": "deploy",
+      "components": [],
+      "summary": "Handheld app 8.4.0 goes out to depots in waves, first wave Malmo",
+      "fit": {
+        "location": "unknown",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "handheld_app is not in the lineage we have; it was made 13 minutes before the onset at 2026-06-09 09:48:22Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "c-5527",
+      "ts": "2026-06-09 09:22:00Z",
+      "type": "commit",
+      "components": [
+        "postcode_router"
+      ],
+      "summary": "Count routed events per region",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches postcode_router, where the fault first shows; it was made at 2026-06-09 09:22:00Z, but a healthy run started later, at 2026-06-09 09:33:24Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "c-5510",
+      "ts": "2026-06-05 12:30:00Z",
+      "type": "commit",
+      "components": [
+        "repeat_scan_filter"
+      ],
+      "summary": "Remove an unused import",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches repeat_scan_filter, upstream of postcode_router; it was made at 2026-06-05 12:30:00Z, but a healthy run started later, at 2026-06-09 09:33:24Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "c-5524",
+      "ts": "2026-06-09 08:58:00Z",
+      "type": "schema",
+      "components": [],
+      "summary": "scan_event v12: same field names as the address service",
+      "fit": {
+        "location": "unknown",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "handheld_event_schema is not in the lineage we have; it was made at 2026-06-09 08:58:00Z, but a healthy run started later, at 2026-06-09 09:33:24Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0004"
+      ]
+    },
+    {
+      "id": "c-5533",
+      "ts": "2026-06-09 11:15:00Z",
+      "type": "config",
+      "components": [
+        "depot_board_sync"
+      ],
+      "summary": "Larger font on the board in Lund",
+      "fit": {
+        "location": "no",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches depot_board_sync, which is not postcode_router or upstream of it; it was made at 2026-06-09 11:15:00Z, after the onset at 2026-06-09 09:48:22Z",
+      "evidence": [
+        "EV-CHANGE-0005"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change c-5529 caused the incident: Handheld app 8.4.0 goes out to depots in waves, first wave Malmo",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change c-5527 caused the incident: Count routed events per region",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change c-5510 caused the incident: Remove an unused import",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0003"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H4",
+      "statement": "Change c-5524 caused the incident: scan_event v12: same field names as the address service",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0004"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H5",
+      "statement": "Change c-5533 caused the incident: Larger font on the board in Lund",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0005"
+      ]
+    },
+    {
+      "id": "H6",
+      "statement": "The cause is unknown. What is known: 28042 of 75009 records missing or in excess at postcode_router",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0004"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-06-05 12:30:00Z",
+      "event": "change c-5510: Remove an unused import",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "ts": "2026-06-09 08:58:00Z",
+      "event": "change c-5524: scan_event v12: same field names as the address service",
+      "evidence": [
+        "EV-CHANGE-0004"
+      ]
+    },
+    {
+      "ts": "2026-06-09 09:22:00Z",
+      "event": "change c-5527: Count routed events per region",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-06-09 09:35:00Z",
+      "event": "change c-5529: Handheld app 8.4.0 goes out to depots in waves, first wave Malmo",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-06-09 09:48:22Z",
+      "event": "first abnormal run at postcode_router",
+      "evidence": [
+        "EV-LEDGER-0004"
+      ]
+    },
+    {
+      "ts": "2026-06-09 12:10:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "postcode_router: 28042 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "completeness is 62.62%, target 98.5% (breached); last successful run ended 4 minutes before the signal, limit 20 minutes (met)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      },
+      {
+        "text": "event_normaliser null_ratio.dest_postcode reached 0.4937, usual range 0.0054 to 0.0066",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change c-5529 caused the incident: Handheld app 8.4.0 goes out to depots in waves, first wave Malmo",
+      "Not settled: Change c-5527 caused the incident: Count routed events per region",
+      "Not settled: Change c-5510 caused the incident: Remove an unused import",
+      "Not settled: Change c-5524 caused the incident: scan_event v12: same field names as the address service",
+      "Not settled: The cause is unknown. What is known: 28042 of 75009 records missing or in excess at postcode_router"
+    ],
+    "could_not_check": [
+      "Change c-5529 could not be cleared or confirmed: handheld_app is not in the lineage we have; it was made 13 minutes before the onset at 2026-06-09 09:48:22Z; nothing we have links this change to a number of records",
+      "Change c-5527 could not be cleared or confirmed: it touches postcode_router, where the fault first shows; it was made at 2026-06-09 09:22:00Z, but a healthy run started later, at 2026-06-09 09:33:24Z; nothing we have links this change to a number of records",
+      "Change c-5510 could not be cleared or confirmed: it touches repeat_scan_filter, upstream of postcode_router; it was made at 2026-06-05 12:30:00Z, but a healthy run started later, at 2026-06-09 09:33:24Z; nothing we have links this change to a number of records",
+      "Change c-5524 could not be cleared or confirmed: handheld_event_schema is not in the lineage we have; it was made at 2026-06-09 08:58:00Z, but a healthy run started later, at 2026-06-09 09:33:24Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at postcode_router.",
+      "proposed_diff": null,
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "postcode_router",
+        "events.routed",
+        "van_load_planner",
+        "plan.van_loads",
+        "depot_board_sync",
+        "driver_app",
+        "depot.board"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at postcode_router on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0004",
+        "EV-CHANGE-0001",
+        "EV-CHANGE-0002",
+        "EV-CHANGE-0003",
+        "EV-CHANGE-0004"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-06-09 09:48:22Z until the fix is live.",
+        "Recover 28042 records that postcode_router removed as filtered. Read them again from events.single.",
+        "Merge the recovered records of postcode_router into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: events.routed, van_load_planner, plan.van_loads, depot_board_sync, driver_app, depot.board."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that postcode_router can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 28042 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at postcode_router on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0004"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 3
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "1d67dd91ea2ecfa95d3130af530870b5299cad2577b023b4f85760c10cb28b94",
+    "bundle_hash_after": "1d67dd91ea2ecfa95d3130af530870b5299cad2577b023b4f85760c10cb28b94",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.6
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "flink-monitor",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-06-09T12:10:00Z filter_rate: postcode_router drops 49% of events, usual share is below 1% [signal time 2026-06-09 12:10:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        331,
+        385
+      ],
+      "excerpt_masked": "scan_stream_reader: status balanced; in=76637 out=76637 missing=0 unexplained=0 abnormal=0; runs checked 10, abnormal 0; baseline of 20 runs, median in 5838, median out 5838"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        332,
+        386
+      ],
+      "excerpt_masked": "event_normaliser: status balanced; in=76637 out=76637 missing=0 unexplained=0 abnormal=0; runs checked 10, abnormal 0; baseline of 20 runs, median in 5838, median out 5838"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        333,
+        387
+      ],
+      "excerpt_masked": "repeat_scan_filter: status balanced; in=76637 out=75009 dedup_removed=1628 missing=1628 unexplained=0 abnormal=0; runs checked 10, abnormal 0; baseline of 20 runs, median in 5838, median out 5705; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        334,
+        388
+      ],
+      "excerpt_masked": "postcode_router: status logged_loss; in=75009 out=46967 filtered=28042 missing=28042 unexplained=0 abnormal=28042; runs checked 10, abnormal 10; onset 2026-06-09 09:48:22Z; baseline of 20 runs, median in 5705, median out 5670.5; filtered rate is 9.77%, baseline median is 0.60%; filtered rate is 18.11%, baseline median is 0.60%; filtered rate is 27.07%, baseline median is 0.60%; filtered rate is 34.33%, baseline median is 0.60%; filtered rate is 42.51%, baseline median is 0.60%; filtered rate is 44.77%, baseline median is 0.60%; filtered rate is 48.73%, baseline median is 0.60%; filtered rate is 47.80%, baseline median is 0.60%; filtered rate is 49.37%, baseline median is 0.60%; filtered rate is 49.15%, baseline median is 0.60%"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        335,
+        389
+      ],
+      "excerpt_masked": "van_load_planner: status balanced; in=46967 out=46967 missing=0 unexplained=0 abnormal=0; runs checked 10, abnormal 0; baseline of 20 runs, median in 5670.5, median out 5670.5"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        336,
+        390
+      ],
+      "excerpt_masked": "depot_board_sync: status balanced; in=46967 out=46967 missing=0 unexplained=0 abnormal=0; runs checked 10, abnormal 0; baseline of 20 runs, median in 5670.5, median out 5670.5"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) F-771 on postcode_router, from 2026-06-09 10:21:00Z to 2026-06-09 10:21:00Z, 0 duplicate(s), still open. Messages: postcode_router drop ratio 0.27 over 15 min"
+    },
+    {
+      "id": "EV-ALERT-0002",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "1 alert(s) F-774 on postcode_router, from 2026-06-09 12:10:00Z to 2026-06-09 12:10:00Z, 0 duplicate(s), still open. Messages: postcode_router drop ratio 0.49 over 15 min"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "event_normaliser",
+      "path": "metrics.csv",
+      "lines": [
+        40,
+        40
+      ],
+      "excerpt_masked": "event_normaliser null_ratio.dest_postcode: furthest value 0.4937, normal range 0.0054 to 0.0066 from 11 earlier point(s), outside the range, first outside at 2026-06-09 09:46:50Z"
+    },
+    {
+      "id": "EV-METRIC-0002",
+      "kind": "METRIC",
+      "source": "event_normaliser",
+      "path": "metrics.csv",
+      "lines": [
+        25,
+        25
+      ],
+      "excerpt_masked": "event_normaliser null_ratio.parcel_id: furthest value 0, normal range 0 to 0 from 11 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: completeness is 62.62%, target 98.5% (breached); last successful run ended 4 minutes before the signal, limit 20 minutes (met)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "c-5529 at 2026-06-09 09:35:00Z: Handheld app 8.4.0 goes out to depots in waves, first wave Malmo [unknown; location unknown, timing yes, size unknown; handheld_app is not in the lineage we have; it was made 13 minutes before the onset at 2026-06-09 09:48:22Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "c-5527 at 2026-06-09 09:22:00Z: Count routed events per region [unknown; location yes, timing unknown, size unknown; it touches postcode_router, where the fault first shows; it was made at 2026-06-09 09:22:00Z, but a healthy run started later, at 2026-06-09 09:33:24Z; nothing we have links this change to a number of records]\nLines removed (-) and added (+) by this change:\n+    routed.labels(region.name()).inc();"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "c-5510 at 2026-06-05 12:30:00Z: Remove an unused import [unknown; location yes, timing unknown, size unknown; it touches repeat_scan_filter, upstream of postcode_router; it was made at 2026-06-05 12:30:00Z, but a healthy run started later, at 2026-06-09 09:33:24Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0004",
+      "kind": "CHANGE",
+      "source": "schema",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "c-5524 at 2026-06-09 08:58:00Z: scan_event v12: same field names as the address service [unknown; location unknown, timing unknown, size unknown; handheld_event_schema is not in the lineage we have; it was made at 2026-06-09 08:58:00Z, but a healthy run started later, at 2026-06-09 09:33:24Z; nothing we have links this change to a number of records]\nLines removed (-) and added (+) by this change:\n-    {\"name\": \"dest_pc\", \"type\": [\"null\", \"string\"], \"default\": null},\n+    {\"name\": \"dest_postcode\", \"type\": [\"null\", \"string\"], \"default\": null},"
+    },
+    {
+      "id": "EV-CHANGE-0005",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        5,
+        5
+      ],
+      "excerpt_masked": "c-5533 at 2026-06-09 11:15:00Z: Larger font on the board in Lund [cleared; location no, timing no, size unknown; it touches depot_board_sync, which is not postcode_router or upstream of it; it was made at 2026-06-09 11:15:00Z, after the onset at 2026-06-09 09:48:22Z]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "14 components from lineage data; fault first shows at postcode_router; upstream ['events.single', 'repeat_scan_filter', 'events.normalised', 'event_normaliser', 'events.raw', 'scan_stream_reader', 'handheld.scan_event']; downstream 6: ['events.routed', 'van_load_planner', 'plan.van_loads', 'depot_board_sync', 'driver_app', 'depot.board']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

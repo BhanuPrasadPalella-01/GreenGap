@@ -1,0 +1,1 @@
+{"incident_id": "LCK-031", "ts": "2025-12-11T06:15:00Z", "component": "locker_events_pull", "summary": "No events from lockers in Graz", "root_cause": "mobile operator fault", "resolution": "operator repaired the cell"}

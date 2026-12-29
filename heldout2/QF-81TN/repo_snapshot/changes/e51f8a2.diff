@@ -1,0 +1,8 @@
+--- a/models/price_shipments.sql
++++ b/models/price_shipments.sql
+@@ -1,4 +1,4 @@
+-{% set fuel_surcharge = 0.065 %}
++{% set fuel_surcharge = 0.069 %}
+ insert into mart.shipment_charges
+ select
+     z.scan_id,

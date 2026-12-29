@@ -1,0 +1,1 @@
+{"id": "ta-5507", "ts": "2026-03-29T01:02:00Z", "source": "table-age-check", "name": "table age", "severity": "high", "component": "locker_status_publish", "message": "locker.status is 88 minutes old, allowed 60", "status": "resolved"}

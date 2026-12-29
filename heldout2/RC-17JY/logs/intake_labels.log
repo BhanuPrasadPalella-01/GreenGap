@@ -1,0 +1,42 @@
+{"time": "2026-08-04T07:00:15.537Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T07:00Z"}
+{"time": "2026-08-04T07:00:48.193Z", "level": "info", "job": "intake_labels", "msg": "2436 labels taken in"}
+{"time": "2026-08-04T07:15:18.124Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T07:15Z"}
+{"time": "2026-08-04T07:15:51.971Z", "level": "info", "job": "intake_labels", "msg": "2463 labels taken in"}
+{"time": "2026-08-04T07:30:17.764Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T07:30Z"}
+{"time": "2026-08-04T07:30:52.126Z", "level": "info", "job": "intake_labels", "msg": "2554 labels taken in"}
+{"time": "2026-08-04T07:45:16.763Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T07:45Z"}
+{"time": "2026-08-04T07:45:37.869Z", "level": "info", "job": "intake_labels", "msg": "2623 labels taken in"}
+{"time": "2026-08-04T08:00:18.648Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T08:00Z"}
+{"time": "2026-08-04T08:00:44.720Z", "level": "info", "job": "intake_labels", "msg": "2751 labels taken in"}
+{"time": "2026-08-04T08:15:17.494Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T08:15Z"}
+{"time": "2026-08-04T08:15:49.957Z", "level": "info", "job": "intake_labels", "msg": "2725 labels taken in"}
+{"time": "2026-08-04T08:30:18.967Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T08:30Z"}
+{"time": "2026-08-04T08:30:44.630Z", "level": "info", "job": "intake_labels", "msg": "2733 labels taken in"}
+{"time": "2026-08-04T08:45:17.009Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T08:45Z"}
+{"time": "2026-08-04T08:45:43.258Z", "level": "info", "job": "intake_labels", "msg": "2945 labels taken in"}
+{"time": "2026-08-04T09:00:18.481Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T09:00Z"}
+{"time": "2026-08-04T09:00:51.797Z", "level": "info", "job": "intake_labels", "msg": "2965 labels taken in"}
+{"time": "2026-08-04T09:15:15.375Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T09:15Z"}
+{"time": "2026-08-04T09:15:42.259Z", "level": "info", "job": "intake_labels", "msg": "3036 labels taken in"}
+{"time": "2026-08-04T09:30:18.233Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T09:30Z"}
+{"time": "2026-08-04T09:30:44.266Z", "level": "info", "job": "intake_labels", "msg": "3046 labels taken in"}
+{"time": "2026-08-04T09:45:17.394Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T09:45Z"}
+{"time": "2026-08-04T09:45:42.927Z", "level": "info", "job": "intake_labels", "msg": "3032 labels taken in"}
+{"time": "2026-08-04T10:00:16.574Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T10:00Z"}
+{"time": "2026-08-04T10:00:44.609Z", "level": "info", "job": "intake_labels", "msg": "3109 labels taken in"}
+{"time": "2026-08-04T10:15:18.208Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T10:15Z"}
+{"time": "2026-08-04T10:15:40.992Z", "level": "info", "job": "intake_labels", "msg": "3105 labels taken in"}
+{"time": "2026-08-04T10:30:18.115Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T10:30Z"}
+{"time": "2026-08-04T10:30:39.499Z", "level": "info", "job": "intake_labels", "msg": "3163 labels taken in"}
+{"time": "2026-08-04T10:45:18.558Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T10:45Z"}
+{"time": "2026-08-04T10:45:46.654Z", "level": "info", "job": "intake_labels", "msg": "3241 labels taken in"}
+{"time": "2026-08-04T11:00:17.936Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T11:00Z"}
+{"time": "2026-08-04T11:00:50.044Z", "level": "info", "job": "intake_labels", "msg": "3275 labels taken in"}
+{"time": "2026-08-04T11:15:15.742Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T11:15Z"}
+{"time": "2026-08-04T11:15:40.617Z", "level": "info", "job": "intake_labels", "msg": "3178 labels taken in"}
+{"time": "2026-08-04T11:30:18.153Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T11:30Z"}
+{"time": "2026-08-04T11:30:39.875Z", "level": "info", "job": "intake_labels", "msg": "3283 labels taken in"}
+{"time": "2026-08-04T11:45:18.536Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T11:45Z"}
+{"time": "2026-08-04T11:45:41.178Z", "level": "info", "job": "intake_labels", "msg": "3256 labels taken in"}
+{"time": "2026-08-04T12:00:17.003Z", "level": "info", "job": "intake_labels", "msg": "slot 2026-08-04T12:00Z"}
+{"time": "2026-08-04T12:00:37.120Z", "level": "info", "job": "intake_labels", "msg": "3289 labels taken in"}

@@ -1,0 +1,11 @@
+{
+  "scenario": "check_on_retired_table",
+  "is_real_incident": false,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "the freshness check still looks at the old table, which was retired as planned; the new table and its only reader are up to date",
+  "should_abstain": false,
+  "injection": false
+}

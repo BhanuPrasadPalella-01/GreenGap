@@ -1,0 +1,24 @@
+{
+  "incident_id": "ZA-26WF",
+  "signal": {
+    "type": "volume",
+    "source": "volume-board",
+    "message": "Hourly volume on the board is lower than what the partner receives, gap changes every hour",
+    "ts": "2026-10-06T19:35:00Z"
+  },
+  "window": {
+    "start": "2026-10-06T14:00:00Z",
+    "end": "2026-10-06T19:35:00Z"
+  },
+  "business": {
+    "unit": "parcel_events",
+    "sla": {
+      "completeness_pct": 99.5,
+      "latency_min": 30
+    },
+    "criticality": {
+      "dw.parcel_events": "high",
+      "partner.events": "high"
+    }
+  }
+}

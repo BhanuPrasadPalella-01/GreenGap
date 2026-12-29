@@ -1,0 +1,5 @@
+checks:
+  - table: yard.yard_events
+    max_age_minutes: 90
+  - table: yard.dock_slots
+    max_age_minutes: 90

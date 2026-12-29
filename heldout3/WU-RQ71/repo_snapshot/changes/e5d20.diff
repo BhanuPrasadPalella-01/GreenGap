@@ -1,0 +1,8 @@
+--- a/pickup_slotting/slotting.kt
++++ b/pickup_slotting/slotting.kt
+@@ -3,4 +3,4 @@
+     return grid.nearest(p.lat, p.lon)
+ }
+ 
+-fun summary(ok: Int, bad: Int) = mapOf("accepted" to ok, "refused" to bad)
++fun summary(ok: Int, bad: Int) = mapOf("ok" to ok, "rejected" to bad)

@@ -1,0 +1,5 @@
+2026-07-21 13:31:40,118 INFO  [ha] metastore - planned leader switch meta-2 to meta-1 started
+2026-07-21 13:34:10,406 INFO  [ha] metastore - open client connections closed
+2026-07-21 13:34:19,022 INFO  [ha] metastore - leader is meta-1, accepting requests
+2026-07-21 14:00:00,009 INFO  [stat] metastore - healthy, 14 clients
+2026-07-21 15:00:00,011 INFO  [stat] metastore - healthy, 14 clients

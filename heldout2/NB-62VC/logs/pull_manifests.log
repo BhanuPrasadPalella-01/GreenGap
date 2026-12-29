@@ -1,0 +1,20 @@
+{"severity": "INFO", "timestamp": "2026-09-23T09:05:00Z", "resource": "pull_manifests", "textPayload": "listing remote folder"}
+{"severity": "INFO", "timestamp": "2026-09-23T09:06:37Z", "resource": "pull_manifests", "textPayload": "fetched 7442 manifest lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T10:05:01Z", "resource": "pull_manifests", "textPayload": "listing remote folder"}
+{"severity": "INFO", "timestamp": "2026-09-23T10:06:47Z", "resource": "pull_manifests", "textPayload": "fetched 8254 manifest lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T11:05:02Z", "resource": "pull_manifests", "textPayload": "listing remote folder"}
+{"severity": "INFO", "timestamp": "2026-09-23T11:06:42Z", "resource": "pull_manifests", "textPayload": "fetched 8766 manifest lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T12:05:03Z", "resource": "pull_manifests", "textPayload": "listing remote folder"}
+{"severity": "INFO", "timestamp": "2026-09-23T12:06:46Z", "resource": "pull_manifests", "textPayload": "fetched 9424 manifest lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T13:05:00Z", "resource": "pull_manifests", "textPayload": "listing remote folder"}
+{"severity": "INFO", "timestamp": "2026-09-23T13:06:40Z", "resource": "pull_manifests", "textPayload": "fetched 9410 manifest lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T14:05:04Z", "resource": "pull_manifests", "textPayload": "listing remote folder"}
+{"severity": "INFO", "timestamp": "2026-09-23T14:06:04Z", "resource": "pull_manifests", "textPayload": "fetched 9922 manifest lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T15:05:03Z", "resource": "pull_manifests", "textPayload": "listing remote folder"}
+{"severity": "INFO", "timestamp": "2026-09-23T15:06:17Z", "resource": "pull_manifests", "textPayload": "fetched 9744 manifest lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T16:05:03Z", "resource": "pull_manifests", "textPayload": "listing remote folder"}
+{"severity": "INFO", "timestamp": "2026-09-23T16:06:50Z", "resource": "pull_manifests", "textPayload": "fetched 9755 manifest lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T17:05:03Z", "resource": "pull_manifests", "textPayload": "listing remote folder"}
+{"severity": "INFO", "timestamp": "2026-09-23T17:06:10Z", "resource": "pull_manifests", "textPayload": "fetched 9850 manifest lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T18:05:04Z", "resource": "pull_manifests", "textPayload": "listing remote folder"}
+{"severity": "INFO", "timestamp": "2026-09-23T18:06:08Z", "resource": "pull_manifests", "textPayload": "fetched 9133 manifest lines"}

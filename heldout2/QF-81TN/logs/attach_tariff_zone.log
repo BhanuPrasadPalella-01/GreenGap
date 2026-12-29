@@ -1,0 +1,22 @@
+2026-03-17 05:07:30 INFO:attach_tariff_zone:model attach_tariff_zone start
+2026-03-17 05:08:27 INFO:attach_tariff_zone:int.scans_zoned: 14099 rows inserted
+2026-03-17 06:07:31 INFO:attach_tariff_zone:model attach_tariff_zone start
+2026-03-17 06:08:30 INFO:attach_tariff_zone:int.scans_zoned: 16323 rows inserted
+2026-03-17 07:07:33 INFO:attach_tariff_zone:model attach_tariff_zone start
+2026-03-17 07:08:16 INFO:attach_tariff_zone:int.scans_zoned: 17904 rows inserted
+2026-03-17 08:07:31 INFO:attach_tariff_zone:model attach_tariff_zone start
+2026-03-17 08:08:28 INFO:attach_tariff_zone:int.scans_zoned: 20560 rows inserted
+2026-03-17 09:07:32 INFO:attach_tariff_zone:model attach_tariff_zone start
+2026-03-17 09:08:23 INFO:attach_tariff_zone:int.scans_zoned: 21846 rows inserted
+2026-03-17 10:07:31 INFO:attach_tariff_zone:model attach_tariff_zone start
+2026-03-17 10:08:21 INFO:attach_tariff_zone:int.scans_zoned: 23821 rows inserted
+2026-03-17 11:07:30 INFO:attach_tariff_zone:model attach_tariff_zone start
+2026-03-17 11:08:23 INFO:attach_tariff_zone:int.scans_zoned: 25097 rows inserted
+2026-03-17 12:07:31 INFO:attach_tariff_zone:model attach_tariff_zone start
+2026-03-17 12:08:47 INFO:attach_tariff_zone:int.scans_zoned: 36400 rows inserted
+2026-03-17 13:07:34 INFO:attach_tariff_zone:model attach_tariff_zone start
+2026-03-17 13:08:36 INFO:attach_tariff_zone:int.scans_zoned: 34503 rows inserted
+2026-03-17 14:07:31 INFO:attach_tariff_zone:model attach_tariff_zone start
+2026-03-17 14:08:32 INFO:attach_tariff_zone:int.scans_zoned: 35089 rows inserted
+2026-03-17 15:07:31 INFO:attach_tariff_zone:model attach_tariff_zone start
+2026-03-17 15:08:40 INFO:attach_tariff_zone:int.scans_zoned: 33307 rows inserted

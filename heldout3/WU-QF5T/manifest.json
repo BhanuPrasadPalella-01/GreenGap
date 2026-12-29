@@ -1,0 +1,22 @@
+{
+  "incident_id": "WU-QF5T",
+  "signal": {
+    "type": "row_count",
+    "source": "zabbix",
+    "message": "surcharges are calculated for about a fifth fewer parcels than were weighed",
+    "ts": "2026-07-08T14:00:00Z"
+  },
+  "window": {
+    "start": "2026-07-08T06:00:00Z",
+    "end": "2026-07-08T14:00:00Z"
+  },
+  "business": {
+    "unit": "parcel_weights",
+    "sla": {
+      "completeness_pct": 99.0
+    },
+    "criticality": {
+      "surcharges": "high"
+    }
+  }
+}

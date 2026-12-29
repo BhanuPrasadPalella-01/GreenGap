@@ -1,0 +1,26 @@
+Dec  8 06:04:34 batch-01 order_by_time[9326]: info: 26508 events in
+Dec  8 06:05:13 batch-01 order_by_time[9326]: info: 26465 out, 43 came too late
+Dec  8 07:04:33 batch-01 order_by_time[9363]: info: 28594 events in
+Dec  8 07:05:06 batch-01 order_by_time[9363]: info: 28551 out, 43 came too late
+Dec  8 08:04:33 batch-01 order_by_time[9400]: info: 31686 events in
+Dec  8 08:05:17 batch-01 order_by_time[9400]: info: 31634 out, 52 came too late
+Dec  8 09:04:33 batch-01 order_by_time[9437]: info: 34760 events in
+Dec  8 09:05:15 batch-01 order_by_time[9437]: info: 34704 out, 56 came too late
+Dec  8 10:04:30 batch-01 order_by_time[9474]: info: 39870 events in
+Dec  8 10:05:06 batch-01 order_by_time[9474]: info: 39815 out, 55 came too late
+Dec  8 11:04:30 batch-01 order_by_time[9511]: info: 42618 events in
+Dec  8 11:05:06 batch-01 order_by_time[9511]: info: 42555 out, 63 came too late
+Dec  8 12:04:33 batch-01 order_by_time[9548]: info: 44391 events in
+Dec  8 12:05:09 batch-01 order_by_time[9548]: info: 44336 out, 55 came too late
+Dec  8 13:04:32 batch-01 order_by_time[9585]: info: 44258 events in
+Dec  8 13:05:10 batch-01 order_by_time[9585]: info: 44190 out, 68 came too late
+Dec  8 14:04:32 batch-01 order_by_time[9622]: info: 27476 events in
+Dec  8 14:05:09 batch-01 order_by_time[9622]: info: 27437 out, 39 came too late
+Dec  8 15:04:30 batch-01 order_by_time[9659]: info: 27730 events in
+Dec  8 15:05:06 batch-01 order_by_time[9659]: info: 27695 out, 35 came too late
+Dec  8 16:04:30 batch-01 order_by_time[9696]: info: 27413 events in
+Dec  8 16:05:01 batch-01 order_by_time[9696]: info: 27370 out, 43 came too late
+Dec  8 17:04:31 batch-01 order_by_time[9733]: info: 26346 events in
+Dec  8 17:05:04 batch-01 order_by_time[9733]: info: 26299 out, 47 came too late
+Dec  8 18:04:30 batch-01 order_by_time[9770]: info: 25432 events in
+Dec  8 18:05:15 batch-01 order_by_time[9770]: info: 25399 out, 33 came too late

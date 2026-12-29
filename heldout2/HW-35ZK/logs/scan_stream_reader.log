@@ -1,0 +1,50 @@
+2026-06-09 06:00:21,333 INFO  [main] scan_stream_reader - poll window 2026-06-09T06:00Z
+2026-06-09 06:00:50,574 INFO  [main] scan_stream_reader - committed offsets, 5133 records
+2026-06-09 06:15:23,458 INFO  [main] scan_stream_reader - poll window 2026-06-09T06:15Z
+2026-06-09 06:15:53,751 INFO  [main] scan_stream_reader - committed offsets, 5373 records
+2026-06-09 06:30:22,130 INFO  [main] scan_stream_reader - poll window 2026-06-09T06:30Z
+2026-06-09 06:30:54,736 INFO  [main] scan_stream_reader - committed offsets, 5487 records
+2026-06-09 06:45:24,594 INFO  [main] scan_stream_reader - poll window 2026-06-09T06:45Z
+2026-06-09 06:45:53,113 INFO  [main] scan_stream_reader - committed offsets, 5540 records
+2026-06-09 07:00:24,777 INFO  [main] scan_stream_reader - poll window 2026-06-09T07:00Z
+2026-06-09 07:00:53,047 INFO  [main] scan_stream_reader - committed offsets, 5745 records
+2026-06-09 07:15:24,812 INFO  [main] scan_stream_reader - poll window 2026-06-09T07:15Z
+2026-06-09 07:15:55,073 INFO  [main] scan_stream_reader - committed offsets, 5931 records
+2026-06-09 07:30:24,620 INFO  [main] scan_stream_reader - poll window 2026-06-09T07:30Z
+2026-06-09 07:30:53,752 INFO  [main] scan_stream_reader - committed offsets, 6053 records
+2026-06-09 07:45:20,627 INFO  [main] scan_stream_reader - poll window 2026-06-09T07:45Z
+2026-06-09 07:45:50,318 INFO  [main] scan_stream_reader - committed offsets, 6420 records
+2026-06-09 08:00:20,967 INFO  [main] scan_stream_reader - poll window 2026-06-09T08:00Z
+2026-06-09 08:00:39,286 INFO  [main] scan_stream_reader - committed offsets, 6477 records
+2026-06-09 08:15:23,456 INFO  [main] scan_stream_reader - poll window 2026-06-09T08:15Z
+2026-06-09 08:15:41,137 INFO  [main] scan_stream_reader - committed offsets, 6666 records
+2026-06-09 08:30:22,279 INFO  [main] scan_stream_reader - poll window 2026-06-09T08:30Z
+2026-06-09 08:30:49,552 INFO  [main] scan_stream_reader - committed offsets, 6751 records
+2026-06-09 08:45:22,925 INFO  [main] scan_stream_reader - poll window 2026-06-09T08:45Z
+2026-06-09 08:45:48,391 INFO  [main] scan_stream_reader - committed offsets, 7070 records
+2026-06-09 09:00:24,871 INFO  [main] scan_stream_reader - poll window 2026-06-09T09:00Z
+2026-06-09 09:00:47,596 INFO  [main] scan_stream_reader - committed offsets, 6968 records
+2026-06-09 09:15:22,450 INFO  [main] scan_stream_reader - poll window 2026-06-09T09:15Z
+2026-06-09 09:15:55,655 INFO  [main] scan_stream_reader - committed offsets, 7165 records
+2026-06-09 09:30:20,909 INFO  [main] scan_stream_reader - poll window 2026-06-09T09:30Z
+2026-06-09 09:30:43,830 INFO  [main] scan_stream_reader - committed offsets, 7074 records
+2026-06-09 09:45:22,988 INFO  [main] scan_stream_reader - poll window 2026-06-09T09:45Z
+2026-06-09 09:45:52,250 INFO  [main] scan_stream_reader - committed offsets, 7383 records
+2026-06-09 10:00:20,509 INFO  [main] scan_stream_reader - poll window 2026-06-09T10:00Z
+2026-06-09 10:00:52,391 INFO  [main] scan_stream_reader - committed offsets, 7626 records
+2026-06-09 10:15:20,105 INFO  [main] scan_stream_reader - poll window 2026-06-09T10:15Z
+2026-06-09 10:15:45,071 INFO  [main] scan_stream_reader - committed offsets, 7341 records
+2026-06-09 10:30:22,149 INFO  [main] scan_stream_reader - poll window 2026-06-09T10:30Z
+2026-06-09 10:30:54,173 INFO  [main] scan_stream_reader - committed offsets, 7823 records
+2026-06-09 10:45:24,892 INFO  [main] scan_stream_reader - poll window 2026-06-09T10:45Z
+2026-06-09 10:45:56,019 INFO  [main] scan_stream_reader - committed offsets, 7589 records
+2026-06-09 11:00:20,992 INFO  [main] scan_stream_reader - poll window 2026-06-09T11:00Z
+2026-06-09 11:00:46,895 INFO  [main] scan_stream_reader - committed offsets, 7902 records
+2026-06-09 11:15:23,084 INFO  [main] scan_stream_reader - poll window 2026-06-09T11:15Z
+2026-06-09 11:15:43,880 INFO  [main] scan_stream_reader - committed offsets, 7556 records
+2026-06-09 11:30:20,773 INFO  [main] scan_stream_reader - poll window 2026-06-09T11:30Z
+2026-06-09 11:30:52,290 INFO  [main] scan_stream_reader - committed offsets, 7999 records
+2026-06-09 11:45:21,095 INFO  [main] scan_stream_reader - poll window 2026-06-09T11:45Z
+2026-06-09 11:45:39,966 INFO  [main] scan_stream_reader - committed offsets, 7683 records
+2026-06-09 12:00:22,011 INFO  [main] scan_stream_reader - poll window 2026-06-09T12:00Z
+2026-06-09 12:00:53,131 INFO  [main] scan_stream_reader - committed offsets, 7735 records

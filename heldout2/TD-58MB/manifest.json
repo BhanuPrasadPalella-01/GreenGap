@@ -1,0 +1,22 @@
+{
+  "incident_id": "TD-58MB",
+  "signal": {
+    "type": "row_count",
+    "source": "kpi-desk",
+    "message": "kpi_feed is roughly a quarter short since the 06:00 slot",
+    "ts": "2026-02-11T12:45:00Z"
+  },
+  "window": {
+    "start": "2026-02-11T06:00:00Z",
+    "end": "2026-02-11T12:45:00Z"
+  },
+  "business": {
+    "unit": "scans",
+    "sla": {
+      "completeness_pct": 98.0
+    },
+    "criticality": {
+      "kpi_feed": "medium"
+    }
+  }
+}

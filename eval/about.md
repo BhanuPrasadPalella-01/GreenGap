@@ -1,4 +1,4 @@
-These are practice results. The same author wrote the engine and the practice incidents, and the engine was improved after its first score on them, so the figures show how it does on problems it was built to handle. They do not predict how it does on other incidents. On 12 held-out incidents it got 3 right: see `eval/heldout.md`.
+These are practice results. The same author wrote the engine and the practice incidents, and the engine was improved after its first score on them, so the figures show how it does on problems it was built to handle. They do not predict how it does on other incidents. On held-out incidents its first scores were 3 of 12, 5 of 12 and 5 of 18: see `eval/heldout.md`, `eval/heldout2.md` and `eval/heldout3.md`.
 
 "Right" means that the root cause component and the change both match the answer key. For a false alarm it means that GreenGap says so, and for an incident without enough evidence it means that GreenGap stops without naming a cause. "Stopped" means that it named no cause although the key has one. "Wrong" means that it named another cause.
 

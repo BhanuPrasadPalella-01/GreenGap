@@ -1,0 +1,931 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "JD-12RO",
+  "generated_at": "2026-12-29T14:34:33+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "29210 of 272510 van pings went missing at stop_matcher. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV1",
+    "severity_justification": "29210 van pings affected (records missing or in excess, 10.7% of input); SLA breached: completeness is 89.28%, target 99% (breached); 11 downstream component(s): p.stops_matched, proof_attach, p.proofs, delivery_fact_load, driver_pay_export, dw.delivery_facts; critical: pay.stops=high. Score 9.",
+    "first_affected_component": "stop_matcher",
+    "onset": "2026-04-22 09:06:00Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "stop_matcher: 29210 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "completeness is 89.28%, target 99% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {}
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "stop_matcher",
+    "abnormal_records": 29210,
+    "unexplained_pct_before_attribution": 100.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "van_ping_reader",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 275473,
+        "n_out": 275473,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 38105.5,
+          "median_out": 38105.5
+        },
+        "volume": {
+          "median_in": 70480.0,
+          "baseline_median_in": 38105.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            265,
+            265
+          ],
+          [
+            273,
+            273
+          ],
+          [
+            281,
+            281
+          ],
+          [
+            289,
+            289
+          ]
+        ]
+      },
+      {
+        "name": "ping_clean",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 275473,
+        "n_out": 272510,
+        "logged": {
+          "rejected": 2963
+        },
+        "missing": 2963,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 2963
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 38105.5,
+          "median_out": 37670.0
+        },
+        "volume": {
+          "median_in": 70480.0,
+          "baseline_median_in": 38105.5,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            266,
+            266
+          ],
+          [
+            274,
+            274
+          ],
+          [
+            282,
+            282
+          ],
+          [
+            290,
+            290
+          ]
+        ]
+      },
+      {
+        "name": "stop_detector",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 272510,
+        "n_out": 272510,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 37670.0,
+          "median_out": 37670.0
+        },
+        "volume": {
+          "median_in": 69640.5,
+          "baseline_median_in": 37670.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            267,
+            267
+          ],
+          [
+            275,
+            275
+          ],
+          [
+            283,
+            283
+          ],
+          [
+            291,
+            291
+          ]
+        ]
+      },
+      {
+        "name": "stop_matcher",
+        "kind": "job",
+        "status": "unlogged_leak",
+        "statuses": [
+          "unlogged_leak"
+        ],
+        "n_in": 272510,
+        "n_out": 243300,
+        "logged": {},
+        "missing": 29210,
+        "unexplained": 29210,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 4,
+        "onset": "2026-04-22 09:06:00Z",
+        "onset_end": null,
+        "last_healthy": "2026-04-22 08:06:01Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 37670.0,
+          "median_out": 37670.0
+        },
+        "volume": {
+          "median_in": 69640.5,
+          "baseline_median_in": 37670.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            268,
+            268
+          ],
+          [
+            276,
+            276
+          ],
+          [
+            284,
+            284
+          ],
+          [
+            292,
+            292
+          ]
+        ]
+      },
+      {
+        "name": "proof_attach",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 243300,
+        "n_out": 243300,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 37670.0,
+          "median_out": 37670.0
+        },
+        "volume": {
+          "median_in": 62244.0,
+          "baseline_median_in": 37670.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            269,
+            269
+          ],
+          [
+            277,
+            277
+          ],
+          [
+            285,
+            285
+          ],
+          [
+            293,
+            293
+          ]
+        ]
+      },
+      {
+        "name": "delivery_fact_load",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 243300,
+        "n_out": 243300,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 37670.0,
+          "median_out": 37670.0
+        },
+        "volume": {
+          "median_in": 62244.0,
+          "baseline_median_in": 37670.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            271,
+            271
+          ],
+          [
+            279,
+            279
+          ],
+          [
+            286,
+            286
+          ],
+          [
+            294,
+            294
+          ]
+        ]
+      },
+      {
+        "name": "driver_pay_export",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 243300,
+        "n_out": 243300,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 37670.0,
+          "median_out": 37670.0
+        },
+        "volume": {
+          "median_in": 62244.0,
+          "baseline_median_in": 37670.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            270,
+            270
+          ],
+          [
+            278,
+            278
+          ],
+          [
+            287,
+            287
+          ],
+          [
+            295,
+            295
+          ]
+        ]
+      },
+      {
+        "name": "delivery_kpi",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 243300,
+        "n_out": 243300,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 37670.0,
+          "median_out": 37670.0
+        },
+        "volume": {
+          "median_in": 62244.0,
+          "baseline_median_in": 37670.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            272,
+            272
+          ],
+          [
+            280,
+            280
+          ],
+          [
+            288,
+            288
+          ],
+          [
+            296,
+            296
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "3fe82",
+      "ts": "2026-04-20 08:30:00Z",
+      "type": "deploy",
+      "components": [
+        "stop_matcher"
+      ],
+      "summary": "stop_matcher 5.2, tidier metrics names",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches stop_matcher, where the fault first shows; it was made at 2026-04-20 08:30:00Z, but a healthy run started later, at 2026-04-22 08:06:01Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "41b06",
+      "ts": "2026-04-22 07:15:00Z",
+      "type": "infra",
+      "components": [],
+      "summary": "Batch nodes on the April OS image",
+      "fit": {
+        "location": "unknown",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "batch_nodes is not in the lineage we have; it was made at 2026-04-22 07:15:00Z, but a healthy run started later, at 2026-04-22 08:06:01Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "44d19",
+      "ts": "2026-04-22 10:25:00Z",
+      "type": "config",
+      "components": [
+        "delivery_kpi"
+      ],
+      "summary": "KPI target for Vilnius 96 to 97",
+      "fit": {
+        "location": "no",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches delivery_kpi, which is not stop_matcher or upstream of it; it was made at 2026-04-22 10:25:00Z, after the onset at 2026-04-22 09:06:00Z",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change 3fe82 caused the incident: stop_matcher 5.2, tidier metrics names",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change 41b06 caused the incident: Batch nodes on the April OS image",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change 44d19 caused the incident: KPI target for Vilnius 96 to 97",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "The cause is unknown. What is known: 29210 of 272510 records missing or in excess at stop_matcher",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0004"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-04-20 08:30:00Z",
+      "event": "change 3fe82: stop_matcher 5.2, tidier metrics names",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-04-22 07:15:00Z",
+      "event": "change 41b06: Batch nodes on the April OS image",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-04-22 09:06:00Z",
+      "event": "first abnormal run at stop_matcher",
+      "evidence": [
+        "EV-LEDGER-0004"
+      ]
+    },
+    {
+      "ts": "2026-04-22 13:02:11Z",
+      "event": "first new error in stop_matcher",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-04-22 15:30:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "stop_matcher: 29210 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "completeness is 89.28%, target 99% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 100.0,
+    "uncertainties": [
+      "Not settled: Change 3fe82 caused the incident: stop_matcher 5.2, tidier metrics names",
+      "Not settled: Change 41b06 caused the incident: Batch nodes on the April OS image",
+      "Not settled: The cause is unknown. What is known: 29210 of 272510 records missing or in excess at stop_matcher",
+      "100% of the affected records have no explanation yet."
+    ],
+    "could_not_check": [
+      "no alerts provided",
+      "no metrics provided",
+      "Change 3fe82 could not be cleared or confirmed: it touches stop_matcher, where the fault first shows; it was made at 2026-04-20 08:30:00Z, but a healthy run started later, at 2026-04-22 08:06:01Z; nothing we have links this change to a number of records",
+      "Change 41b06 could not be cleared or confirmed: batch_nodes is not in the lineage we have; it was made at 2026-04-22 07:15:00Z, but a healthy run started later, at 2026-04-22 08:06:01Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at stop_matcher.",
+      "proposed_diff": null,
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "stop_matcher",
+        "p.stops_matched",
+        "proof_attach",
+        "p.proofs",
+        "delivery_fact_load",
+        "driver_pay_export",
+        "dw.delivery_facts",
+        "pay.stops",
+        "delivery_kpi",
+        "payroll",
+        "dw.delivery_kpi_input",
+        "ops_report"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at stop_matcher on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0004",
+        "EV-CHANGE-0001",
+        "EV-CHANGE-0002"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-04-22 09:06:00Z until the fix is live.",
+        "Recover 29210 records that disappeared at stop_matcher without a log entry. Read the affected time again from p.stops_raw into a staging table, and compare keys to find them.",
+        "Merge the recovered records of stop_matcher into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: p.stops_matched, proof_attach, p.proofs, delivery_fact_load, driver_pay_export, dw.delivery_facts, pay.stops, delivery_kpi, payroll, dw.delivery_kpi_input."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that stop_matcher can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 29210 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at stop_matcher on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0004"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "9dd14d45e14fdeb68a304ec7fcfcb555c947bafae218e4ae72f6044370466fbd",
+    "bundle_hash_after": "9dd14d45e14fdeb68a304ec7fcfcb555c947bafae218e4ae72f6044370466fbd",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.4
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "payroll-control",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-04-22T15:30:00Z row_count: pay.stops and dw.delivery_facts miss 10 to 12% of rows for the 09:00 to 12:00 slots, later slots are complete [signal time 2026-04-22 15:30:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        265,
+        289
+      ],
+      "excerpt_masked": "van_ping_reader: status balanced; in=275473 out=275473 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 38105.5, median out 38105.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        266,
+        290
+      ],
+      "excerpt_masked": "ping_clean: status balanced; in=275473 out=272510 rejected=2963 missing=2963 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 38105.5, median out 37670; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        267,
+        291
+      ],
+      "excerpt_masked": "stop_detector: status balanced; in=272510 out=272510 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 37670, median out 37670"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        268,
+        292
+      ],
+      "excerpt_masked": "stop_matcher: status unlogged_leak; in=272510 out=243300 missing=29210 unexplained=29210 abnormal=29210; runs checked 4, abnormal 4; onset 2026-04-22 09:06:00Z; baseline of 20 runs, median in 37670, median out 37670"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        269,
+        293
+      ],
+      "excerpt_masked": "proof_attach: status balanced; in=243300 out=243300 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 37670, median out 37670"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        271,
+        294
+      ],
+      "excerpt_masked": "delivery_fact_load: status balanced; in=243300 out=243300 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 37670, median out 37670"
+    },
+    {
+      "id": "EV-LEDGER-0007",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        270,
+        295
+      ],
+      "excerpt_masked": "driver_pay_export: status balanced; in=243300 out=243300 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 37670, median out 37670"
+    },
+    {
+      "id": "EV-LEDGER-0008",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        272,
+        296
+      ],
+      "excerpt_masked": "delivery_kpi: status balanced; in=243300 out=243300 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 37670, median out 37670"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "stop_matcher",
+      "path": "logs/stop_matcher.log",
+      "lines": [
+        9,
+        9
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-04-22 13:02:11Z, last 2026-04-22 13:02:11Z), 0 before it. Example: {\"severity\": \"WARNING\", \"timestamp\": \"2026-04-22T13:02:11Z\", \"resource\": \"stop_matcher\", \"textPayload\": \"log agent reconnected, entries from 08:41 to 13:02 were not delivered and are lost\"}"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: completeness is 89.28%, target 99% (breached)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "3fe82 at 2026-04-20 08:30:00Z: stop_matcher 5.2, tidier metrics names [unknown; location yes, timing unknown, size unknown; it touches stop_matcher, where the fault first shows; it was made at 2026-04-20 08:30:00Z, but a healthy run started later, at 2026-04-22 08:06:01Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "infra",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "41b06 at 2026-04-22 07:15:00Z: Batch nodes on the April OS image [unknown; location unknown, timing unknown, size unknown; batch_nodes is not in the lineage we have; it was made at 2026-04-22 07:15:00Z, but a healthy run started later, at 2026-04-22 08:06:01Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "44d19 at 2026-04-22 10:25:00Z: KPI target for Vilnius 96 to 97 [cleared; location no, timing no, size unknown; it touches delivery_kpi, which is not stop_matcher or upstream of it; it was made at 2026-04-22 10:25:00Z, after the onset at 2026-04-22 09:06:00Z]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "19 components from lineage data; fault first shows at stop_matcher; upstream ['p.stops_raw', 'stop_detector', 'p.clean', 'ping_clean', 'p.pings', 'van_ping_reader', 'van_telematics']; downstream 11: ['p.stops_matched', 'proof_attach', 'p.proofs', 'delivery_fact_load', 'driver_pay_export', 'dw.delivery_facts', 'pay.stops', 'delivery_kpi', 'payroll', 'dw.delivery_kpi_input', 'ops_report']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

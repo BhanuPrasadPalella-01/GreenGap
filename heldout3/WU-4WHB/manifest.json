@@ -1,0 +1,22 @@
+{
+  "incident_id": "WU-4WHB",
+  "signal": {
+    "type": "volume",
+    "source": "volume-monitor",
+    "message": "door scans are at 17% of the same hours yesterday",
+    "ts": "2026-05-01T13:00:00Z"
+  },
+  "window": {
+    "start": "2026-05-01T00:00:00Z",
+    "end": "2026-05-01T13:00:00Z"
+  },
+  "business": {
+    "unit": "door_scans",
+    "sla": {
+      "completeness_pct": 98.0
+    },
+    "criticality": {
+      "board_rows": "medium"
+    }
+  }
+}

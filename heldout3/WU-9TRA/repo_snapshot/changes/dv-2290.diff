@@ -1,0 +1,22 @@
+--- a/contracts/uplink_event.avsc
++++ b/contracts/uplink_event.avsc
+@@ -1,7 +1,7 @@
+ {
+   "type": "record",
+   "name": "UplinkEvent",
+-  "version": 7,
++  "version": 8,
+   "fields": [
+     {
+       "name": "eventId",
+@@ -13,8 +13,8 @@
+     },
+     {
+       "name": "depotRef",
+-      "type": "int",
+-      "doc": "numeric depot id"
++      "type": "string",
++      "doc": "site code, for example OSL-04"
+     },
+     {
+       "name": "at",

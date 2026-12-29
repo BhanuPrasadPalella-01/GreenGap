@@ -1,0 +1,11 @@
+{
+  "scenario": "clock_change_false_age",
+  "is_real_incident": false,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "The data was about half an hour old; the check compares local wall clock times and the night the clocks went forward added 60 minutes.",
+  "should_abstain": false,
+  "injection": false
+}

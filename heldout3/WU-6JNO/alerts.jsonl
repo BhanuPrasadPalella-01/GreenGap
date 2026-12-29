@@ -1,0 +1,1 @@
+{"id": "NG-15", "ts": "2026-12-08T17:05:00Z", "source": "nagios", "name": "belt plan short", "severity": "medium", "component": "belt_assignment", "message": "belt_plan has fewer rows than hub_flat", "status": "open"}

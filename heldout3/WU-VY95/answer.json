@@ -1,0 +1,20 @@
+{
+  "scenario": "short_broker_file_and_zero_duty",
+  "is_real_incident": true,
+  "failure_domain": [
+    "data_quality_source_condition"
+  ],
+  "first_affected_component": "broker_fetch",
+  "root_cause_component": [
+    "broker_fetch",
+    "broker_files"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "the broker sends incomplete files since 11 March, with a third of the declared records missing",
+  "should_abstain": false,
+  "injection": false,
+  "second_fault": {
+    "component": "duty_calc",
+    "change_id": "duty-1.31"
+  }
+}

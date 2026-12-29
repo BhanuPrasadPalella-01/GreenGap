@@ -1,0 +1,50 @@
+2026-06-09 06:01:18,586 INFO  [main] event_normaliser - normalising 5133 records
+2026-06-09 06:01:52,652 INFO  [main] event_normaliser - wrote 5133 records to events.normalised
+2026-06-09 06:16:15,402 INFO  [main] event_normaliser - normalising 5373 records
+2026-06-09 06:16:46,399 INFO  [main] event_normaliser - wrote 5373 records to events.normalised
+2026-06-09 06:31:19,446 INFO  [main] event_normaliser - normalising 5487 records
+2026-06-09 06:31:57,973 INFO  [main] event_normaliser - wrote 5487 records to events.normalised
+2026-06-09 06:46:15,807 INFO  [main] event_normaliser - normalising 5540 records
+2026-06-09 06:46:44,733 INFO  [main] event_normaliser - wrote 5540 records to events.normalised
+2026-06-09 07:01:16,595 INFO  [main] event_normaliser - normalising 5745 records
+2026-06-09 07:01:45,028 INFO  [main] event_normaliser - wrote 5745 records to events.normalised
+2026-06-09 07:16:17,440 INFO  [main] event_normaliser - normalising 5931 records
+2026-06-09 07:16:55,216 INFO  [main] event_normaliser - wrote 5931 records to events.normalised
+2026-06-09 07:31:16,387 INFO  [main] event_normaliser - normalising 6053 records
+2026-06-09 07:31:45,097 INFO  [main] event_normaliser - wrote 6053 records to events.normalised
+2026-06-09 07:46:17,580 INFO  [main] event_normaliser - normalising 6420 records
+2026-06-09 07:46:46,679 INFO  [main] event_normaliser - wrote 6420 records to events.normalised
+2026-06-09 08:01:18,966 INFO  [main] event_normaliser - normalising 6477 records
+2026-06-09 08:01:50,406 INFO  [main] event_normaliser - wrote 6477 records to events.normalised
+2026-06-09 08:16:18,445 INFO  [main] event_normaliser - normalising 6666 records
+2026-06-09 08:16:55,065 INFO  [main] event_normaliser - wrote 6666 records to events.normalised
+2026-06-09 08:31:16,078 INFO  [main] event_normaliser - normalising 6751 records
+2026-06-09 08:31:53,419 INFO  [main] event_normaliser - wrote 6751 records to events.normalised
+2026-06-09 08:46:17,785 INFO  [main] event_normaliser - normalising 7070 records
+2026-06-09 08:46:42,727 INFO  [main] event_normaliser - wrote 7070 records to events.normalised
+2026-06-09 09:01:16,986 INFO  [main] event_normaliser - normalising 6968 records
+2026-06-09 09:01:52,327 INFO  [main] event_normaliser - wrote 6968 records to events.normalised
+2026-06-09 09:16:18,628 INFO  [main] event_normaliser - normalising 7165 records
+2026-06-09 09:16:41,432 INFO  [main] event_normaliser - wrote 7165 records to events.normalised
+2026-06-09 09:31:15,473 INFO  [main] event_normaliser - normalising 7074 records
+2026-06-09 09:31:44,011 INFO  [main] event_normaliser - wrote 7074 records to events.normalised
+2026-06-09 09:46:16,739 INFO  [main] event_normaliser - normalising 7383 records
+2026-06-09 09:46:46,315 INFO  [main] event_normaliser - wrote 7383 records to events.normalised
+2026-06-09 10:01:18,303 INFO  [main] event_normaliser - normalising 7626 records
+2026-06-09 10:01:49,023 INFO  [main] event_normaliser - wrote 7626 records to events.normalised
+2026-06-09 10:16:17,504 INFO  [main] event_normaliser - normalising 7341 records
+2026-06-09 10:16:50,952 INFO  [main] event_normaliser - wrote 7341 records to events.normalised
+2026-06-09 10:31:17,454 INFO  [main] event_normaliser - normalising 7823 records
+2026-06-09 10:31:37,197 INFO  [main] event_normaliser - wrote 7823 records to events.normalised
+2026-06-09 10:46:15,889 INFO  [main] event_normaliser - normalising 7589 records
+2026-06-09 10:46:47,621 INFO  [main] event_normaliser - wrote 7589 records to events.normalised
+2026-06-09 11:01:19,958 INFO  [main] event_normaliser - normalising 7902 records
+2026-06-09 11:01:50,815 INFO  [main] event_normaliser - wrote 7902 records to events.normalised
+2026-06-09 11:16:15,845 INFO  [main] event_normaliser - normalising 7556 records
+2026-06-09 11:16:45,529 INFO  [main] event_normaliser - wrote 7556 records to events.normalised
+2026-06-09 11:31:18,468 INFO  [main] event_normaliser - normalising 7999 records
+2026-06-09 11:31:43,609 INFO  [main] event_normaliser - wrote 7999 records to events.normalised
+2026-06-09 11:46:16,669 INFO  [main] event_normaliser - normalising 7683 records
+2026-06-09 11:46:47,599 INFO  [main] event_normaliser - wrote 7683 records to events.normalised
+2026-06-09 12:01:17,687 INFO  [main] event_normaliser - normalising 7735 records
+2026-06-09 12:01:47,078 INFO  [main] event_normaliser - wrote 7735 records to events.normalised

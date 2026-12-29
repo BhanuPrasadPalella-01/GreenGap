@@ -1,0 +1,1 @@
+{"id": "mx-204", "ts": "2026-10-28T18:20:00Z", "type": "deploy", "author": "Beatriz Nunes", "component": "merchant_export", "files": ["merchant_export/mail.php"], "summary": "merchant_export 2.0.4: send the file name in the mail subject", "diff_path": "repo_snapshot/changes/mx-204.diff"}

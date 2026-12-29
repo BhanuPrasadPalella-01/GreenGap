@@ -1,0 +1,1 @@
+{"edges": [["belt_cameras", "sorter_feed"], ["sorter_feed", "belt_reads"], ["belt_reads", "read_checker"], ["read_checker", "reads_ok"], ["reads_ok", "belt_merge"], ["belt_merge", "parcel_positions"]]}

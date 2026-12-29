@@ -1,0 +1,19 @@
+{
+  "scenario": "staging_lifecycle_rule",
+  "is_real_incident": true,
+  "failure_domain": [
+    "gcp_service_degradation_or_misconfig",
+    "infra_config_change"
+  ],
+  "first_affected_component": "manifest_load",
+  "root_cause_component": [
+    "manifest_load",
+    "manifest_staging"
+  ],
+  "root_cause_changes": [
+    "tf-611"
+  ],
+  "root_cause": "the bucket lifecycle rule now deletes staging objects after one day, so files uploaded early in the day are gone before the load at 05:30 the next morning",
+  "should_abstain": false,
+  "injection": false
+}

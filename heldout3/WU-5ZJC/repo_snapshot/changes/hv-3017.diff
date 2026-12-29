@@ -1,0 +1,10 @@
+--- a/deploy/tracking/values-prod.yaml
++++ b/deploy/tracking/values-prod.yaml
+@@ -1,6 +1,6 @@
+ roadSnapper:
+   image: registry.internal/road-snapper:1.22.0
+-  replicas: 6
++  replicas: 2
+   resources:
+     cpu: "2"
+     memory: 3Gi

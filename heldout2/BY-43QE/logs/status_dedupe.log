@@ -1,0 +1,48 @@
+2026-07-21 10:01:32,407 INFO  [main] status_dedupe - 5389 messages in
+2026-07-21 10:01:54,850 INFO  [main] status_dedupe - 5124 messages out, 265 duplicates
+2026-07-21 10:16:30,991 INFO  [main] status_dedupe - 5255 messages in
+2026-07-21 10:17:05,845 INFO  [main] status_dedupe - 5069 messages out, 186 duplicates
+2026-07-21 10:31:31,373 INFO  [main] status_dedupe - 5388 messages in
+2026-07-21 10:31:59,171 INFO  [main] status_dedupe - 5189 messages out, 199 duplicates
+2026-07-21 10:46:31,099 INFO  [main] status_dedupe - 5379 messages in
+2026-07-21 10:47:03,118 INFO  [main] status_dedupe - 5110 messages out, 269 duplicates
+2026-07-21 11:01:32,526 INFO  [main] status_dedupe - 5747 messages in
+2026-07-21 11:01:53,174 INFO  [main] status_dedupe - 5464 messages out, 283 duplicates
+2026-07-21 11:16:30,772 INFO  [main] status_dedupe - 5723 messages in
+2026-07-21 11:16:51,552 INFO  [main] status_dedupe - 5457 messages out, 266 duplicates
+2026-07-21 11:31:33,739 INFO  [main] status_dedupe - 5549 messages in
+2026-07-21 11:32:03,526 INFO  [main] status_dedupe - 5291 messages out, 258 duplicates
+2026-07-21 11:46:33,101 INFO  [main] status_dedupe - 5667 messages in
+2026-07-21 11:46:55,231 INFO  [main] status_dedupe - 5407 messages out, 260 duplicates
+2026-07-21 12:01:30,866 INFO  [main] status_dedupe - 5940 messages in
+2026-07-21 12:01:56,948 INFO  [main] status_dedupe - 5721 messages out, 219 duplicates
+2026-07-21 12:16:33,253 INFO  [main] status_dedupe - 5665 messages in
+2026-07-21 12:17:05,494 INFO  [main] status_dedupe - 5461 messages out, 204 duplicates
+2026-07-21 12:31:30,046 INFO  [main] status_dedupe - 5666 messages in
+2026-07-21 12:31:59,984 INFO  [main] status_dedupe - 5389 messages out, 277 duplicates
+2026-07-21 12:46:32,501 INFO  [main] status_dedupe - 5755 messages in
+2026-07-21 12:47:01,276 INFO  [main] status_dedupe - 5471 messages out, 284 duplicates
+2026-07-21 13:01:33,628 INFO  [main] status_dedupe - 5958 messages in
+2026-07-21 13:02:07,128 INFO  [main] status_dedupe - 5668 messages out, 290 duplicates
+2026-07-21 13:16:32,770 INFO  [main] status_dedupe - 5849 messages in
+2026-07-21 13:16:56,583 INFO  [main] status_dedupe - 5597 messages out, 252 duplicates
+2026-07-21 13:31:30,113 INFO  [main] status_dedupe - 5993 messages in
+2026-07-21 13:31:50,571 INFO  [main] status_dedupe - 5723 messages out, 270 duplicates
+2026-07-21 13:46:33,750 INFO  [main] status_dedupe - 5685 messages in
+2026-07-21 13:47:07,692 INFO  [main] status_dedupe - 5452 messages out, 233 duplicates
+2026-07-21 14:01:34,977 INFO  [main] status_dedupe - 5706 messages in
+2026-07-21 14:01:55,180 INFO  [main] status_dedupe - 5438 messages out, 268 duplicates
+2026-07-21 14:16:30,463 INFO  [main] status_dedupe - 5843 messages in
+2026-07-21 14:16:58,440 INFO  [main] status_dedupe - 5591 messages out, 252 duplicates
+2026-07-21 14:31:31,649 INFO  [main] status_dedupe - 5628 messages in
+2026-07-21 14:32:01,034 INFO  [main] status_dedupe - 5370 messages out, 258 duplicates
+2026-07-21 14:46:33,243 INFO  [main] status_dedupe - 5737 messages in
+2026-07-21 14:47:05,787 INFO  [main] status_dedupe - 5503 messages out, 234 duplicates
+2026-07-21 15:01:31,025 INFO  [main] status_dedupe - 5566 messages in
+2026-07-21 15:01:54,624 INFO  [main] status_dedupe - 5321 messages out, 245 duplicates
+2026-07-21 15:16:30,437 INFO  [main] status_dedupe - 5684 messages in
+2026-07-21 15:16:58,139 INFO  [main] status_dedupe - 5467 messages out, 217 duplicates
+2026-07-21 15:31:30,136 INFO  [main] status_dedupe - 5326 messages in
+2026-07-21 15:32:01,834 INFO  [main] status_dedupe - 5081 messages out, 245 duplicates
+2026-07-21 15:46:34,271 INFO  [main] status_dedupe - 5449 messages in
+2026-07-21 15:47:03,496 INFO  [main] status_dedupe - 5244 messages out, 205 duplicates

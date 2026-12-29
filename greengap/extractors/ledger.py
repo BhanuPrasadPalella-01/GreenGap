@@ -8,7 +8,7 @@ missing      = in - out
 
 import math
 import re
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime
 from statistics import median
 
@@ -193,7 +193,20 @@ def _rates(runs, category):
     ]
 
 
+def _main_input(current, earlier):
+    """Runs that count only the input whose size the output follows, if a job also reads a lookup table."""
+    whole = [r for r in earlier if len(r.inputs) > 1 and r.n_out and not r.failed and None not in r.inputs.values()]
+    for name in whole[-1].inputs if len(whole) >= 5 else ():
+        rows = [r.inputs.get(name) or 0 for r in whole]
+        fits = [abs(n - sum(r.logged.values()) - r.n_out) <= 0.005 * n for n, r in zip(rows, whole)]
+        if sum(fits) >= 0.9 * len(fits) and len(set(rows)) > 1:
+            narrow = lambda r: replace(r, n_in=r.inputs[name]) if r.inputs.get(name) is not None else r
+            return [narrow(r) for r in current], [narrow(r) for r in earlier], name
+    return current, earlier, None
+
+
 def _job_hop(job, current, earlier, bundle, config, rules):
+    current, earlier, main = _main_input(current, earlier)
     healthy_all = [r for r in earlier if r.n_in and r.n_out is not None and not r.failed]
     healthy = healthy_all[-rules["baseline_runs"] :]
     enough = len(healthy) >= rules["min_baseline_runs"]
@@ -205,11 +218,21 @@ def _job_hop(job, current, earlier, bundle, config, rules):
             "no baseline available" if not healthy else f"only {len(healthy)} earlier runs, too few for a baseline"
         )
 
+    if main:
+        hop.notes.append(f"counted against {main}, the input that the output usually follows")
+
     results = []
     for run in current:
         result = _assess(run, healthy if enough else [], files, reshapes, bundle, config, rules, hop)
         results.append((run, result))
     abnormal = [(r, x) for r, x in results if x["statuses"] and x["statuses"][0] in DIVERGENT]
+    # a usual rate that the code does not declare is no onset if other runs left the usual rate or failed
+    strong = [(r, x) for r, x in abnormal if not (x["usual_rate"] and x["statuses"] == ["logged_loss"])]
+    if 0 < len(strong) < len(abnormal):
+        for _, x in abnormal:
+            if x["usual_rate"] and x["statuses"] == ["logged_loss"]:
+                x["legitimate"], x["anomalous"], x["statuses"] = x["anomalous"], {}, ["balanced"]
+        abnormal = strong
     # a failed run whose retry succeeded delivered its records after all
     recovered = [
         id(r)
@@ -301,7 +324,14 @@ def _same_time_of_day(current, earlier):
 
 
 def _assess(run, healthy, files, reshapes, bundle, config, rules, hop):
-    result = {"statuses": [], "unexplained": None, "anomalous": {}, "legitimate": {}, "not_removed": {}}
+    result = {
+        "usual_rate": True,
+        "statuses": [],
+        "unexplained": None,
+        "anomalous": {},
+        "legitimate": {},
+        "not_removed": {},
+    }
     if run.failed and not run.n_out:
         result["statuses"] = ["zero_output_job_failed"]
         hop.notes.append("the job failed and wrote nothing, so records are undelivered, not lost")
@@ -335,6 +365,7 @@ def _assess(run, healthy, files, reshapes, bundle, config, rules, hop):
                 continue
             if rate > centre + allowed:
                 result["anomalous"][category] = count
+                result["usual_rate"] = False
                 hop.notes.append(f"{category} rate is {rate:.2%}, baseline median is {centre:.2%}")
             elif files and not any(
                 re.search(config["category_words"][category], line, re.I) for f in files for line in f.lines
@@ -351,6 +382,7 @@ def _assess(run, healthy, files, reshapes, bundle, config, rules, hop):
                 )
         elif count:
             touched = _touched_by_change(bundle, run.job, category, config)
+            result["usual_rate"] = False
             if category in ("rejected", "late") or touched:
                 result["anomalous"][category] = count
                 hop.notes.append(

@@ -1,0 +1,10 @@
+{"time": "2026-09-09T07:17:57Z", "level": "info", "svc": "notice_sender", "msg": "notices queued", "candidates": 20988, "not_opted_in": 13200, "sent": 7788}
+{"time": "2026-09-09T08:17:51Z", "level": "info", "svc": "notice_sender", "msg": "notices queued", "candidates": 26304, "not_opted_in": 15511, "sent": 10793}
+{"time": "2026-09-09T09:17:55Z", "level": "info", "svc": "notice_sender", "msg": "notices queued", "candidates": 27777, "not_opted_in": 17281, "sent": 10496}
+{"time": "2026-09-09T10:17:53Z", "level": "info", "svc": "notice_sender", "msg": "notices queued", "candidates": 34487, "not_opted_in": 21006, "sent": 13481}
+{"time": "2026-09-09T11:17:24Z", "level": "info", "svc": "notice_sender", "msg": "notices queued", "candidates": 10545, "not_opted_in": 6336, "sent": 4209}
+{"time": "2026-09-09T12:17:54Z", "level": "info", "svc": "notice_sender", "msg": "notices queued", "candidates": 11244, "not_opted_in": 6916, "sent": 4328}
+{"time": "2026-09-09T13:17:36Z", "level": "info", "svc": "notice_sender", "msg": "notices queued", "candidates": 11496, "not_opted_in": 7123, "sent": 4373}
+{"time": "2026-09-09T14:17:29Z", "level": "info", "svc": "notice_sender", "msg": "notices queued", "candidates": 10788, "not_opted_in": 6591, "sent": 4197}
+{"time": "2026-09-09T15:17:45Z", "level": "info", "svc": "notice_sender", "msg": "notices queued", "candidates": 12273, "not_opted_in": 7560, "sent": 4713}
+{"time": "2026-09-09T16:17:57Z", "level": "info", "svc": "notice_sender", "msg": "notices queued", "candidates": 11384, "not_opted_in": 7059, "sent": 4325}

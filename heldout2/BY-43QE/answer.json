@@ -1,0 +1,16 @@
+{
+  "scenario": "stale_lock_after_crash",
+  "is_real_incident": true,
+  "failure_domain": [
+    "data_pipeline_failure",
+    "framework_app_code_defect"
+  ],
+  "first_affected_component": "parcel_state_merge",
+  "root_cause_component": [
+    "parcel_state_merge"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "The 13:30 merge run lost its metastore connection and died without releasing the parcel_state lock, so every later run waits for that lock and fails.",
+  "should_abstain": false,
+  "injection": false
+}

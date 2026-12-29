@@ -1,0 +1,17 @@
+{
+  "scenario": "last_chunk_not_written",
+  "is_real_incident": true,
+  "failure_domain": [
+    "framework_app_code_defect"
+  ],
+  "first_affected_component": "warehouse_writer",
+  "root_cause_component": [
+    "warehouse_writer"
+  ],
+  "root_cause_changes": [
+    "c41d6b8"
+  ],
+  "root_cause": "The new chunk loop in warehouse_writer stops before the last incomplete chunk, so up to 4999 rows per run are never written.",
+  "should_abstain": false,
+  "injection": false
+}

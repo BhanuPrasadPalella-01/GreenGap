@@ -1,0 +1,22 @@
+{
+  "incident_id": "JD-12RO",
+  "signal": {
+    "type": "row_count",
+    "source": "payroll-control",
+    "message": "pay.stops and dw.delivery_facts miss 10 to 12% of rows for the 09:00 to 12:00 slots, later slots are complete",
+    "ts": "2026-04-22T15:30:00Z"
+  },
+  "window": {
+    "start": "2026-04-22T09:00:00Z",
+    "end": "2026-04-22T13:00:00Z"
+  },
+  "business": {
+    "unit": "van_pings",
+    "sla": {
+      "completeness_pct": 99.0
+    },
+    "criticality": {
+      "pay.stops": "high"
+    }
+  }
+}

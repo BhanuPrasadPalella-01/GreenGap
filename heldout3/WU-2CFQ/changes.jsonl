@@ -1,0 +1,2 @@
+{"id": "0bd201", "ts": "2026-08-04T13:33:00Z", "type": "commit", "author": "Ossian Lind", "component": "refund_calc", "files": ["refund_calc/test_round.py"], "summary": "Round only once in the refund unit test"}
+{"id": "0bd4f3", "ts": "2026-08-05T05:27:00Z", "type": "commit", "author": "Paloma Reyes", "component": "return_dedupe", "files": ["sql/return_dedupe.sql"], "summary": "Use one key for returns, simpler to read", "diff_path": "repo_snapshot/changes/0bd4f3.diff"}

@@ -1,0 +1,30 @@
+2026/08/05 03:18:22 sftp put returns_2026080503.csv to exchange.retourhub.example:22 ok, 7557 rows
+2026/08/05 04:17:50 sftp put returns_2026080504.csv to exchange.retourhub.example:22 ok, 8267 rows
+2026/08/05 05:18:19 sftp put returns_2026080505.csv to exchange.retourhub.example:22 ok, 10154 rows
+2026/08/05 06:17:48 sftp put returns_2026080506.csv to exchange.retourhub.example:22 ok, 6942 rows
+2026/08/05 07:18:26 sftp put returns_2026080507.csv to exchange.retourhub.example:22 ok, 8899 rows
+2026/08/05 08:18:02 sftp put returns_2026080508.csv to exchange.retourhub.example:22 ok, 9291 rows
+2026/08/05 09:17:16 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 1: connection timed out after 60s
+2026/08/05 09:18:18 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 2: connection timed out after 60s
+2026/08/05 09:19:20 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 3: connection timed out after 60s
+2026/08/05 09:19:22 giving up, exit 4. Name lookup ok. Other host status.retourhub.example:443 also gives no answer
+2026/08/05 10:17:10 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 1: connection timed out after 60s
+2026/08/05 10:18:12 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 2: connection timed out after 60s
+2026/08/05 10:19:14 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 3: connection timed out after 60s
+2026/08/05 10:19:16 giving up, exit 4. Name lookup ok. Other host status.retourhub.example:443 also gives no answer
+2026/08/05 11:17:22 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 1: connection timed out after 60s
+2026/08/05 11:18:24 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 2: connection timed out after 60s
+2026/08/05 11:19:26 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 3: connection timed out after 60s
+2026/08/05 11:19:28 giving up, exit 4. Name lookup ok. Other host status.retourhub.example:443 also gives no answer
+2026/08/05 12:17:16 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 1: connection timed out after 60s
+2026/08/05 12:18:18 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 2: connection timed out after 60s
+2026/08/05 12:19:20 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 3: connection timed out after 60s
+2026/08/05 12:19:22 giving up, exit 4. Name lookup ok. Other host status.retourhub.example:443 also gives no answer
+2026/08/05 13:17:13 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 1: connection timed out after 60s
+2026/08/05 13:18:15 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 2: connection timed out after 60s
+2026/08/05 13:19:17 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 3: connection timed out after 60s
+2026/08/05 13:19:19 giving up, exit 4. Name lookup ok. Other host status.retourhub.example:443 also gives no answer
+2026/08/05 14:17:21 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 1: connection timed out after 60s
+2026/08/05 14:18:23 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 2: connection timed out after 60s
+2026/08/05 14:19:25 sftp connect exchange.retourhub.example:22 (203.0.113.40) try 3: connection timed out after 60s
+2026/08/05 14:19:27 giving up, exit 4. Name lookup ok. Other host status.retourhub.example:443 also gives no answer

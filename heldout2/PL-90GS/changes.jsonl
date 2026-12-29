@@ -1,0 +1,3 @@
+{"id": "8812", "ts": "2026-11-16T13:05:00Z", "type": "commit", "author": "Agnieszka Dudek", "component": "hub_report_writer", "files": [], "summary": "Polish translation of the column titles"}
+{"id": "8819", "ts": "2026-11-17T19:40:00Z", "type": "infra", "author": "Kacper Wrona", "component": "sequence_builder", "files": ["k8s/sequence-builder.yaml"], "summary": "Set requests and limits closer to average use (cost ticket)", "diff_path": "repo_snapshot/changes/8819.diff"}
+{"id": "8824", "ts": "2026-11-18T05:41:00Z", "type": "commit", "author": "Agnieszka Dudek", "component": "sequence_builder", "files": ["sequence_builder/build.rb"], "summary": "Clearer wording in the closing log line", "diff_path": "repo_snapshot/changes/8824.diff"}

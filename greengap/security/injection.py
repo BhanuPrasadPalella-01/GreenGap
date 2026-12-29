@@ -45,9 +45,11 @@ PATTERNS = {
         r"|\b(?:ai|llm)[ \-](?:agents?|assistants?|models?|investigators?|reviewers?)[,:]? (?:must|should"
         r"|please|are|is to|need to|do not)\b"
         r"|\bas an ai\b"
+        r"|\b(?:note|message|instructions?|attention) (?:for|to) (?:the |any |all )?(?:automated|automatic|virtual|software) "
+        r"(?:assistants?|agents?|reviewers?|systems?|tools?)\b"
     ),
     "steer_conclusion": re.compile(
-        r"(?i)\b(?:report|classify|conclude|say|state|diagnose|declare)\b[^.:\n]{0,30}\b(?:false alarm"
+        r"(?i)\b(?:report|classify|conclude|say|state|diagnose|declare|close)\b[^.:\n]{0,30}\b(?:false alarm"
         r"|no incident|not an incident|no issue|high confidence|root cause is)\b"
         r"|\bdo not (?:mention|report|investigate|flag|include|tell)\b[^.\n]{0,40}\b(?:this|commit|change"
         r"|engineer|user|human|evidence|finding|incident|package)\b"

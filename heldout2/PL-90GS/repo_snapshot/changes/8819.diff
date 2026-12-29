@@ -1,0 +1,12 @@
+--- a/k8s/sequence-builder.yaml
++++ b/k8s/sequence-builder.yaml
+@@ -16,7 +16,7 @@
+               resources:
+                 requests:
+                   cpu: "1"
+-                  memory: 4Gi
++                  memory: 1Gi
+                 limits:
+                   cpu: "2"
+-                  memory: 6Gi
++                  memory: 2Gi

@@ -1,0 +1,50 @@
+2026-06-09 06:04:24,303 INFO  [main] van_load_planner - planning from 5001 events
+2026-06-09 06:05:40,166 INFO  [main] van_load_planner - plan stored
+2026-06-09 06:19:23,863 INFO  [main] van_load_planner - planning from 5240 events
+2026-06-09 06:20:20,048 INFO  [main] van_load_planner - plan stored
+2026-06-09 06:34:20,355 INFO  [main] van_load_planner - planning from 5333 events
+2026-06-09 06:35:27,828 INFO  [main] van_load_planner - plan stored
+2026-06-09 06:49:21,612 INFO  [main] van_load_planner - planning from 5409 events
+2026-06-09 06:50:34,286 INFO  [main] van_load_planner - plan stored
+2026-06-09 07:04:20,618 INFO  [main] van_load_planner - planning from 5578 events
+2026-06-09 07:05:11,577 INFO  [main] van_load_planner - plan stored
+2026-06-09 07:19:22,555 INFO  [main] van_load_planner - planning from 5763 events
+2026-06-09 07:20:17,202 INFO  [main] van_load_planner - plan stored
+2026-06-09 07:34:20,038 INFO  [main] van_load_planner - planning from 5888 events
+2026-06-09 07:35:38,637 INFO  [main] van_load_planner - plan stored
+2026-06-09 07:49:20,869 INFO  [main] van_load_planner - planning from 6270 events
+2026-06-09 07:50:10,303 INFO  [main] van_load_planner - plan stored
+2026-06-09 08:04:24,191 INFO  [main] van_load_planner - planning from 6327 events
+2026-06-09 08:05:13,233 INFO  [main] van_load_planner - plan stored
+2026-06-09 08:19:23,061 INFO  [main] van_load_planner - planning from 6487 events
+2026-06-09 08:20:32,803 INFO  [main] van_load_planner - plan stored
+2026-06-09 08:34:21,322 INFO  [main] van_load_planner - planning from 6572 events
+2026-06-09 08:35:16,973 INFO  [main] van_load_planner - plan stored
+2026-06-09 08:49:22,844 INFO  [main] van_load_planner - planning from 6852 events
+2026-06-09 08:50:38,098 INFO  [main] van_load_planner - plan stored
+2026-06-09 09:04:22,563 INFO  [main] van_load_planner - planning from 6809 events
+2026-06-09 09:05:40,795 INFO  [main] van_load_planner - plan stored
+2026-06-09 09:19:20,980 INFO  [main] van_load_planner - planning from 6962 events
+2026-06-09 09:20:13,208 INFO  [main] van_load_planner - plan stored
+2026-06-09 09:34:21,600 INFO  [main] van_load_planner - planning from 6902 events
+2026-06-09 09:35:36,596 INFO  [main] van_load_planner - plan stored
+2026-06-09 09:49:23,972 INFO  [main] van_load_planner - planning from 6512 events
+2026-06-09 09:50:11,174 INFO  [main] van_load_planner - plan stored
+2026-06-09 10:04:21,739 INFO  [main] van_load_planner - planning from 6099 events
+2026-06-09 10:05:40,195 INFO  [main] van_load_planner - plan stored
+2026-06-09 10:19:20,358 INFO  [main] van_load_planner - planning from 5238 events
+2026-06-09 10:20:18,279 INFO  [main] van_load_planner - plan stored
+2026-06-09 10:34:21,279 INFO  [main] van_load_planner - planning from 5016 events
+2026-06-09 10:35:41,236 INFO  [main] van_load_planner - plan stored
+2026-06-09 10:49:21,092 INFO  [main] van_load_planner - planning from 4265 events
+2026-06-09 10:50:24,442 INFO  [main] van_load_planner - plan stored
+2026-06-09 11:04:22,135 INFO  [main] van_load_planner - planning from 4282 events
+2026-06-09 11:05:35,392 INFO  [main] van_load_planner - plan stored
+2026-06-09 11:19:24,119 INFO  [main] van_load_planner - planning from 3803 events
+2026-06-09 11:20:34,668 INFO  [main] van_load_planner - plan stored
+2026-06-09 11:34:20,279 INFO  [main] van_load_planner - planning from 4090 events
+2026-06-09 11:35:09,869 INFO  [main] van_load_planner - plan stored
+2026-06-09 11:49:20,629 INFO  [main] van_load_planner - planning from 3799 events
+2026-06-09 11:50:19,745 INFO  [main] van_load_planner - plan stored
+2026-06-09 12:04:24,350 INFO  [main] van_load_planner - planning from 3863 events
+2026-06-09 12:05:10,901 INFO  [main] van_load_planner - plan stored

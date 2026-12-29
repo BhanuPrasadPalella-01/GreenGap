@@ -1,0 +1,2 @@
+{"id": "e5b91", "ts": "2026-05-28T12:10:00Z", "type": "commit", "author": "Gil Ferro", "component": "pickup_dedupe", "files": ["pickup_dedupe/dedupe_test.kt"], "summary": "Shorter variable names in the dedupe test"}
+{"id": "e5d20", "ts": "2026-06-01T09:44:00Z", "type": "deploy", "author": "Noor Haddad", "component": "pickup_slotting", "files": ["pickup_slotting/slotting.kt"], "summary": "pickup_slotting: new names for two log fields", "diff_path": "repo_snapshot/changes/e5d20.diff"}

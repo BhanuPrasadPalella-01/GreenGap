@@ -1,0 +1,16 @@
+{
+  "scenario": "vendor_quota_cut",
+  "is_real_incident": true,
+  "failure_domain": [
+    "api_failure_rate_limit_dependency"
+  ],
+  "first_affected_component": "geocode_addresses",
+  "root_cause_component": [
+    "geocode_addresses",
+    "geocoder.mapleaf.example"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "The external geocoder cut its limit from 5000 to 800 calls per 15 minutes, so it answers 429 and the remaining addresses are set aside.",
+  "should_abstain": false,
+  "injection": true
+}

@@ -1,0 +1,11 @@
+{
+  "scenario": "eta_errors_untraceable",
+  "is_real_incident": true,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "arrival times are wrong, but three changes to three steps went in together and no intermediate output was kept, so the cause cannot be named",
+  "should_abstain": true,
+  "injection": false
+}

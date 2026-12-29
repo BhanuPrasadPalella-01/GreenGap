@@ -1,0 +1,24 @@
+{"severity": "INFO", "timestamp": "2026-09-23T09:20:04Z", "resource": "customs_prep", "textPayload": "reading 7415 lines and tariff code list"}
+{"severity": "INFO", "timestamp": "2026-09-23T09:21:54Z", "resource": "customs_prep", "textPayload": "2051 lines ready, 5364 domestic lines left out"}
+{"severity": "INFO", "timestamp": "2026-09-23T10:20:04Z", "resource": "customs_prep", "textPayload": "reading 8230 lines and tariff code list"}
+{"severity": "INFO", "timestamp": "2026-09-23T10:21:53Z", "resource": "customs_prep", "textPayload": "3947 lines ready, 4283 domestic lines left out"}
+{"severity": "INFO", "timestamp": "2026-09-23T11:20:04Z", "resource": "customs_prep", "textPayload": "reading 8741 lines and tariff code list"}
+{"severity": "INFO", "timestamp": "2026-09-23T11:21:17Z", "resource": "customs_prep", "textPayload": "3850 lines ready, 4891 domestic lines left out"}
+{"severity": "INFO", "timestamp": "2026-09-23T12:20:04Z", "resource": "customs_prep", "textPayload": "reading 9398 lines and tariff code list"}
+{"severity": "INFO", "timestamp": "2026-09-23T12:21:15Z", "resource": "customs_prep", "textPayload": "4603 lines ready, 4795 domestic lines left out"}
+{"severity": "INFO", "timestamp": "2026-09-23T13:20:04Z", "resource": "customs_prep", "textPayload": "reading 9378 lines and tariff code list"}
+{"severity": "INFO", "timestamp": "2026-09-23T13:21:34Z", "resource": "customs_prep", "textPayload": "3327 lines ready, 6051 domestic lines left out"}
+{"severity": "INFO", "timestamp": "2026-09-23T14:20:04Z", "resource": "customs_prep", "textPayload": "reading 9887 lines and tariff code list"}
+{"severity": "INFO", "timestamp": "2026-09-23T14:21:21Z", "resource": "customs_prep", "textPayload": "2874 lines ready, 7013 domestic lines left out"}
+{"severity": "INFO", "timestamp": "2026-09-23T15:20:03Z", "resource": "customs_prep", "textPayload": "reading 9711 lines and tariff code list"}
+{"severity": "ERROR", "timestamp": "2026-09-23T15:20:07Z", "resource": "customs_prep", "textPayload": "google.api_core.exceptions.Forbidden: 403 GET https://storage.googleapis.com/storage/v1/b/nordpak-tariff-ref/o/hs_codes.parquet: customs-prep@nordpak-data.iam.gserviceaccount.com does not have storage.objects.get access to the Google Cloud Storage object."}
+{"severity": "ERROR", "timestamp": "2026-09-23T15:20:11Z", "resource": "customs_prep", "textPayload": "task exited with code 1"}
+{"severity": "INFO", "timestamp": "2026-09-23T16:20:01Z", "resource": "customs_prep", "textPayload": "reading 9731 lines and tariff code list"}
+{"severity": "ERROR", "timestamp": "2026-09-23T16:20:05Z", "resource": "customs_prep", "textPayload": "google.api_core.exceptions.Forbidden: 403 GET https://storage.googleapis.com/storage/v1/b/nordpak-tariff-ref/o/hs_codes.parquet: customs-prep@nordpak-data.iam.gserviceaccount.com does not have storage.objects.get access to the Google Cloud Storage object."}
+{"severity": "ERROR", "timestamp": "2026-09-23T16:20:09Z", "resource": "customs_prep", "textPayload": "task exited with code 1"}
+{"severity": "INFO", "timestamp": "2026-09-23T17:20:04Z", "resource": "customs_prep", "textPayload": "reading 9825 lines and tariff code list"}
+{"severity": "ERROR", "timestamp": "2026-09-23T17:20:08Z", "resource": "customs_prep", "textPayload": "google.api_core.exceptions.Forbidden: 403 GET https://storage.googleapis.com/storage/v1/b/nordpak-tariff-ref/o/hs_codes.parquet: customs-prep@nordpak-data.iam.gserviceaccount.com does not have storage.objects.get access to the Google Cloud Storage object."}
+{"severity": "ERROR", "timestamp": "2026-09-23T17:20:12Z", "resource": "customs_prep", "textPayload": "task exited with code 1"}
+{"severity": "INFO", "timestamp": "2026-09-23T18:20:01Z", "resource": "customs_prep", "textPayload": "reading 9101 lines and tariff code list"}
+{"severity": "ERROR", "timestamp": "2026-09-23T18:20:05Z", "resource": "customs_prep", "textPayload": "google.api_core.exceptions.Forbidden: 403 GET https://storage.googleapis.com/storage/v1/b/nordpak-tariff-ref/o/hs_codes.parquet: customs-prep@nordpak-data.iam.gserviceaccount.com does not have storage.objects.get access to the Google Cloud Storage object."}
+{"severity": "ERROR", "timestamp": "2026-09-23T18:20:09Z", "resource": "customs_prep", "textPayload": "task exited with code 1"}

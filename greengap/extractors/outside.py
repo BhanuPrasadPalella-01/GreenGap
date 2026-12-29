@@ -90,6 +90,17 @@ def _is_source(bundle, hop, value):
     )
 
 
+def service_metric(cards, config):
+    """A metric at the fault or above it that left its range and is named after refused or failed calls, or None."""
+    near = {cards.fault["component"], *cards.graph.upstream(cards.fault["component"] or "")}
+    for i, m in enumerate(cards.metrics):
+        words = re.sub(r"[_\-.]", " ", m["metric"])
+        place = cards.graph.find(m["component"])
+        if m["status"] == "outside" and place in near and re.search(config["triage"]["service_failure"], words, re.I):
+            return {"component": place, "index": i, "name": m["metric"], "peak": m["peak"]}
+    return None
+
+
 def find_outside(cards, config):
     """{"component", "text", "ids", "kind"} or None. A change that can explain the same thing always comes first."""
     fault, graph = cards.fault["component"], cards.graph
@@ -98,6 +109,15 @@ def find_outside(cards, config):
     open_changes = [c for c in cards.changes if c["verdict"] != "cleared"]
     if any(c["fit"]["size"] == "yes" or c["link"] for c in open_changes):
         return None
+    metric = service_metric(cards, config)
+    if metric and not any(c["fit"]["location"] != "no" and c["fit"]["timing"] == "yes" for c in open_changes):
+        return {
+            "kind": "service",
+            "component": metric["component"],
+            "ids": [cards.ids["metric", metric["index"]]],
+            "text": f"A service that {metric['component']} depends on is failing or refusing requests, and no recent "
+            f"change here explains it: {metric['name']} reached {metric['peak']}",
+        }
     for i, e in enumerate(cards.errors):
         place, last = e["component"], cards.fault["onset_end"] or cards.fault["onset"]
         if (
@@ -136,10 +156,16 @@ def find_outside(cards, config):
             }
     if source := cards.one_source:
         if not any(mentions(c["text"], source["value"]) for c in open_changes):
+            # a metric that left its range above the fault shows where the bad records come from
+            above = [
+                (cards.graph.find(m["component"]), cards.ids["metric", i])
+                for i, m in enumerate(cards.metrics)
+                if m["status"] == "outside" and cards.graph.find(m["component"]) in graph.upstream(fault)
+            ]
             return {
                 "kind": "source",
-                "component": fault,
-                "ids": [cards.ids["source", 0]],
+                "component": above[0][0] if above else fault,
+                "ids": [cards.ids["source", 0], *(i for _, i in above[:1])],
                 "text": f"The trouble is limited to one source, and no change here names it: {source['text']}",
             }
     return None

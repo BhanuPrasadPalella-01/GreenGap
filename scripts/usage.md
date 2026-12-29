@@ -23,4 +23,4 @@ pydantic (MIT), PyYAML (MIT), httpx (BSD), Jinja2 (BSD), and pytest (MIT) for th
 
 ## AI tools used to build this
 
-Claude Code with Claude Opus 5.6 wrote the Level 2 code, tests, practice incidents and documents, directed by the team. A separate Claude helper, which was not shown the engine, wrote the 12 held-out incidents. GreenGap does not use Claude when it runs.
+Claude Code with Claude Opus 5.6 wrote the Level 2 code, tests, practice incidents and documents, directed by the team. A separate Claude helper, which was not shown the engine, wrote the first 12 held-out incidents, and helpers of the same kind wrote the 12 and 18 of the later sets. GreenGap does not use Claude when it runs.

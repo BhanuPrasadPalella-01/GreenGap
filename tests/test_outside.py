@@ -187,3 +187,32 @@ def test_balanced_counts_do_not_answer_a_complaint_about_values(make):
     runs = [make.run("fetch", h, 1000, 1000) for h in range(10, 21)]
     signal = {"type": "complaint", "source": "desk", "message": "the promised day is wrong", "ts": make.hour(22)}
     assert make(runs, manifest={"signal": signal})[1]["status"] == "insufficient_evidence"
+
+
+def test_a_usual_rate_is_not_the_start_of_the_fault(make):
+    """The code does not declare the filter. The run before the change still filtered no more than it always does."""
+    lost = {h: 3 for h in range(8, 21)} | {21: 700}
+    runs = [make.run("fetch", h, 1000, 1000 - n, filtered=n) for h, n in lost.items()]
+    cards, _ = make(runs, files={"repo_snapshot/fetch.py": "rows = read()"}, window=(20, 22))
+    assert cards.fault["onset"] == parse_ts(make.hour(21))
+
+
+def test_a_lookup_table_is_not_counted_as_records(make):
+    def join(h, n, out):
+        inputs = [{"dataset": "scans", "rowCount": n}, {"dataset": "zones", "rowCount": 500}]
+        return {**make.run("fetch", h, n, out), "inputs": inputs}
+
+    runs = [join(h, 1000 + 10 * h, 1000 + 10 * h) for h in range(10, 20)]
+    assert make([*runs, join(20, 1200, 1200)])[0].ledger.hop("fetch").status == "balanced"
+    make.root.rename(make.root.with_name("before"))
+    hop = make([*runs, join(20, 1200, 900)])[0].ledger.hop("fetch")
+    assert (hop.status, hop.missing) == ("unlogged_leak", 300)
+
+
+def test_a_refusing_service_outranks_a_change_that_a_healthy_run_followed(make):
+    rows = [f"{make.hour(h)},fetch,vendor_429_ratio,0" for h in range(8, 20)]
+    metrics = "ts,component,metric,value\n" + "\n".join([*rows, f"{make.hour(20)},fetch,vendor_429_ratio,0.9"])
+    change = {"id": "C", "ts": make.hour(14), "type": "commit", "component": "check", "summary": "rejected: new name"}
+    cards, verdict = make(history(make), [change], lineage=LINEAGE, files={"metrics.csv": metrics})
+    named = cause(cards, verdict)
+    assert (named.component, named.change_id) == ("fetch", None)

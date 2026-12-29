@@ -1,0 +1,22 @@
+{
+  "incident_id": "WU-H4X6",
+  "signal": {
+    "type": "volume",
+    "source": "dbt-tests",
+    "message": "rated_lines holds almost twice as many rows as freight_lines",
+    "ts": "2026-06-18T09:10:00Z"
+  },
+  "window": {
+    "start": "2026-06-17T04:00:00Z",
+    "end": "2026-06-18T09:10:00Z"
+  },
+  "business": {
+    "unit": "freight_lines",
+    "sla": {
+      "billing_deviation_pct": 1.0
+    },
+    "criticality": {
+      "invoices": "critical"
+    }
+  }
+}

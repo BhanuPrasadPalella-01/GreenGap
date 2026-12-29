@@ -1,0 +1,28 @@
+Jul 21 09:05:21 imgworker-2 pod_thumbnail[909]: INFO version 3.7.4, 5001 photos in batch
+Jul 21 09:09:11 imgworker-2 pod_thumbnail[909]: INFO 4951 thumbnails written, 50 unreadable photos rejected
+Jul 21 10:05:03 imgworker-2 pod_thumbnail[910]: INFO version 3.7.4, 5852 photos in batch
+Jul 21 10:09:11 imgworker-2 pod_thumbnail[910]: INFO 5794 thumbnails written, 58 unreadable photos rejected
+Jul 21 11:05:07 imgworker-2 pod_thumbnail[911]: INFO version 3.7.4, 6411 photos in batch
+Jul 21 11:10:14 imgworker-2 pod_thumbnail[911]: INFO 6332 thumbnails written, 79 unreadable photos rejected
+Jul 21 12:05:09 imgworker-2 pod_thumbnail[912]: INFO version 3.7.4, 7027 photos in batch
+Jul 21 12:10:04 imgworker-2 pod_thumbnail[912]: INFO 6961 thumbnails written, 66 unreadable photos rejected
+Jul 21 13:05:10 imgworker-2 pod_thumbnail[913]: level=info msg="version 3.8.0, 6851 photos in batch"
+Jul 21 13:05:12 imgworker-2 pod_thumbnail[913]: level=info msg="login to objectstore ok as svc-pod-thumb"
+Jul 21 13:05:13 imgworker-2 pod_thumbnail[913]: level=error msg="GET pod-originals/2026/07/21/: 403 AccessDenied, principal svc-pod-thumb lacks object.read on pod-originals"
+Jul 21 13:05:19 imgworker-2 pod_thumbnail[913]: level=error msg="same answer after 3 tries, stopping batch"
+Jul 21 14:05:03 imgworker-2 pod_thumbnail[914]: level=info msg="version 3.8.0, 7236 photos in batch"
+Jul 21 14:05:05 imgworker-2 pod_thumbnail[914]: level=info msg="login to objectstore ok as svc-pod-thumb"
+Jul 21 14:05:06 imgworker-2 pod_thumbnail[914]: level=error msg="GET pod-originals/2026/07/21/: 403 AccessDenied, principal svc-pod-thumb lacks object.read on pod-originals"
+Jul 21 14:05:12 imgworker-2 pod_thumbnail[914]: level=error msg="same answer after 3 tries, stopping batch"
+Jul 21 15:05:21 imgworker-2 pod_thumbnail[915]: level=info msg="version 3.8.0, 6549 photos in batch"
+Jul 21 15:05:23 imgworker-2 pod_thumbnail[915]: level=info msg="login to objectstore ok as svc-pod-thumb"
+Jul 21 15:05:24 imgworker-2 pod_thumbnail[915]: level=error msg="GET pod-originals/2026/07/21/: 403 AccessDenied, principal svc-pod-thumb lacks object.read on pod-originals"
+Jul 21 15:05:30 imgworker-2 pod_thumbnail[915]: level=error msg="same answer after 3 tries, stopping batch"
+Jul 21 16:05:07 imgworker-2 pod_thumbnail[916]: level=info msg="version 3.8.0, 7101 photos in batch"
+Jul 21 16:05:09 imgworker-2 pod_thumbnail[916]: level=info msg="login to objectstore ok as svc-pod-thumb"
+Jul 21 16:05:10 imgworker-2 pod_thumbnail[916]: level=error msg="GET pod-originals/2026/07/21/: 403 AccessDenied, principal svc-pod-thumb lacks object.read on pod-originals"
+Jul 21 16:05:16 imgworker-2 pod_thumbnail[916]: level=error msg="same answer after 3 tries, stopping batch"
+Jul 21 17:05:15 imgworker-2 pod_thumbnail[917]: level=info msg="version 3.8.0, 6924 photos in batch"
+Jul 21 17:05:17 imgworker-2 pod_thumbnail[917]: level=info msg="login to objectstore ok as svc-pod-thumb"
+Jul 21 17:05:18 imgworker-2 pod_thumbnail[917]: level=error msg="GET pod-originals/2026/07/21/: 403 AccessDenied, principal svc-pod-thumb lacks object.read on pod-originals"
+Jul 21 17:05:24 imgworker-2 pod_thumbnail[917]: level=error msg="same answer after 3 tries, stopping batch"

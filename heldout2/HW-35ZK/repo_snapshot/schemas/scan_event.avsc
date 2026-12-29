@@ -1,0 +1,12 @@
+{
+  "type": "record",
+  "name": "ScanEvent",
+  "namespace": "handheld",
+  "fields": [
+    {"name": "parcel_id", "type": "string"},
+    {"name": "scanned_at", "type": "long"},
+    {"name": "depot", "type": "string"},
+    {"name": "dest_postcode", "type": ["null", "string"], "default": null},
+    {"name": "app_version", "type": "string"}
+  ]
+}

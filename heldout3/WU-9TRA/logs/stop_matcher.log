@@ -1,0 +1,22 @@
+{"time": "2026-09-09T07:09:31Z", "level": "info", "svc": "stop_matcher", "msg": "batch done", "read": 21097, "matched": 20988, "unmatched": 109}
+{"time": "2026-09-09T08:09:49Z", "level": "info", "svc": "stop_matcher", "msg": "batch done", "read": 26470, "matched": 26304, "unmatched": 166}
+{"time": "2026-09-09T09:09:55Z", "level": "info", "svc": "stop_matcher", "msg": "batch done", "read": 27952, "matched": 27777, "unmatched": 175}
+{"time": "2026-09-09T10:10:12Z", "level": "info", "svc": "stop_matcher", "msg": "batch done", "read": 34671, "matched": 34487, "unmatched": 184}
+{"time": "2026-09-09T11:06:45Z", "level": "warn", "svc": "stop_matcher", "msg": "no depot row for event", "depotKey": null, "rawDepotRef": "TRD-02", "eventId": "4c24620902"}
+{"time": "2026-09-09T11:06:46Z", "level": "warn", "svc": "stop_matcher", "msg": "no depot row for event", "depotKey": null, "rawDepotRef": "OSL-04", "eventId": "7cec6aea00"}
+{"time": "2026-09-09T11:10:08Z", "level": "info", "svc": "stop_matcher", "msg": "batch done", "read": 36515, "matched": 10545, "unmatched": 25970}
+{"time": "2026-09-09T12:06:30Z", "level": "warn", "svc": "stop_matcher", "msg": "no depot row for event", "depotKey": null, "rawDepotRef": "SVG-07", "eventId": "3157b0d4c1"}
+{"time": "2026-09-09T12:06:31Z", "level": "warn", "svc": "stop_matcher", "msg": "no depot row for event", "depotKey": null, "rawDepotRef": "TRD-02", "eventId": "3b1078e539"}
+{"time": "2026-09-09T12:09:41Z", "level": "info", "svc": "stop_matcher", "msg": "batch done", "read": 39042, "matched": 11244, "unmatched": 27798}
+{"time": "2026-09-09T13:06:38Z", "level": "warn", "svc": "stop_matcher", "msg": "no depot row for event", "depotKey": null, "rawDepotRef": "BGO-01", "eventId": "8c5cd84083"}
+{"time": "2026-09-09T13:06:39Z", "level": "warn", "svc": "stop_matcher", "msg": "no depot row for event", "depotKey": null, "rawDepotRef": "BGO-01", "eventId": "9e9889ef92"}
+{"time": "2026-09-09T13:09:52Z", "level": "info", "svc": "stop_matcher", "msg": "batch done", "read": 39894, "matched": 11496, "unmatched": 28398}
+{"time": "2026-09-09T14:06:25Z", "level": "warn", "svc": "stop_matcher", "msg": "no depot row for event", "depotKey": null, "rawDepotRef": "BGO-01", "eventId": "52f0bace1b"}
+{"time": "2026-09-09T14:06:26Z", "level": "warn", "svc": "stop_matcher", "msg": "no depot row for event", "depotKey": null, "rawDepotRef": "TRD-02", "eventId": "599db1df63"}
+{"time": "2026-09-09T14:09:38Z", "level": "info", "svc": "stop_matcher", "msg": "batch done", "read": 37517, "matched": 10788, "unmatched": 26729}
+{"time": "2026-09-09T15:06:25Z", "level": "warn", "svc": "stop_matcher", "msg": "no depot row for event", "depotKey": null, "rawDepotRef": "OSL-04", "eventId": "4fac7983c5"}
+{"time": "2026-09-09T15:06:26Z", "level": "warn", "svc": "stop_matcher", "msg": "no depot row for event", "depotKey": null, "rawDepotRef": "BGO-01", "eventId": "70cb0acb58"}
+{"time": "2026-09-09T15:09:51Z", "level": "info", "svc": "stop_matcher", "msg": "batch done", "read": 42499, "matched": 12273, "unmatched": 30226}
+{"time": "2026-09-09T16:06:29Z", "level": "warn", "svc": "stop_matcher", "msg": "no depot row for event", "depotKey": null, "rawDepotRef": "SVG-07", "eventId": "70644918a7"}
+{"time": "2026-09-09T16:06:30Z", "level": "warn", "svc": "stop_matcher", "msg": "no depot row for event", "depotKey": null, "rawDepotRef": "SVG-07", "eventId": "5c63837060"}
+{"time": "2026-09-09T16:09:31Z", "level": "info", "svc": "stop_matcher", "msg": "batch done", "read": 39536, "matched": 11384, "unmatched": 28152}

@@ -1,0 +1,11 @@
+[check.scan_time]
+rule = "not older than 14 days, not more than 1 hour ahead"
+on_fail = "refuse"
+
+[check.parcel_id]
+rule = "matches ^[A-Z]{2}[0-9]{9}DK$"
+on_fail = "refuse"
+
+[check.hub]
+rule = "in hub list"
+on_fail = "refuse"

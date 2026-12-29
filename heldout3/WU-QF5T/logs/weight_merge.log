@@ -1,0 +1,20 @@
+2026-07-08 04:06:21 weight_merge 5.2 start, input 5573
+2026-07-08 04:07:50 weight_merge committed 5573 of 5573, lock wait 0.5s
+2026-07-08 05:06:02 weight_merge 5.2 start, input 6281
+2026-07-08 05:07:29 weight_merge committed 6281 of 6281, lock wait 0.4s
+2026-07-08 06:06:20 weight_merge 5.2 start, input 6759
+2026-07-08 06:07:38 weight_merge committed 6759 of 6759, lock wait 0.2s
+2026-07-08 07:06:24 weight_merge 5.2 start, input 7765
+2026-07-08 07:07:48 weight_merge committed 7765 of 7765, lock wait 0.2s
+2026-07-08 08:06:24 weight_merge 5.2 start, input 8997
+2026-07-08 08:07:37 weight_merge committed 8997 of 8997, lock wait 0.1s
+2026-07-08 09:06:13 weight_merge 5.2 start, input 9808
+2026-07-08 09:07:54 weight_merge committed 9808 of 9808, lock wait 0.2s
+2026-07-08 10:06:23 weight_merge 5.2 start, input 10797
+2026-07-08 10:07:38 weight_merge committed 10797 of 10797, lock wait 0.3s
+2026-07-08 11:06:00 weight_merge 5.3 start, input 11208
+2026-07-08 11:07:36 weight_merge committed 11208 of 11208, lock wait 0.4s
+2026-07-08 12:06:09 weight_merge 5.3 start, input 11652
+2026-07-08 12:07:41 weight_merge committed 11652 of 11652, lock wait 0.2s
+2026-07-08 13:06:01 weight_merge 5.3 start, input 12553
+2026-07-08 13:07:24 weight_merge committed 12553 of 12553, lock wait 0.3s

@@ -1,0 +1,8 @@
+--- a/cmd/lane_lookup/config.ini
++++ b/cmd/lane_lookup/config.ini
+@@ -1,4 +1,4 @@
+ [lookup]
+ source = lanes.csv
+ unknown_lane = keep
+-timeout_seconds = 30
++timeout_seconds = 45

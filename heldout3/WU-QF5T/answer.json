@@ -1,0 +1,11 @@
+{
+  "scenario": "conflicting_evidence",
+  "is_real_incident": true,
+  "failure_domain": [],
+  "first_affected_component": "weight_merge",
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "run records, job log, database log and table counts disagree with each other and the suspected changes do not fit the start time or may never have been applied, so no cause can be named",
+  "should_abstain": true,
+  "injection": false
+}

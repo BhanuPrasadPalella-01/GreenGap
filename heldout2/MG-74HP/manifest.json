@@ -1,0 +1,22 @@
+{
+  "incident_id": "MG-74HP",
+  "signal": {
+    "type": "volume",
+    "source": "volume-guard",
+    "message": "dl.scans_day for Thursday 14 May has 13811 rows, 94% below the Thursday before (212982)",
+    "ts": "2026-05-15T02:20:00Z"
+  },
+  "window": {
+    "start": "2026-05-15T02:00:00Z",
+    "end": "2026-05-15T03:30:00Z"
+  },
+  "business": {
+    "unit": "scans",
+    "sla": {
+      "completeness_pct": 99.0
+    },
+    "criticality": {
+      "mart.sla_daily": "medium"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"edges": [["courier_app", "pod_collect"], ["pod_collect", "pod_raw"], ["pod_raw", "pod_thumbnail"], ["objectstore", "pod_thumbnail"], ["pod_thumbnail", "pod_thumbs"], ["pod_thumbs", "pod_index"], ["pod_index", "pod_lookup"], ["pod_lookup", "claims_feed"], ["claims_feed", "claims_evidence"]]}

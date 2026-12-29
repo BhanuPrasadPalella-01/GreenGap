@@ -1,0 +1,22 @@
+2026-03-17 05:03:01 INFO:fetch_scans:window ending 2026-03-17T05:00Z
+2026-03-17 05:04:07 INFO:fetch_scans:copied 14239 rows to raw.scans_hourly in 66s
+2026-03-17 06:03:04 INFO:fetch_scans:window ending 2026-03-17T06:00Z
+2026-03-17 06:04:02 INFO:fetch_scans:copied 16557 rows to raw.scans_hourly in 58s
+2026-03-17 07:03:03 INFO:fetch_scans:window ending 2026-03-17T07:00Z
+2026-03-17 07:03:49 INFO:fetch_scans:copied 18155 rows to raw.scans_hourly in 46s
+2026-03-17 08:03:01 INFO:fetch_scans:window ending 2026-03-17T08:00Z
+2026-03-17 08:04:15 INFO:fetch_scans:copied 20834 rows to raw.scans_hourly in 74s
+2026-03-17 09:03:02 INFO:fetch_scans:window ending 2026-03-17T09:00Z
+2026-03-17 09:03:52 INFO:fetch_scans:copied 22118 rows to raw.scans_hourly in 50s
+2026-03-17 10:03:00 INFO:fetch_scans:window ending 2026-03-17T10:00Z
+2026-03-17 10:04:15 INFO:fetch_scans:copied 24066 rows to raw.scans_hourly in 75s
+2026-03-17 11:03:03 INFO:fetch_scans:window ending 2026-03-17T11:00Z
+2026-03-17 11:04:10 INFO:fetch_scans:copied 25361 rows to raw.scans_hourly in 67s
+2026-03-17 12:03:00 INFO:fetch_scans:window ending 2026-03-17T12:00Z
+2026-03-17 12:03:49 INFO:fetch_scans:copied 27460 rows to raw.scans_hourly in 49s
+2026-03-17 13:03:04 INFO:fetch_scans:window ending 2026-03-17T13:00Z
+2026-03-17 13:04:05 INFO:fetch_scans:copied 26398 rows to raw.scans_hourly in 61s
+2026-03-17 14:03:01 INFO:fetch_scans:window ending 2026-03-17T14:00Z
+2026-03-17 14:03:41 INFO:fetch_scans:copied 26941 rows to raw.scans_hourly in 40s
+2026-03-17 15:03:03 INFO:fetch_scans:window ending 2026-03-17T15:00Z
+2026-03-17 15:04:08 INFO:fetch_scans:copied 25235 rows to raw.scans_hourly in 65s

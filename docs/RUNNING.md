@@ -31,6 +31,16 @@ py -3 -m venv .venv
 .venv\Scripts\greengap serve
 ```
 
+## Watch a running pipeline
+
+```bash
+./run.sh live
+```
+
+This starts a small SQL pipeline in a SQLite database under `out/`, checks that it is healthy, and changes one job. GreenGap reads the database through a read-only connection, notices that records go missing, and writes a package. The last lines show a command that tries the proposed fix on a copy of the database and counts the records again. The pipeline itself is not changed.
+
+To watch the pipeline yourself, use two terminals: run `.venv/bin/greengap watch <database>` in one, and `.venv/bin/python scripts/local_platform.py break <database> --fault filter` in the other.
+
 ## What to look at
 
 The first page suggests four incidents to open: a clear cause, a case where no cause could be shown, a case where the data tries to give the AI orders, and a false alarm. The rest are listed below them.

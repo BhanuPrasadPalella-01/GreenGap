@@ -1,0 +1,32 @@
+{
+  "edges": [
+    [
+      "hub_dropbox",
+      "hub_file_loader"
+    ],
+    [
+      "hub_file_loader",
+      "scan_facts_in"
+    ],
+    [
+      "scan_facts_in",
+      "scan_facts_merge"
+    ],
+    [
+      "scan_facts_merge",
+      "scan_facts"
+    ],
+    [
+      "scan_facts",
+      "hub_kpi_feed"
+    ],
+    [
+      "hub_kpi_feed",
+      "kpi_feed"
+    ],
+    [
+      "kpi_feed",
+      "management_board"
+    ]
+  ]
+}

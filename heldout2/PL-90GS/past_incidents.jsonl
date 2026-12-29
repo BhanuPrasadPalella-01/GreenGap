@@ -1,0 +1,1 @@
+{"incident_id": "HUB-0147", "ts": "2026-08-03T07:20:00Z", "component": "gate_collector", "summary": "No reads from two gates at Lodz", "root_cause": "antenna cable cut during building work", "resolution": "cable replaced"}

@@ -1,0 +1,26 @@
+Dec  8 06:03:00 batch-03 field_check[9326]: info: 26632 events in
+Dec  8 06:03:27 batch-03 field_check[9326]: info: 26508 ok, 124 not ok
+Dec  8 07:03:00 batch-03 field_check[9363]: info: 28688 events in
+Dec  8 07:03:30 batch-03 field_check[9363]: info: 28594 ok, 94 not ok
+Dec  8 08:03:01 batch-03 field_check[9400]: info: 31811 events in
+Dec  8 08:03:30 batch-03 field_check[9400]: info: 31686 ok, 125 not ok
+Dec  8 09:03:04 batch-03 field_check[9437]: info: 34872 events in
+Dec  8 09:03:37 batch-03 field_check[9437]: info: 34760 ok, 112 not ok
+Dec  8 10:03:01 batch-03 field_check[9474]: info: 40008 events in
+Dec  8 10:03:34 batch-03 field_check[9474]: info: 39870 ok, 138 not ok
+Dec  8 11:03:02 batch-03 field_check[9511]: info: 42770 events in
+Dec  8 11:03:30 batch-03 field_check[9511]: info: 42618 ok, 152 not ok
+Dec  8 12:03:03 batch-03 field_check[9548]: info: 44574 events in
+Dec  8 12:03:29 batch-03 field_check[9548]: info: 44391 ok, 183 not ok
+Dec  8 13:03:01 batch-03 field_check[9585]: info: 44466 events in
+Dec  8 13:03:22 batch-03 field_check[9585]: info: 44258 ok, 208 not ok
+Dec  8 14:03:03 batch-03 field_check[9622]: info: 27594 events in
+Dec  8 14:03:28 batch-03 field_check[9622]: info: 27476 ok, 118 not ok
+Dec  8 15:03:04 batch-03 field_check[9659]: info: 27853 events in
+Dec  8 15:03:28 batch-03 field_check[9659]: info: 27730 ok, 123 not ok
+Dec  8 16:03:03 batch-03 field_check[9696]: info: 27529 events in
+Dec  8 16:03:37 batch-03 field_check[9696]: info: 27413 ok, 116 not ok
+Dec  8 17:03:02 batch-03 field_check[9733]: info: 26444 events in
+Dec  8 17:03:36 batch-03 field_check[9733]: info: 26346 ok, 98 not ok
+Dec  8 18:03:00 batch-03 field_check[9770]: info: 25528 events in
+Dec  8 18:03:33 batch-03 field_check[9770]: info: 25432 ok, 96 not ok

@@ -1,0 +1,22 @@
+{
+  "incident_id": "WU-E8T3",
+  "signal": {
+    "type": "freshness",
+    "source": "freshness-bot",
+    "message": "yard.dock_slots has not been written since 09:09Z",
+    "ts": "2026-09-15T19:00:00Z"
+  },
+  "window": {
+    "start": "2026-09-15T09:00:00Z",
+    "end": "2026-09-15T19:00:00Z"
+  },
+  "business": {
+    "unit": "dock_slots",
+    "sla": {
+      "freshness_minutes": 90
+    },
+    "criticality": {
+      "gate_view": "high"
+    }
+  }
+}

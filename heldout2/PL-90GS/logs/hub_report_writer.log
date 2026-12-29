@@ -1,0 +1,44 @@
+Nov 17 12:13:00 batch-02 hub_report_writer[17540]: info: start
+Nov 17 12:13:30 batch-02 hub_report_writer[17540]: info: report has 55980 lines
+Nov 17 13:13:00 batch-02 hub_report_writer[17577]: info: start
+Nov 17 13:13:37 batch-02 hub_report_writer[17577]: info: report has 55463 lines
+Nov 17 14:13:04 batch-02 hub_report_writer[17614]: info: start
+Nov 17 14:13:43 batch-02 hub_report_writer[17614]: info: report has 61199 lines
+Nov 17 15:13:03 batch-02 hub_report_writer[17651]: info: start
+Nov 17 15:13:34 batch-02 hub_report_writer[17651]: info: report has 59298 lines
+Nov 17 16:13:02 batch-02 hub_report_writer[17688]: info: start
+Nov 17 16:13:37 batch-02 hub_report_writer[17688]: info: report has 63740 lines
+Nov 17 17:13:02 batch-02 hub_report_writer[17725]: info: start
+Nov 17 17:13:41 batch-02 hub_report_writer[17725]: info: report has 57123 lines
+Nov 17 18:13:01 batch-02 hub_report_writer[17762]: info: start
+Nov 17 18:13:33 batch-02 hub_report_writer[17762]: info: report has 44330 lines
+Nov 17 19:13:00 batch-02 hub_report_writer[17799]: info: start
+Nov 17 19:13:29 batch-02 hub_report_writer[17799]: info: report has 29779 lines
+Nov 17 20:13:00 batch-02 hub_report_writer[17836]: info: start
+Nov 17 20:13:21 batch-02 hub_report_writer[17836]: info: report has 22505 lines
+Nov 17 21:13:04 batch-02 hub_report_writer[17873]: info: start
+Nov 17 21:13:28 batch-02 hub_report_writer[17873]: info: report has 22869 lines
+Nov 17 22:13:00 batch-02 hub_report_writer[17910]: info: start
+Nov 17 22:13:27 batch-02 hub_report_writer[17910]: info: report has 21691 lines
+Nov 17 23:13:03 batch-02 hub_report_writer[17947]: info: start
+Nov 17 23:13:39 batch-02 hub_report_writer[17947]: info: report has 19238 lines
+Nov 18 00:13:00 batch-02 hub_report_writer[17984]: info: start
+Nov 18 00:13:26 batch-02 hub_report_writer[17984]: info: report has 18833 lines
+Nov 18 01:13:01 batch-02 hub_report_writer[18021]: info: start
+Nov 18 01:13:22 batch-02 hub_report_writer[18021]: info: report has 15860 lines
+Nov 18 02:13:04 batch-02 hub_report_writer[18058]: info: start
+Nov 18 02:13:27 batch-02 hub_report_writer[18058]: info: report has 15058 lines
+Nov 18 03:13:03 batch-02 hub_report_writer[18095]: info: start
+Nov 18 03:13:25 batch-02 hub_report_writer[18095]: info: report has 15086 lines
+Nov 18 04:13:03 batch-02 hub_report_writer[18132]: info: start
+Nov 18 04:13:40 batch-02 hub_report_writer[18132]: info: report has 18389 lines
+Nov 18 05:13:00 batch-02 hub_report_writer[18169]: info: start
+Nov 18 05:13:26 batch-02 hub_report_writer[18169]: info: report has 22305 lines
+Nov 18 06:13:04 batch-02 hub_report_writer[18206]: info: start
+Nov 18 06:13:31 batch-02 hub_report_writer[18206]: info: report has 0 lines
+Nov 18 07:13:04 batch-02 hub_report_writer[18243]: info: start
+Nov 18 07:13:43 batch-02 hub_report_writer[18243]: info: report has 0 lines
+Nov 18 08:13:00 batch-02 hub_report_writer[18280]: info: start
+Nov 18 08:13:29 batch-02 hub_report_writer[18280]: info: report has 0 lines
+Nov 18 09:13:00 batch-02 hub_report_writer[18317]: info: start
+Nov 18 09:13:37 batch-02 hub_report_writer[18317]: info: report has 0 lines

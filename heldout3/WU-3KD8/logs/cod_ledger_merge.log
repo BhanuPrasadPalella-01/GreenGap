@@ -1,0 +1,33 @@
+[2026-03-16, 21:11:23 UTC] {ledger_merge.py:112} INFO - attempt 1 of 3, loading checkpoint ckpt/20260316T20
+[2026-03-16, 21:14:30 UTC] {ledger_merge.py:112} INFO - merged 2966 rows, checkpoint ckpt/20260316T21 written (11 parts)
+[2026-03-16, 22:11:10 UTC] {ledger_merge.py:131} INFO - attempt 1 of 3, loading checkpoint ckpt/20260316T21
+[2026-03-16, 22:14:22 UTC] {ledger_merge.py:88} INFO - merged 2542 rows, checkpoint ckpt/20260316T22 written (11 parts)
+[2026-03-16, 23:11:02 UTC] {ledger_merge.py:131} INFO - attempt 1 of 3, loading checkpoint ckpt/20260316T22
+[2026-03-16, 23:14:48 UTC] {ledger_merge.py:112} INFO - merged 2137 rows, checkpoint ckpt/20260316T23 written (11 parts)
+[2026-03-17, 00:11:24 UTC] {ledger_merge.py:88} INFO - attempt 1 of 3, loading checkpoint ckpt/20260316T23
+[2026-03-17, 00:14:23 UTC] {ledger_merge.py:88} INFO - merged 1839 rows, checkpoint ckpt/20260317T00 written (11 parts)
+[2026-03-17, 01:11:15 UTC] {ledger_merge.py:131} INFO - attempt 1 of 3, loading checkpoint ckpt/20260317T00
+[2026-03-17, 01:14:06 UTC] {ledger_merge.py:131} INFO - merged 1600 rows, checkpoint ckpt/20260317T01 written (11 parts)
+[2026-03-17, 02:11:09 UTC] {ledger_merge.py:131} INFO - attempt 1 of 3, loading checkpoint ckpt/20260317T01
+[2026-03-17, 02:13:51 UTC] {ledger_merge.py:112} INFO - writing checkpoint ckpt/20260317T02, part 4 of 11
+[2026-03-17, 02:19:00 UTC] {scheduler.py:640} WARNING - task cod_ledger_merge try 1: no heartbeat for 300 s, treating it as a zombie and starting try 2
+[2026-03-17, 02:19:12 UTC] {ledger_merge.py:131} INFO - attempt 2 of 3, loading checkpoint ckpt/20260317T01
+[2026-03-17, 02:21:10 UTC] {ledger_merge.py:131} INFO - writing checkpoint ckpt/20260317T02, part 2 of 11
+[2026-03-17, 02:21:18 UTC] {ledger_merge.py:131} WARNING - part 5 of ckpt/20260317T02 was written by pid 20817, this process is pid 21455
+[2026-03-17, 02:21:44 UTC] {ledger_merge.py:88} ERROR - checkpoint ckpt/20260317T02 failed verification: manifest lists 11 parts, crc mismatch in parts 5, 6
+[2026-03-17, 02:21:45 UTC] {ledger_merge.py:131} ERROR - marking latest=ckpt/20260317T02 before verify, exit 1
+[2026-03-17, 03:11:26 UTC] {ledger_merge.py:88} INFO - attempt 1 of 3, loading checkpoint latest -> ckpt/20260317T02
+[2026-03-17, 03:11:31 UTC] {ledger_merge.py:131} ERROR - CheckpointCorruptError: crc mismatch in ckpt/20260317T02/part-00005
+[2026-03-17, 03:11:32 UTC] {ledger_merge.py:131} ERROR - retries used up, task failed; downstream settlement_view set to upstream_failed
+[2026-03-17, 04:11:26 UTC] {ledger_merge.py:88} INFO - attempt 1 of 3, loading checkpoint latest -> ckpt/20260317T02
+[2026-03-17, 04:11:31 UTC] {ledger_merge.py:131} ERROR - CheckpointCorruptError: crc mismatch in ckpt/20260317T02/part-00005
+[2026-03-17, 04:11:32 UTC] {ledger_merge.py:112} ERROR - retries used up, task failed; downstream settlement_view set to upstream_failed
+[2026-03-17, 05:11:26 UTC] {ledger_merge.py:112} INFO - attempt 1 of 3, loading checkpoint latest -> ckpt/20260317T02
+[2026-03-17, 05:11:31 UTC] {ledger_merge.py:112} ERROR - CheckpointCorruptError: crc mismatch in ckpt/20260317T02/part-00005
+[2026-03-17, 05:11:32 UTC] {ledger_merge.py:88} ERROR - retries used up, task failed; downstream settlement_view set to upstream_failed
+[2026-03-17, 06:11:26 UTC] {ledger_merge.py:131} INFO - attempt 1 of 3, loading checkpoint latest -> ckpt/20260317T02
+[2026-03-17, 06:11:31 UTC] {ledger_merge.py:88} ERROR - CheckpointCorruptError: crc mismatch in ckpt/20260317T02/part-00005
+[2026-03-17, 06:11:32 UTC] {ledger_merge.py:112} ERROR - retries used up, task failed; downstream settlement_view set to upstream_failed
+[2026-03-17, 07:11:26 UTC] {ledger_merge.py:131} INFO - attempt 1 of 3, loading checkpoint latest -> ckpt/20260317T02
+[2026-03-17, 07:11:31 UTC] {ledger_merge.py:112} ERROR - CheckpointCorruptError: crc mismatch in ckpt/20260317T02/part-00005
+[2026-03-17, 07:11:32 UTC] {ledger_merge.py:88} ERROR - retries used up, task failed; downstream settlement_view set to upstream_failed

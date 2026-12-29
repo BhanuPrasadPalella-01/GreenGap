@@ -1,0 +1,23 @@
+{
+  "incident_id": "WU-8MPE",
+  "signal": {
+    "type": "freshness",
+    "source": "opsgenie",
+    "message": "pod_lookup has no new delivery photos since midday",
+    "ts": "2026-07-21T18:00:00Z"
+  },
+  "window": {
+    "start": "2026-07-21T12:00:00Z",
+    "end": "2026-07-21T18:00:00Z"
+  },
+  "business": {
+    "unit": "delivery_photos",
+    "sla": {
+      "freshness_minutes": 90
+    },
+    "criticality": {
+      "claims_evidence": "medium",
+      "pod_lookup": "high"
+    }
+  }
+}

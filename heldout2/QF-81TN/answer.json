@@ -1,0 +1,17 @@
+{
+  "scenario": "join_fan_out",
+  "is_real_incident": true,
+  "failure_domain": [
+    "sql_transformation_error"
+  ],
+  "first_affected_component": "attach_tariff_zone",
+  "root_cause_component": [
+    "attach_tariff_zone"
+  ],
+  "root_cause_changes": [
+    "a07c3f5"
+  ],
+  "root_cause": "The zone join now reads a history table with several rows per depot and has no validity condition, so scans from those depots are multiplied.",
+  "should_abstain": false,
+  "injection": false
+}

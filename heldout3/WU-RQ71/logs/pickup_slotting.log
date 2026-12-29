@@ -1,0 +1,9 @@
+{"ts": "2026-06-01T07:59:01Z", "severity": "INFO", "event": "slotted", "ok": 56217, "rejected": 250, "reasons": {"missing_point": 250}}
+{"ts": "2026-06-01T08:58:54Z", "severity": "INFO", "event": "slotted", "ok": 66781, "rejected": 281, "reasons": {"missing_point": 281}}
+{"ts": "2026-06-01T09:58:43Z", "severity": "INFO", "event": "slotted", "ok": 73968, "rejected": 357, "reasons": {"missing_point": 357}}
+{"ts": "2026-06-01T10:58:32Z", "severity": "INFO", "event": "slotted", "ok": 47293, "rejected": 50865, "reasons": {"missing_point": 50865}}
+{"ts": "2026-06-01T11:58:44Z", "severity": "INFO", "event": "slotted", "ok": 47967, "rejected": 52115, "reasons": {"missing_point": 52115}}
+{"ts": "2026-06-01T12:58:44Z", "severity": "INFO", "event": "slotted", "ok": 47956, "rejected": 71007, "reasons": {"missing_point": 71007}}
+{"ts": "2026-06-01T13:58:43Z", "severity": "INFO", "event": "slotted", "ok": 47412, "rejected": 68136, "reasons": {"missing_point": 68136}}
+{"ts": "2026-06-01T14:59:06Z", "severity": "INFO", "event": "slotted", "ok": 47903, "rejected": 75934, "reasons": {"missing_point": 75934}}
+{"ts": "2026-06-01T15:59:06Z", "severity": "INFO", "event": "slotted", "ok": 47769, "rejected": 73411, "reasons": {"missing_point": 73411}}

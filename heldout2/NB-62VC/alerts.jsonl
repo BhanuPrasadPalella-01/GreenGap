@@ -1,0 +1,3 @@
+{"id": "sw-9014", "ts": "2026-09-23T15:21:00Z", "source": "composer", "name": "task failed", "severity": "high", "component": "customs_prep", "message": "customs_prep failed, attempt 1 of 1", "status": "open"}
+{"id": "sw-9017", "ts": "2026-09-23T16:21:00Z", "source": "composer", "name": "task failed", "severity": "high", "component": "customs_prep", "message": "customs_prep failed, attempt 1 of 1", "status": "open"}
+{"id": "sw-9022", "ts": "2026-09-23T18:40:00Z", "source": "slo-watch", "name": "freshness", "severity": "high", "component": "customs_submit", "message": "customs.declarations older than 90 min", "status": "open"}

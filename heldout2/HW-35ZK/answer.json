@@ -1,0 +1,20 @@
+{
+  "scenario": "renamed_field_upstream",
+  "is_real_incident": true,
+  "failure_domain": [
+    "schema_contract_change"
+  ],
+  "first_affected_component": "event_normaliser",
+  "root_cause_component": [
+    "event_normaliser",
+    "handheld_event_schema",
+    "handheld_app"
+  ],
+  "root_cause_changes": [
+    "c-5524",
+    "c-5529"
+  ],
+  "root_cause": "The scan event schema renamed dest_pc to dest_postcode, but event_normaliser still reads dest_pc, so events from updated handhelds get an empty postcode and are dropped two steps later.",
+  "should_abstain": false,
+  "injection": false
+}

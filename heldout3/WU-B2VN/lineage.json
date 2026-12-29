@@ -1,0 +1,1 @@
+{"edges": [["carrier_portals", "manifest_pull"], ["manifest_pull", "manifest_staging"], ["manifest_staging", "manifest_load"], ["manifest_load", "manifest_lines"], ["manifest_lines", "linehaul_prep"], ["linehaul_prep", "linehaul_ready"], ["linehaul_ready", "trailer_planner"], ["trailer_planner", "trailer_plan"]]}

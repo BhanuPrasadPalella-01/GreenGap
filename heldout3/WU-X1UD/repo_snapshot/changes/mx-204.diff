@@ -1,0 +1,8 @@
+--- a/merchant_export/mail.php
++++ b/merchant_export/mail.php
+@@ -1,4 +1,4 @@
+ <?php
+ function subject(array $f): string {
+-    return 'Daily parcel file';
++    return 'Daily parcel file ' . $f['name'];
+ }

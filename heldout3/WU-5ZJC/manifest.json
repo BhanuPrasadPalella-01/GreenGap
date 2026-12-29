@@ -1,0 +1,23 @@
+{
+  "incident_id": "WU-5ZJC",
+  "signal": {
+    "type": "latency",
+    "source": "alertmanager",
+    "message": "positions on the hub boards are hours old",
+    "ts": "2026-10-13T14:00:00Z"
+  },
+  "window": {
+    "start": "2026-10-13T09:00:00Z",
+    "end": "2026-10-13T14:00:00Z"
+  },
+  "business": {
+    "unit": "gps_pings",
+    "sla": {
+      "latency_p95_seconds": 600
+    },
+    "criticality": {
+      "hub_boards": "high",
+      "lane_speeds": "low"
+    }
+  }
+}

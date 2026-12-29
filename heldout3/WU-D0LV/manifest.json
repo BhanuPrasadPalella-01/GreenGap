@@ -1,0 +1,22 @@
+{
+  "incident_id": "WU-D0LV",
+  "signal": {
+    "type": "complaint",
+    "source": "customer-service",
+    "message": "arrival times on the tracking page are 20 to 40 minutes off",
+    "ts": "2026-11-18T16:30:00Z"
+  },
+  "window": {
+    "start": "2026-11-17T20:00:00Z",
+    "end": "2026-11-18T17:00:00Z"
+  },
+  "business": {
+    "unit": "arrival_times",
+    "sla": {
+      "eta_error_median_min": 15
+    },
+    "criticality": {
+      "tracking_page": "high"
+    }
+  }
+}

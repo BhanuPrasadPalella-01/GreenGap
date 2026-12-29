@@ -1,0 +1,8 @@
+--- a/jobs/locker_status_publish.yaml
++++ b/jobs/locker_status_publish.yaml
+@@ -2,4 +2,4 @@
+ every: 30m
+ timezone: Europe/Vienna
+ target: locker.status
+-retries: 1
++retries: 2

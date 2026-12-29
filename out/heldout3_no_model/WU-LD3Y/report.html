@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WU-LD3Y: incident package</title>
+<style>:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
+</head>
+<body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
+<main>
+<section id="top">
+<div class="facts">
+<b>WU-LD3Y</b>
+<span class="status real">&#9650; Real incident</span>
+<span>Severity <b>SEV1</b></span>
+<span>Failure domain <b>data quality source condition</b></span>
+<span>First affected <b>read_checker</b></span>
+<span>Confidence <b>Medium</b> <a href="#confidence">why</a></span>
+</div>
+<h1 class="clamp2">13092 of 78371 belt reads went missing at read_checker. Cause: read_checker, The trouble is limited to one source, and no change here names it: 13101 of 13230 rejected records at read_checker belong to one source, NOREAD</h1>
+<div class="grid">
+<div class="card">
+<h2><i class="num">1</i> Records through read_checker, 7 affected run(s)</h2>
+<div class="fall">
+<span class="clamp1">In</span><span class="track" title="In: 78,371"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">78,371</span><span class="soft clamp1"></span>
+<span class="clamp1">rejected</span><span class="track" title="rejected: -13,092"><i class="bad" style="left:83.29%;width:16.71%"></i></span><span class="n">-13,092</span><span class="soft clamp1">abnormal</span>
+<span class="clamp1">unexplained</span><span class="track" title="unexplained: 0"></span><span class="n">0</span><span class="soft clamp1"></span>
+<span class="clamp1">Out</span><span class="track" title="Out: 65,279"><i class="total" style="left:0.00%;width:83.29%"></i></span><span class="n">65,279</span><span class="soft clamp1"></span>
+</div>
+<p class="hops clamp1"><span class="soft">sorter_feed &#10003;</span> → <b>read_checker &#10007;</b> → <span class="soft">belt_merge &#10003;</span> <a href="#ledger">All counts</a></p>
+</div>
+<div class="card">
+<h2><i class="num">2</i> Recent changes</h2>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>3f8a6c</b>: Explain the check order in the file header</span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>3f7710: Keep merge logs for 21 days</s></span>
+</div>
+<p><a href="#changes">Reasons</a></p></div>
+<div class="card">
+<h2><i class="num">3</i> Impact</h2>
+<p class="clamp3">13092 belt reads affected (records missing or in excess, 16.7% of input); SLA unknown: an SLA was provided but the data to check it was not; 3 downstream component(s): reads_ok, belt_merge, parcel_positions; critical: parcel_positions=high. Score 6.</p>
+<p class="clamp1"><b>Still open:</b> Not settled: Change 3f8a6c caused the incident: Explain the check order in the file header</p><p><a href="#open">3 open point(s)</a></p></div>
+<div class="card">
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (data correction)</h2>
+<p class="clamp2">Keep the check at read_checker, store the bad records with a reason, and ask the source to correct and resend them.</p>
+<p class="clamp1"><b>Recovery:</b> Recover 13092 rejected records at read_checker. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from belt_reads.</p>
+<p><a href="#fix">Risks, validation and rollback</a></p>
+</div>
+</div>
+<div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
+<div class="row">
+<input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
+<input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
+<input class="pick" type="radio" name="pick" id="c2"><label class="button" for="c2">Investigate more</label>
+<span class="soft">Pick one to see the command that records it, or run <code>greengap serve</code> to decide on the page.</span>
+<pre class="command k0">greengap decide WU-LD3Y APPROVE --by &#39;YOUR NAME&#39; --package 4960788bd8b5 --out out/heldout3_no_model</pre>
+<pre class="command k1">greengap decide WU-LD3Y REJECT --by &#39;YOUR NAME&#39; --package 4960788bd8b5 --out out/heldout3_no_model</pre>
+<pre class="command k2">greengap decide WU-LD3Y REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 4960788bd8b5 --out out/heldout3_no_model</pre>
+</div>
+</div>
+</section>
+
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
+<h3>Stop the leak: NOT APPLIED</h3>
+<p>Keep the check at read_checker, store the bad records with a reason, and ask the source to correct and resend them.</p>
+<p>Type: data correction. Repository: not known. File: not known.</p>
+<p>No file needs to change for this step.</p>
+<p>Affected components: read_checker, reads_ok, belt_merge, parcel_positions</p>
+<div class="grid"><div><h3>Risks</h3><ul><li>The records stay missing until the source responds.</li></ul></div><div><h3>Validation</h3><ul><li>Try the fix on a copy of the affected input, away from production.</li><li>A test with records as late or as malformed as in this incident loses none of them.</li><li>Volume per source returns to its usual range.</li><li>The ledger balances at read_checker on the next run, with less than 0.5% of its input unexplained.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Return the limit at read_checker to its previous value.</li></ul>
+<p>Evidence: <a href="#EV-SOURCE-0001">EV-SOURCE-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></p>
+<h3>Recover the data: NOT APPLIED</h3>
+<ol><li>Wait until the fix is live and confirmed. The affected time runs from 2026-11-04 05:04:04Z until the fix is live.</li><li>Recover 13092 rejected records at read_checker. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from belt_reads.</li><li>Merge the recovered records of read_checker into the destination on the business key. Do not append them.</li><li>Rerun what depends on it, in this order: reads_ok, belt_merge, parcel_positions.</li></ol>
+<div class="grid"><div><h3>Risks</h3><ul><li>Nothing in the incident data shows that read_checker can be rerun safely, so a rerun could add records twice.</li><li>Reports built from the affected time will change. Tell the people who use them.</li></ul></div><div><h3>Validation</h3><ul><li>The recovery accounts for all 13092 affected records found so far, plus any from runs after this analysis.</li><li>The ledger balances at read_checker on the next run, with less than 0.5% of its input unexplained.</li><li>No business key appears twice in the destination for the affected time.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Keep a copy of the affected destination data before the first write.</li><li>If the counts do not match, restore that copy and delete the staging data.</li></ul>
+<p>Evidence: <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></p>
+</details>
+
+<details id="confidence" open><summary>Confidence: Medium <span class="about">Why it is this sure</span></summary>
+<p>Fixed rules set this level. The model does not rate itself.</p>
+<ol><li>Start at Low.</li><li>Raise to Medium: 2 independent source types agree (logs, run records).</li><li>The ledger explains the loss: 0% is unexplained.</li><li>Limit Medium: nothing shows that a change is large enough to explain the loss.</li><li>Result: Medium.</li></ol>
+</details>
+
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
+<h3>Open points</h3><ul><li>Not settled: Change 3f8a6c caused the incident: Explain the check order in the file header</li></ul><h3>Could not check</h3><ul><li>no alerts provided</li><li>Change 3f8a6c could not be cleared or confirmed: it touches read_checker, where the fault first shows; it was made 53 minutes before the onset at 2026-11-04 05:04:04Z; nothing we have links this change to a number of records</li></ul></details>
+
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
+<table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
+<tr><td>H1</td><td>open</td><td>Change 3f8a6c caused the incident: Explain the check order in the file header</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td><td></td></tr>
+<tr><td>H2</td><td>rejected</td><td>Change 3f7710 caused the incident: Keep merge logs for 21 days</td><td></td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td>H3</td><td>confirmed</td><td>The trouble is limited to one source, and no change here names it: 13101 of 13230 rejected records at read_checker belong to one source, NOREAD</td><td><a href="#EV-SOURCE-0001">EV-SOURCE-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></td><td></td></tr>
+</table>
+</details>
+
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
+<p><b>Root cause</b> in read_checker: The trouble is limited to one source, and no change here names it: 13101 of 13230 rejected records at read_checker belong to one source, NOREAD <a href="#EV-SOURCE-0001">EV-SOURCE-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></p><ol><li>the source → 13092 of 78371 records missing or in excess at read_checker <a href="#EV-SOURCE-0001">EV-SOURCE-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></li></ol>
+<h3>Symptoms</h3>
+<ul><li>read_checker: 13092 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></li><li>belt_cameras image_contrast_L4 reached 0.22, usual range 0.6817 to 0.9783 <a href="#EV-METRIC-0001">EV-METRIC-0001</a></li></ul>
+</details>
+
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
+<table><tr><td>2026-11-04 05:04:04Z</td><td>first abnormal run at read_checker</td><td><a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></td></tr>
+<tr><td>2026-11-04 12:00:00Z</td><td>signal raised</td><td><a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></td></tr>
+</table>
+</details>
+
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
+<table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>3f8a6c</b> (commit, 2026-11-04 04:11:00Z)<br>Explain the check order in the file header</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches read_checker, where the fault first shows; it was made 53 minutes before the onset at 2026-11-04 05:04:04Z; nothing we have links this change to a number of records</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td><b>3f7710</b> (config, 2026-10-30 14:40:00Z)<br>Keep merge logs for 21 days</td><td>cleared</td><td>no</td><td>unknown</td><td>unknown</td><td>it touches belt_merge, which is not read_checker or upstream of it</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+</table>
+</details>
+
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
+<p>divergent. </p>
+<table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
+<tr><td>sorter_feed</td><td>balanced</td><td>93,897</td><td>93,897</td><td></td><td>0</td><td></td></tr>
+<tr><td>read_checker</td><td>logged loss</td><td>78,371</td><td>65,279</td><td>rejected 13,092</td><td>0</td><td>rejected is inside its baseline; rejected rate is 17.22%, baseline median is 0.72%; rejected rate is 18.26%, baseline median is 0.72%; rejected rate is 16.41%, baseline median is 0.72%; rejected rate is 16.64%, baseline median is 0.72%; rejected rate is 15.16%, baseline median is 0.72%; rejected rate is 15.75%, baseline median is 0.72%; rejected rate is 16.80%, baseline median is 0.72%</td></tr>
+<tr><td>belt_merge</td><td>balanced</td><td>80,667</td><td>80,667</td><td></td><td>0</td><td></td></tr>
+</table>
+</details>
+
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
+<h3>Signs of a real incident</h3><ul><li>read_checker: 13092 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></li><li>belt_cameras image_contrast_L4 reached 0.22, usual range 0.6817 to 0.9783 <a href="#EV-METRIC-0001">EV-METRIC-0001</a></li></ul>
+<h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
+<h3>Alert groups</h3><ul><li>No alerts were provided.</li></ul>
+</details>
+
+
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
+<div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">hub-monitor</span><pre>2026-11-04T12:00:00Z filter_rate: read_checker rejects about 16% of reads, usual is under 1% [signal time 2026-11-04 12:00:00Z]</pre></div>
+<div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 103 to 124</span><pre>sorter_feed: status balanced; in=93897 out=93897 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 10733.5, median out 10733.5</pre></div>
+<div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 107 to 125</span><pre>read_checker: status logged_loss; in=78371 out=65279 rejected=13092 missing=13092 unexplained=0 abnormal=13092; runs checked 8, abnormal 7; onset 2026-11-04 05:04:04Z; baseline of 20 runs, median in 10733.5, median out 10658.5; rejected is inside its baseline; rejected rate is 17.22%, baseline median is 0.72%; rejected rate is 18.26%, baseline median is 0.72%; rejected rate is 16.41%, baseline median is 0.72%; rejected rate is 16.64%, baseline median is 0.72%; rejected rate is 15.16%, baseline median is 0.72%; rejected rate is 15.75%, baseline median is 0.72%; rejected rate is 16.80%, baseline median is 0.72%</pre></div>
+<div class="evidence" id="EV-LEDGER-0003"><b>EV-LEDGER-0003</b> <span class="soft">runs.jsonl, line 105 to 126</span><pre>belt_merge: status balanced; in=80667 out=80667 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 10658.5, median out 10658.5</pre></div>
+<div class="evidence" id="EV-SOURCE-0001"><b>EV-SOURCE-0001</b> <span class="soft">logs/read_checker.log, line 12</span><pre>13101 of 13230 rejected records at read_checker belong to one source, NOREAD</pre></div>
+<div class="evidence" id="EV-METRIC-0001"><b>EV-METRIC-0001</b> <span class="soft">metrics.csv, line 149</span><pre>belt_cameras image_contrast_L4: furthest value 0.22, normal range 0.6817 to 0.9783 from 34 earlier point(s), outside the range, first outside at 2026-11-04 05:06:00Z</pre></div>
+<div class="evidence" id="EV-METRIC-0002"><b>EV-METRIC-0002</b> <span class="soft">metrics.csv, line 158</span><pre>belt_cameras image_contrast_L1: furthest value 0.79, normal range 0.747 to 0.913 from 34 earlier point(s), inside the range</pre></div>
+<div class="evidence" id="EV-METRIC-0003"><b>EV-METRIC-0003</b> <span class="soft">metrics.csv, line 159</span><pre>belt_cameras image_contrast_L2: furthest value 0.86, normal range 0.6717 to 0.9683 from 34 earlier point(s), inside the range</pre></div>
+<div class="evidence" id="EV-METRIC-0004"><b>EV-METRIC-0004</b> <span class="soft">metrics.csv, line 148</span><pre>belt_cameras image_contrast_L3: furthest value 0.79, normal range 0.6717 to 0.9683 from 34 earlier point(s), inside the range</pre></div>
+<div class="evidence" id="EV-SLA-0001"><b>EV-SLA-0001</b> <span class="soft">sla</span><pre>SLA unknown: an SLA was provided but the data to check it was not</pre></div>
+<div class="evidence" id="EV-CHANGE-0001"><b>EV-CHANGE-0001</b> <span class="soft">changes.jsonl, line 2</span><pre>3f8a6c at 2026-11-04 04:11:00Z: Explain the check order in the file header [unknown; location yes, timing yes, size unknown; it touches read_checker, where the fault first shows; it was made 53 minutes before the onset at 2026-11-04 05:04:04Z; nothing we have links this change to a number of records]
+Lines removed (-) and added (+) by this change:
+-# read_checker
++# read_checker: a read is kept if the camera saw a barcode and its check digit is right</pre></div>
+<div class="evidence" id="EV-CHANGE-0002"><b>EV-CHANGE-0002</b> <span class="soft">changes.jsonl, line 1</span><pre>3f7710 at 2026-10-30 14:40:00Z: Keep merge logs for 21 days [cleared; location no, timing unknown, size unknown; it touches belt_merge, which is not read_checker or upstream of it]</pre></div>
+<div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>7 components from lineage data; fault first shows at read_checker; upstream [&#39;belt_reads&#39;, &#39;sorter_feed&#39;, &#39;belt_cameras&#39;]; downstream 3: [&#39;reads_ok&#39;, &#39;belt_merge&#39;, &#39;parcel_positions&#39;]</pre></div>
+</details>
+
+<details id="trace"><summary>Trace: 11 steps <span class="about">Each step GreenGap took</span></summary>
+<table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;WU-LD3Y&#34;, &#34;bundle_hash&#34;: &#34;a1090a825a25d36223fffeb28cd7132f0f246e5210e22ab7d982f60866223100&#34;, &#34;content_hash&#34;: &#34;d26a47ad3f3c32239de1e8390790560f9a6b92859e8bb9692b5de32740c1dc6e&#34;, &#34;provider&#34;: &#34;none&#34;, &#34;model&#34;: null, &#34;version&#34;: &#34;0.2.0&#34;}</code></td></tr>
+<tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;read_checker: 13092 records missing or in excess (logged_loss)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0002&#34;]}, {&#34;text&#34;: &#34;belt_cameras image_contrast_L4 reached 0.22, usual range 0.6817 to 0.9783&#34;, &#34;evidence&#34;: [&#34;EV-METRIC-0001&#34;]}], &#34;false_alarm_signs&#34;: [], &#34;notes&#34;: [], &#34;first_affected_component&#34;: &#34;read_checker&#34;, &#34;onset&#34;: &#34;2026-11-04 05:04:04Z&#34;, &#34;domain&#34;: &#34;dat [cut]</code></td></tr>
+<tr><td>3</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the model is switched off&#34;}</code></td></tr>
+<tr><td>4</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;statement&#34;: &#34;Change 3f8a6c caused the incident: Explain the check order in the file header&#34;}</code></td></tr>
+<tr><td>5</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;statement&#34;: &#34;Change 3f7710 caused the incident: Keep merge logs for 21 days&#34;}</code></td></tr>
+<tr><td>6</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0002&#34;]}</code></td></tr>
+<tr><td>7</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;statement&#34;: &#34;The trouble is limited to one source, and no change here names it: 13101 of 13230 rejected records at read_checker belong to one source, NOREAD&#34;}</code></td></tr>
+<tr><td>8</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;status&#34;: &#34;confirmed&#34;, &#34;evidence_for&#34;: [&#34;EV-SOURCE-0001&#34;, &#34;EV-LEDGER-0002&#34;], &#34;evidence_against&#34;: []}</code></td></tr>
+<tr><td>9</td><td>diagnosis</td><td><code>{&#34;decided_by&#34;: &#34;rules&#34;, &#34;confidence&#34;: &#34;Medium&#34;, &#34;abstain&#34;: false, &#34;rule_trace&#34;: [&#34;Start at Low.&#34;, &#34;Raise to Medium: 2 independent source types agree (logs, run records).&#34;, &#34;The ledger explains the loss: 0% is unexplained.&#34;, &#34;Limit Medium: nothing shows that a change is large enough to explain the loss.&#34;, &#34;Result: Medium.&#34;], &#34;guards&#34;: [{&#34;guard&#34;: &#34;coverage&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;every type of  [cut]</code></td></tr>
+<tr><td>10</td><td>remediation</td><td><code>{&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;playbook&#34;: &#34;data_quality_source_condition&#34;, &#34;caution&#34;: null, &#34;recommended_decision&#34;: &#34;APPROVE&#34;, &#34;stop_the_leak&#34;: {&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;type&#34;: &#34;data correction&#34;, &#34;repo&#34;: null, &#34;file&#34;: null, &#34;change_summary&#34;: &#34;Keep the check at read_checker, store the bad records with a reason, and ask the source to correct and resend them.&#34;, &#34;proposed_diff&#34;: null, &#34;tried_on_copy&#34;: [] [cut]</code></td></tr>
+<tr><td>11</td><td>run end</td><td><code>{&#34;usage&#34;: {&#34;llm_calls&#34;: 0, &#34;tool_calls&#34;: 0, &#34;tokens_in&#34;: 0, &#34;tokens_out&#34;: 0, &#34;agent_seconds&#34;: 0.0, &#34;wall_clock_s&#34;: 0.3}, &#34;bundle_hash&#34;: &#34;a1090a825a25d36223fffeb28cd7132f0f246e5210e22ab7d982f60866223100&#34;, &#34;unchanged&#34;: true}</code></td></tr>
+</table>
+<p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
+</details>
+
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
+<p>Decided by fixed rules, because the model is switched off. Mode: no llm. Provider: none.</p>
+<p>0 model calls, 0 tool calls, 0 tokens in, 0 tokens out, 0.3 seconds.</p>
+<p>Incident files unchanged. Hash before: <code>a1090a825a25d36223fffeb28cd7132f0f246e5210e22ab7d982f60866223100</code>. After: <code>a1090a825a25d36223fffeb28cd7132f0f246e5210e22ab7d982f60866223100</code>.</p>
+<p>Blocked actions: 0.</p>
+<h3>Checks on the diagnosis</h3>
+<ul><li>coverage: passed, every type of evidence was read</li><li>grounding: passed, the conclusion cites real evidence, and its numbers appear there</li><li>consistency: passed, the verdict, the hypotheses and the root cause agree</li><li>change: passed, it does not rest on a change that was cleared or that nothing connects to the effect</li><li>upstream: passed, the root cause is at or upstream of the place where the fault first shows</li><li>suspect: passed, no strong suspect was ignored or left undecided</li></ul>
+<p>Masked values: name 1.</p>
+<p>GreenGap 0.2.0, 2026-12-29T15:13:02+00:00. Package <code>4960788bd8b52fec56bf451506be4f9369e838c8fc07c33bf04d800cdf4f3a98</code>. <a href="package.json">package.json</a></p>
+</details>
+</main>
+</body>
+</html>

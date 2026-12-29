@@ -1,0 +1,20 @@
+{"severity": "INFO", "timestamp": "2026-09-23T09:14:04Z", "resource": "load_tracking", "textPayload": "load job submitted"}
+{"severity": "INFO", "timestamp": "2026-09-23T09:15:08Z", "resource": "load_tracking", "textPayload": "load job done, 7415 rows in dw.tracking"}
+{"severity": "INFO", "timestamp": "2026-09-23T10:14:04Z", "resource": "load_tracking", "textPayload": "load job submitted"}
+{"severity": "INFO", "timestamp": "2026-09-23T10:15:01Z", "resource": "load_tracking", "textPayload": "load job done, 8230 rows in dw.tracking"}
+{"severity": "INFO", "timestamp": "2026-09-23T11:14:04Z", "resource": "load_tracking", "textPayload": "load job submitted"}
+{"severity": "INFO", "timestamp": "2026-09-23T11:14:50Z", "resource": "load_tracking", "textPayload": "load job done, 8741 rows in dw.tracking"}
+{"severity": "INFO", "timestamp": "2026-09-23T12:14:01Z", "resource": "load_tracking", "textPayload": "load job submitted"}
+{"severity": "INFO", "timestamp": "2026-09-23T12:14:40Z", "resource": "load_tracking", "textPayload": "load job done, 9398 rows in dw.tracking"}
+{"severity": "INFO", "timestamp": "2026-09-23T13:14:00Z", "resource": "load_tracking", "textPayload": "load job submitted"}
+{"severity": "INFO", "timestamp": "2026-09-23T13:14:58Z", "resource": "load_tracking", "textPayload": "load job done, 9378 rows in dw.tracking"}
+{"severity": "INFO", "timestamp": "2026-09-23T14:14:01Z", "resource": "load_tracking", "textPayload": "load job submitted"}
+{"severity": "INFO", "timestamp": "2026-09-23T14:15:06Z", "resource": "load_tracking", "textPayload": "load job done, 9887 rows in dw.tracking"}
+{"severity": "INFO", "timestamp": "2026-09-23T15:14:03Z", "resource": "load_tracking", "textPayload": "load job submitted"}
+{"severity": "INFO", "timestamp": "2026-09-23T15:14:42Z", "resource": "load_tracking", "textPayload": "load job done, 9711 rows in dw.tracking"}
+{"severity": "INFO", "timestamp": "2026-09-23T16:14:04Z", "resource": "load_tracking", "textPayload": "load job submitted"}
+{"severity": "INFO", "timestamp": "2026-09-23T16:15:04Z", "resource": "load_tracking", "textPayload": "load job done, 9731 rows in dw.tracking"}
+{"severity": "INFO", "timestamp": "2026-09-23T17:14:01Z", "resource": "load_tracking", "textPayload": "load job submitted"}
+{"severity": "INFO", "timestamp": "2026-09-23T17:15:10Z", "resource": "load_tracking", "textPayload": "load job done, 9825 rows in dw.tracking"}
+{"severity": "INFO", "timestamp": "2026-09-23T18:14:04Z", "resource": "load_tracking", "textPayload": "load job submitted"}
+{"severity": "INFO", "timestamp": "2026-09-23T18:14:43Z", "resource": "load_tracking", "textPayload": "load job done, 9101 rows in dw.tracking"}

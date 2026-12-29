@@ -1,5 +1,26 @@
 # Changelog
 
+## Overlapping faults, fixes tried on a copy, and a live pipeline (29 Dec 2026)
+
+- A package names a second fault at another step when that fault has a cause of its own.
+- A proposed diff is tried on a copy of the file in memory, and the package shows the result. A model no longer writes edits.
+- `greengap watch` reads a running pipeline from a read-only SQLite connection and investigates an abnormal signal. `./run.sh live` shows it.
+- An error can point to an edit of the setting that it is about, such as an out-of-memory kill to a lower memory limit.
+- Locks left by an earlier run, expired credentials and wrong clocks can be named as a cause without a change.
+- Volumes are compared with the same time of day when a job runs several times a day. Dates such as 11/02/2026 are read.
+
+Second held-out set, first score with the rules: 5 right, 6 stopped, 1 wrong. Third set, first score: 5 right, 9 stopped, 4 wrong. The engine from before all fixes also got 5 on each, so the fixes did not carry over to new incidents.
+
+Fixed after the third set, with its incidents in view (now 9 right, 8 stopped, 1 wrong):
+
+- A normal run with an undeclared filter was taken as the start of the fault, which cleared the real change.
+- A job that also reads a lookup table hid its own loss.
+- A service that visibly refuses requests now outranks a change that a healthy run already followed.
+- A calendar entry such as "10 of 58 depots open" can explain a low volume.
+- Notes to "automated assistants" are flagged.
+
+One false alarm that the first engine closed is now left open: a complaint with balanced counts needs a person.
+
 ## General fixes after the first held-out score (29 Dec 2026)
 
 - A cause can now be outside the company: a service that refuses or limits requests, also in a step above the loss, or one source, such as a partner or a site, that nearly all lost records belong to.

@@ -1,0 +1,874 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "WU-B2VN",
+  "generated_at": "2026-12-29T15:13:01+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "166382 manifest lines went missing, first at manifest_staging (manifest_pull to manifest_load). The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV1",
+    "severity_justification": "166382 manifest lines affected (records missing or in excess, 23.1% of input); SLA met: completeness is 99.69%, target 99% (met); 5 downstream component(s): manifest_lines, linehaul_prep, linehaul_ready, trailer_planner, trailer_plan; critical: trailer_plan=high. Score 7.",
+    "first_affected_component": "manifest_load",
+    "onset": "2026-02-04 05:30:17Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "manifest_staging (manifest_pull to manifest_load): 164640 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "linehaul_prep: 1742 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      }
+    ],
+    "false_alarm_signs": [
+      {
+        "text": "all 2 metric(s) with a baseline stayed inside their usual range",
+        "evidence": [
+          "EV-METRIC-0001",
+          "EV-METRIC-0002"
+        ]
+      }
+    ],
+    "notes": [],
+    "domain_scores": {
+      "infra_config_change": 1
+    }
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "manifest_staging (manifest_pull to manifest_load)",
+    "abnormal_records": 166382,
+    "unexplained_pct_before_attribution": 98.95,
+    "notes": [],
+    "hops": [
+      {
+        "name": "manifest_pull",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 471847,
+        "n_out": 471847,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 2,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 16,
+          "median_in": 224643.0,
+          "median_out": 224643.0
+        },
+        "volume": {
+          "median_in": 235923.5,
+          "baseline_median_in": 224643.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            65,
+            65
+          ],
+          [
+            69,
+            69
+          ]
+        ]
+      },
+      {
+        "name": "manifest_staging (manifest_pull to manifest_load)",
+        "kind": "transfer",
+        "status": "unlogged_leak",
+        "statuses": [
+          "unlogged_leak"
+        ],
+        "n_in": 719576,
+        "n_out": 554936,
+        "logged": {},
+        "missing": 164640,
+        "unexplained": 164640,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 3,
+        "runs_abnormal": 3,
+        "onset": "2026-02-04 05:30:17Z",
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {},
+        "volume": {},
+        "notes": [],
+        "between": [
+          "manifest_pull",
+          "manifest_load"
+        ],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            61,
+            61
+          ],
+          [
+            62,
+            62
+          ],
+          [
+            65,
+            65
+          ],
+          [
+            66,
+            66
+          ],
+          [
+            69,
+            69
+          ],
+          [
+            70,
+            70
+          ]
+        ]
+      },
+      {
+        "name": "manifest_load",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 554936,
+        "n_out": 554936,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 3,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 15,
+          "median_in": 223474,
+          "median_out": 223474
+        },
+        "volume": {
+          "median_in": 190216,
+          "baseline_median_in": 223474,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            62,
+            62
+          ],
+          [
+            66,
+            66
+          ],
+          [
+            70,
+            70
+          ]
+        ]
+      },
+      {
+        "name": "linehaul_prep",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 554936,
+        "n_out": 553194,
+        "logged": {
+          "rejected": 1742
+        },
+        "missing": 1742,
+        "unexplained": 0,
+        "anomalous": {
+          "rejected": 1742
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 3,
+        "runs_abnormal": 3,
+        "onset": "2026-02-04 05:55:02Z",
+        "onset_end": null,
+        "last_healthy": "2026-02-03 05:55:02Z",
+        "baseline": {
+          "runs": 15,
+          "median_in": 223474,
+          "median_out": 222660
+        },
+        "volume": {
+          "median_in": 190216,
+          "baseline_median_in": 223474,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it",
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it",
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            63,
+            63
+          ],
+          [
+            67,
+            67
+          ],
+          [
+            71,
+            71
+          ]
+        ]
+      },
+      {
+        "name": "trailer_planner",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 553194,
+        "n_out": 553194,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 3,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 15,
+          "median_in": 222660,
+          "median_out": 222660
+        },
+        "volume": {
+          "median_in": 189626,
+          "baseline_median_in": 222660,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            64,
+            64
+          ],
+          [
+            68,
+            68
+          ],
+          [
+            72,
+            72
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "tf-611",
+      "ts": "2026-02-03 15:18:00Z",
+      "type": "infra",
+      "components": [
+        "manifest_staging"
+      ],
+      "summary": "Storage savings, part 2: shorter retention on staging buckets",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches manifest_staging, upstream of manifest_load; it was made 852 minutes before the onset at 2026-02-04 05:30:17Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "a90177",
+      "ts": "2026-02-03 09:12:00Z",
+      "type": "deploy",
+      "components": [
+        "linehaul_prep"
+      ],
+      "summary": "linehaul_prep 2.14: new help text on the command line",
+      "fit": {
+        "location": "no",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches linehaul_prep, which is not manifest_load or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "tf-608",
+      "ts": "2026-01-28 10:02:00Z",
+      "type": "infra",
+      "components": [
+        "trailer_planner"
+      ],
+      "summary": "Add cost labels to the planner VM",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches trailer_planner, which is not manifest_load or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change tf-611 caused the incident: Storage savings, part 2: shorter retention on staging buckets",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change a90177 caused the incident: linehaul_prep 2.14: new help text on the command line",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "Change tf-608 caused the incident: Add cost labels to the planner VM",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "The cause is unknown. What is known: 164640 of 719576 records missing or in excess at manifest_staging (manifest_pull to manifest_load)",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-02-03 15:18:00Z",
+      "event": "change tf-611: Storage savings, part 2: shorter retention on staging buckets",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-02-04 05:30:17Z",
+      "event": "first abnormal run at manifest_staging (manifest_pull to manifest_load)",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    {
+      "ts": "2026-02-04 05:30:47Z",
+      "event": "first new error in manifest_load",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-02-04 05:30:48Z",
+      "event": "first new error in manifest_load",
+      "evidence": [
+        "EV-ERROR-0002"
+      ]
+    },
+    {
+      "ts": "2026-02-04 05:30:49Z",
+      "event": "first new error in manifest_load",
+      "evidence": [
+        "EV-ERROR-0003"
+      ]
+    },
+    {
+      "ts": "2026-02-04 05:35:17Z",
+      "event": "first new error in manifest_load",
+      "evidence": [
+        "EV-ERROR-0004"
+      ]
+    },
+    {
+      "ts": "2026-02-05 05:30:49Z",
+      "event": "first new error in manifest_load",
+      "evidence": [
+        "EV-ERROR-0005"
+      ]
+    },
+    {
+      "ts": "2026-02-06 07:30:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "manifest_staging (manifest_pull to manifest_load): 164640 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "linehaul_prep: 1742 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 98.95,
+    "uncertainties": [
+      "Not settled: Change tf-611 caused the incident: Storage savings, part 2: shorter retention on staging buckets",
+      "Not settled: The cause is unknown. What is known: 164640 of 719576 records missing or in excess at manifest_staging (manifest_pull to manifest_load)",
+      "98.95% of the affected records have no explanation yet."
+    ],
+    "could_not_check": [
+      "no alerts provided",
+      "Change tf-611 could not be cleared or confirmed: it touches manifest_staging, upstream of manifest_load; it was made 852 minutes before the onset at 2026-02-04 05:30:17Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at manifest_load. Check these changes first: tf-611.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "manifest_load",
+        "manifest_lines",
+        "linehaul_prep",
+        "linehaul_ready",
+        "trailer_planner",
+        "trailer_plan"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at manifest_staging (manifest_pull to manifest_load) on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0002"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-02-04 05:30:17Z until the fix is live.",
+        "Recover 164640 records that disappeared at manifest_staging (manifest_pull to manifest_load) without a log entry. Read the affected time again from manifest_staging into a staging table, and compare keys to find them.",
+        "Merge the recovered records of manifest_staging (manifest_pull to manifest_load) into the destination on the business key. Do not append them.",
+        "Recover 1742 rejected records at linehaul_prep. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from manifest_lines.",
+        "Merge the recovered records of linehaul_prep into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: manifest_lines, linehaul_prep, linehaul_ready, trailer_planner, trailer_plan."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that manifest_load can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 166382 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at manifest_staging (manifest_pull to manifest_load) on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0004"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2,
+    "secret": 1
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "f49d76c10dec9f34363998bfe9bb00ba027116ab401b56331fccae5c027ad490",
+    "bundle_hash_after": "f49d76c10dec9f34363998bfe9bb00ba027116ab401b56331fccae5c027ad490",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.2
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "planning-desk",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-02-06T07:30:00Z row_count: trailer_plan is about a fifth short against carrier pre-advice since 4 February [signal time 2026-02-06 07:30:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        65,
+        69
+      ],
+      "excerpt_masked": "manifest_pull: status balanced; in=471847 out=471847 missing=0 unexplained=0 abnormal=0; runs checked 2, abnormal 0; baseline of 16 runs, median in 224643, median out 224643"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        61,
+        70
+      ],
+      "excerpt_masked": "manifest_staging (manifest_pull to manifest_load): status unlogged_leak; in=719576 out=554936 missing=164640 unexplained=164640 abnormal=164640; runs checked 3, abnormal 3; onset 2026-02-04 05:30:17Z"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        62,
+        70
+      ],
+      "excerpt_masked": "manifest_load: status balanced; in=554936 out=554936 missing=0 unexplained=0 abnormal=0; runs checked 3, abnormal 0; baseline of 15 runs, median in 223474, median out 223474"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        63,
+        71
+      ],
+      "excerpt_masked": "linehaul_prep: status logged_loss; in=554936 out=553194 rejected=1742 missing=1742 unexplained=0 abnormal=1742; runs checked 3, abnormal 3; onset 2026-02-04 05:55:02Z; baseline of 15 runs, median in 223474, median out 222660; rejected is at its usual rate, but the code and config we have for this job do not declare it; rejected is at its usual rate, but the code and config we have for this job do not declare it; rejected is at its usual rate, but the code and config we have for this job do not declare it"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        64,
+        72
+      ],
+      "excerpt_masked": "trailer_planner: status balanced; in=553194 out=553194 missing=0 unexplained=0 abnormal=0; runs checked 3, abnormal 0; baseline of 15 runs, median in 222660, median out 222660"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "manifest_load",
+      "path": "logs/manifest_load.log",
+      "lines": [
+        8,
+        8
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-02-04 05:30:47Z, last 2026-02-04 05:30:47Z), 0 before it. Example: 2026-02-04T05:30:47+00:00 manifest_load[4003]: WARN gs://<SECRET_1>/2026/02/03/0013_halden_362.csv.gz: 404 No such object, skipping"
+    },
+    {
+      "id": "EV-ERROR-0002",
+      "kind": "ERROR",
+      "source": "manifest_load",
+      "path": "logs/manifest_load.log",
+      "lines": [
+        9,
+        9
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-02-04 05:30:48Z, last 2026-02-04 05:30:48Z), 0 before it. Example: 2026-02-04T05:30:48+00:00 manifest_load[4003]: WARN gs://<SECRET_1>/2026/02/03/0155_rovaq_654.csv.gz: 404 No such object, skipping"
+    },
+    {
+      "id": "EV-ERROR-0003",
+      "kind": "ERROR",
+      "source": "manifest_load",
+      "path": "logs/manifest_load.log",
+      "lines": [
+        10,
+        10
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-02-04 05:30:49Z, last 2026-02-04 05:30:49Z), 0 before it. Example: 2026-02-04T05:30:49+00:00 manifest_load[4003]: WARN gs://<SECRET_1>/2026/02/03/0237_rovaq_231.csv.gz: 404 No such object, skipping"
+    },
+    {
+      "id": "EV-ERROR-0004",
+      "kind": "ERROR",
+      "source": "manifest_load",
+      "path": "logs/manifest_load.log",
+      "lines": [
+        11,
+        11
+      ],
+      "excerpt_masked": "WARN seen 3 time(s) in the window (first 2026-02-04 05:35:17Z, last 2026-02-06 05:35:01Z), 0 before it. Example: 2026-02-04T05:35:17+00:00 manifest_load[4003]: WARN 112 listed objects missing, first upload 2026-02-03 00:08, last upload 2026-02-03 05:24"
+    },
+    {
+      "id": "EV-ERROR-0005",
+      "kind": "ERROR",
+      "source": "manifest_load",
+      "path": "logs/manifest_load.log",
+      "lines": [
+        14,
+        14
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-02-05 05:30:49Z, last 2026-02-05 05:30:49Z), 0 before it. Example: 2026-02-05T05:30:49+00:00 manifest_load[4004]: WARN gs://<SECRET_1>/2026/02/04/0045_tirel_147.csv.gz: 404 No such object, skipping"
+    },
+    {
+      "id": "EV-ERROR-0006",
+      "kind": "ERROR",
+      "source": "manifest_load",
+      "path": "logs/manifest_load.log",
+      "lines": [
+        15,
+        15
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-02-05 05:30:50Z, last 2026-02-05 05:30:50Z), 0 before it. Example: 2026-02-05T05:30:50+00:00 manifest_load[4004]: WARN gs://<SECRET_1>/2026/02/04/0146_rovaq_579.csv.gz: 404 No such object, skipping"
+    },
+    {
+      "id": "EV-ERROR-0007",
+      "kind": "ERROR",
+      "source": "manifest_load",
+      "path": "logs/manifest_load.log",
+      "lines": [
+        16,
+        16
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-02-05 05:30:51Z, last 2026-02-05 05:30:51Z), 0 before it. Example: 2026-02-05T05:30:51+00:00 manifest_load[4004]: WARN gs://<SECRET_1>/2026/02/04/0227_rovaq_430.csv.gz: 404 No such object, skipping"
+    },
+    {
+      "id": "EV-ERROR-0008",
+      "kind": "ERROR",
+      "source": "manifest_load",
+      "path": "logs/manifest_load.log",
+      "lines": [
+        20,
+        20
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-02-06 05:30:31Z, last 2026-02-06 05:30:31Z), 0 before it. Example: 2026-02-06T05:30:31+00:00 manifest_load[4005]: WARN gs://<SECRET_1>/2026/02/05/0020_halden_100.csv.gz: 404 No such object, skipping"
+    },
+    {
+      "id": "EV-ERROR-0009",
+      "kind": "ERROR",
+      "source": "manifest_load",
+      "path": "logs/manifest_load.log",
+      "lines": [
+        21,
+        21
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-02-06 05:30:32Z, last 2026-02-06 05:30:32Z), 0 before it. Example: 2026-02-06T05:30:32+00:00 manifest_load[4005]: WARN gs://<SECRET_1>/2026/02/05/0153_rovaq_145.csv.gz: 404 No such object, skipping"
+    },
+    {
+      "id": "EV-ERROR-0010",
+      "kind": "ERROR",
+      "source": "manifest_load",
+      "path": "logs/manifest_load.log",
+      "lines": [
+        22,
+        22
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-02-06 05:30:33Z, last 2026-02-06 05:30:33Z), 0 before it. Example: 2026-02-06T05:30:33+00:00 manifest_load[4005]: WARN gs://<SECRET_1>/2026/02/05/0218_rovaq_703.csv.gz: 404 No such object, skipping"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "manifest_staging",
+      "path": "metrics.csv",
+      "lines": [
+        34,
+        34
+      ],
+      "excerpt_masked": "manifest_staging objects_created: furthest value 516, normal range 153 to 782 from 16 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-METRIC-0002",
+      "kind": "METRIC",
+      "source": "manifest_staging",
+      "path": "metrics.csv",
+      "lines": [
+        37,
+        37
+      ],
+      "excerpt_masked": "manifest_staging objects_present_for_partition: furthest value 355, normal range 153 to 777 from 15 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: completeness is 99.69%, target 99% (met)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "infra",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "tf-611 at 2026-02-03 15:18:00Z: Storage savings, part 2: shorter retention on staging buckets [unknown; location yes, timing yes, size unknown; it touches manifest_staging, upstream of manifest_load; it was made 852 minutes before the onset at 2026-02-04 05:30:17Z; nothing we have links this change to a number of records]\nLines removed (-) and added (+) by this change:\n-      age = 10\n+      age = 1"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "a90177 at 2026-02-03 09:12:00Z: linehaul_prep 2.14: new help text on the command line [cleared; location no, timing yes, size unknown; it touches linehaul_prep, which is not manifest_load or upstream of it]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "infra",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "tf-608 at 2026-01-28 10:02:00Z: Add cost labels to the planner VM [cleared; location no, timing unknown, size unknown; it touches trailer_planner, which is not manifest_load or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "9 components from lineage data; fault first shows at manifest_load; upstream ['manifest_staging', 'manifest_pull', 'carrier_portals']; downstream 5: ['manifest_lines', 'linehaul_prep', 'linehaul_ready', 'trailer_planner', 'trailer_plan']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

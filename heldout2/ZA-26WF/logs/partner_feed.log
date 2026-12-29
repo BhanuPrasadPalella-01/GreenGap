@@ -1,0 +1,26 @@
+ts=2026-10-06T07:09:00Z level=info job=partner_feed msg="feed start"
+ts=2026-10-06T07:09:36Z level=info job=partner_feed msg="feed sent" rows=23240
+ts=2026-10-06T08:09:02Z level=info job=partner_feed msg="feed start"
+ts=2026-10-06T08:09:41Z level=info job=partner_feed msg="feed sent" rows=24402
+ts=2026-10-06T09:09:02Z level=info job=partner_feed msg="feed start"
+ts=2026-10-06T09:09:37Z level=info job=partner_feed msg="feed sent" rows=26468
+ts=2026-10-06T10:09:00Z level=info job=partner_feed msg="feed start"
+ts=2026-10-06T10:09:40Z level=info job=partner_feed msg="feed sent" rows=27397
+ts=2026-10-06T11:09:00Z level=info job=partner_feed msg="feed start"
+ts=2026-10-06T11:09:33Z level=info job=partner_feed msg="feed sent" rows=30353
+ts=2026-10-06T12:09:04Z level=info job=partner_feed msg="feed start"
+ts=2026-10-06T12:09:35Z level=info job=partner_feed msg="feed sent" rows=31237
+ts=2026-10-06T13:09:03Z level=info job=partner_feed msg="feed start"
+ts=2026-10-06T13:09:56Z level=info job=partner_feed msg="feed sent" rows=32164
+ts=2026-10-06T14:09:01Z level=info job=partner_feed msg="feed start"
+ts=2026-10-06T14:09:48Z level=info job=partner_feed msg="feed sent" rows=34255
+ts=2026-10-06T15:09:01Z level=info job=partner_feed msg="feed start"
+ts=2026-10-06T15:09:31Z level=info job=partner_feed msg="feed sent" rows=33883
+ts=2026-10-06T16:09:02Z level=info job=partner_feed msg="feed start"
+ts=2026-10-06T16:09:52Z level=info job=partner_feed msg="feed sent" rows=34625
+ts=2026-10-06T17:09:02Z level=info job=partner_feed msg="feed start"
+ts=2026-10-06T17:09:52Z level=info job=partner_feed msg="feed sent" rows=33344
+ts=2026-10-06T18:09:02Z level=info job=partner_feed msg="feed start"
+ts=2026-10-06T18:09:44Z level=info job=partner_feed msg="feed sent" rows=32063
+ts=2026-10-06T19:09:04Z level=info job=partner_feed msg="feed start"
+ts=2026-10-06T19:09:47Z level=info job=partner_feed msg="feed sent" rows=30469

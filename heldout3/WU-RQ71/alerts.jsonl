@@ -1,0 +1,1 @@
+{"id": "DD-8812", "ts": "2026-06-01T11:59:00Z", "source": "datadog", "name": "offers low", "severity": "high", "component": "driver_offer", "message": "offers to drivers are under the usual range for a Monday", "status": "open"}

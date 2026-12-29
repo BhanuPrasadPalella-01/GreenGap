@@ -1,0 +1,22 @@
+{
+  "incident_id": "WU-RQ71",
+  "signal": {
+    "type": "row_count",
+    "source": "datadog",
+    "message": "driver_offer sends too few pickup offers",
+    "ts": "2026-06-01T16:00:00Z"
+  },
+  "window": {
+    "start": "2026-06-01T09:00:00Z",
+    "end": "2026-06-01T16:00:00Z"
+  },
+  "business": {
+    "unit": "pickup_requests",
+    "sla": {
+      "completeness_pct": 98.0
+    },
+    "criticality": {
+      "offers": "high"
+    }
+  }
+}

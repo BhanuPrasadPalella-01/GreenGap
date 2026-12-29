@@ -1,0 +1,8 @@
+--- a/extract/settings.properties
++++ b/extract/settings.properties
+@@ -1,4 +1,4 @@
+ depots=all
+ source=depot_ledger
+-fetch.size=10000
++fetch.size=20000
+ day.offset=-1

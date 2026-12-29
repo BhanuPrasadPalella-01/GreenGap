@@ -1,0 +1,2 @@
+{"id": "18c5e", "ts": "2026-12-03T10:00:00Z", "type": "commit", "author": "Lotte Maes", "component": "eta_estimator", "files": [], "summary": "Docstring for the speed table"}
+{"id": "1902b", "ts": "2026-12-07T15:20:00Z", "type": "commit", "author": "Youssef Amrani", "component": "field_check", "files": [], "summary": "Test for an empty hub field"}

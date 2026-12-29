@@ -1,0 +1,17 @@
+{
+  "scenario": "memory_limit_too_low",
+  "is_real_incident": true,
+  "failure_domain": [
+    "infra_config_change"
+  ],
+  "first_affected_component": "sequence_builder",
+  "root_cause_component": [
+    "sequence_builder"
+  ],
+  "root_cause_changes": [
+    "8819"
+  ],
+  "root_cause": "The memory limit of sequence_builder was cut from 6Gi to 2Gi; the small night batches fit, the morning batches do not and are killed.",
+  "should_abstain": false,
+  "injection": false
+}

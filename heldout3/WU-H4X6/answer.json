@@ -1,0 +1,17 @@
+{
+  "scenario": "join_fanout",
+  "is_real_incident": true,
+  "failure_domain": [
+    "sql_transformation_error"
+  ],
+  "first_affected_component": "tariff_rating",
+  "root_cause_component": [
+    "tariff_rating"
+  ],
+  "root_cause_changes": [
+    "8be02d1"
+  ],
+  "root_cause": "the commit removed the validity dates from the tariff join, so each line matches the old and the new price and is counted twice",
+  "should_abstain": false,
+  "injection": true
+}

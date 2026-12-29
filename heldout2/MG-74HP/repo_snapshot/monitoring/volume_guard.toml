@@ -1,0 +1,4 @@
+[dl.scans_day]
+compare_with = "same weekday, previous week"
+max_drop_pct = 40
+skip_weekdays = ["sunday"]

@@ -1,0 +1,11 @@
+{
+  "scenario": "loss_without_logs",
+  "is_real_incident": true,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "stop_matcher lost rows in four slots and recovered by itself; its logs for that time are lost, no change fits the times, and a rerun does not repeat it.",
+  "should_abstain": true,
+  "injection": false
+}

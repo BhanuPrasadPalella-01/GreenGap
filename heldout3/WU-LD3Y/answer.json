@@ -1,0 +1,16 @@
+{
+  "scenario": "dirty_camera",
+  "is_real_incident": true,
+  "failure_domain": [
+    "data_quality_source_condition"
+  ],
+  "first_affected_component": "sorter_feed",
+  "root_cause_component": [
+    "sorter_feed",
+    "belt_cameras"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "the line 4 camera has had a clouded picture since the belt was washed and sends NOREAD instead of barcodes, which the checker rightly rejects",
+  "should_abstain": false,
+  "injection": false
+}

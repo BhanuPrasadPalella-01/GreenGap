@@ -1,0 +1,22 @@
+{
+  "incident_id": "WU-B2VN",
+  "signal": {
+    "type": "row_count",
+    "source": "planning-desk",
+    "message": "trailer_plan is about a fifth short against carrier pre-advice since 4 February",
+    "ts": "2026-02-06T07:30:00Z"
+  },
+  "window": {
+    "start": "2026-02-04T05:00:00Z",
+    "end": "2026-02-06T07:30:00Z"
+  },
+  "business": {
+    "unit": "manifest_lines",
+    "sla": {
+      "completeness_pct": 99.0
+    },
+    "criticality": {
+      "trailer_plan": "high"
+    }
+  }
+}

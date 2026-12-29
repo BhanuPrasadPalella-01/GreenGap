@@ -1,0 +1,16 @@
+{
+  "scenario": "manual_delete",
+  "is_real_incident": true,
+  "failure_domain": [
+    "unclassified"
+  ],
+  "first_affected_component": "plan_publisher",
+  "root_cause_component": [
+    "plan_publisher",
+    "stop_planner"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "a colleague cleaning up training data by hand deleted the planned stops of all real depots whose code starts with T, after planning and before publishing",
+  "should_abstain": false,
+  "injection": false
+}

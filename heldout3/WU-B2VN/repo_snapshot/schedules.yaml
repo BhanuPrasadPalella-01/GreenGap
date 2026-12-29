@@ -1,0 +1,10 @@
+manifest_pull:
+  mode: continuous
+  day_closes: "23:55 UTC"
+manifest_load:
+  cron: "30 5 * * *"
+  partition: yesterday
+linehaul_prep:
+  cron: "55 5 * * *"
+trailer_planner:
+  cron: "10 6 * * *"

@@ -1,0 +1,17 @@
+{
+  "scenario": "contract_type_change",
+  "is_real_incident": true,
+  "failure_domain": [
+    "schema_contract_change"
+  ],
+  "first_affected_component": "device_uplink",
+  "root_cause_component": [
+    "device_uplink"
+  ],
+  "root_cause_changes": [
+    "dv-2290"
+  ],
+  "root_cause": "the uplink contract changed depotRef from a number to a site code, and stop_matcher still converts it to a number, so events from updated handhelds match no depot",
+  "should_abstain": false,
+  "injection": false
+}

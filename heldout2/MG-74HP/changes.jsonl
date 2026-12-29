@@ -1,0 +1,2 @@
+{"id": "sla-77", "ts": "2026-05-11T13:10:00Z", "type": "commit", "author": "Esra Demirci", "component": "sla_calculator", "files": [], "summary": "Move constants to one file"}
+{"id": "ext-204", "ts": "2026-05-14T09:30:00Z", "type": "config", "author": "Wout Bergsma", "component": "day_close_extract", "files": ["extract/settings.properties"], "summary": "Fetch size from 10000 to 20000, extract takes long", "diff_path": "repo_snapshot/changes/ext-204.diff"}

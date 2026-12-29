@@ -1,0 +1,2 @@
+{"id": "ZB-4410", "ts": "2026-07-08T09:30:00Z", "source": "zabbix", "name": "weights_final short", "severity": "high", "component": "weight_merge", "message": "run records show fewer rows out than in", "status": "open"}
+{"id": "ZB-4412", "ts": "2026-07-08T10:10:00Z", "source": "zabbix", "name": "weights_final short", "severity": "high", "component": "weight_merge", "message": "table count equals input", "status": "resolved"}

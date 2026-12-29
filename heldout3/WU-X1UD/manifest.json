@@ -1,0 +1,22 @@
+{
+  "incident_id": "WU-X1UD",
+  "signal": {
+    "type": "complaint",
+    "source": "merchant-care",
+    "message": "merchant 30871 says that 214 parcels are missing from the daily file",
+    "ts": "2026-10-28T20:32:00Z"
+  },
+  "window": {
+    "start": "2026-10-28T18:00:00Z",
+    "end": "2026-10-28T21:30:00Z"
+  },
+  "business": {
+    "unit": "parcels",
+    "sla": {
+      "completeness_pct": 99.0
+    },
+    "criticality": {
+      "merchant_files": "medium"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{"id": "9e07ab1", "ts": "2026-10-02T07:40:00Z", "type": "commit", "author": "Farid Nassar", "component": "collapse_rescans", "files": [], "summary": "Rename test fixtures"}
+{"id": "c41d6b8", "ts": "2026-10-06T13:21:00Z", "type": "deploy", "author": "Linnea Roos", "component": "warehouse_writer", "files": ["cmd/warehouse_writer/write.go"], "summary": "warehouse_writer 1.9: send rows in chunks, requests were getting close to the size limit", "diff_path": "repo_snapshot/changes/c41d6b8.diff"}
+{"id": "27fa9d3", "ts": "2026-10-06T13:37:00Z", "type": "config", "author": "Farid Nassar", "component": "lane_lookup", "files": ["cmd/lane_lookup/config.ini"], "summary": "Lookup timeout 30 to 45 seconds", "diff_path": "repo_snapshot/changes/27fa9d3.diff"}
+{"id": "5d1183c", "ts": "2026-10-06T16:05:00Z", "type": "commit", "author": "Oskar Blum", "component": "volume_board", "files": [], "summary": "Right-align the numbers"}

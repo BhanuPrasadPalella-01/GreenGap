@@ -1,0 +1,3 @@
+{"id": "em-41", "ts": "2026-11-17T21:00:00Z", "type": "deploy", "author": "Farah Aziz", "component": "eta_model", "files": ["models/eta/41.bin"], "summary": "Monthly model refresh, version 41"}
+{"id": "tj-9", "ts": "2026-11-17T21:10:00Z", "type": "config", "author": "Leon Baptiste", "component": "traffic_join", "files": ["traffic_join/provider.ini"], "summary": "Switch to the new traffic tile provider"}
+{"id": "es-15", "ts": "2026-11-17T21:15:00Z", "type": "config", "author": "Farah Aziz", "component": "eta_smooth", "files": ["eta_smooth/window.ini"], "summary": "New smoothing window after the September review"}

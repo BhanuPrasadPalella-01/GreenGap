@@ -1,0 +1,24 @@
+{
+  "incident_id": "HW-35ZK",
+  "signal": {
+    "type": "filter_rate",
+    "source": "flink-monitor",
+    "message": "postcode_router drops 49% of events, usual share is below 1%",
+    "ts": "2026-06-09T12:10:00Z"
+  },
+  "window": {
+    "start": "2026-06-09T09:45:00Z",
+    "end": "2026-06-09T12:10:00Z"
+  },
+  "business": {
+    "unit": "scan_events",
+    "sla": {
+      "completeness_pct": 98.5,
+      "latency_min": 20
+    },
+    "criticality": {
+      "plan.van_loads": "high",
+      "depot.board": "medium"
+    }
+  }
+}

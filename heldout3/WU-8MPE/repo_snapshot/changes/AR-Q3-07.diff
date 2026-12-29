@@ -1,0 +1,11 @@
+--- a/access/objectstore_bindings.yaml
++++ b/access/objectstore_bindings.yaml
+@@ -2,8 +2,6 @@
+   pod-originals:
+     - principal: svc-pod-collect
+       role: object.write
+-    - principal: svc-pod-thumb
+-      role: object.read
+   pod-thumbs:
+     - principal: svc-pod-thumb
+       role: object.write

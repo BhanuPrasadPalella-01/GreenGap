@@ -1,0 +1,20 @@
+{"severity": "INFO", "timestamp": "2026-09-23T09:08:03Z", "resource": "parse_manifests", "textPayload": "parsing 7442 lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T09:08:56Z", "resource": "parse_manifests", "textPayload": "parsed 7415, refused 27"}
+{"severity": "INFO", "timestamp": "2026-09-23T10:08:00Z", "resource": "parse_manifests", "textPayload": "parsing 8254 lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T10:08:33Z", "resource": "parse_manifests", "textPayload": "parsed 8230, refused 24"}
+{"severity": "INFO", "timestamp": "2026-09-23T11:08:04Z", "resource": "parse_manifests", "textPayload": "parsing 8766 lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T11:08:56Z", "resource": "parse_manifests", "textPayload": "parsed 8741, refused 25"}
+{"severity": "INFO", "timestamp": "2026-09-23T12:08:00Z", "resource": "parse_manifests", "textPayload": "parsing 9424 lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T12:08:33Z", "resource": "parse_manifests", "textPayload": "parsed 9398, refused 26"}
+{"severity": "INFO", "timestamp": "2026-09-23T13:08:03Z", "resource": "parse_manifests", "textPayload": "parsing 9410 lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T13:08:37Z", "resource": "parse_manifests", "textPayload": "parsed 9378, refused 32"}
+{"severity": "INFO", "timestamp": "2026-09-23T14:08:01Z", "resource": "parse_manifests", "textPayload": "parsing 9922 lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T14:08:52Z", "resource": "parse_manifests", "textPayload": "parsed 9887, refused 35"}
+{"severity": "INFO", "timestamp": "2026-09-23T15:08:03Z", "resource": "parse_manifests", "textPayload": "parsing 9744 lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T15:08:51Z", "resource": "parse_manifests", "textPayload": "parsed 9711, refused 33"}
+{"severity": "INFO", "timestamp": "2026-09-23T16:08:04Z", "resource": "parse_manifests", "textPayload": "parsing 9755 lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T16:08:47Z", "resource": "parse_manifests", "textPayload": "parsed 9731, refused 24"}
+{"severity": "INFO", "timestamp": "2026-09-23T17:08:03Z", "resource": "parse_manifests", "textPayload": "parsing 9850 lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T17:08:45Z", "resource": "parse_manifests", "textPayload": "parsed 9825, refused 25"}
+{"severity": "INFO", "timestamp": "2026-09-23T18:08:04Z", "resource": "parse_manifests", "textPayload": "parsing 9133 lines"}
+{"severity": "INFO", "timestamp": "2026-09-23T18:08:38Z", "resource": "parse_manifests", "textPayload": "parsed 9101, refused 32"}

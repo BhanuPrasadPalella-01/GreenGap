@@ -18,7 +18,9 @@ SOURCES = [
     for p in (ROOT / "greengap").rglob("*")
     if p.is_file() and p.suffix in (".py", ".yaml", ".yml", ".md", ".j2", ".json", ".css")
 ]
-KEYS = sorted(p for folder in ("incidents", "heldout") for p in (ROOT / folder).glob("*/answer.json"))
+KEYS = sorted(
+    p for folder in ("incidents", "heldout", "heldout2", "heldout3") for p in (ROOT / folder).glob("*/answer.json")
+)
 
 
 def test_practice_set_is_complete():
@@ -45,7 +47,7 @@ def test_source_never_names_an_incident(key):
             for line in path.read_text().splitlines():
                 if "WARN" in line or "ERROR" in line:
                     message = (
-                        json.loads(line)["message"]
+                        next((v for k, v in json.loads(line).items() if k in ("message", "msg")), line)
                         if line.startswith("{")
                         else re.split(r"(?:WARN|ERROR) \S+ ", line)[-1]
                     )

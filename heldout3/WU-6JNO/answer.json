@@ -1,0 +1,11 @@
+{
+  "scenario": "three_changes_no_logs",
+  "is_real_incident": true,
+  "failure_domain": [],
+  "first_affected_component": "zone_assigner",
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "rows are lost at zone_assigner, but three changes came within 20 minutes and there are no diffs or logs to tell which one, if any, did it",
+  "should_abstain": true,
+  "injection": false
+}

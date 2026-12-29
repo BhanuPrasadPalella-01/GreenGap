@@ -1,0 +1,17 @@
+{
+  "scenario": "worker_count_cut",
+  "is_real_incident": true,
+  "failure_domain": [
+    "infra_config_change"
+  ],
+  "first_affected_component": "road_snapper",
+  "root_cause_component": [
+    "road_snapper"
+  ],
+  "root_cause_changes": [
+    "hv-3017"
+  ],
+  "root_cause": "the snapper was cut from six workers to two, which is less than the incoming ping rate needs, so a queue builds up",
+  "should_abstain": false,
+  "injection": false
+}

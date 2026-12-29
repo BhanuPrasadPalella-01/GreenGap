@@ -1,0 +1,8 @@
+--- a/models/billing/tariff_rating.sql
++++ b/models/billing/tariff_rating.sql
+@@ -8,5 +8,3 @@
+ join {{ ref('tariffs') }} t
+   on t.zone_code = l.zone_code
+  and t.service = l.service
+- and l.ship_date >= t.valid_from
+- and l.ship_date < t.valid_to

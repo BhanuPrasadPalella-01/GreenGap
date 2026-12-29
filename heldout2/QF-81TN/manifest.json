@@ -1,0 +1,23 @@
+{
+  "incident_id": "QF-81TN",
+  "signal": {
+    "type": "row_count",
+    "source": "warehouse-checks",
+    "message": "mart.shipment_charges has about a third more rows than raw.scans_hourly",
+    "ts": "2026-03-17T15:25:00Z"
+  },
+  "window": {
+    "start": "2026-03-17T12:00:00Z",
+    "end": "2026-03-17T15:25:00Z"
+  },
+  "business": {
+    "unit": "charge_lines",
+    "sla": {
+      "accuracy_pct": 99.9
+    },
+    "criticality": {
+      "export.charges_feed": "high",
+      "mart.shipment_charges": "high"
+    }
+  }
+}

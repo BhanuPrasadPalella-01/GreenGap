@@ -1,0 +1,22 @@
+{"severity": "INFO", "timestamp": "2026-04-22T05:14:04Z", "resource": "delivery_kpi", "textPayload": "start"}
+{"severity": "INFO", "timestamp": "2026-04-22T05:14:30Z", "resource": "delivery_kpi", "textPayload": "38611 rows read"}
+{"severity": "INFO", "timestamp": "2026-04-22T06:14:01Z", "resource": "delivery_kpi", "textPayload": "start"}
+{"severity": "INFO", "timestamp": "2026-04-22T06:14:31Z", "resource": "delivery_kpi", "textPayload": "44031 rows read"}
+{"severity": "INFO", "timestamp": "2026-04-22T07:14:02Z", "resource": "delivery_kpi", "textPayload": "start"}
+{"severity": "INFO", "timestamp": "2026-04-22T07:14:22Z", "resource": "delivery_kpi", "textPayload": "50977 rows read"}
+{"severity": "INFO", "timestamp": "2026-04-22T08:14:01Z", "resource": "delivery_kpi", "textPayload": "start"}
+{"severity": "INFO", "timestamp": "2026-04-22T08:14:29Z", "resource": "delivery_kpi", "textPayload": "58868 rows read"}
+{"severity": "INFO", "timestamp": "2026-04-22T09:14:03Z", "resource": "delivery_kpi", "textPayload": "start"}
+{"severity": "INFO", "timestamp": "2026-04-22T09:14:27Z", "resource": "delivery_kpi", "textPayload": "56008 rows read"}
+{"severity": "INFO", "timestamp": "2026-04-22T10:14:02Z", "resource": "delivery_kpi", "textPayload": "start"}
+{"severity": "INFO", "timestamp": "2026-04-22T10:14:29Z", "resource": "delivery_kpi", "textPayload": "62726 rows read"}
+{"severity": "INFO", "timestamp": "2026-04-22T11:14:04Z", "resource": "delivery_kpi", "textPayload": "start"}
+{"severity": "INFO", "timestamp": "2026-04-22T11:14:27Z", "resource": "delivery_kpi", "textPayload": "61762 rows read"}
+{"severity": "INFO", "timestamp": "2026-04-22T12:14:04Z", "resource": "delivery_kpi", "textPayload": "start"}
+{"severity": "INFO", "timestamp": "2026-04-22T12:14:29Z", "resource": "delivery_kpi", "textPayload": "62804 rows read"}
+{"severity": "INFO", "timestamp": "2026-04-22T13:14:03Z", "resource": "delivery_kpi", "textPayload": "start"}
+{"severity": "INFO", "timestamp": "2026-04-22T13:14:33Z", "resource": "delivery_kpi", "textPayload": "71372 rows read"}
+{"severity": "INFO", "timestamp": "2026-04-22T14:14:00Z", "resource": "delivery_kpi", "textPayload": "start"}
+{"severity": "INFO", "timestamp": "2026-04-22T14:14:28Z", "resource": "delivery_kpi", "textPayload": "66739 rows read"}
+{"severity": "INFO", "timestamp": "2026-04-22T15:14:01Z", "resource": "delivery_kpi", "textPayload": "start"}
+{"severity": "INFO", "timestamp": "2026-04-22T15:14:23Z", "resource": "delivery_kpi", "textPayload": "64041 rows read"}

@@ -1,0 +1,11 @@
+{
+  "scenario": "public_holiday",
+  "is_real_incident": false,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "Thursday 14 May was Ascension Day; the depots worked Sunday hours and the volume is as low as on the other holidays.",
+  "should_abstain": false,
+  "injection": false
+}

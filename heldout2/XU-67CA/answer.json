@@ -1,0 +1,11 @@
+{
+  "scenario": "source_drop_unexplained",
+  "is_real_incident": true,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "Fewer events arrive from the site gateway since 14:00, but no log, counter or change shows why.",
+  "should_abstain": true,
+  "injection": false
+}

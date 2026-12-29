@@ -1,0 +1,3 @@
+job: gate_screen
+source: yard.dock_slots_v2
+refresh_minutes: 60

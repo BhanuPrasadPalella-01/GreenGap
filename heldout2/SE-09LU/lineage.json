@@ -1,0 +1,32 @@
+{
+  "edges": [
+    [
+      "locker_gateway",
+      "locker_events_pull"
+    ],
+    [
+      "locker_events_pull",
+      "locker.raw"
+    ],
+    [
+      "locker.raw",
+      "locker_events_tidy"
+    ],
+    [
+      "locker_events_tidy",
+      "locker.tidy"
+    ],
+    [
+      "locker.tidy",
+      "locker_status_publish"
+    ],
+    [
+      "locker_status_publish",
+      "locker.status"
+    ],
+    [
+      "locker.status",
+      "locker_app"
+    ]
+  ]
+}

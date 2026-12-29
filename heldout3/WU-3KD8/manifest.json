@@ -1,0 +1,22 @@
+{
+  "incident_id": "WU-3KD8",
+  "signal": {
+    "type": "freshness",
+    "source": "freshness",
+    "message": "settlement_open has not been updated since 01:19Z",
+    "ts": "2026-03-17T08:00:00Z"
+  },
+  "window": {
+    "start": "2026-03-17T01:00:00Z",
+    "end": "2026-03-17T08:00:00Z"
+  },
+  "business": {
+    "unit": "cash_payments",
+    "sla": {
+      "freshness_minutes": 120
+    },
+    "criticality": {
+      "settlement_open": "high"
+    }
+  }
+}

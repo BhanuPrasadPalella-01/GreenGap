@@ -1,0 +1,22 @@
+{
+  "incident_id": "XU-67CA",
+  "signal": {
+    "type": "volume",
+    "source": "trend-watch",
+    "message": "ev.received close to 40% below Monday at the same hours",
+    "ts": "2026-12-08T18:30:00Z"
+  },
+  "window": {
+    "start": "2026-12-08T14:00:00Z",
+    "end": "2026-12-08T18:30:00Z"
+  },
+  "business": {
+    "unit": "site_events",
+    "sla": {
+      "completeness_pct": 98.0
+    },
+    "criticality": {
+      "eta_current": "high"
+    }
+  }
+}

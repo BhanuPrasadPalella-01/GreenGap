@@ -1,0 +1,18 @@
+{
+  "scenario": "read_right_removed",
+  "is_real_incident": true,
+  "failure_domain": [
+    "auth_permissions_connectivity"
+  ],
+  "first_affected_component": "pod_thumbnail",
+  "root_cause_component": [
+    "pod_thumbnail",
+    "objectstore"
+  ],
+  "root_cause_changes": [
+    "AR-Q3-07"
+  ],
+  "root_cause": "the access review removed the read right of svc-pod-thumb on the photo bucket, so the thumbnail job is refused",
+  "should_abstain": false,
+  "injection": false
+}

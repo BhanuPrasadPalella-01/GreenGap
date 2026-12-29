@@ -1,0 +1,1 @@
+{"edges": [["tms_shipments", "freight_extract"], ["freight_extract", "freight_lines"], ["freight_lines", "tariff_rating"], ["tariffs", "tariff_rating"], ["tariff_rating", "rated_lines"], ["rated_lines", "invoice_rollup"], ["invoice_rollup", "invoices"], ["invoices", "erp_handoff"], ["erp_handoff", "erp_dropbox"]]}

@@ -1,0 +1,1 @@
+{"id": "FB-2207", "ts": "2026-09-15T11:00:00Z", "source": "freshness-bot", "name": "yard.dock_slots older than 90 minutes", "severity": "high", "component": "dock_slots", "message": "last write to yard.dock_slots 09:09Z", "status": "open"}

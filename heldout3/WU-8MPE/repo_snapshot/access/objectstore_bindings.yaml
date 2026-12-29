@@ -1,0 +1,9 @@
+buckets:
+  pod-originals:
+    - principal: svc-pod-collect
+      role: object.write
+  pod-thumbs:
+    - principal: svc-pod-thumb
+      role: object.write
+    - principal: svc-pod-index
+      role: object.read

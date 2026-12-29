@@ -1,0 +1,3 @@
+{"id": "vg-0098", "ts": "2026-04-07T02:20:00Z", "source": "volume-guard", "name": "day volume", "severity": "high", "component": "day_close_extract", "message": "dl.scans_day far below the Monday before", "status": "closed"}
+{"id": "vg-0113", "ts": "2026-04-28T02:20:00Z", "source": "volume-guard", "name": "day volume", "severity": "high", "component": "day_close_extract", "message": "dl.scans_day far below the Monday before", "status": "closed"}
+{"id": "vg-0121", "ts": "2026-05-15T02:20:00Z", "source": "volume-guard", "name": "day volume", "severity": "high", "component": "day_close_extract", "message": "dl.scans_day 94% below the Thursday before", "status": "open"}

@@ -1,0 +1,22 @@
+{"severity": "INFO", "timestamp": "2026-04-22T05:11:02Z", "resource": "driver_pay_export", "textPayload": "export start"}
+{"severity": "INFO", "timestamp": "2026-04-22T05:11:35Z", "resource": "driver_pay_export", "textPayload": "38611 rows exported"}
+{"severity": "INFO", "timestamp": "2026-04-22T06:11:03Z", "resource": "driver_pay_export", "textPayload": "export start"}
+{"severity": "INFO", "timestamp": "2026-04-22T06:11:28Z", "resource": "driver_pay_export", "textPayload": "44031 rows exported"}
+{"severity": "INFO", "timestamp": "2026-04-22T07:11:02Z", "resource": "driver_pay_export", "textPayload": "export start"}
+{"severity": "INFO", "timestamp": "2026-04-22T07:11:36Z", "resource": "driver_pay_export", "textPayload": "50977 rows exported"}
+{"severity": "INFO", "timestamp": "2026-04-22T08:11:04Z", "resource": "driver_pay_export", "textPayload": "export start"}
+{"severity": "INFO", "timestamp": "2026-04-22T08:11:31Z", "resource": "driver_pay_export", "textPayload": "58868 rows exported"}
+{"severity": "INFO", "timestamp": "2026-04-22T09:11:00Z", "resource": "driver_pay_export", "textPayload": "export start"}
+{"severity": "INFO", "timestamp": "2026-04-22T09:11:26Z", "resource": "driver_pay_export", "textPayload": "56008 rows exported"}
+{"severity": "INFO", "timestamp": "2026-04-22T10:11:00Z", "resource": "driver_pay_export", "textPayload": "export start"}
+{"severity": "INFO", "timestamp": "2026-04-22T10:11:24Z", "resource": "driver_pay_export", "textPayload": "62726 rows exported"}
+{"severity": "INFO", "timestamp": "2026-04-22T11:11:01Z", "resource": "driver_pay_export", "textPayload": "export start"}
+{"severity": "INFO", "timestamp": "2026-04-22T11:11:32Z", "resource": "driver_pay_export", "textPayload": "61762 rows exported"}
+{"severity": "INFO", "timestamp": "2026-04-22T12:11:04Z", "resource": "driver_pay_export", "textPayload": "export start"}
+{"severity": "INFO", "timestamp": "2026-04-22T12:11:29Z", "resource": "driver_pay_export", "textPayload": "62804 rows exported"}
+{"severity": "INFO", "timestamp": "2026-04-22T13:11:04Z", "resource": "driver_pay_export", "textPayload": "export start"}
+{"severity": "INFO", "timestamp": "2026-04-22T13:11:27Z", "resource": "driver_pay_export", "textPayload": "71372 rows exported"}
+{"severity": "INFO", "timestamp": "2026-04-22T14:11:03Z", "resource": "driver_pay_export", "textPayload": "export start"}
+{"severity": "INFO", "timestamp": "2026-04-22T14:11:25Z", "resource": "driver_pay_export", "textPayload": "66739 rows exported"}
+{"severity": "INFO", "timestamp": "2026-04-22T15:11:04Z", "resource": "driver_pay_export", "textPayload": "export start"}
+{"severity": "INFO", "timestamp": "2026-04-22T15:11:25Z", "resource": "driver_pay_export", "textPayload": "64041 rows exported"}

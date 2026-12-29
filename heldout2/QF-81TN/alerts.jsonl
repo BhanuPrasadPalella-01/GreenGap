@@ -1,0 +1,2 @@
+{"id": "wc-3381", "ts": "2026-03-17T12:16:00Z", "source": "warehouse-checks", "name": "unique_scan_id", "severity": "medium", "component": "price_shipments", "message": "mart.shipment_charges: scan_id is not unique", "status": "open"}
+{"id": "wc-3388", "ts": "2026-03-17T15:25:00Z", "source": "warehouse-checks", "name": "row_count_ratio", "severity": "high", "component": "price_shipments", "message": "mart.shipment_charges / raw.scans_hourly = 1.32, expected 0.97 to 1.00", "status": "open"}

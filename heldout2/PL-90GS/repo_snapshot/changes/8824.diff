@@ -1,0 +1,10 @@
+--- a/sequence_builder/build.rb
++++ b/sequence_builder/build.rb
+@@ -2,6 +2,6 @@
+ def build(reads)
+   by_parcel = reads.group_by { |r| r[:parcel_id] }
+   by_parcel.each_value { |list| list.sort_by! { |r| r[:read_at] } }
+-  $logger.info("#{reads.size} done")
++  $logger.info("#{reads.size} reads placed in sequences")
+   by_parcel
+ end

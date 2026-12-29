@@ -1,0 +1,22 @@
+{
+  "incident_id": "WU-6JNO",
+  "signal": {
+    "type": "row_count",
+    "source": "nagios",
+    "message": "belt_plan has about a quarter fewer rows than hub_flat",
+    "ts": "2026-12-08T21:00:00Z"
+  },
+  "window": {
+    "start": "2026-12-08T14:00:00Z",
+    "end": "2026-12-08T21:00:00Z"
+  },
+  "business": {
+    "unit": "hub_scans",
+    "sla": {
+      "completeness_pct": 98.0
+    },
+    "criticality": {
+      "belt_plan": "high"
+    }
+  }
+}

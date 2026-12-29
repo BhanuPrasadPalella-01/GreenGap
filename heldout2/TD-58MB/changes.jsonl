@@ -1,0 +1,2 @@
+{"id": "r1187", "ts": "2026-01-29T08:30:00Z", "type": "commit", "author": "Villads Krogh", "component": "hub_file_loader", "files": [], "summary": "Loader prints one line per file"}
+{"id": "r1190", "ts": "2026-02-09T11:10:00Z", "type": "commit", "author": "Mette Toft", "component": "scan_facts_merge", "files": [], "summary": "Remove trailing spaces"}

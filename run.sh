@@ -45,7 +45,8 @@ if [ -n "$greengap" ]; then
             "$greengap" watch "$db" --once
             "$python" scripts/local_platform.py break "$db"
             "$greengap" watch "$db"
-            echo "Try the proposed fix on a copy: $python scripts/local_platform.py try-fix $db out/LIVE-.../package.json"
+            package=$(ls -t out/LIVE-*/package.json | head -1)
+            echo "Try the proposed fix on a copy: .venv/bin/python scripts/local_platform.py try-fix $db $package"
             exec "$greengap" serve "$@" ;;
         *) exec "$greengap" run "$target" "$@" ;;
     esac

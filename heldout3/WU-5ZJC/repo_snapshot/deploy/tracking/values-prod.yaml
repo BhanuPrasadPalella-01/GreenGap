@@ -1,0 +1,9 @@
+roadSnapper:
+  image: registry.internal/road-snapper:1.22.0
+  replicas: 2
+  resources:
+    cpu: "2"
+    memory: 3Gi
+arrivalGuess:
+  image: registry.internal/arrival-guess:0.9.7
+  replicas: 2

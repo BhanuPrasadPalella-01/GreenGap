@@ -1,0 +1,15 @@
+14.06.2026 04:15:00  Running model tariff_rating
+14.06.2026 04:16:00  source freight_lines: 43050 rows; tariffs: 1184 rows (612 used in join)
+14.06.2026 04:25:00  OK created table rated_lines [INSERT 0 43050]
+15.06.2026 04:15:00  Running model tariff_rating
+15.06.2026 04:16:00  source freight_lines: 44021 rows; tariffs: 1184 rows (612 used in join)
+15.06.2026 04:25:00  OK created table rated_lines [INSERT 0 44021]
+16.06.2026 04:15:00  Running model tariff_rating
+16.06.2026 04:16:00  source freight_lines: 102629 rows; tariffs: 1184 rows (612 used in join)
+16.06.2026 04:25:00  OK created table rated_lines [INSERT 0 102629]
+17.06.2026 04:15:00  Running model tariff_rating
+17.06.2026 04:16:00  source freight_lines: 101532 rows; tariffs: 1184 rows (1184 used in join)
+17.06.2026 04:34:00  OK created table rated_lines [INSERT 0 197946]
+18.06.2026 04:15:00  Running model tariff_rating
+18.06.2026 04:16:00  source freight_lines: 99354 rows; tariffs: 1184 rows (1184 used in join)
+18.06.2026 04:34:00  OK created table rated_lines [INSERT 0 192195]

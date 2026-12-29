@@ -1,0 +1,3 @@
+{"id": "3fe82", "ts": "2026-04-20T08:30:00Z", "type": "deploy", "author": "Ruta Kazlauskaite", "component": "stop_matcher", "files": [], "summary": "stop_matcher 5.2, tidier metrics names"}
+{"id": "41b06", "ts": "2026-04-22T07:15:00Z", "type": "infra", "author": "Tomas Petrauskas", "component": "batch_nodes", "files": [], "summary": "Batch nodes on the April OS image"}
+{"id": "44d19", "ts": "2026-04-22T10:25:00Z", "type": "config", "author": "Ruta Kazlauskaite", "component": "delivery_kpi", "files": [], "summary": "KPI target for Vilnius 96 to 97"}

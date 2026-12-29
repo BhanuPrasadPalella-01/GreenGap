@@ -1,0 +1,26 @@
+{"time": "2026-03-28T20:02:31.710Z", "level": "info", "job": "locker_status_publish", "msg": "publish start"}
+{"time": "2026-03-28T20:02:58.349Z", "level": "info", "job": "locker_status_publish", "msg": "2956 events published, table property loaded_at='2026-03-28 21:02:58'"}
+{"time": "2026-03-28T20:32:34.752Z", "level": "info", "job": "locker_status_publish", "msg": "publish start"}
+{"time": "2026-03-28T20:33:00.117Z", "level": "info", "job": "locker_status_publish", "msg": "2559 events published, table property loaded_at='2026-03-28 21:33:00'"}
+{"time": "2026-03-28T21:02:31.745Z", "level": "info", "job": "locker_status_publish", "msg": "publish start"}
+{"time": "2026-03-28T21:02:58.649Z", "level": "info", "job": "locker_status_publish", "msg": "2651 events published, table property loaded_at='2026-03-28 22:02:58'"}
+{"time": "2026-03-28T21:32:34.140Z", "level": "info", "job": "locker_status_publish", "msg": "publish start"}
+{"time": "2026-03-28T21:32:54.702Z", "level": "info", "job": "locker_status_publish", "msg": "2160 events published, table property loaded_at='2026-03-28 22:32:54'"}
+{"time": "2026-03-28T22:02:34.240Z", "level": "info", "job": "locker_status_publish", "msg": "publish start"}
+{"time": "2026-03-28T22:03:02.607Z", "level": "info", "job": "locker_status_publish", "msg": "2097 events published, table property loaded_at='2026-03-28 23:03:02'"}
+{"time": "2026-03-28T22:32:30.452Z", "level": "info", "job": "locker_status_publish", "msg": "publish start"}
+{"time": "2026-03-28T22:32:52.383Z", "level": "info", "job": "locker_status_publish", "msg": "1980 events published, table property loaded_at='2026-03-28 23:32:52'"}
+{"time": "2026-03-28T23:02:32.229Z", "level": "info", "job": "locker_status_publish", "msg": "publish start"}
+{"time": "2026-03-28T23:03:02.931Z", "level": "info", "job": "locker_status_publish", "msg": "1763 events published, table property loaded_at='2026-03-29 00:03:02'"}
+{"time": "2026-03-28T23:32:30.637Z", "level": "info", "job": "locker_status_publish", "msg": "publish start"}
+{"time": "2026-03-28T23:32:59.735Z", "level": "info", "job": "locker_status_publish", "msg": "1610 events published, table property loaded_at='2026-03-29 00:32:59'"}
+{"time": "2026-03-29T00:02:31.336Z", "level": "info", "job": "locker_status_publish", "msg": "publish start"}
+{"time": "2026-03-29T00:02:57.430Z", "level": "info", "job": "locker_status_publish", "msg": "1355 events published, table property loaded_at='2026-03-29 01:02:57'"}
+{"time": "2026-03-29T00:32:34.254Z", "level": "info", "job": "locker_status_publish", "msg": "publish start"}
+{"time": "2026-03-29T00:33:03.524Z", "level": "info", "job": "locker_status_publish", "msg": "1246 events published, table property loaded_at='2026-03-29 01:33:03'"}
+{"time": "2026-03-29T01:02:34.629Z", "level": "info", "job": "locker_status_publish", "msg": "publish start"}
+{"time": "2026-03-29T01:03:00.429Z", "level": "info", "job": "locker_status_publish", "msg": "1068 events published, table property loaded_at='2026-03-29 03:03:00'"}
+{"time": "2026-03-29T01:32:32.689Z", "level": "info", "job": "locker_status_publish", "msg": "publish start"}
+{"time": "2026-03-29T01:33:01.828Z", "level": "info", "job": "locker_status_publish", "msg": "970 events published, table property loaded_at='2026-03-29 03:33:01'"}
+{"time": "2026-03-29T02:02:31.144Z", "level": "info", "job": "locker_status_publish", "msg": "publish start"}
+{"time": "2026-03-29T02:02:55.116Z", "level": "info", "job": "locker_status_publish", "msg": "839 events published, table property loaded_at='2026-03-29 04:02:55'"}

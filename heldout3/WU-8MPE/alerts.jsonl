@@ -1,0 +1,2 @@
+{"id": "OG-771", "ts": "2026-07-21T13:08:00Z", "source": "opsgenie", "name": "job failed", "severity": "high", "component": "pod_thumbnail", "message": "pod_thumbnail exited with status 1", "status": "open"}
+{"id": "OG-775", "ts": "2026-07-21T15:30:00Z", "source": "opsgenie", "name": "no new rows", "severity": "medium", "component": "pod_lookup", "message": "pod_lookup has no rows newer than 12:12Z", "status": "open"}

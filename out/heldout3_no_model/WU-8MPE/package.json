@@ -1,0 +1,781 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "WU-8MPE",
+  "generated_at": "2026-12-29T15:13:00+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "66 of 41688 delivery photos went missing at pod_thumbnail. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "auth_permissions_connectivity",
+    "severity": "SEV2",
+    "severity_justification": "66 delivery photos affected (records missing or in excess, 0.2% of input); SLA met: last successful run ended 58 minutes before the signal, limit 90 minutes (met); 5 downstream component(s): pod_thumbs, pod_index, pod_lookup, claims_feed, claims_evidence; critical: pod_lookup=high. Score 4.",
+    "first_affected_component": "pod_thumbnail",
+    "onset": "2026-07-21 12:05:09Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "pod_thumbnail: 66 records missing or in excess (logged_loss, zero_output_job_failed)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "new error in pod_thumbnail, 5 time(s): Jul 21 13:05:13 imgworker-2 pod_thumbnail[913]: level=error msg=\"GET pod-originals/2026/07/21/: 403 AccessDenied, principal svc-pod-thumb lacks object.read on p",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "new error in pod_thumbnail, 5 time(s): Jul 21 13:05:19 imgworker-2 pod_thumbnail[913]: level=error msg=\"same answer after 3 tries, stopping batch\"",
+        "evidence": [
+          "EV-ERROR-0002"
+        ]
+      },
+      {
+        "text": "pod_index: no run started after 2026-07-21 12:11:22Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0001"
+        ]
+      },
+      {
+        "text": "claims_feed: no run started after 2026-07-21 12:14:20Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0002"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "auth_permissions_connectivity": 4
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "OG-771"
+      ],
+      "components": [
+        "pod_thumbnail"
+      ],
+      "messages": [
+        "pod_thumbnail exited with status 1"
+      ],
+      "first": "2026-07-21 13:08:00Z",
+      "last": "2026-07-21 13:08:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    },
+    {
+      "alerts": [
+        "OG-775"
+      ],
+      "components": [
+        "pod_lookup"
+      ],
+      "messages": [
+        "pod_lookup has no rows newer than 12:12Z"
+      ],
+      "first": "2026-07-21 15:30:00Z",
+      "last": "2026-07-21 15:30:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0002"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "pod_thumbnail",
+    "abnormal_records": 66,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "pod_collect",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 41688,
+        "n_out": 41688,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 3105.0,
+          "median_out": 3105.0
+        },
+        "volume": {
+          "median_in": 6975.5,
+          "baseline_median_in": 7115.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            117,
+            117
+          ],
+          [
+            121,
+            121
+          ],
+          [
+            123,
+            123
+          ],
+          [
+            125,
+            125
+          ],
+          [
+            127,
+            127
+          ],
+          [
+            129,
+            129
+          ]
+        ]
+      },
+      {
+        "name": "pod_thumbnail",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss",
+          "zero_output_job_failed"
+        ],
+        "n_in": 41688,
+        "n_out": 6961,
+        "logged": {
+          "rejected": 66
+        },
+        "missing": 34727,
+        "unexplained": null,
+        "anomalous": {
+          "rejected": 66
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 6,
+        "onset": "2026-07-21 12:05:09Z",
+        "onset_end": null,
+        "last_healthy": "2026-07-21 11:05:07Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 3105.0,
+          "median_out": 3073.0
+        },
+        "volume": {
+          "median_in": 6975.5,
+          "baseline_median_in": 7115.5,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            118,
+            118
+          ],
+          [
+            122,
+            122
+          ],
+          [
+            124,
+            124
+          ],
+          [
+            126,
+            126
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            130,
+            130
+          ]
+        ]
+      },
+      {
+        "name": "pod_index",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 6961,
+        "n_out": 6961,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 3073.0,
+          "median_out": 3073.0
+        },
+        "volume": {
+          "median_in": 6961,
+          "baseline_median_in": 3073.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            119,
+            119
+          ]
+        ]
+      },
+      {
+        "name": "claims_feed",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 6961,
+        "n_out": 6961,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 3073.0,
+          "median_out": 3073.0
+        },
+        "volume": {
+          "median_in": 6961,
+          "baseline_median_in": 3073.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            120,
+            120
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "rel-3.8.0",
+      "ts": "2026-07-21 12:49:00Z",
+      "type": "deploy",
+      "components": [
+        "pod_thumbnail"
+      ],
+      "summary": "pod_thumbnail 3.8.0: key=value log lines",
+      "fit": {
+        "location": "yes",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it was made at 2026-07-21 12:49:00Z, after the onset at 2026-07-21 12:05:09Z",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "AR-Q3-07",
+      "ts": "2026-07-21 12:36:00Z",
+      "type": "iam",
+      "components": [
+        "objectstore"
+      ],
+      "summary": "Q3 access review, batch 7: remove bindings with no recorded owner",
+      "fit": {
+        "location": "yes",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it was made at 2026-07-21 12:36:00Z, after the onset at 2026-07-21 12:05:09Z",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "9921",
+      "ts": "2026-07-19 08:30:00Z",
+      "type": "config",
+      "components": [
+        "claims_feed"
+      ],
+      "summary": "Move the claims feed dashboard to the new folder",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches claims_feed, which is not pod_thumbnail or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change rel-3.8.0 caused the incident: pod_thumbnail 3.8.0: key=value log lines",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "H2",
+      "statement": "Change AR-Q3-07 caused the incident: Q3 access review, batch 7: remove bindings with no recorded owner",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "Change 9921 caused the incident: Move the claims feed dashboard to the new folder",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "The cause is unknown. What is known: 66 of 41688 records missing or in excess at pod_thumbnail",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-07-21 12:05:09Z",
+      "event": "first abnormal run at pod_thumbnail",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    {
+      "ts": "2026-07-21 13:05:13Z",
+      "event": "first new error in pod_thumbnail",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-07-21 13:05:19Z",
+      "event": "first new error in pod_thumbnail",
+      "evidence": [
+        "EV-ERROR-0002"
+      ]
+    },
+    {
+      "ts": "2026-07-21 18:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "pod_thumbnail: 66 records missing or in excess (logged_loss, zero_output_job_failed)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "new error in pod_thumbnail, 5 time(s): Jul 21 13:05:13 imgworker-2 pod_thumbnail[913]: level=error msg=\"GET pod-originals/2026/07/21/: 403 AccessDenied, principal svc-pod-thumb lacks object.read on p",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "new error in pod_thumbnail, 5 time(s): Jul 21 13:05:19 imgworker-2 pod_thumbnail[913]: level=error msg=\"same answer after 3 tries, stopping batch\"",
+        "evidence": [
+          "EV-ERROR-0002"
+        ]
+      },
+      {
+        "text": "pod_index: no run started after 2026-07-21 12:11:22Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0001"
+        ]
+      },
+      {
+        "text": "claims_feed: no run started after 2026-07-21 12:14:20Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0002"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: The cause is unknown. What is known: 66 of 41688 records missing or in excess at pod_thumbnail"
+    ],
+    "could_not_check": [
+      "no metrics provided"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "auth_permissions_connectivity",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at pod_thumbnail.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "pod_thumbnail",
+        "pod_thumbs",
+        "pod_index",
+        "pod_lookup",
+        "claims_feed",
+        "claims_evidence"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at pod_thumbnail on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-07-21 12:05:09Z until the fix is live.",
+        "Recover 66 rejected records at pod_thumbnail. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from pod_raw.",
+        "Merge the recovered records of pod_thumbnail into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: pod_thumbs, pod_index, pod_lookup, claims_feed, claims_evidence."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that pod_thumbnail can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 66 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at pod_thumbnail on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "c6b187612a89fd15d12151c45af5519a4393f8ee2a23ac112f581a61c0ea5d93",
+    "bundle_hash_after": "c6b187612a89fd15d12151c45af5519a4393f8ee2a23ac112f581a61c0ea5d93",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.3
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "opsgenie",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-07-21T18:00:00Z freshness: pod_lookup has no new delivery photos since midday [signal time 2026-07-21 18:00:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        117,
+        129
+      ],
+      "excerpt_masked": "pod_collect: status balanced; in=41688 out=41688 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 3105, median out 3105"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        118,
+        130
+      ],
+      "excerpt_masked": "pod_thumbnail: status logged_loss, zero_output_job_failed; in=41688 out=6961 rejected=66 missing=34727 unexplained=None abnormal=66; runs checked 6, abnormal 6; onset 2026-07-21 12:05:09Z; baseline of 20 runs, median in 3105, median out 3073; rejected is at its usual rate, but the code and config we have for this job do not declare it; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        119,
+        119
+      ],
+      "excerpt_masked": "pod_index: status balanced; in=6961 out=6961 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 20 runs, median in 3073, median out 3073"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        120,
+        120
+      ],
+      "excerpt_masked": "claims_feed: status balanced; in=6961 out=6961 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 20 runs, median in 3073, median out 3073"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "pod_thumbnail",
+      "path": "logs/pod_thumbnail.log",
+      "lines": [
+        11,
+        11
+      ],
+      "excerpt_masked": "ERROR seen 5 time(s) in the window (first 2026-07-21 13:05:13Z, last 2026-07-21 17:05:18Z), 0 before it. Example: Jul 21 13:05:13 imgworker-2 pod_thumbnail[913]: level=error msg=\"GET pod-originals/2026/07/21/: 403 AccessDenied, principal svc-pod-thumb lacks object.read on pod-originals\""
+    },
+    {
+      "id": "EV-ERROR-0002",
+      "kind": "ERROR",
+      "source": "pod_thumbnail",
+      "path": "logs/pod_thumbnail.log",
+      "lines": [
+        12,
+        12
+      ],
+      "excerpt_masked": "ERROR seen 5 time(s) in the window (first 2026-07-21 13:05:19Z, last 2026-07-21 17:05:24Z), 0 before it. Example: Jul 21 13:05:19 imgworker-2 pod_thumbnail[913]: level=error msg=\"same answer after 3 tries, stopping batch\""
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) OG-771 on pod_thumbnail, from 2026-07-21 13:08:00Z to 2026-07-21 13:08:00Z, 0 duplicate(s), still open. Messages: pod_thumbnail exited with status 1"
+    },
+    {
+      "id": "EV-ALERT-0002",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "1 alert(s) OG-775 on pod_lookup, from 2026-07-21 15:30:00Z to 2026-07-21 15:30:00Z, 0 duplicate(s), still open. Messages: pod_lookup has no rows newer than 12:12Z"
+    },
+    {
+      "id": "EV-RUN-0001",
+      "kind": "RUN",
+      "source": "pod_index",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "pod_index: no run started after 2026-07-21 12:11:22Z; it normally starts every 60 minutes"
+    },
+    {
+      "id": "EV-RUN-0002",
+      "kind": "RUN",
+      "source": "claims_feed",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "claims_feed: no run started after 2026-07-21 12:14:20Z; it normally starts every 60 minutes"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: last successful run ended 58 minutes before the signal, limit 90 minutes (met)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "rel-3.8.0 at 2026-07-21 12:49:00Z: pod_thumbnail 3.8.0: key=value log lines [cleared; location yes, timing no, size unknown; it was made at 2026-07-21 12:49:00Z, after the onset at 2026-07-21 12:05:09Z]\nLines removed (-) and added (+) by this change:\n-import (\n-\t\"log\"\n-\t\"strings\"\n-)\n+import \"log\"\n-\tlog.Printf(\"%s %s\", strings.ToUpper(level), msg)\n+\tlog.Printf(\"level=%s msg=%q\", level, msg)"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "iam",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "AR-Q3-07 at 2026-07-21 12:36:00Z: Q3 access review, batch 7: remove bindings with no recorded owner [cleared; location yes, timing no, size unknown; it was made at 2026-07-21 12:36:00Z, after the onset at 2026-07-21 12:05:09Z]\nLines removed (-) and added (+) by this change:\n-    - principal: svc-pod-thumb\n-      role: object.read"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "9921 at 2026-07-19 08:30:00Z: Move the claims feed dashboard to the new folder [cleared; location no, timing unknown, size unknown; it touches claims_feed, which is not pod_thumbnail or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "10 components from lineage data; fault first shows at pod_thumbnail; upstream ['pod_raw', 'objectstore', 'pod_collect', 'courier_app']; downstream 5: ['pod_thumbs', 'pod_index', 'pod_lookup', 'claims_feed', 'claims_evidence']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

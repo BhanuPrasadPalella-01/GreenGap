@@ -1,0 +1,3 @@
+{"id": "hv-3009", "ts": "2026-10-12T11:20:00Z", "type": "config", "author": "Ilse Brandt", "component": "board_feed", "files": ["deploy/boards/theme.json"], "summary": "Larger font on hub boards"}
+{"id": "b7710e", "ts": "2026-10-13T06:58:00Z", "type": "commit", "author": "Cem Aydin", "component": "lane_speed", "files": ["lane_speed/test_lanes.py"], "summary": "Add test for empty lanes"}
+{"id": "hv-3017", "ts": "2026-10-13T09:36:00Z", "type": "config", "author": "Ilse Brandt", "component": "road_snapper", "files": ["deploy/tracking/values-prod.yaml"], "summary": "Rightsize the tracking namespace", "diff_path": "repo_snapshot/changes/hv-3017.diff"}

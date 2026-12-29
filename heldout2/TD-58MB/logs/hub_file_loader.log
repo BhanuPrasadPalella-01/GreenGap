@@ -1,0 +1,78 @@
+10/02/2026 12:10:00 UTC  INFO  Loading files for slot 2026-02-10T12:00Z
+10/02/2026 12:10:10 UTC  INFO  KRS_2026021012.csv: 4201 rows, 8 refused
+10/02/2026 12:10:22 UTC  INFO  ODE_2026021012.csv: 5541 rows, 12 refused
+10/02/2026 12:10:34 UTC  INFO  VEJ_2026021012.csv: 4952 rows, 14 refused
+10/02/2026 12:10:46 UTC  INFO  HRN_2026021012.csv: 3509 rows, 5 refused
+10/02/2026 12:11:29 UTC  INFO  Slot done: 18164 rows loaded, 39 rows refused
+10/02/2026 14:10:01 UTC  INFO  Loading files for slot 2026-02-10T14:00Z
+10/02/2026 14:10:11 UTC  INFO  KRS_2026021014.csv: 4574 rows, 6 refused
+10/02/2026 14:10:23 UTC  INFO  ODE_2026021014.csv: 6013 rows, 17 refused
+10/02/2026 14:10:35 UTC  INFO  VEJ_2026021014.csv: 5205 rows, 13 refused
+10/02/2026 14:10:47 UTC  INFO  HRN_2026021014.csv: 3724 rows, 8 refused
+10/02/2026 14:11:57 UTC  INFO  Slot done: 19472 rows loaded, 44 rows refused
+10/02/2026 16:10:04 UTC  INFO  Loading files for slot 2026-02-10T16:00Z
+10/02/2026 16:10:14 UTC  INFO  KRS_2026021016.csv: 4086 rows, 7 refused
+10/02/2026 16:10:26 UTC  INFO  ODE_2026021016.csv: 5630 rows, 16 refused
+10/02/2026 16:10:38 UTC  INFO  VEJ_2026021016.csv: 4966 rows, 10 refused
+10/02/2026 16:10:50 UTC  INFO  HRN_2026021016.csv: 3390 rows, 6 refused
+10/02/2026 16:12:16 UTC  INFO  Slot done: 18033 rows loaded, 39 rows refused
+10/02/2026 18:10:01 UTC  INFO  Loading files for slot 2026-02-10T18:00Z
+10/02/2026 18:10:11 UTC  INFO  KRS_2026021018.csv: 3659 rows, 6 refused
+10/02/2026 18:10:23 UTC  INFO  ODE_2026021018.csv: 5053 rows, 11 refused
+10/02/2026 18:10:35 UTC  INFO  VEJ_2026021018.csv: 4447 rows, 6 refused
+10/02/2026 18:10:47 UTC  INFO  HRN_2026021018.csv: 2997 rows, 4 refused
+10/02/2026 18:11:29 UTC  INFO  Slot done: 16129 rows loaded, 27 rows refused
+10/02/2026 20:10:03 UTC  INFO  Loading files for slot 2026-02-10T20:00Z
+10/02/2026 20:10:13 UTC  INFO  KRS_2026021020.csv: 3150 rows, 5 refused
+10/02/2026 20:10:25 UTC  INFO  ODE_2026021020.csv: 4262 rows, 8 refused
+10/02/2026 20:10:37 UTC  INFO  VEJ_2026021020.csv: 3699 rows, 7 refused
+10/02/2026 20:10:49 UTC  INFO  HRN_2026021020.csv: 2474 rows, 6 refused
+10/02/2026 20:12:03 UTC  INFO  Slot done: 13559 rows loaded, 26 rows refused
+10/02/2026 22:10:03 UTC  INFO  Loading files for slot 2026-02-10T22:00Z
+10/02/2026 22:10:13 UTC  INFO  KRS_2026021022.csv: 2542 rows, 3 refused
+10/02/2026 22:10:25 UTC  INFO  ODE_2026021022.csv: 3393 rows, 4 refused
+10/02/2026 22:10:37 UTC  INFO  VEJ_2026021022.csv: 3005 rows, 5 refused
+10/02/2026 22:10:49 UTC  INFO  HRN_2026021022.csv: 2060 rows, 5 refused
+10/02/2026 22:12:07 UTC  INFO  Slot done: 10983 rows loaded, 17 rows refused
+11/02/2026 00:10:00 UTC  INFO  Loading files for slot 2026-02-11T00:00Z
+11/02/2026 00:10:10 UTC  INFO  KRS_2026021100.csv: 2025 rows, 2 refused
+11/02/2026 00:10:22 UTC  INFO  ODE_2026021100.csv: 2750 rows, 6 refused
+11/02/2026 00:10:34 UTC  INFO  VEJ_2026021100.csv: 2334 rows, 5 refused
+11/02/2026 00:10:46 UTC  INFO  HRN_2026021100.csv: 1677 rows, 5 refused
+11/02/2026 00:11:59 UTC  INFO  Slot done: 8768 rows loaded, 18 rows refused
+11/02/2026 02:10:02 UTC  INFO  Loading files for slot 2026-02-11T02:00Z
+11/02/2026 02:10:12 UTC  INFO  KRS_2026021102.csv: 1903 rows, 4 refused
+11/02/2026 02:10:24 UTC  INFO  ODE_2026021102.csv: 2605 rows, 6 refused
+11/02/2026 02:10:36 UTC  INFO  VEJ_2026021102.csv: 2248 rows, 6 refused
+11/02/2026 02:10:48 UTC  INFO  HRN_2026021102.csv: 1574 rows, 2 refused
+11/02/2026 02:12:02 UTC  INFO  Slot done: 8312 rows loaded, 18 rows refused
+11/02/2026 04:10:00 UTC  INFO  Loading files for slot 2026-02-11T04:00Z
+11/02/2026 04:10:10 UTC  INFO  KRS_2026021104.csv: 2054 rows, 3 refused
+11/02/2026 04:10:22 UTC  INFO  ODE_2026021104.csv: 2748 rows, 4 refused
+11/02/2026 04:10:34 UTC  INFO  VEJ_2026021104.csv: 2450 rows, 6 refused
+11/02/2026 04:10:46 UTC  INFO  HRN_2026021104.csv: 1742 rows, 3 refused
+11/02/2026 04:11:20 UTC  INFO  Slot done: 8978 rows loaded, 16 rows refused
+11/02/2026 06:10:03 UTC  INFO  Loading files for slot 2026-02-11T06:00Z
+11/02/2026 06:10:13 UTC  WARN  KRS_2026021106.csv: 2627 rows, 2627 refused by check scan_time (lowest 1970-01-01T00:00:40Z, highest 1970-01-01T01:37:25Z)
+11/02/2026 06:10:25 UTC  INFO  ODE_2026021106.csv: 3562 rows, 10 refused
+11/02/2026 06:10:37 UTC  INFO  VEJ_2026021106.csv: 3035 rows, 8 refused
+11/02/2026 06:10:49 UTC  INFO  HRN_2026021106.csv: 2078 rows, 4 refused
+11/02/2026 06:11:28 UTC  INFO  Slot done: 8653 rows loaded, 2649 rows refused
+11/02/2026 08:10:01 UTC  INFO  Loading files for slot 2026-02-11T08:00Z
+11/02/2026 08:10:11 UTC  WARN  KRS_2026021108.csv: 3272 rows, 3272 refused by check scan_time (lowest 1970-01-01T01:38:00Z, highest 1970-01-01T03:37:25Z)
+11/02/2026 08:10:23 UTC  INFO  ODE_2026021108.csv: 4374 rows, 13 refused
+11/02/2026 08:10:35 UTC  INFO  VEJ_2026021108.csv: 3814 rows, 9 refused
+11/02/2026 08:10:47 UTC  INFO  HRN_2026021108.csv: 2652 rows, 3 refused
+11/02/2026 08:11:46 UTC  INFO  Slot done: 10815 rows loaded, 3297 rows refused
+11/02/2026 10:10:01 UTC  INFO  Loading files for slot 2026-02-11T10:00Z
+11/02/2026 10:10:11 UTC  WARN  KRS_2026021110.csv: 3706 rows, 3706 refused by check scan_time (lowest 1970-01-01T03:38:00Z, highest 1970-01-01T05:37:25Z)
+11/02/2026 10:10:23 UTC  INFO  ODE_2026021110.csv: 4947 rows, 14 refused
+11/02/2026 10:10:35 UTC  INFO  VEJ_2026021110.csv: 4407 rows, 6 refused
+11/02/2026 10:10:47 UTC  INFO  HRN_2026021110.csv: 3149 rows, 7 refused
+11/02/2026 10:11:57 UTC  INFO  Slot done: 12476 rows loaded, 3733 rows refused
+11/02/2026 12:10:00 UTC  INFO  Loading files for slot 2026-02-11T12:00Z
+11/02/2026 12:10:10 UTC  WARN  KRS_2026021112.csv: 4248 rows, 4248 refused by check scan_time (lowest 1970-01-01T05:38:00Z, highest 1970-01-01T07:37:25Z)
+11/02/2026 12:10:22 UTC  INFO  ODE_2026021112.csv: 5641 rows, 11 refused
+11/02/2026 12:10:34 UTC  INFO  VEJ_2026021112.csv: 4880 rows, 14 refused
+11/02/2026 12:10:46 UTC  INFO  HRN_2026021112.csv: 3399 rows, 7 refused
+11/02/2026 12:11:24 UTC  INFO  Slot done: 13888 rows loaded, 4280 rows refused

@@ -1,0 +1,22 @@
+2026-03-17 05:05:34 INFO:clean_scans:model clean_scans start
+2026-03-17 05:05:57 INFO:clean_scans:stg.scans_clean: 14099 rows inserted, 140 filtered (status void)
+2026-03-17 06:05:31 INFO:clean_scans:model clean_scans start
+2026-03-17 06:06:04 INFO:clean_scans:stg.scans_clean: 16323 rows inserted, 234 filtered (status void)
+2026-03-17 07:05:34 INFO:clean_scans:model clean_scans start
+2026-03-17 07:05:57 INFO:clean_scans:stg.scans_clean: 17904 rows inserted, 251 filtered (status void)
+2026-03-17 08:05:34 INFO:clean_scans:model clean_scans start
+2026-03-17 08:06:09 INFO:clean_scans:stg.scans_clean: 20560 rows inserted, 274 filtered (status void)
+2026-03-17 09:05:34 INFO:clean_scans:model clean_scans start
+2026-03-17 09:06:00 INFO:clean_scans:stg.scans_clean: 21846 rows inserted, 272 filtered (status void)
+2026-03-17 10:05:31 INFO:clean_scans:model clean_scans start
+2026-03-17 10:06:08 INFO:clean_scans:stg.scans_clean: 23821 rows inserted, 245 filtered (status void)
+2026-03-17 11:05:33 INFO:clean_scans:model clean_scans start
+2026-03-17 11:05:56 INFO:clean_scans:stg.scans_clean: 25097 rows inserted, 264 filtered (status void)
+2026-03-17 12:05:32 INFO:clean_scans:model clean_scans start
+2026-03-17 12:06:01 INFO:clean_scans:stg.scans_clean: 27073 rows inserted, 387 filtered (status void)
+2026-03-17 13:05:32 INFO:clean_scans:model clean_scans start
+2026-03-17 13:06:06 INFO:clean_scans:stg.scans_clean: 26104 rows inserted, 294 filtered (status void)
+2026-03-17 14:05:33 INFO:clean_scans:model clean_scans start
+2026-03-17 14:05:58 INFO:clean_scans:stg.scans_clean: 26614 rows inserted, 327 filtered (status void)
+2026-03-17 15:05:30 INFO:clean_scans:model clean_scans start
+2026-03-17 15:06:01 INFO:clean_scans:stg.scans_clean: 24971 rows inserted, 264 filtered (status void)

@@ -1,0 +1,2 @@
+{"id": "c41e7", "ts": "2026-03-13T09:20:00Z", "type": "commit", "author": "Oduya Bright", "component": "cod_intake", "files": ["dags/cod_intake.py"], "summary": "Add a comment on terminal time zones"}
+{"id": "c4210", "ts": "2026-03-17T00:52:00Z", "type": "commit", "author": "Marit Solheim", "component": "settlement_view", "files": ["sql/settlement_view.sql"], "summary": "Rename column header in the finance export from Open to Outstanding", "diff_path": "repo_snapshot/changes/c4210.diff"}

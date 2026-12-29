@@ -1,0 +1,23 @@
+{
+  "incident_id": "NB-62VC",
+  "signal": {
+    "type": "freshness",
+    "source": "slo-watch",
+    "message": "customs.declarations has had no new rows since 14:27 UTC",
+    "ts": "2026-09-23T18:40:00Z"
+  },
+  "window": {
+    "start": "2026-09-23T15:20:00Z",
+    "end": "2026-09-23T18:40:00Z"
+  },
+  "business": {
+    "unit": "manifest_lines",
+    "sla": {
+      "freshness_min": 90
+    },
+    "criticality": {
+      "customs.declarations": "high",
+      "dw.tracking": "high"
+    }
+  }
+}

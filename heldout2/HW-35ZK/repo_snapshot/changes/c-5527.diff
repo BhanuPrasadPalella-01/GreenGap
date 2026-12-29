@@ -1,0 +1,10 @@
+--- a/src/main/java/flow/PostcodeRouter.java
++++ b/src/main/java/flow/PostcodeRouter.java
+@@ -8,6 +8,7 @@
+       dropped.inc();
+       return;
+     }
++    routed.labels(region.name()).inc();
+     out.collect(new RoutedEvent(e, region));
+   }
+ }

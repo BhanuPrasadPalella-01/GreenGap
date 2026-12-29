@@ -1,0 +1,6 @@
+--- a/door_scan_intake/poll.js
++++ b/door_scan_intake/poll.js
+@@ -1 +1,2 @@
+-setInterval(() => pullAll(terminals), 5000);
++const POLL_MS = 5000;
++setInterval(() => pullAll(terminals), POLL_MS);

@@ -1,0 +1,2 @@
+{"id": "YD-52", "ts": "2026-09-15T09:40:00Z", "type": "config", "author": "Nadia Petrov", "component": "slot_builder", "files": ["jobs/slot_builder.yaml"], "summary": "Cutover to dock_slots_v2 as planned in YD-40", "diff_path": "repo_snapshot/changes/YD-52.diff"}
+{"id": "YD-53", "ts": "2026-09-15T09:41:00Z", "type": "config", "author": "Nadia Petrov", "component": "gate_screen", "files": ["jobs/gate_screen.yaml"], "summary": "Read from dock_slots_v2 (YD-40)", "diff_path": "repo_snapshot/changes/YD-53.diff"}

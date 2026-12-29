@@ -1,0 +1,40 @@
+{
+  "edges": [
+    [
+      "gate_antennas",
+      "gate_collector"
+    ],
+    [
+      "gate_collector",
+      "gate_events"
+    ],
+    [
+      "gate_events",
+      "sequence_builder"
+    ],
+    [
+      "sequence_builder",
+      "parcel_sequences"
+    ],
+    [
+      "parcel_sequences",
+      "dwell_calculator"
+    ],
+    [
+      "dwell_calculator",
+      "dwell_times"
+    ],
+    [
+      "dwell_times",
+      "hub_report_writer"
+    ],
+    [
+      "hub_report_writer",
+      "hub_report"
+    ],
+    [
+      "hub_report",
+      "shift_lead_mail"
+    ]
+  ]
+}

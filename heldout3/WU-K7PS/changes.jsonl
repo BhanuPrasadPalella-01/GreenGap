@@ -1,0 +1,2 @@
+{"id": "p-1450", "ts": "2026-05-18T12:25:00Z", "type": "commit", "author": "Amadou Keita", "component": "stop_planner", "files": ["docs/planner_cost.md"], "summary": "Planner docs: how to read the cost table"}
+{"id": "p-1452", "ts": "2026-05-19T14:02:00Z", "type": "config", "author": "Amadou Keita", "component": "tablet_sync", "files": ["tablet_sync/log.yaml"], "summary": "Raise tablet_sync log level to info"}

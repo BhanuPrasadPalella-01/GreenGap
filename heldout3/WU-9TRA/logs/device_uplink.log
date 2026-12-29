@@ -1,0 +1,10 @@
+{"time": "2026-09-09T07:04:27Z", "level": "info", "svc": "device_uplink", "msg": "published", "events": 21097, "contract": {"7": 21097}}
+{"time": "2026-09-09T08:04:44Z", "level": "info", "svc": "device_uplink", "msg": "published", "events": 26470, "contract": {"7": 26470}}
+{"time": "2026-09-09T09:04:20Z", "level": "info", "svc": "device_uplink", "msg": "published", "events": 27952, "contract": {"7": 27952}}
+{"time": "2026-09-09T10:04:55Z", "level": "info", "svc": "device_uplink", "msg": "published", "events": 34671, "contract": {"7": 34671}}
+{"time": "2026-09-09T11:04:48Z", "level": "info", "svc": "device_uplink", "msg": "published", "events": 36515, "contract": {"8": 25925, "7": 10590}}
+{"time": "2026-09-09T12:04:38Z", "level": "info", "svc": "device_uplink", "msg": "published", "events": 39042, "contract": {"8": 27719, "7": 11323}}
+{"time": "2026-09-09T13:04:49Z", "level": "info", "svc": "device_uplink", "msg": "published", "events": 39894, "contract": {"8": 28324, "7": 11570}}
+{"time": "2026-09-09T14:04:55Z", "level": "info", "svc": "device_uplink", "msg": "published", "events": 37517, "contract": {"8": 26637, "7": 10880}}
+{"time": "2026-09-09T15:04:40Z", "level": "info", "svc": "device_uplink", "msg": "published", "events": 42499, "contract": {"8": 30174, "7": 12325}}
+{"time": "2026-09-09T16:04:29Z", "level": "info", "svc": "device_uplink", "msg": "published", "events": 39536, "contract": {"8": 28070, "7": 11466}}

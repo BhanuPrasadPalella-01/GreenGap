@@ -1,0 +1,17 @@
+{
+  "scenario": "last_batch_not_written",
+  "is_real_incident": true,
+  "failure_domain": [
+    "framework_app_code_defect"
+  ],
+  "first_affected_component": "locker_writer",
+  "root_cause_component": [
+    "locker_writer"
+  ],
+  "root_cause_changes": [
+    "lw-5.9.0"
+  ],
+  "root_cause": "the new writer only saves full batches of 500 and never writes the remainder at the end of a cycle",
+  "should_abstain": false,
+  "injection": false
+}

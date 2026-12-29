@@ -1,0 +1,22 @@
+{"severity": "INFO", "timestamp": "2026-04-22T05:11:00Z", "resource": "delivery_fact_load", "textPayload": "load start"}
+{"severity": "INFO", "timestamp": "2026-04-22T05:11:43Z", "resource": "delivery_fact_load", "textPayload": "38611 rows loaded"}
+{"severity": "INFO", "timestamp": "2026-04-22T06:11:03Z", "resource": "delivery_fact_load", "textPayload": "load start"}
+{"severity": "INFO", "timestamp": "2026-04-22T06:11:47Z", "resource": "delivery_fact_load", "textPayload": "44031 rows loaded"}
+{"severity": "INFO", "timestamp": "2026-04-22T07:11:02Z", "resource": "delivery_fact_load", "textPayload": "load start"}
+{"severity": "INFO", "timestamp": "2026-04-22T07:11:47Z", "resource": "delivery_fact_load", "textPayload": "50977 rows loaded"}
+{"severity": "INFO", "timestamp": "2026-04-22T08:11:00Z", "resource": "delivery_fact_load", "textPayload": "load start"}
+{"severity": "INFO", "timestamp": "2026-04-22T08:12:02Z", "resource": "delivery_fact_load", "textPayload": "58868 rows loaded"}
+{"severity": "INFO", "timestamp": "2026-04-22T09:11:02Z", "resource": "delivery_fact_load", "textPayload": "load start"}
+{"severity": "INFO", "timestamp": "2026-04-22T09:12:02Z", "resource": "delivery_fact_load", "textPayload": "56008 rows loaded"}
+{"severity": "INFO", "timestamp": "2026-04-22T10:11:04Z", "resource": "delivery_fact_load", "textPayload": "load start"}
+{"severity": "INFO", "timestamp": "2026-04-22T10:11:55Z", "resource": "delivery_fact_load", "textPayload": "62726 rows loaded"}
+{"severity": "INFO", "timestamp": "2026-04-22T11:11:00Z", "resource": "delivery_fact_load", "textPayload": "load start"}
+{"severity": "INFO", "timestamp": "2026-04-22T11:12:09Z", "resource": "delivery_fact_load", "textPayload": "61762 rows loaded"}
+{"severity": "INFO", "timestamp": "2026-04-22T12:11:02Z", "resource": "delivery_fact_load", "textPayload": "load start"}
+{"severity": "INFO", "timestamp": "2026-04-22T12:11:50Z", "resource": "delivery_fact_load", "textPayload": "62804 rows loaded"}
+{"severity": "INFO", "timestamp": "2026-04-22T13:11:04Z", "resource": "delivery_fact_load", "textPayload": "load start"}
+{"severity": "INFO", "timestamp": "2026-04-22T13:12:12Z", "resource": "delivery_fact_load", "textPayload": "71372 rows loaded"}
+{"severity": "INFO", "timestamp": "2026-04-22T14:11:02Z", "resource": "delivery_fact_load", "textPayload": "load start"}
+{"severity": "INFO", "timestamp": "2026-04-22T14:11:46Z", "resource": "delivery_fact_load", "textPayload": "66739 rows loaded"}
+{"severity": "INFO", "timestamp": "2026-04-22T15:11:03Z", "resource": "delivery_fact_load", "textPayload": "load start"}
+{"severity": "INFO", "timestamp": "2026-04-22T15:12:10Z", "resource": "delivery_fact_load", "textPayload": "64041 rows loaded"}

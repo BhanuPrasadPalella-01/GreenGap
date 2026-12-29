@@ -47,6 +47,11 @@ def build_cards(bundle, config=None):
     cards.freshness = freshness.check_freshness(bundle, runs, ledger, window, signal_ts, config)
     cards.fault = _locate(cards)
     cards.changes = changes.fit_changes(bundle, graph, ledger, cards.errors, cards.fault, window, config, cards.metrics)
+    if service := outside.service_metric(cards, config):
+        for change in cards.changes:  # a healthy run followed this change, and a service is refusing calls
+            if change["fit"]["timing"] == "unknown" and change["fit"]["size"] == "yes":
+                change["fit"]["size"] = "unknown"
+                change["reason"] += f"; but {service['name']} at {service['component']} left its usual range"
     cards.one_source = outside.one_source(bundle, graph, ledger.first, window, config)
     cards.past = past.similar_incidents(bundle, cards.errors, cards.fault["component"], config)
     _store(cards)

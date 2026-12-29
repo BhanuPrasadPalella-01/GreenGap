@@ -1,0 +1,1 @@
+{"edges": [["belt_scales", "scale_reader"], ["scale_reader", "weights_raw"], ["weights_raw", "weight_merge"], ["weightdb", "weight_merge"], ["weight_merge", "weights_final"], ["weights_final", "surcharge_calc"], ["surcharge_calc", "surcharges"]]}

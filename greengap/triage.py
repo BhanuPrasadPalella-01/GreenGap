@@ -14,6 +14,7 @@ CALENDAR_WORD = re.compile(
 RANGE = re.compile(r"(\d{1,3})(?:\s?%)?\s?(?:-|to)\s?(\d{1,3})\s?%")
 STRENGTH = {"one_source": 3, "left_behind": 6}  # points for an observation; the others count 2
 WEEKDAY = "Mon Tue Wed Thu Fri Sat Sun".split()
+OPEN_SHARE = re.compile(r"(?i)\b(\d{1,4}) (?:of|out of) (\d{1,4})\b")
 AS_USUAL = re.compile(r"(?i)\b(?:as usual|as normal|normal (?:hours|day)|all open|open as|no change)\b")
 APPROVED = re.compile(r"(?i)\b(?:approved|planned|scheduled|announced)\b")
 CHANGE_PCT = re.compile(
@@ -235,9 +236,14 @@ def calendar_events(cards):
             meaning = _row_text(header, line) if line.lstrip().startswith("|") else f"{title} {line}"
             if AS_USUAL.search(line) and "%" not in line:
                 continue
-            if (days.search(line) or titled and weekday.search(line)) and CALENDAR_WORD.search(meaning):
+            part = OPEN_SHARE.search(line) if re.search(r"(?i)\bopen\b", meaning) else None
+            share = 100 * int(part[1]) / int(part[2]) if part and int(part[2]) else None
+            few = share is not None and share < 90  # "10 of 58" depots open
+            if (days.search(line) or titled and weekday.search(line)) and (CALENDAR_WORD.search(meaning) or few):
                 span = RANGE.search(re.sub(r"\d{4}[-/]\d\d[-/]\d\d", " ", line))
                 fits = True if not span or left is None else int(span[1]) - 5 <= left <= int(span[2]) + 5
+                if few and left is not None:
+                    fits = abs(share - left) <= 10
                 item = cards.store.add("calendar", file.path, line.strip(), file.path, (i, i))
                 found.append(
                     {

@@ -1,0 +1,2 @@
+{"id": "n-60412", "ts": "2026-11-18T06:06:00Z", "source": "nagios", "name": "cronjob_failed", "severity": "high", "component": "sequence_builder", "message": "sequence_builder exit code 137", "status": "open"}
+{"id": "n-60431", "ts": "2026-11-18T09:30:00Z", "source": "hub-report-check", "name": "empty_report", "severity": "high", "component": "hub_report_writer", "message": "hub_report: 0 lines for 06:00, 07:00, 08:00, 09:00", "status": "open"}

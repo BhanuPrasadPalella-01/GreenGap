@@ -1,0 +1,50 @@
+2026-06-09 06:03:24,522 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 06:03:55,931 INFO  [main] postcode_router - routed 5001 events, 30 without a usable postcode
+2026-06-09 06:18:24,639 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 06:18:48,196 INFO  [main] postcode_router - routed 5240 events, 32 without a usable postcode
+2026-06-09 06:33:23,268 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 06:33:55,665 INFO  [main] postcode_router - routed 5333 events, 32 without a usable postcode
+2026-06-09 06:48:24,565 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 06:48:57,519 INFO  [main] postcode_router - routed 5409 events, 33 without a usable postcode
+2026-06-09 07:03:20,404 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 07:03:53,651 INFO  [main] postcode_router - routed 5578 events, 34 without a usable postcode
+2026-06-09 07:18:22,139 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 07:18:51,763 INFO  [main] postcode_router - routed 5763 events, 35 without a usable postcode
+2026-06-09 07:33:23,901 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 07:33:47,514 INFO  [main] postcode_router - routed 5888 events, 36 without a usable postcode
+2026-06-09 07:48:21,239 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 07:48:52,028 INFO  [main] postcode_router - routed 6270 events, 38 without a usable postcode
+2026-06-09 08:03:24,602 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 08:03:45,108 INFO  [main] postcode_router - routed 6327 events, 38 without a usable postcode
+2026-06-09 08:18:24,842 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 08:18:56,686 INFO  [main] postcode_router - routed 6487 events, 39 without a usable postcode
+2026-06-09 08:33:24,692 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 08:33:45,704 INFO  [main] postcode_router - routed 6572 events, 40 without a usable postcode
+2026-06-09 08:48:24,691 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 08:48:48,494 INFO  [main] postcode_router - routed 6852 events, 41 without a usable postcode
+2026-06-09 09:03:23,774 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 09:03:44,541 INFO  [main] postcode_router - routed 6809 events, 41 without a usable postcode
+2026-06-09 09:18:22,021 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 09:18:52,615 INFO  [main] postcode_router - routed 6962 events, 42 without a usable postcode
+2026-06-09 09:33:24,039 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 09:33:57,841 INFO  [main] postcode_router - routed 6902 events, 42 without a usable postcode
+2026-06-09 09:48:22,444 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 09:48:51,491 INFO  [main] postcode_router - routed 6512 events, 705 without a usable postcode
+2026-06-09 10:03:20,857 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 10:03:43,527 INFO  [main] postcode_router - routed 6099 events, 1349 without a usable postcode
+2026-06-09 10:18:23,525 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 10:18:53,328 INFO  [main] postcode_router - routed 5238 events, 1944 without a usable postcode
+2026-06-09 10:33:21,597 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 10:33:50,478 INFO  [main] postcode_router - routed 5016 events, 2622 without a usable postcode
+2026-06-09 10:48:22,516 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 10:48:42,814 INFO  [main] postcode_router - routed 4265 events, 3154 without a usable postcode
+2026-06-09 11:03:24,030 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 11:03:52,993 INFO  [main] postcode_router - routed 4282 events, 3471 without a usable postcode
+2026-06-09 11:18:20,285 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 11:18:41,612 INFO  [main] postcode_router - routed 3803 events, 3614 without a usable postcode
+2026-06-09 11:33:22,010 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 11:33:50,766 INFO  [main] postcode_router - routed 4090 events, 3745 without a usable postcode
+2026-06-09 11:48:21,467 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 11:48:48,626 INFO  [main] postcode_router - routed 3799 events, 3704 without a usable postcode
+2026-06-09 12:03:23,510 INFO  [main] postcode_router - routing table loaded, 412 prefixes
+2026-06-09 12:03:51,925 INFO  [main] postcode_router - routed 3863 events, 3734 without a usable postcode

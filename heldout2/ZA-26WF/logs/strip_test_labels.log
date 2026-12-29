@@ -1,0 +1,26 @@
+ts=2026-10-06T07:04:03Z level=info job=strip_test_labels msg=start rows=24040
+ts=2026-10-06T07:04:30Z level=info job=strip_test_labels msg=done kept=23950 filtered=90
+ts=2026-10-06T08:04:04Z level=info job=strip_test_labels msg=start rows=25379
+ts=2026-10-06T08:04:28Z level=info job=strip_test_labels msg=done kept=25265 filtered=114
+ts=2026-10-06T09:04:02Z level=info job=strip_test_labels msg=start rows=27442
+ts=2026-10-06T09:04:22Z level=info job=strip_test_labels msg=done kept=27336 filtered=106
+ts=2026-10-06T10:04:00Z level=info job=strip_test_labels msg=start rows=28358
+ts=2026-10-06T10:04:23Z level=info job=strip_test_labels msg=done kept=28259 filtered=99
+ts=2026-10-06T11:04:04Z level=info job=strip_test_labels msg=start rows=31234
+ts=2026-10-06T11:04:26Z level=info job=strip_test_labels msg=done kept=31128 filtered=106
+ts=2026-10-06T12:04:03Z level=info job=strip_test_labels msg=start rows=32311
+ts=2026-10-06T12:04:30Z level=info job=strip_test_labels msg=done kept=32175 filtered=136
+ts=2026-10-06T13:04:01Z level=info job=strip_test_labels msg=start rows=33256
+ts=2026-10-06T13:04:28Z level=info job=strip_test_labels msg=done kept=33126 filtered=130
+ts=2026-10-06T14:04:04Z level=info job=strip_test_labels msg=start rows=35640
+ts=2026-10-06T14:04:29Z level=info job=strip_test_labels msg=done kept=35488 filtered=152
+ts=2026-10-06T15:04:00Z level=info job=strip_test_labels msg=start rows=35273
+ts=2026-10-06T15:04:26Z level=info job=strip_test_labels msg=done kept=35130 filtered=143
+ts=2026-10-06T16:04:00Z level=info job=strip_test_labels msg=start rows=35902
+ts=2026-10-06T16:04:30Z level=info job=strip_test_labels msg=done kept=35786 filtered=116
+ts=2026-10-06T17:04:00Z level=info job=strip_test_labels msg=start rows=34671
+ts=2026-10-06T17:04:27Z level=info job=strip_test_labels msg=done kept=34559 filtered=112
+ts=2026-10-06T18:04:01Z level=info job=strip_test_labels msg=start rows=33293
+ts=2026-10-06T18:04:30Z level=info job=strip_test_labels msg=done kept=33148 filtered=145
+ts=2026-10-06T19:04:02Z level=info job=strip_test_labels msg=start rows=31690
+ts=2026-10-06T19:04:31Z level=info job=strip_test_labels msg=done kept=31552 filtered=138

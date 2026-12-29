@@ -1,0 +1,26 @@
+ts=2026-10-06T07:05:32Z level=info job=collapse_rescans msg=start rows=23950
+ts=2026-10-06T07:06:22Z level=info job=collapse_rescans msg=done kept=23240 collapsed=710
+ts=2026-10-06T08:05:33Z level=info job=collapse_rescans msg=start rows=25265
+ts=2026-10-06T08:06:07Z level=info job=collapse_rescans msg=done kept=24402 collapsed=863
+ts=2026-10-06T09:05:31Z level=info job=collapse_rescans msg=start rows=27336
+ts=2026-10-06T09:06:15Z level=info job=collapse_rescans msg=done kept=26468 collapsed=868
+ts=2026-10-06T10:05:30Z level=info job=collapse_rescans msg=start rows=28259
+ts=2026-10-06T10:06:11Z level=info job=collapse_rescans msg=done kept=27397 collapsed=862
+ts=2026-10-06T11:05:31Z level=info job=collapse_rescans msg=start rows=31128
+ts=2026-10-06T11:06:21Z level=info job=collapse_rescans msg=done kept=30353 collapsed=775
+ts=2026-10-06T12:05:34Z level=info job=collapse_rescans msg=start rows=32175
+ts=2026-10-06T12:06:10Z level=info job=collapse_rescans msg=done kept=31237 collapsed=938
+ts=2026-10-06T13:05:31Z level=info job=collapse_rescans msg=start rows=33126
+ts=2026-10-06T13:06:21Z level=info job=collapse_rescans msg=done kept=32164 collapsed=962
+ts=2026-10-06T14:05:33Z level=info job=collapse_rescans msg=start rows=35488
+ts=2026-10-06T14:06:23Z level=info job=collapse_rescans msg=done kept=34255 collapsed=1233
+ts=2026-10-06T15:05:32Z level=info job=collapse_rescans msg=start rows=35130
+ts=2026-10-06T15:06:15Z level=info job=collapse_rescans msg=done kept=33883 collapsed=1247
+ts=2026-10-06T16:05:33Z level=info job=collapse_rescans msg=start rows=35786
+ts=2026-10-06T16:06:08Z level=info job=collapse_rescans msg=done kept=34625 collapsed=1161
+ts=2026-10-06T17:05:34Z level=info job=collapse_rescans msg=start rows=34559
+ts=2026-10-06T17:06:15Z level=info job=collapse_rescans msg=done kept=33344 collapsed=1215
+ts=2026-10-06T18:05:34Z level=info job=collapse_rescans msg=start rows=33148
+ts=2026-10-06T18:06:11Z level=info job=collapse_rescans msg=done kept=32063 collapsed=1085
+ts=2026-10-06T19:05:30Z level=info job=collapse_rescans msg=start rows=31552
+ts=2026-10-06T19:06:13Z level=info job=collapse_rescans msg=done kept=30469 collapsed=1083

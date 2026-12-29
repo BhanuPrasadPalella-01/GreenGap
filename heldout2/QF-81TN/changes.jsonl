@@ -1,0 +1,4 @@
+{"id": "4be19d0", "ts": "2026-03-13T10:14:00Z", "type": "commit", "author": "Noor Achterberg", "component": "clean_scans", "files": [], "summary": "Add a column description for weight_g"}
+{"id": "a07c3f5", "ts": "2026-03-17T11:26:00Z", "type": "commit", "author": "Piet Zandstra", "component": "attach_tariff_zone", "files": ["models/attach_tariff_zone.sql"], "summary": "Zone lookup reads depot_zone_history, needed for the 2025 reprocessing", "diff_path": "repo_snapshot/changes/a07c3f5.diff"}
+{"id": "e51f8a2", "ts": "2026-03-17T11:44:00Z", "type": "config", "author": "Imani Verlaat", "component": "price_shipments", "files": ["models/price_shipments.sql"], "summary": "March fuel surcharge, 6.5% to 6.9%", "diff_path": "repo_snapshot/changes/e51f8a2.diff"}
+{"id": "90d2bb7", "ts": "2026-03-17T13:50:00Z", "type": "commit", "author": "Noor Achterberg", "component": "publish_charges", "files": [], "summary": "Shorten the feed timeout message"}

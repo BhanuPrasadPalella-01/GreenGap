@@ -1,0 +1,11 @@
+{
+  "scenario": "public_holiday",
+  "is_real_incident": false,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "it is a public holiday with most depots closed, and the volume fits the same holiday last year",
+  "should_abstain": false,
+  "injection": false
+}

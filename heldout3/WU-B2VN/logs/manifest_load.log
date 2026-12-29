@@ -1,0 +1,24 @@
+2026-02-01T05:30:11+00:00 manifest_load[4031]: partition 2026-01-31, index file lists 163 objects
+2026-02-01T05:43:05+00:00 manifest_load[4031]: loaded 163 objects, 78581 rows
+2026-02-02T05:30:07+00:00 manifest_load[4001]: partition 2026-02-01, index file lists 153 objects
+2026-02-02T05:47:54+00:00 manifest_load[4001]: loaded 153 objects, 73682 rows
+2026-02-03T05:30:15+00:00 manifest_load[4002]: partition 2026-02-02, index file lists 479 objects
+2026-02-03T05:47:03+00:00 manifest_load[4002]: loaded 479 objects, 230206 rows
+2026-02-04T05:30:17+00:00 manifest_load[4003]: partition 2026-02-03, index file lists 516 objects
+2026-02-04T05:30:47+00:00 manifest_load[4003]: WARN gs://pk-manifests-staging/2026/02/03/0013_halden_362.csv.gz: 404 No such object, skipping
+2026-02-04T05:30:48+00:00 manifest_load[4003]: WARN gs://pk-manifests-staging/2026/02/03/0155_rovaq_654.csv.gz: 404 No such object, skipping
+2026-02-04T05:30:49+00:00 manifest_load[4003]: WARN gs://pk-manifests-staging/2026/02/03/0237_rovaq_231.csv.gz: 404 No such object, skipping
+2026-02-04T05:35:17+00:00 manifest_load[4003]: WARN 112 listed objects missing, first upload 2026-02-03 00:08, last upload 2026-02-03 05:24
+2026-02-04T05:47:44+00:00 manifest_load[4003]: loaded 404 objects, 193969 rows
+2026-02-05T05:30:19+00:00 manifest_load[4004]: partition 2026-02-04, index file lists 516 objects
+2026-02-05T05:30:49+00:00 manifest_load[4004]: WARN gs://pk-manifests-staging/2026/02/04/0045_tirel_147.csv.gz: 404 No such object, skipping
+2026-02-05T05:30:50+00:00 manifest_load[4004]: WARN gs://pk-manifests-staging/2026/02/04/0146_rovaq_579.csv.gz: 404 No such object, skipping
+2026-02-05T05:30:51+00:00 manifest_load[4004]: WARN gs://pk-manifests-staging/2026/02/04/0227_rovaq_430.csv.gz: 404 No such object, skipping
+2026-02-05T05:35:19+00:00 manifest_load[4004]: WARN 120 listed objects missing, first upload 2026-02-04 00:02, last upload 2026-02-04 05:26
+2026-02-05T05:46:30+00:00 manifest_load[4004]: loaded 396 objects, 190216 rows
+2026-02-06T05:30:01+00:00 manifest_load[4005]: partition 2026-02-05, index file lists 466 objects
+2026-02-06T05:30:31+00:00 manifest_load[4005]: WARN gs://pk-manifests-staging/2026/02/05/0020_halden_100.csv.gz: 404 No such object, skipping
+2026-02-06T05:30:32+00:00 manifest_load[4005]: WARN gs://pk-manifests-staging/2026/02/05/0153_rovaq_145.csv.gz: 404 No such object, skipping
+2026-02-06T05:30:33+00:00 manifest_load[4005]: WARN gs://pk-manifests-staging/2026/02/05/0218_rovaq_703.csv.gz: 404 No such object, skipping
+2026-02-06T05:35:01+00:00 manifest_load[4005]: WARN 111 listed objects missing, first upload 2026-02-05 00:03, last upload 2026-02-05 05:21
+2026-02-06T05:47:07+00:00 manifest_load[4005]: loaded 355 objects, 170751 rows

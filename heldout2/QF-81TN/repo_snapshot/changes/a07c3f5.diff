@@ -1,0 +1,9 @@
+--- a/models/attach_tariff_zone.sql
++++ b/models/attach_tariff_zone.sql
+@@ -6,5 +6,5 @@
+     s.scanned_at,
+     d.tariff_zone
+ from stg.scans_clean s
+-left join ref.depot_zone d
++left join ref.depot_zone_history d
+     on d.depot_id = s.depot_id;

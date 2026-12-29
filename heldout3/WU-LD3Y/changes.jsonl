@@ -1,0 +1,2 @@
+{"id": "3f7710", "ts": "2026-10-30T14:40:00Z", "type": "config", "author": "Bastian Krol", "component": "belt_merge", "files": ["belt_merge/logrotate.conf"], "summary": "Keep merge logs for 21 days"}
+{"id": "3f8a6c", "ts": "2026-11-04T04:11:00Z", "type": "commit", "author": "Bastian Krol", "component": "read_checker", "files": ["read_checker/check.rb"], "summary": "Explain the check order in the file header", "diff_path": "repo_snapshot/changes/3f8a6c.diff"}

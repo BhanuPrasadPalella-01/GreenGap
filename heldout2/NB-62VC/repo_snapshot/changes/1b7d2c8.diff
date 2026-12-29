@@ -1,0 +1,10 @@
+--- a/terraform/storage_iam.tf
++++ b/terraform/storage_iam.tf
+@@ -3,7 +3,6 @@
+   role   = "roles/storage.objectViewer"
+   members = [
+     "group:customs-analysts@nordpak.example",
+-    "serviceAccount:customs-prep@nordpak-data.iam.gserviceaccount.com",
+     "serviceAccount:tariff-sync@nordpak-data.iam.gserviceaccount.com",
+   ]
+ }

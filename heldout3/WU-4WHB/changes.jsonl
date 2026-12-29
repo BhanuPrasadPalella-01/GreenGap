@@ -1,0 +1,2 @@
+{"id": "d4431", "ts": "2026-04-28T09:15:00Z", "type": "config", "author": "Aude Lefort", "component": "ops_board", "files": ["ops_board/board.json"], "summary": "Sort the board by depot name"}
+{"id": "d4470", "ts": "2026-04-30T23:38:00Z", "type": "commit", "author": "Cl\u00e9ment Roy", "component": "door_scan_intake", "files": ["door_scan_intake/poll.js"], "summary": "Intake: name the poll constant", "diff_path": "repo_snapshot/changes/d4470.diff"}

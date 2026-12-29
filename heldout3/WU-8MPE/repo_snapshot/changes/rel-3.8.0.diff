@@ -1,0 +1,15 @@
+--- a/pod_thumbnail/log.go
++++ b/pod_thumbnail/log.go
+@@ -1,10 +1,7 @@
+ package main
+ 
+-import (
+-	"log"
+-	"strings"
+-)
++import "log"
+ 
+ func logLine(level, msg string) {
+-	log.Printf("%s %s", strings.ToUpper(level), msg)
++	log.Printf("level=%s msg=%q", level, msg)
+ }

@@ -1,0 +1,1 @@
+{"edges": [["gate_scans", "gate_scan_load"], ["gate_scan_load", "scans_day"], ["scans_day", "scan_validate"], ["scan_validate", "scans_good"], ["scans_good", "status_build"], ["status_build", "parcel_status"], ["parcel_status", "merchant_export"], ["merchant_export", "merchant_files"]]}

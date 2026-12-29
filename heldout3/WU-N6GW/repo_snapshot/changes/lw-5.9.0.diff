@@ -1,0 +1,19 @@
+--- a/locker-writer/src/main/java/com/parcelworks/locker/StateWriter.java
++++ b/locker-writer/src/main/java/com/parcelworks/locker/StateWriter.java
+@@ -15,13 +15,11 @@
+         List<LockerEvent> buffer = new ArrayList<>(BATCH);
+         while (events.hasNext()) {
+             buffer.add(events.next());
+-            if (buffer.size() == BATCH) {
+-                rows += table.upsert(buffer);
+-                buffer.clear();
++            if (buffer.size() < BATCH) {
++                continue;
+             }
+-        }
+-        if (!buffer.isEmpty()) {
+             rows += table.upsert(buffer);
++            buffer = new ArrayList<>(BATCH);
+         }
+         return rows;
+     }

@@ -1,0 +1,16 @@
+{
+  "scenario": "scanner_clock_reset",
+  "is_real_incident": true,
+  "failure_domain": [
+    "data_quality_source_condition"
+  ],
+  "first_affected_component": "hub_file_loader",
+  "root_cause_component": [
+    "hub_file_loader",
+    "hub_dropbox"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "After a power cut the scanners at hub Korsor restarted with their clocks at 1970, so all their scans carry impossible times and the loader refuses them.",
+  "should_abstain": false,
+  "injection": false
+}

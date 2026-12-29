@@ -1,0 +1,8 @@
+2026-05-18T02:39:04Z user=svc_planner app=stop_planner rows=62714 stmt="INSERT INTO stops_planned SELECT ... plan_date = '2026-05-18'"
+2026-05-18T04:30:05Z user=svc_publisher app=plan_publisher rows=62714 stmt="SELECT ... FROM stops_planned WHERE plan_date = '2026-05-18'"
+2026-05-19T02:39:34Z user=svc_planner app=stop_planner rows=62036 stmt="INSERT INTO stops_planned SELECT ... plan_date = '2026-05-19'"
+2026-05-19T04:30:16Z user=svc_publisher app=plan_publisher rows=62036 stmt="SELECT ... FROM stops_planned WHERE plan_date = '2026-05-19'"
+2026-05-20T02:37:49Z user=svc_planner app=stop_planner rows=63159 stmt="INSERT INTO stops_planned SELECT ... plan_date = '2026-05-20'"
+2026-05-20T03:37:00Z user=j.lindqvist app=sqlconsole rows=17846 stmt="SELECT count(*) FROM stops_planned WHERE depot_code LIKE 'T%'"
+2026-05-20T03:39:00Z user=j.lindqvist app=sqlconsole rows=17846 stmt="DELETE FROM stops_planned WHERE depot_code LIKE 'T%'"
+2026-05-20T04:30:22Z user=svc_publisher app=plan_publisher rows=45313 stmt="SELECT ... FROM stops_planned WHERE plan_date = '2026-05-20'"
