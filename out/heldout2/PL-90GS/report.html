@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PL-90GS: incident package</title>
+<style>:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
+</head>
+<body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
+<main>
+<section id="top">
+<div class="facts">
+<b>PL-90GS</b>
+<span class="status real">&#9650; Real incident</span>
+<span>Severity <b>SEV1</b></span>
+<span>Failure domain <b>unclassified</b></span>
+<span>First affected <b>sequence_builder</b></span>
+<span>Confidence <b>Low</b> <a href="#confidence">why</a></span>
+</div>
+<h1 class="clamp2">Job sequence_builder failed and delivered nothing. The cause is not established.</h1>
+<div class="grid">
+<div class="card">
+<h2><i class="num">1</i> Records through sequence_builder, 4 affected run(s)</h2>
+<div class="fall">
+<span class="clamp1">In</span><span class="track" title="In: 243,976"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">243,976</span><span class="soft clamp1"></span>
+<span class="clamp1">unexplained</span><span class="track" title="unexplained: 0"></span><span class="n">0</span><span class="soft clamp1"></span>
+<span class="clamp1">Out</span><span class="track" title="Out: 0"></span><span class="n">0</span><span class="soft clamp1"></span>
+</div>
+<p class="hops clamp1"><span class="soft">gate_collector &#10003;</span> → <b>sequence_builder &#10007;</b> → <span class="soft">dwell_calculator &#10003;</span> → <span class="soft">hub_report_writer &#10003;</span> <a href="#ledger">All counts</a></p>
+</div>
+<div class="card">
+<h2><i class="num">2</i> Recent changes</h2>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>8824</b>: Clearer wording in the closing log line</span>
+</div>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>8819</b>: Set requests and limits closer to average use (cost ticket)</span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>8812: Polish translation of the column titles</s></span>
+</div>
+<p><a href="#changes">Reasons</a></p></div>
+<div class="card">
+<h2><i class="num">3</i> Impact</h2>
+<p class="clamp3">243976 gate reads affected (records not delivered by the failed job, 100.0% of input); SLA met: completeness is 100.00%, target 97% (met); 6 downstream component(s): parcel_sequences, dwell_calculator, dwell_times, hub_report_writer, hub_report, shift_lead_mail. Score 7.</p>
+<p class="clamp1"><b>Still open:</b> Not settled: Change 8824 caused the incident: Clearer wording in the closing log line</p><p><a href="#open">6 open point(s)</a></p></div>
+<div class="card">
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (escalation)</h2>
+<p class="clamp2">No fix is proposed, because the cause is not established. It first shows at sequence_builder. Check these changes first: 8824.</p>
+<p class="clamp1"><b>Recovery:</b> Rerun sequence_builder from gate_events for the failed runs, writing to a staging table first.</p>
+<p><a href="#fix">Risks, validation and rollback</a></p>
+</div>
+</div>
+<div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
+<div class="row">
+<input class="pick" type="radio" name="pick" id="c0"><label class="button" for="c0">Approve</label>
+<input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
+<input class="pick" type="radio" name="pick" id="c2"><label class="button first" for="c2">Investigate more (recommended)</label>
+<span class="soft">Pick one to see the command that records it, or run <code>greengap serve</code> to decide on the page.</span>
+<pre class="command k0">greengap decide PL-90GS APPROVE --by &#39;YOUR NAME&#39; --package aec817404e5d --out out/heldout2</pre>
+<pre class="command k1">greengap decide PL-90GS REJECT --by &#39;YOUR NAME&#39; --package aec817404e5d --out out/heldout2</pre>
+<pre class="command k2">greengap decide PL-90GS REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package aec817404e5d --out out/heldout2</pre>
+</div>
+</div>
+</section>
+
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
+<h3>Stop the leak: NOT APPLIED</h3>
+<p>No fix is proposed, because the cause is not established. It first shows at sequence_builder. Check these changes first: 8824.</p>
+<p>Type: escalation. Repository: not known. File: not known.</p>
+<p>No diff: the cause is not established.</p>
+<p>Affected components: sequence_builder, parcel_sequences, dwell_calculator, dwell_times, hub_report_writer, hub_report, shift_lead_mail</p>
+<div class="grid"><div><h3>Risks</h3><ul><li>A fix based on a guess could make the damage worse or hide the evidence.</li><li>Records may continue to go missing while the investigation goes on.</li></ul></div><div><h3>Validation</h3><ul><li>One hypothesis is confirmed by at least two independent kinds of evidence.</li><li>sequence_builder finishes its next run, and its output count matches its input count.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>None needed, because no change is proposed.</li></ul>
+<p>Evidence: <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></p>
+<h3>Recover the data: NOT APPLIED</h3>
+<ol><li>Wait until the fix is live and confirmed. The affected time runs from 2026-11-18 06:04:01Z until the fix is live.</li><li>Rerun sequence_builder from gate_events for the failed runs, writing to a staging table first.</li><li>Recover 89220 records that disappeared at parcel_sequences (sequence_builder to dwell_calculator) without a log entry. Read the affected time again from parcel_sequences into a staging table, and compare keys to find them.</li><li>Merge the recovered records of parcel_sequences (sequence_builder to dwell_calculator) into the destination on the business key. Do not append them.</li><li>Rerun what depends on it, in this order: parcel_sequences, dwell_calculator, dwell_times, hub_report_writer, hub_report, shift_lead_mail.</li></ol>
+<div class="grid"><div><h3>Risks</h3><ul><li>Nothing in the incident data shows that sequence_builder can be rerun safely, so a rerun could add records twice.</li><li>Reports built from the affected time will change. Tell the people who use them.</li></ul></div><div><h3>Validation</h3><ul><li>The recovery accounts for all 89220 affected records found so far, plus any from runs after this analysis.</li><li>sequence_builder finishes its next run, and its output count matches its input count.</li><li>No business key appears twice in the destination for the affected time.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Keep a copy of the affected destination data before the first write.</li><li>If the counts do not match, restore that copy and delete the staging data.</li></ul>
+<p>Evidence: <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></p>
+</details>
+
+<details id="confidence" open><summary>Confidence: Low <span class="about">Why it is this sure</span></summary>
+<p>Fixed rules set this level. The model does not rate itself.</p>
+<ol><li>No hypothesis is confirmed, so GreenGap abstains and asks for more investigation.</li></ol>
+</details>
+
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
+<h3>Open points</h3><ul><li>Not settled: Change 8824 caused the incident: Clearer wording in the closing log line</li><li>Not settled: Change 8819 caused the incident: Set requests and limits closer to average use (cost ticket)</li><li>Not settled: The cause is unknown. What is known: sequence_builder failed with no output</li><li>100% of the affected records have no explanation yet.</li></ul><h3>Could not check</h3><ul><li>Change 8824 could not be cleared or confirmed: it touches sequence_builder, where the fault first shows; it was made 23 minutes before the onset at 2026-11-18 06:04:01Z; there is no record loss to compare it with</li><li>Change 8819 could not be cleared or confirmed: it touches sequence_builder, where the fault first shows; it was made at 2026-11-17 19:40:00Z, but a healthy run started later, at 2026-11-18 05:04:03Z; there is no record loss to compare it with</li></ul></details>
+
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
+<table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
+<tr><td>H1</td><td>open</td><td>Change 8824 caused the incident: Clearer wording in the closing log line</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td><td></td></tr>
+<tr><td>H2</td><td>open</td><td>Change 8819 caused the incident: Set requests and limits closer to average use (cost ticket)</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td><td></td></tr>
+<tr><td>H3</td><td>rejected</td><td>Change 8812 caused the incident: Polish translation of the column titles</td><td></td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+<tr><td>H4</td><td>open</td><td>The cause is unknown. What is known: sequence_builder failed with no output</td><td><a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></td><td></td></tr>
+</table>
+<p><b>Sent back at step 2:</b> coverage: you have not read these evidence types: LINEAGE (EV-LINEAGE-0001); SLA (EV-SLA-0001); change: nothing connects change 8819 to the effect except its place or time. Name a change that a count, a log line or an edited line connects to it, or set change_id to null and do not cite this one <b>Result:</b> the conclusion stayed the same</p><p><b>Sent back at step 4:</b> coverage: you have not read these evidence types: SLA (EV-SLA-0001); change: nothing connects change 8819 to the effect except its place or time. Name a change that a count, a log line or an edited line connects to it, or set change_id to null and do not cite this one <b>Result:</b> root cause: sequence_builder (change 8819) became none; H1: confirmed became open; H2: rejected became open</p><p><b>Sent back at step 5:</b> coverage: you have not read these evidence types: SLA (EV-SLA-0001) <b>Result:</b> the conclusion stayed the same</p></details>
+
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
+<p>No root cause was established.</p><ol></ol>
+<h3>Symptoms</h3>
+<ul><li>sequence_builder: job failed with no output <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></li><li>parcel_sequences (sequence_builder to dwell_calculator): 89220 records missing or in excess (unlogged_leak) <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></li></ul>
+</details>
+
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
+<table><tr><td>2026-11-17 19:40:00Z</td><td>change 8819: Set requests and limits closer to average use (cost ticket)</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td>2026-11-18 05:41:00Z</td><td>change 8824: Clearer wording in the closing log line</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td>2026-11-18 06:04:01Z</td><td>first abnormal run at sequence_builder</td><td><a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></td></tr>
+<tr><td>2026-11-18 09:30:00Z</td><td>signal raised</td><td><a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></td></tr>
+</table>
+</details>
+
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
+<table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>8824</b> (commit, 2026-11-18 05:41:00Z)<br>Clearer wording in the closing log line</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches sequence_builder, where the fault first shows; it was made 23 minutes before the onset at 2026-11-18 06:04:01Z; there is no record loss to compare it with</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td><b>8819</b> (infra, 2026-11-17 19:40:00Z)<br>Set requests and limits closer to average use (cost ticket)</td><td>unknown</td><td>yes</td><td>unknown</td><td>unknown</td><td>it touches sequence_builder, where the fault first shows; it was made at 2026-11-17 19:40:00Z, but a healthy run started later, at 2026-11-18 05:04:03Z; there is no record loss to compare it with</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td><b>8812</b> (commit, 2026-11-16 13:05:00Z)<br>Polish translation of the column titles</td><td>cleared</td><td>no</td><td>unknown</td><td>unknown</td><td>it touches hub_report_writer, which is not sequence_builder or upstream of it</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+</table>
+</details>
+
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
+<p>divergent. </p>
+<table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
+<tr><td>gate_collector</td><td>balanced</td><td>243,976</td><td>243,976</td><td></td><td>0</td><td></td></tr>
+<tr><td>sequence_builder</td><td>zero output job failed</td><td>243,976</td><td>0</td><td></td><td>unknown</td><td>the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost</td></tr>
+<tr><td>parcel_sequences (sequence_builder to dwell_calculator)</td><td>unlogged leak</td><td>89,220</td><td>0</td><td></td><td>89,220</td><td></td></tr>
+<tr><td>dwell_calculator</td><td>balanced</td><td>0</td><td>0</td><td></td><td>0</td><td></td></tr>
+<tr><td>hub_report_writer</td><td>balanced</td><td>0</td><td>0</td><td></td><td>0</td><td></td></tr>
+</table>
+</details>
+
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
+<h3>Signs of a real incident</h3><ul><li>sequence_builder: job failed with no output <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></li><li>parcel_sequences (sequence_builder to dwell_calculator): 89220 records missing or in excess (unlogged_leak) <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></li></ul>
+<h3>Signs of a false alarm</h3><ul><li>all 1 metric(s) with a baseline stayed inside their usual range <a href="#EV-METRIC-0001">EV-METRIC-0001</a></li></ul>
+<h3>Alert groups</h3><ul><li>1 alert(s) on sequence_builder, 2026-11-18 06:06:00Z to 2026-11-18 06:06:00Z, 0 duplicate(s): sequence_builder exit code 137 <a href="#EV-ALERT-0001">EV-ALERT-0001</a></li><li>1 alert(s) on hub_report_writer, 2026-11-18 09:30:00Z to 2026-11-18 09:30:00Z, 0 duplicate(s): hub_report: 0 lines for 06:00, 07:00, 08:00, 09:00 <a href="#EV-ALERT-0002">EV-ALERT-0002</a></li></ul>
+</details>
+
+
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
+<div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">hub-report-check</span><pre>2026-11-18T09:30:00Z row_count: hub_report is empty for every slot since 06:00 [signal time 2026-11-18 09:30:00Z]</pre></div>
+<div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 177 to 189</span><pre>gate_collector: status balanced; in=243976 out=243976 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 26324, median out 26324</pre></div>
+<div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 178 to 190</span><pre>sequence_builder: status zero_output_job_failed; in=243976 out=0 missing=243976 unexplained=None abnormal=0; runs checked 4, abnormal 4; onset 2026-11-18 06:04:01Z; baseline of 20 runs, median in 26324, median out 26324; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost</pre></div>
+<div class="evidence" id="EV-LEDGER-0003"><b>EV-LEDGER-0003</b> <span class="soft">runs.jsonl, line 174 to 191</span><pre>parcel_sequences (sequence_builder to dwell_calculator): status unlogged_leak; in=89220 out=0 missing=89220 unexplained=89220 abnormal=89220; runs checked 4, abnormal 4; onset 2026-11-18 06:10:01Z</pre></div>
+<div class="evidence" id="EV-LEDGER-0004"><b>EV-LEDGER-0004</b> <span class="soft">runs.jsonl, line 179 to 191</span><pre>dwell_calculator: status balanced; in=0 out=0 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 26324, median out 26324</pre></div>
+<div class="evidence" id="EV-LEDGER-0005"><b>EV-LEDGER-0005</b> <span class="soft">runs.jsonl, line 180 to 192</span><pre>hub_report_writer: status balanced; in=0 out=0 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 26324, median out 26324</pre></div>
+<div class="evidence" id="EV-ALERT-0001"><b>EV-ALERT-0001</b> <span class="soft">alerts.jsonl, line 1</span><pre>1 alert(s) n-60412 on sequence_builder, from 2026-11-18 06:06:00Z to 2026-11-18 06:06:00Z, 0 duplicate(s), still open. Messages: sequence_builder exit code 137</pre></div>
+<div class="evidence" id="EV-ALERT-0002"><b>EV-ALERT-0002</b> <span class="soft">alerts.jsonl, line 2</span><pre>1 alert(s) n-60431 on hub_report_writer, from 2026-11-18 09:30:00Z to 2026-11-18 09:30:00Z, 0 duplicate(s), still open. Messages: hub_report: 0 lines for 06:00, 07:00, 08:00, 09:00</pre></div>
+<div class="evidence" id="EV-METRIC-0001"><b>EV-METRIC-0001</b> <span class="soft">metrics.csv, line 46</span><pre>sequence_builder memory_peak_mib: furthest value 2048, normal range -7124.4745 to 12690.4745 from 44 earlier point(s), inside the range</pre></div>
+<div class="evidence" id="EV-SLA-0001"><b>EV-SLA-0001</b> <span class="soft">sla</span><pre>SLA met: completeness is 100.00%, target 97% (met)</pre></div>
+<div class="evidence" id="EV-CHANGE-0001"><b>EV-CHANGE-0001</b> <span class="soft">changes.jsonl, line 3</span><pre>8824 at 2026-11-18 05:41:00Z: Clearer wording in the closing log line [unknown; location yes, timing yes, size unknown; it touches sequence_builder, where the fault first shows; it was made 23 minutes before the onset at 2026-11-18 06:04:01Z; there is no record loss to compare it with]
+Lines removed (-) and added (+) by this change:
+-  $logger.info(&#34;#{reads.size} done&#34;)
++  $logger.info(&#34;#{reads.size} reads placed in sequences&#34;)</pre></div>
+<div class="evidence" id="EV-CHANGE-0002"><b>EV-CHANGE-0002</b> <span class="soft">changes.jsonl, line 2</span><pre>8819 at 2026-11-17 19:40:00Z: Set requests and limits closer to average use (cost ticket) [unknown; location yes, timing unknown, size unknown; it touches sequence_builder, where the fault first shows; it was made at 2026-11-17 19:40:00Z, but a healthy run started later, at 2026-11-18 05:04:03Z; there is no record loss to compare it with]
+Lines removed (-) and added (+) by this change:
+-                  memory: 4Gi
++                  memory: 1Gi
+-                  memory: 6Gi
++                  memory: 2Gi</pre></div>
+<div class="evidence" id="EV-CHANGE-0003"><b>EV-CHANGE-0003</b> <span class="soft">changes.jsonl, line 1</span><pre>8812 at 2026-11-16 13:05:00Z: Polish translation of the column titles [cleared; location no, timing unknown, size unknown; it touches hub_report_writer, which is not sequence_builder or upstream of it]</pre></div>
+<div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>10 components from lineage data; fault first shows at sequence_builder; upstream [&#39;gate_events&#39;, &#39;gate_collector&#39;, &#39;gate_antennas&#39;]; downstream 6: [&#39;parcel_sequences&#39;, &#39;dwell_calculator&#39;, &#39;dwell_times&#39;, &#39;hub_report_writer&#39;, &#39;hub_report&#39;, &#39;shift_lead_mail&#39;]</pre></div>
+</details>
+
+<details id="trace"><summary>Trace: 32 steps <span class="about">Each step GreenGap took</span></summary>
+<table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;PL-90GS&#34;, &#34;bundle_hash&#34;: &#34;22ae61e2fab31e0895832f3d75464a03cf962c10a8c164466b83234a8d3ce636&#34;, &#34;content_hash&#34;: &#34;5bef3242722809105506f2e69f1f1ee597b75df3326996f5233f03c498062b05&#34;, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;version&#34;: &#34;0.2.0&#34;}</code></td></tr>
+<tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;sequence_builder: job failed with no output&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0002&#34;]}, {&#34;text&#34;: &#34;parcel_sequences (sequence_builder to dwell_calculator): 89220 records missing or in excess (unlogged_leak)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0003&#34;]}], &#34;false_alarm_signs&#34;: [{&#34;text&#34;: &#34;all 1 metric(s) with a baseline stayed inside their usual range&#34;, &#34;evidence&#34;: [&#34;EV [cut]</code></td></tr>
+<tr><td>3</td><td>llm request</td><td><code>{&#34;call&#34;: 1, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>4</td><td>llm reply</td><td><code>{&#34;call&#34;: 1, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;&#34;, &#34;calls&#34;: [{&#34;id&#34;: &#34;call-1&#34;, &#34;name&#34;: &#34;get_evidence&#34;, &#34;args&#34;: {&#34;id&#34;: &#34;EV-SIGNAL-0001,EV-LEDGER-0001,EV-LEDGER-0002,EV-LEDGER-0003,EV-LEDGER-0004,EV-LEDGER-0005,EV-ALERT-0001,EV-ALERT-0002,EV-METRIC-0001,EV-CHANGE-0001,EV-CHANGE-0002,EV-CHANGE-0003,EV-LINEAGE-0001&#34;}}], &#34;tokens_in&#34;: 2862, &#34;tokens_out&#34;: 145, &#34;seconds&#34;: 22.8}</code></td></tr>
+<tr><td>5</td><td>tool call</td><td><code>{&#34;tool&#34;: &#34;get_evidence&#34;, &#34;args&#34;: {&#34;id&#34;: &#34;EV-SIGNAL-0001,EV-LEDGER-0001,EV-LEDGER-0002,EV-LEDGER-0003,EV-LEDGER-0004,EV-LEDGER-0005,EV-ALERT-0001,EV-ALERT-0002,EV-METRIC-0001,EV-CHANGE-0001,EV-CHANGE-0002,EV-CHANGE-0003,EV-LINEAGE-0001&#34;}}</code></td></tr>
+<tr><td>6</td><td>llm request</td><td><code>{&#34;call&#34;: 2, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>7</td><td>llm reply</td><td><code>{&#34;call&#34;: 2, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;{\n  \&#34;hypotheses\&#34;: [\n    {\n      \&#34;id\&#34;: \&#34;H1\&#34;,\n      \&#34;statement\&#34;: \&#34;The root cause is a change in the memory request for the sequence_builder, which led to the job failing and producing no output.\&#34;,\n      \&#34;status\&#34;: \&#34;confirmed\&#34;,\n      \&#34;evidence_for\&#34;: [\&#34;EV-LEDGER-0002\&#34;, \&#34;EV-CHANGE-0002\&#34;],\n      \&#34;evidence_agains [cut]</code></td></tr>
+<tr><td>8</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;statement&#34;: &#34;The root cause is a change in the memory request for the sequence_builder, which led to the job failing and producing no output.&#34;}</code></td></tr>
+<tr><td>9</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;status&#34;: &#34;confirmed&#34;, &#34;evidence_for&#34;: [&#34;EV-LEDGER-0002&#34;, &#34;EV-CHANGE-0002&#34;], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0001&#34;]}</code></td></tr>
+<tr><td>10</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;statement&#34;: &#34;The root cause is a change in the closing log line for the sequence_builder, which did not affect the job&#39;s output.&#34;}</code></td></tr>
+<tr><td>11</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [&#34;EV-CHANGE-0001&#34;], &#34;evidence_against&#34;: [&#34;EV-LEDGER-0002&#34;, &#34;EV-CHANGE-0002&#34;]}</code></td></tr>
+<tr><td>12</td><td>loopback</td><td><code>{&#34;step_in_run&#34;: 2, &#34;reason&#34;: &#34;coverage: you have not read these evidence types: LINEAGE (EV-LINEAGE-0001); SLA (EV-SLA-0001); change: nothing connects change 8819 to the effect except its place or time. Name a change that a count, a log line or an edited line connects to it, or set change_id to null and do not cite this one&#34;}</code></td></tr>
+<tr><td>13</td><td>llm request</td><td><code>{&#34;call&#34;: 3, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>14</td><td>llm reply</td><td><code>{&#34;call&#34;: 3, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;&#34;, &#34;calls&#34;: [{&#34;id&#34;: &#34;call-2&#34;, &#34;name&#34;: &#34;get_ledger&#34;, &#34;args&#34;: {&#34;hop&#34;: &#34;&#34;}}, {&#34;id&#34;: &#34;call-3&#34;, &#34;name&#34;: &#34;get_lineage&#34;, &#34;args&#34;: {&#34;node&#34;: &#34;sequence_builder&#34;, &#34;direction&#34;: &#34;upstream&#34;}}, {&#34;id&#34;: &#34;call-4&#34;, &#34;name&#34;: &#34;get_lineage&#34;, &#34;args&#34;: {&#34;node&#34;: &#34;sequence_builder&#34;, &#34;direction&#34;: &#34;downstream&#34;}}], &#34;tokens_in&#34;: 5750, &#34;tokens_out&#34;: 78, &#34;seconds&#34;: 7 [cut]</code></td></tr>
+<tr><td>15</td><td>tool call</td><td><code>{&#34;tool&#34;: &#34;get_ledger&#34;, &#34;args&#34;: {&#34;hop&#34;: &#34;&#34;}}</code></td></tr>
+<tr><td>16</td><td>tool call</td><td><code>{&#34;tool&#34;: &#34;get_lineage&#34;, &#34;args&#34;: {&#34;node&#34;: &#34;sequence_builder&#34;, &#34;direction&#34;: &#34;upstream&#34;}}</code></td></tr>
+<tr><td>17</td><td>tool call</td><td><code>{&#34;tool&#34;: &#34;get_lineage&#34;, &#34;args&#34;: {&#34;node&#34;: &#34;sequence_builder&#34;, &#34;direction&#34;: &#34;downstream&#34;}}</code></td></tr>
+<tr><td>18</td><td>llm request</td><td><code>{&#34;call&#34;: 4, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>19</td><td>llm reply</td><td><code>{&#34;call&#34;: 4, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;{\n  \&#34;hypotheses\&#34;: [\n    {\n      \&#34;id\&#34;: \&#34;H1\&#34;,\n      \&#34;statement\&#34;: \&#34;The root cause is a change in the memory request for the sequence_builder, which led to the job failing and producing no output.\&#34;,\n      \&#34;status\&#34;: \&#34;confirmed\&#34;,\n      \&#34;evidence_for\&#34;: [\&#34;EV-LEDGER-0002\&#34;, \&#34;EV-CHANGE-0002\&#34;],\n      \&#34;evidence_agains [cut]</code></td></tr>
+<tr><td>20</td><td>loopback</td><td><code>{&#34;step_in_run&#34;: 4, &#34;reason&#34;: &#34;coverage: you have not read these evidence types: SLA (EV-SLA-0001); change: nothing connects change 8819 to the effect except its place or time. Name a change that a count, a log line or an edited line connects to it, or set change_id to null and do not cite this one&#34;}</code></td></tr>
+<tr><td>21</td><td>llm request</td><td><code>{&#34;call&#34;: 5, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>22</td><td>llm reply</td><td><code>{&#34;call&#34;: 5, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;{\n  \&#34;hypotheses\&#34;: [\n    {\n      \&#34;id\&#34;: \&#34;H1\&#34;,\n      \&#34;statement\&#34;: \&#34;The root cause is a change in the memory request for the sequence_builder, which led to the job failing and producing no output.\&#34;,\n      \&#34;status\&#34;: \&#34;open\&#34;,\n      \&#34;evidence_for\&#34;: [\&#34;EV-LEDGER-0002\&#34;, \&#34;EV-CHANGE-0002\&#34;],\n      \&#34;evidence_against\&#34;:  [cut]</code></td></tr>
+<tr><td>23</td><td>loopback</td><td><code>{&#34;step_in_run&#34;: 5, &#34;reason&#34;: &#34;coverage: you have not read these evidence types: SLA (EV-SLA-0001)&#34;}</code></td></tr>
+<tr><td>24</td><td>llm request</td><td><code>{&#34;call&#34;: 6, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>25</td><td>llm reply</td><td><code>{&#34;call&#34;: 6, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;{\n  \&#34;hypotheses\&#34;: [\n    {\n      \&#34;id\&#34;: \&#34;H1\&#34;,\n      \&#34;statement\&#34;: \&#34;The root cause is a change in the memory request for the sequence_builder, which led to the job failing and producing no output.\&#34;,\n      \&#34;status\&#34;: \&#34;open\&#34;,\n      \&#34;evidence_for\&#34;: [\&#34;EV-LEDGER-0002\&#34;, \&#34;EV-CHANGE-0002\&#34;],\n      \&#34;evidence_against\&#34;:  [cut]</code></td></tr>
+<tr><td>26</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the model&#39;s answer did not pass the checks. coverage: you have not read these evidence types: SLA (EV-SLA-0001)&#34;}</code></td></tr>
+<tr><td>27</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;statement&#34;: &#34;Change 8812 caused the incident: Polish translation of the column titles&#34;}</code></td></tr>
+<tr><td>28</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0003&#34;]}</code></td></tr>
+<tr><td>29</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H4&#34;, &#34;statement&#34;: &#34;The cause is unknown. What is known: sequence_builder failed with no output&#34;}</code></td></tr>
+<tr><td>30</td><td>diagnosis</td><td><code>{&#34;decided_by&#34;: &#34;rules&#34;, &#34;confidence&#34;: &#34;Low&#34;, &#34;abstain&#34;: true, &#34;rule_trace&#34;: [&#34;No hypothesis is confirmed, so GreenGap abstains and asks for more investigation.&#34;], &#34;guards&#34;: [{&#34;guard&#34;: &#34;coverage&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;every type of evidence was read&#34;}, {&#34;guard&#34;: &#34;grounding&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;the conclusion cites real evidence, and its numbers appear there&#34;}, {&#34;guard&#34;: &#34;consistency&#34;, [cut]</code></td></tr>
+<tr><td>31</td><td>remediation</td><td><code>{&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;playbook&#34;: &#34;unclassified&#34;, &#34;caution&#34;: null, &#34;recommended_decision&#34;: &#34;REQUEST_MORE_INVESTIGATION&#34;, &#34;stop_the_leak&#34;: {&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;type&#34;: &#34;escalation&#34;, &#34;repo&#34;: null, &#34;file&#34;: null, &#34;change_summary&#34;: &#34;No fix is proposed, because the cause is not established. It first shows at sequence_builder. Check these changes first: 8824.&#34;, &#34;proposed_diff&#34;: null, &#34;diff_note&#34; [cut]</code></td></tr>
+<tr><td>32</td><td>run end</td><td><code>{&#34;usage&#34;: {&#34;llm_calls&#34;: 6, &#34;tool_calls&#34;: 4, &#34;tokens_in&#34;: 36961, &#34;tokens_out&#34;: 3737, &#34;agent_seconds&#34;: 342.6, &#34;wall_clock_s&#34;: 342.8}, &#34;bundle_hash&#34;: &#34;22ae61e2fab31e0895832f3d75464a03cf962c10a8c164466b83234a8d3ce636&#34;, &#34;unchanged&#34;: true}</code></td></tr>
+</table>
+<p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
+</details>
+
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
+<p>Decided by fixed rules, because the model&#39;s answer did not pass the checks. coverage: you have not read these evidence types: SLA (EV-SLA-0001). Mode: live. Provider: ollama.</p>
+<p>6 model calls, 4 tool calls, 36,961 tokens in, 3,737 tokens out, 342.8 seconds.</p>
+<p>Incident files unchanged. Hash before: <code>22ae61e2fab31e0895832f3d75464a03cf962c10a8c164466b83234a8d3ce636</code>. After: <code>22ae61e2fab31e0895832f3d75464a03cf962c10a8c164466b83234a8d3ce636</code>.</p>
+<p>Blocked actions: 0.</p>
+<h3>Checks on the diagnosis</h3>
+<ul><li>coverage: passed, every type of evidence was read</li><li>grounding: passed, the conclusion cites real evidence, and its numbers appear there</li><li>consistency: passed, the verdict, the hypotheses and the root cause agree</li><li>suspect: passed, no strong suspect was ignored or left undecided</li></ul>
+<p>Masked values: name 2.</p>
+<p>GreenGap 0.2.0, 2026-12-29T15:04:05+00:00. Package <code>aec817404e5d504b9fd3627d780d1b8775a071fb18b3da8c83eed4506212623c</code>. <a href="package.json">package.json</a></p>
+</details>
+</main>
+</body>
+</html>

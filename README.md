@@ -137,6 +137,7 @@ Scored against answer keys that the engine never opens. Details are in [eval/res
 | Practice, rules only | 29 | 1 | 0 |
 | **Held-out set 1 (12), live** | **3** | **6** | **3** |
 | **Held-out set 1, rules only** | **3** | **8** | **1** |
+| **Held-out set 2 (12), live** | **6** | **4** | **2** |
 | **Held-out set 2, rules only** | **5** | **6** | **1** |
 | **Held-out set 3 (18), rules only** | **5** | **9** | **4** |
 
@@ -148,7 +149,7 @@ Read these figures with care:
 - The held-out score is much lower, and it is the better guide to new incidents. Separate Claude helpers that were not shown the engine wrote those sets, not a person.
 - We fixed general gaps after each set. The fixes solved the incidents we had seen, but did not raise the score on the next set: on set 3, the engine from before all fixes also got 5 right. We expect about the same on new incidents: a right conclusion in 3 or 4 of 10, and otherwise mostly a stop with the changes to check first.
 - After the last fixes, the rules get 30 of 30 on practice, and 12, 12 and 9 (of 18) on the held-out sets, with 1 wrong. These incidents were in view, so the figures are not a fair test.
-- The local model has not made the diagnosis more accurate than the rules. On the held-out set it was wrong more often.
+- The local model has not made the diagnosis more accurate than the rules. On set 1 it was wrong in two more incidents. On set 2 it got one more right and one more wrong.
 - The score does not cover the drafted fixes. We read all 13 drafted edits. The six exact reversals of a change were good. Of the seven written by the model, six were useless or harmful. GreenGap no longer asks a model for edits, so a package holds an exact reversal or a corrected lateness limit, or no diff. The scored packages in `out/practice/` still hold the old edits.
 
 ## Safety

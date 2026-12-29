@@ -119,7 +119,7 @@ The engine was improved between the first and final scores, on incidents by the 
 | Held-out | Right | Stopped | Wrong |
 |---|---|---|---|
 | Set 1 (12), live model / rules | 3 / 3 | 6 / 8 | 3 / 1 |
-| Set 2 (12), rules | 5 | 6 | 1 |
+| Set 2 (12), live model / rules | 6 / 5 | 4 / 6 | 2 / 1 |
 | Set 3 (18), rules | 5 | 9 | 4 |
 
 General fixes followed each set, but the engine from before all fixes also got 5 right on set 2 and on set 3. More rules did not help with new incidents.

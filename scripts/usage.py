@@ -14,6 +14,7 @@ SETS = [
     ("no_model", "Practice without a model"),
     ("heldout", "Held-out set"),
     ("heldout_no_model", "Held-out set without a model"),
+    ("heldout2", "Second held-out set"),
     ("heldout2_no_model", "Second held-out set without a model"),
     ("heldout3_no_model", "Third held-out set without a model"),
 ]

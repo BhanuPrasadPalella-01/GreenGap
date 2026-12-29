@@ -21,9 +21,10 @@
 | Practice without a model | 30 | 0 | 0 | 0 | 0 | 0.1 |
 | Held-out set | 12 | 58 | 48 | 280,670 | 22,582 | 42.8 |
 | Held-out set without a model | 12 | 0 | 0 | 0 | 0 | 0.0 |
+| Second held-out set | 12 | 63 | 55 | 324,215 | 29,724 | 52.5 |
 | Second held-out set without a model | 12 | 0 | 0 | 0 | 0 | 0.1 |
 | Third held-out set without a model | 18 | 0 | 0 | 0 | 0 | 0.1 |
-| **Total** | 175 | 493 | 609 | 2,373,060 | 213,124 | 368.0 |
+| **Total** | 187 | 556 | 664 | 2,697,275 | 242,848 | 420.5 |
 
 Copies are counted once. The replayed packages in `out/updated/` used no new tokens. Test runs during development were not kept, so they are missing from this table. So is a fourth interrupted run, which was cut off before it wrote its usage. Minutes are the running time of the agent. They leave out the breaks between incidents and any time the machine was asleep.
 

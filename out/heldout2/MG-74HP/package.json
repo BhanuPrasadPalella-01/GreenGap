@@ -1,0 +1,729 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "MG-74HP",
+  "generated_at": "2026-12-29T14:51:21+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the model's answer did not pass the checks. consistency: a hypothesis is confirmed, but root_cause is null, and the triage found a real incident: day_close_extract received about 13811 records per run, baseline 211545.5",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "day_close_extract received about 13811 records per run, baseline 211545.5. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV1",
+    "severity_justification": "197734 scans affected (records per run away from the usual volume, 93.5% of input); SLA met: completeness is 100.00%, target 99% (met); 10 downstream component(s): dl.scans_day, bad_row_screen, dl.scans_ok, rescan_merge, dl.scans_merged, sla_calculator. Score 7.",
+    "first_affected_component": "day_close_extract",
+    "onset": "2026-05-15 02:00:02Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "day_close_extract received about 13811 records per run, baseline 211545.5",
+        "evidence": [
+          "EV-LEDGER-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [
+      {
+        "text": "every step with counts balances",
+        "evidence": [
+          "EV-LEDGER-0001",
+          "EV-LEDGER-0002",
+          "EV-LEDGER-0003",
+          "EV-LEDGER-0004",
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "text": "the alerts resolved on their own",
+        "evidence": [
+          "EV-ALERT-0001"
+        ]
+      },
+      {
+        "text": "the alerts resolved on their own",
+        "evidence": [
+          "EV-ALERT-0002"
+        ]
+      }
+    ],
+    "notes": [],
+    "domain_scores": {
+      "data_quality_source_condition": 2,
+      "infra_config_change": 1
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "vg-0098"
+      ],
+      "components": [
+        "day_close_extract"
+      ],
+      "messages": [
+        "dl.scans_day far below the Monday before"
+      ],
+      "first": "2026-04-07 02:20:00Z",
+      "last": "2026-04-07 02:20:00Z",
+      "duplicates": 0,
+      "auto_resolved": true,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    },
+    {
+      "alerts": [
+        "vg-0113"
+      ],
+      "components": [
+        "day_close_extract"
+      ],
+      "messages": [
+        "dl.scans_day far below the Monday before"
+      ],
+      "first": "2026-04-28 02:20:00Z",
+      "last": "2026-04-28 02:20:00Z",
+      "duplicates": 0,
+      "auto_resolved": true,
+      "evidence": [
+        "EV-ALERT-0002"
+      ]
+    },
+    {
+      "alerts": [
+        "vg-0121"
+      ],
+      "components": [
+        "day_close_extract"
+      ],
+      "messages": [
+        "dl.scans_day 94% below the Thursday before"
+      ],
+      "first": "2026-05-15 02:20:00Z",
+      "last": "2026-05-15 02:20:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0003"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "balanced",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "day_close_extract",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 13811,
+        "n_out": 13811,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 211545.5,
+          "median_out": 211545.5
+        },
+        "volume": {
+          "median_in": 13811,
+          "baseline_median_in": 211545.5,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            231,
+            231
+          ]
+        ]
+      },
+      {
+        "name": "bad_row_screen",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 13811,
+        "n_out": 13782,
+        "logged": {
+          "rejected": 29
+        },
+        "missing": 29,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 29
+        },
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 211545.5,
+          "median_out": 210959.5
+        },
+        "volume": {
+          "median_in": 13811,
+          "baseline_median_in": 211545.5,
+          "unusual": true
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            232,
+            232
+          ]
+        ]
+      },
+      {
+        "name": "rescan_merge",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 13782,
+        "n_out": 13394,
+        "logged": {
+          "dedup_removed": 388
+        },
+        "missing": 388,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "dedup_removed": 388
+        },
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 210959.5,
+          "median_out": 205298.0
+        },
+        "volume": {
+          "median_in": 13782,
+          "baseline_median_in": 210959.5,
+          "unusual": true
+        },
+        "notes": [
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            233,
+            233
+          ]
+        ]
+      },
+      {
+        "name": "sla_calculator",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 13394,
+        "n_out": 13394,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 205298.0,
+          "median_out": 205298.0
+        },
+        "volume": {
+          "median_in": 13394,
+          "baseline_median_in": 205298.0,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            234,
+            234
+          ]
+        ]
+      },
+      {
+        "name": "sla_mart_load",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 13394,
+        "n_out": 13394,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 205298.0,
+          "median_out": 205298.0
+        },
+        "volume": {
+          "median_in": 13394,
+          "baseline_median_in": 205298.0,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            235,
+            235
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "ext-204",
+      "ts": "2026-05-14 09:30:00Z",
+      "type": "config",
+      "components": [
+        "day_close_extract"
+      ],
+      "summary": "Fetch size from 10000 to 20000, extract takes long",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches day_close_extract, where the fault first shows; it was made 990 minutes before the onset at 2026-05-15 02:00:02Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "sla-77",
+      "ts": "2026-05-11 13:10:00Z",
+      "type": "commit",
+      "components": [
+        "sla_calculator"
+      ],
+      "summary": "Move constants to one file",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches sla_calculator, which is not day_close_extract or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change ext-204 caused the incident: Fetch size from 10000 to 20000, extract takes long",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change sla-77 caused the incident: Move constants to one file",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "The cause is unknown. What is known: unusual input volume at day_close_extract",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0001"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [
+    {
+      "step": 3,
+      "reason": "change: nothing connects change ext-204 to the effect except its place or time. Name a change that a count, a log line or an edited line connects to it, or set change_id to null and do not cite this one",
+      "what_changed": "root cause: day_close_extract (change ext-204) became none"
+    },
+    {
+      "step": 4,
+      "reason": "consistency: a hypothesis is confirmed, but root_cause is null, and the triage found a real incident: day_close_extract received about 13811 records per run, baseline 211545.5",
+      "what_changed": "root cause: none became day_close_extract; H1: confirmed became rejected"
+    },
+    {
+      "step": 5,
+      "reason": "grounding: the root cause names no change and cites only counts, which show the effect and not its cause. Cite what caused it, or set root_cause to null; consistency: root_cause is set, but no hypothesis is confirmed",
+      "what_changed": "root cause: day_close_extract became none; H1: rejected became confirmed"
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-05-14 09:30:00Z",
+      "event": "change ext-204: Fetch size from 10000 to 20000, extract takes long",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-05-15 02:20:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "day_close_extract received about 13811 records per run, baseline 211545.5",
+        "evidence": [
+          "EV-LEDGER-0001"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change ext-204 caused the incident: Fetch size from 10000 to 20000, extract takes long",
+      "Not settled: The cause is unknown. What is known: unusual input volume at day_close_extract"
+    ],
+    "could_not_check": [
+      "no metrics provided",
+      "Change ext-204 could not be cleared or confirmed: it touches day_close_extract, where the fault first shows; it was made 990 minutes before the onset at 2026-05-15 02:00:02Z; there is no record loss to compare it with"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at day_close_extract. Check these changes first: ext-204.",
+      "proposed_diff": null,
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence."
+      ],
+      "impacted_components": [
+        "day_close_extract",
+        "dl.scans_day",
+        "bad_row_screen",
+        "dl.scans_ok",
+        "rescan_merge",
+        "dl.scans_merged",
+        "sla_calculator",
+        "dl.sla_day",
+        "sla_mart_load",
+        "mart.sla_daily",
+        "customer_reports"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "day_close_extract finishes its next run, and its output count matches its input count."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": null,
+      "plan": [
+        "Ask the source whether it holds records that day_close_extract never received.",
+        "If it does, have them sent again for the affected time only."
+      ],
+      "risks": [
+        "Asking for everything again would create duplicates."
+      ],
+      "validation": [
+        "The input volume matches the count that the source reports."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "288c7d42338f3fe24aa5108317b90629c8b62dd479f6f46277c0e951cf0da587",
+    "bundle_hash_after": "288c7d42338f3fe24aa5108317b90629c8b62dd479f6f46277c0e951cf0da587",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 6,
+    "tool_calls": 2,
+    "tokens_in": 27558,
+    "tokens_out": 2090,
+    "agent_seconds": 183.1,
+    "wall_clock_s": 183.3
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "volume-guard",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-05-15T02:20:00Z volume: dl.scans_day for Thursday 14 May has 13811 rows, 94% below the Thursday before (212982) [signal time 2026-05-15 02:20:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        231,
+        231
+      ],
+      "excerpt_masked": "day_close_extract: status balanced; in=13811 out=13811 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 20 runs, median in 211545.5, median out 211545.5; unusual input volume: about 13811 records per run, baseline 211545.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        232,
+        232
+      ],
+      "excerpt_masked": "bad_row_screen: status balanced; in=13811 out=13782 rejected=29 missing=29 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 20 runs, median in 211545.5, median out 210959.5; unusual input volume: about 13811 records per run, baseline 211545.5; rejected is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        233,
+        233
+      ],
+      "excerpt_masked": "rescan_merge: status balanced; in=13782 out=13394 dedup_removed=388 missing=388 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 20 runs, median in 210959.5, median out 205298; unusual input volume: about 13782 records per run, baseline 210959.5; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        234,
+        234
+      ],
+      "excerpt_masked": "sla_calculator: status balanced; in=13394 out=13394 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 20 runs, median in 205298, median out 205298; unusual input volume: about 13394 records per run, baseline 205298"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        235,
+        235
+      ],
+      "excerpt_masked": "sla_mart_load: status balanced; in=13394 out=13394 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 20 runs, median in 205298, median out 205298; unusual input volume: about 13394 records per run, baseline 205298"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) vg-0098 on day_close_extract, from 2026-04-07 02:20:00Z to 2026-04-07 02:20:00Z, 0 duplicate(s), all resolved on their own. Messages: dl.scans_day far below the Monday before"
+    },
+    {
+      "id": "EV-ALERT-0002",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "1 alert(s) vg-0113 on day_close_extract, from 2026-04-28 02:20:00Z to 2026-04-28 02:20:00Z, 0 duplicate(s), all resolved on their own. Messages: dl.scans_day far below the Monday before"
+    },
+    {
+      "id": "EV-ALERT-0003",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "1 alert(s) vg-0121 on day_close_extract, from 2026-05-15 02:20:00Z to 2026-05-15 02:20:00Z, 0 duplicate(s), still open. Messages: dl.scans_day 94% below the Thursday before"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: completeness is 100.00%, target 99% (met)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "ext-204 at 2026-05-14 09:30:00Z: Fetch size from 10000 to 20000, extract takes long [unknown; location yes, timing yes, size unknown; it touches day_close_extract, where the fault first shows; it was made 990 minutes before the onset at 2026-05-15 02:00:02Z; there is no record loss to compare it with]\nLines removed (-) and added (+) by this change:\n-fetch.size=10000\n+fetch.size=20000"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "sla-77 at 2026-05-11 13:10:00Z: Move constants to one file [cleared; location no, timing unknown, size unknown; it touches sla_calculator, which is not day_close_extract or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "12 components from lineage data; fault first shows at day_close_extract; upstream ['depot_ledger']; downstream 10: ['dl.scans_day', 'bad_row_screen', 'dl.scans_ok', 'rescan_merge', 'dl.scans_merged', 'sla_calculator', 'dl.sla_day', 'sla_mart_load', 'mart.sla_daily', 'customer_reports']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

@@ -9,7 +9,7 @@
 - Locks left by an earlier run, expired credentials and wrong clocks can be named as a cause without a change.
 - Volumes are compared with the same time of day when a job runs several times a day. Dates such as 11/02/2026 are read.
 
-Second held-out set, first score with the rules: 5 right, 6 stopped, 1 wrong. Third set, first score: 5 right, 9 stopped, 4 wrong. The engine from before all fixes also got 5 on each, so the fixes did not carry over to new incidents.
+Second held-out set, first score with the rules: 5 right, 6 stopped, 1 wrong. With the live model: 6 right, 4 stopped, 2 wrong. Third set, first score: 5 right, 9 stopped, 4 wrong. With the rules, the engine from before all fixes also got 5 on each, so the fixes did not carry over to new incidents.
 
 Fixed after the third set, with its incidents in view (now 9 right, 8 stopped, 1 wrong):
 
