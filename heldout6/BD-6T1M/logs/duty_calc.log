@@ -1,0 +1,12 @@
+[2026-06-14 02:40:06] INFO - node duty_calc START relation duty_amounts
+[2026-06-14 02:46:02] INFO - node duty_calc OK [INSERT 86505] scanned 86505
+[2026-06-15 02:40:04] INFO - node duty_calc START relation duty_amounts
+[2026-06-15 02:46:29] INFO - node duty_calc OK [INSERT 84692] scanned 84692
+[2026-06-16 02:40:06] INFO - node duty_calc START relation duty_amounts
+[2026-06-16 02:46:44] INFO - node duty_calc OK [INSERT 83371] scanned 83371
+[2026-06-17 02:40:00] INFO - node duty_calc START relation duty_amounts
+[2026-06-17 02:46:49] INFO - node duty_calc OK [INSERT 86495] scanned 86495
+[2026-06-18 02:40:05] INFO - node duty_calc START relation duty_amounts
+[2026-06-18 02:46:51] INFO - node duty_calc OK [INSERT 17084] scanned 17084
+[2026-06-19 02:40:04] INFO - node duty_calc START relation duty_amounts
+[2026-06-19 02:46:48] INFO - node duty_calc OK [INSERT 16322] scanned 16322

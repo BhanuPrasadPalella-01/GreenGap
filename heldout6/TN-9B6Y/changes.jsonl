@@ -1,0 +1,3 @@
+{"id": "c0c91aa", "ts": "2026-01-28T10:45:00Z", "type": "commit", "author": "Greta Haas", "component": "payout_review", "files": [], "summary": "Shorten reviewer note text"}
+{"id": "3be7714", "ts": "2026-02-03T14:26:00Z", "type": "commit", "author": "Oskar Lindahl", "component": "proof_uploader", "files": ["claims/proof_uploader.py"], "summary": "Tidy the chunk loop, use put_many", "diff_path": "repo_snapshot/changes/3be7714.diff"}
+{"id": "6f5d2e8", "ts": "2026-02-03T16:10:00Z", "type": "config", "author": "Greta Haas", "component": "claim_scoring", "files": ["claims/scoring.ini"], "summary": "Use six scoring threads", "diff_path": "repo_snapshot/changes/6f5d2e8.diff"}

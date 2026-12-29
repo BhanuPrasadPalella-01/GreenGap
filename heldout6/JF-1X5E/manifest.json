@@ -1,0 +1,23 @@
+{
+  "incident_id": "JF-1X5E",
+  "signal": {
+    "type": "volume",
+    "source": "nagios",
+    "message": "print_jobs dropped after noon and stopped at 14:00",
+    "ts": "2026-07-08T16:40:00Z"
+  },
+  "window": {
+    "start": "2026-07-08T12:00:00Z",
+    "end": "2026-07-08T16:40:00Z"
+  },
+  "business": {
+    "unit": "shipping_labels",
+    "sla": {
+      "completeness_pct": 97.0
+    },
+    "criticality": {
+      "print_jobs": "high",
+      "billable_labels": "medium"
+    }
+  }
+}

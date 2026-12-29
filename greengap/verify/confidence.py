@@ -87,6 +87,8 @@ def rate(diagnosis, cards, guard_results, config):
         limit(0, f"no log line, count or edited line connects change {change['id']} to the effect")
     if change and change.get("judged"):
         limit(1, f"a model, and not a count or a log line, connects change {change['id']} to the effect")
+    if change and change["fit"]["timing"] != "yes":
+        limit(1, f"it is not shown that the trouble began right after change {change['id']}")
     clean = not against and not failed and not rival
     if ledger.status == "divergent":
         if pct <= rules["max_unexplained_pct_for_high"]:

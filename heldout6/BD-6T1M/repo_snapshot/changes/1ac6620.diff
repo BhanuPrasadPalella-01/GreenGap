@@ -1,0 +1,9 @@
+--- a/models/duty/broker_feed.yml
++++ b/models/duty/broker_feed.yml
+@@ -2,5 +2,5 @@
+ source: duty_amounts
+ target: broker_file
+ file_prefix: DUTY_EU
+-compress: none
++compress: gzip
+ split_rows: 50000

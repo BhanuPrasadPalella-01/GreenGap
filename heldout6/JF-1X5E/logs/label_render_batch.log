@@ -1,0 +1,38 @@
+Jul 08 09:07:08 lbl-node2 label_render_batch: info: begin n=9842
+Jul 08 09:10:54 lbl-node2 label_render_batch: info: end n=9842
+Jul 08 09:37:02 lbl-node2 label_render_batch: info: begin n=9813
+Jul 08 09:40:45 lbl-node2 label_render_batch: info: end n=9813
+Jul 08 10:07:04 lbl-node2 label_render_batch: info: begin n=10085
+Jul 08 10:10:32 lbl-node2 label_render_batch: info: end n=10085
+Jul 08 10:37:07 lbl-node2 label_render_batch: info: begin n=9982
+Jul 08 10:40:37 lbl-node2 label_render_batch: info: end n=9982
+Jul 08 11:07:01 lbl-node2 label_render_batch: info: begin n=10403
+Jul 08 11:10:48 lbl-node2 label_render_batch: info: end n=10403
+Jul 08 11:37:02 lbl-node2 label_render_batch: info: begin n=10350
+Jul 08 11:40:27 lbl-node2 label_render_batch: info: end n=10350
+Jul 08 12:07:08 lbl-node2 label_render_batch: info: begin n=10532
+Jul 08 12:10:22 lbl-node2 label_render_batch: info: end n=10532
+Jul 08 12:37:00 lbl-node2 label_render_batch: info: begin n=7343
+Jul 08 12:40:32 lbl-node2 label_render_batch: info: end n=7343
+Jul 08 13:07:02 lbl-node2 label_render_batch: info: begin n=6914
+Jul 08 13:10:53 lbl-node2 label_render_batch: info: end n=6914
+Jul 08 13:37:02 lbl-node2 label_render_batch: info: begin n=7373
+Jul 08 13:40:29 lbl-node2 label_render_batch: info: end n=7373
+Jul 08 14:07:00 lbl-node2 label_render_batch: info: begin n=7352
+Jul 08 14:08:19 lbl-node2 label_render_batch: warning: rss 1019Mi of 1024Mi while loading font atlas
+Jul 08 14:08:22 lbl-node2 label_render_batch: err: container terminated reason=OOMKilled exit=137
+Jul 08 14:37:09 lbl-node2 label_render_batch: info: begin n=6874
+Jul 08 14:38:15 lbl-node2 label_render_batch: warning: rss 1019Mi of 1024Mi while loading font atlas
+Jul 08 14:38:18 lbl-node2 label_render_batch: err: container terminated reason=OOMKilled exit=137
+Jul 08 15:07:02 lbl-node2 label_render_batch: info: begin n=7209
+Jul 08 15:08:20 lbl-node2 label_render_batch: warning: rss 1019Mi of 1024Mi while loading font atlas
+Jul 08 15:08:23 lbl-node2 label_render_batch: err: container terminated reason=OOMKilled exit=137
+Jul 08 15:37:05 lbl-node2 label_render_batch: info: begin n=6914
+Jul 08 15:38:15 lbl-node2 label_render_batch: warning: rss 1019Mi of 1024Mi while loading font atlas
+Jul 08 15:38:18 lbl-node2 label_render_batch: err: container terminated reason=OOMKilled exit=137
+Jul 08 16:07:01 lbl-node2 label_render_batch: info: begin n=6937
+Jul 08 16:08:21 lbl-node2 label_render_batch: warning: rss 1019Mi of 1024Mi while loading font atlas
+Jul 08 16:08:24 lbl-node2 label_render_batch: err: container terminated reason=OOMKilled exit=137
+Jul 08 16:37:08 lbl-node2 label_render_batch: info: begin n=6673
+Jul 08 16:38:20 lbl-node2 label_render_batch: warning: rss 1019Mi of 1024Mi while loading font atlas
+Jul 08 16:38:23 lbl-node2 label_render_batch: err: container terminated reason=OOMKilled exit=137

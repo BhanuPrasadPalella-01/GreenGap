@@ -1,0 +1,23 @@
+{
+  "incident_id": "KS-7D4Q",
+  "signal": {
+    "type": "row_count",
+    "source": "data-quality",
+    "message": "scan_facts is short since the morning and has no new rows since 10:00",
+    "ts": "2026-04-22T13:45:00Z"
+  },
+  "window": {
+    "start": "2026-04-22T06:00:00Z",
+    "end": "2026-04-22T13:45:00Z"
+  },
+  "business": {
+    "unit": "hub_scans",
+    "sla": {
+      "completeness_pct": 96.5
+    },
+    "criticality": {
+      "scan_facts": "high",
+      "lane_volumes": "medium"
+    }
+  }
+}

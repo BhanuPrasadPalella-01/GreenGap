@@ -341,6 +341,8 @@ def _size(bundle, text, diff_path, others, places, ledger, errors, fault, graph,
     hop = ledger.first
     names = distinctive(text, config, others) - {n.lower() for n in graph.nodes}
     if not hop or not hop.abnormal:
+        # the step's own name, or a part of it, stands in most of its lines
+        names -= {w for n in graph.nodes for w in (*re.split(r"[_\-.]", n.lower()), n.lower().replace("_", "-"))}
         for e in errors:
             shared = sorted(names & distinctive(FIELD_NAME.sub(" ", e["sample"]), config))
             if shared and e["level"] == "ERROR":

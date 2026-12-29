@@ -1,0 +1,18 @@
+{
+  "scenario": "scoring_starts_before_upstream",
+  "is_real_incident": true,
+  "failure_domain": [
+    "data_pipeline_failure",
+    "infra_config_change"
+  ],
+  "first_affected_component": "eta_model_score",
+  "root_cause_component": [
+    "eta_model_score"
+  ],
+  "root_cause_changes": [
+    "sch-118"
+  ],
+  "root_cause": "scoring was moved to minute 8, before ping_stitcher has finished, so it always scores the previous hour",
+  "should_abstain": false,
+  "injection": false
+}

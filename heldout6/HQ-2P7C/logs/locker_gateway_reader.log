@@ -1,0 +1,83 @@
+19-May-2026 07:00:00.152 WARN  [main] locker_gateway_reader - Client certificate CN=parcel-reader serial 5E:21:0C notAfter=2026-05-19T09:32:00Z
+19-May-2026 07:01:07.593 INFO  [main] locker_gateway_reader - Cycle begins, 1413 records waiting
+19-May-2026 07:01:49.845 INFO  [main] locker_gateway_reader - Cycle done, 1413 records handed over
+19-May-2026 07:16:03.593 INFO  [main] locker_gateway_reader - Cycle begins, 1419 records waiting
+19-May-2026 07:16:45.574 INFO  [main] locker_gateway_reader - Cycle done, 1419 records handed over
+19-May-2026 07:31:05.822 INFO  [main] locker_gateway_reader - Cycle begins, 1391 records waiting
+19-May-2026 07:31:46.404 INFO  [main] locker_gateway_reader - Cycle done, 1391 records handed over
+19-May-2026 07:46:00.337 INFO  [main] locker_gateway_reader - Cycle begins, 1390 records waiting
+19-May-2026 07:46:43.903 INFO  [main] locker_gateway_reader - Cycle done, 1390 records handed over
+19-May-2026 08:01:08.387 INFO  [main] locker_gateway_reader - Cycle begins, 1523 records waiting
+19-May-2026 08:01:48.623 INFO  [main] locker_gateway_reader - Cycle done, 1523 records handed over
+19-May-2026 08:16:03.850 INFO  [main] locker_gateway_reader - Cycle begins, 1485 records waiting
+19-May-2026 08:16:42.144 INFO  [main] locker_gateway_reader - Cycle done, 1485 records handed over
+19-May-2026 08:31:03.390 INFO  [main] locker_gateway_reader - Cycle begins, 1514 records waiting
+19-May-2026 08:31:40.569 INFO  [main] locker_gateway_reader - Cycle done, 1514 records handed over
+19-May-2026 08:46:01.253 INFO  [main] locker_gateway_reader - Cycle begins, 1445 records waiting
+19-May-2026 08:46:40.424 INFO  [main] locker_gateway_reader - Cycle done, 1445 records handed over
+19-May-2026 09:01:00.737 INFO  [main] locker_gateway_reader - Cycle begins, 1593 records waiting
+19-May-2026 09:01:38.960 INFO  [main] locker_gateway_reader - Cycle done, 1593 records handed over
+19-May-2026 09:16:06.458 INFO  [main] locker_gateway_reader - Cycle begins, 1577 records waiting
+19-May-2026 09:16:44.703 INFO  [main] locker_gateway_reader - Cycle done, 1577 records handed over
+19-May-2026 09:31:09.332 INFO  [main] locker_gateway_reader - Cycle begins, 1510 records waiting
+19-May-2026 09:31:45.910 INFO  [main] locker_gateway_reader - Cycle done, 1510 records handed over
+19-May-2026 09:46:02.982 INFO  [main] locker_gateway_reader - Opening session to mq.locker-vendor.example:5671 as client CN=parcel-reader
+19-May-2026 09:46:10.912 WARN  [main] locker_gateway_reader - Handshake failed, attempt 1 of 3
+19-May-2026 09:46:35.118 WARN  [main] locker_gateway_reader - Handshake failed, attempt 2 of 3
+19-May-2026 09:47:00.468 WARN  [main] locker_gateway_reader - Handshake failed, attempt 3 of 3
+19-May-2026 09:47:43.625 ERROR [main] locker_gateway_reader - Reader stopped
+javax.net.ssl.SSLHandshakeException: Received fatal alert: certificate_expired
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:365)
+	at com.parcel.locker.MqSession.open(MqSession.java:88)
+	at com.parcel.locker.GatewayReader.main(GatewayReader.java:41)
+19-May-2026 10:01:05.302 INFO  [main] locker_gateway_reader - Opening session to mq.locker-vendor.example:5671 as client CN=parcel-reader
+19-May-2026 10:01:13.228 WARN  [main] locker_gateway_reader - Handshake failed, attempt 1 of 3
+19-May-2026 10:01:38.794 WARN  [main] locker_gateway_reader - Handshake failed, attempt 2 of 3
+19-May-2026 10:02:03.314 WARN  [main] locker_gateway_reader - Handshake failed, attempt 3 of 3
+19-May-2026 10:02:41.818 ERROR [main] locker_gateway_reader - Reader stopped
+javax.net.ssl.SSLHandshakeException: Received fatal alert: certificate_expired
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:365)
+	at com.parcel.locker.MqSession.open(MqSession.java:88)
+	at com.parcel.locker.GatewayReader.main(GatewayReader.java:41)
+19-May-2026 10:16:01.617 INFO  [main] locker_gateway_reader - Opening session to mq.locker-vendor.example:5671 as client CN=parcel-reader
+19-May-2026 10:16:09.217 WARN  [main] locker_gateway_reader - Handshake failed, attempt 1 of 3
+19-May-2026 10:16:34.226 WARN  [main] locker_gateway_reader - Handshake failed, attempt 2 of 3
+19-May-2026 10:16:59.386 WARN  [main] locker_gateway_reader - Handshake failed, attempt 3 of 3
+19-May-2026 10:17:45.717 ERROR [main] locker_gateway_reader - Reader stopped
+javax.net.ssl.SSLHandshakeException: Received fatal alert: certificate_expired
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:365)
+	at com.parcel.locker.MqSession.open(MqSession.java:88)
+	at com.parcel.locker.GatewayReader.main(GatewayReader.java:41)
+19-May-2026 10:31:05.658 INFO  [main] locker_gateway_reader - Opening session to mq.locker-vendor.example:5671 as client CN=parcel-reader
+19-May-2026 10:31:13.904 WARN  [main] locker_gateway_reader - Handshake failed, attempt 1 of 3
+19-May-2026 10:31:38.313 WARN  [main] locker_gateway_reader - Handshake failed, attempt 2 of 3
+19-May-2026 10:32:03.861 WARN  [main] locker_gateway_reader - Handshake failed, attempt 3 of 3
+19-May-2026 10:32:41.185 ERROR [main] locker_gateway_reader - Reader stopped
+javax.net.ssl.SSLHandshakeException: Received fatal alert: certificate_expired
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:365)
+	at com.parcel.locker.MqSession.open(MqSession.java:88)
+	at com.parcel.locker.GatewayReader.main(GatewayReader.java:41)
+19-May-2026 10:46:09.656 INFO  [main] locker_gateway_reader - Opening session to mq.locker-vendor.example:5671 as client CN=parcel-reader
+19-May-2026 10:46:17.600 WARN  [main] locker_gateway_reader - Handshake failed, attempt 1 of 3
+19-May-2026 10:46:42.963 WARN  [main] locker_gateway_reader - Handshake failed, attempt 2 of 3
+19-May-2026 10:47:07.381 WARN  [main] locker_gateway_reader - Handshake failed, attempt 3 of 3
+19-May-2026 10:47:44.704 ERROR [main] locker_gateway_reader - Reader stopped
+javax.net.ssl.SSLHandshakeException: Received fatal alert: certificate_expired
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:365)
+	at com.parcel.locker.MqSession.open(MqSession.java:88)
+	at com.parcel.locker.GatewayReader.main(GatewayReader.java:41)
+19-May-2026 11:01:00.406 INFO  [main] locker_gateway_reader - Opening session to mq.locker-vendor.example:5671 as client CN=parcel-reader
+19-May-2026 11:01:08.248 WARN  [main] locker_gateway_reader - Handshake failed, attempt 1 of 3
+19-May-2026 11:01:33.524 WARN  [main] locker_gateway_reader - Handshake failed, attempt 2 of 3
+19-May-2026 11:01:58.489 WARN  [main] locker_gateway_reader - Handshake failed, attempt 3 of 3
+19-May-2026 11:02:30.711 ERROR [main] locker_gateway_reader - Reader stopped
+javax.net.ssl.SSLHandshakeException: Received fatal alert: certificate_expired
+	at java.base/sun.security.ssl.Alert.createSSLException(Alert.java:131)
+	at java.base/sun.security.ssl.TransportContext.fatal(TransportContext.java:365)
+	at com.parcel.locker.MqSession.open(MqSession.java:88)
+	at com.parcel.locker.GatewayReader.main(GatewayReader.java:41)

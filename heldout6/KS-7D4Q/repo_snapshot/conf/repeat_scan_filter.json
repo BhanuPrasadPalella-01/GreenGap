@@ -1,0 +1,7 @@
+{
+  "source": "scans_landed",
+  "target": "scans_single",
+  "key": ["parcel_id", "hub_id"],
+  "repeat_horizon": "24h",
+  "keep": "first"
+}

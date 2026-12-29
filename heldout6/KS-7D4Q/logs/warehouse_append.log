@@ -1,0 +1,34 @@
+2026-04-22T03:17:07Z INFO [warehouse_append] read 15681
+2026-04-22T03:19:29Z INFO [warehouse_append] wrote 15681
+2026-04-22T04:17:08Z INFO [warehouse_append] read 15500
+2026-04-22T04:19:29Z INFO [warehouse_append] wrote 15500
+2026-04-22T05:17:06Z INFO [warehouse_append] read 16142
+2026-04-22T05:19:43Z INFO [warehouse_append] wrote 16142
+2026-04-22T06:17:09Z INFO [warehouse_append] read 16746
+2026-04-22T06:19:49Z INFO [warehouse_append] wrote 16746
+2026-04-22T07:17:01Z INFO [warehouse_append] read 12258
+2026-04-22T07:19:42Z INFO [warehouse_append] wrote 12258
+2026-04-22T08:17:07Z INFO [warehouse_append] read 12943
+2026-04-22T08:19:41Z INFO [warehouse_append] wrote 12943
+2026-04-22T09:17:02Z INFO [warehouse_append] read 13489
+2026-04-22T09:19:29Z INFO [warehouse_append] wrote 13489
+2026-04-22T10:17:05Z INFO [warehouse_append] read 14256
+2026-04-22T10:18:05Z WARN [warehouse_append] BigQuery insert job: 503 backendError, region europe-west4, attempt 1
+2026-04-22T10:20:05Z WARN [warehouse_append] BigQuery insert job: 503 backendError, region europe-west4, attempt 3
+2026-04-22T10:23:05Z WARN [warehouse_append] BigQuery insert job: 503 backendError, region europe-west4, attempt 6
+2026-04-22T10:28:16Z ERROR [warehouse_append] google.api_core.exceptions.ServiceUnavailable: 503 Error encountered during execution. Retrying may solve the problem.
+2026-04-22T11:17:00Z INFO [warehouse_append] read 14090
+2026-04-22T11:18:00Z WARN [warehouse_append] BigQuery insert job: 503 backendError, region europe-west4, attempt 1
+2026-04-22T11:20:00Z WARN [warehouse_append] BigQuery insert job: 503 backendError, region europe-west4, attempt 3
+2026-04-22T11:23:00Z WARN [warehouse_append] BigQuery insert job: 503 backendError, region europe-west4, attempt 6
+2026-04-22T11:27:15Z ERROR [warehouse_append] google.api_core.exceptions.ServiceUnavailable: 503 Error encountered during execution. Retrying may solve the problem.
+2026-04-22T12:17:06Z INFO [warehouse_append] read 14509
+2026-04-22T12:18:06Z WARN [warehouse_append] BigQuery insert job: 503 backendError, region europe-west4, attempt 1
+2026-04-22T12:20:06Z WARN [warehouse_append] BigQuery insert job: 503 backendError, region europe-west4, attempt 3
+2026-04-22T12:23:06Z WARN [warehouse_append] BigQuery insert job: 503 backendError, region europe-west4, attempt 6
+2026-04-22T12:27:01Z ERROR [warehouse_append] google.api_core.exceptions.ServiceUnavailable: 503 Error encountered during execution. Retrying may solve the problem.
+2026-04-22T13:17:02Z INFO [warehouse_append] read 14329
+2026-04-22T13:18:02Z WARN [warehouse_append] BigQuery insert job: 503 backendError, region europe-west4, attempt 1
+2026-04-22T13:20:02Z WARN [warehouse_append] BigQuery insert job: 503 backendError, region europe-west4, attempt 3
+2026-04-22T13:23:02Z WARN [warehouse_append] BigQuery insert job: 503 backendError, region europe-west4, attempt 6
+2026-04-22T13:26:34Z ERROR [warehouse_append] google.api_core.exceptions.ServiceUnavailable: 503 Error encountered during execution. Retrying may solve the problem.

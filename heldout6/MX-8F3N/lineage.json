@@ -1,0 +1,1 @@
+{"edges": [["belt_sensor_stream", "belt_ingest"], ["belt_ingest", "belt_readings"], ["belt_readings", "dwell_calculator"], ["dwell_calculator", "dwell_times"], ["dwell_times", "dwell_board_sink"], ["dwell_board_sink", "dwell_board"], ["dwell_board", "floor_screens"]]}

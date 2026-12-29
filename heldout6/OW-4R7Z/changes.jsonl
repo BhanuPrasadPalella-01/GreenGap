@@ -1,0 +1,4 @@
+{"id": "9921e4f", "ts": "2026-01-18T10:00:00Z", "type": "commit", "author": "Sanne Vos", "component": "yard_view_load", "files": [], "summary": "Spelling"}
+{"id": "f7720ce", "ts": "2026-01-20T19:31:00Z", "type": "commit", "author": "Sanne Vos", "component": "pallet_merge", "files": [], "summary": "Update merge handling"}
+{"id": "41cc9b8", "ts": "2026-01-20T19:33:00Z", "type": "deploy", "author": "Milan Petrov", "component": "pallet_rules", "files": [], "summary": "Release 3.14"}
+{"id": "ab0d615", "ts": "2026-01-20T19:38:00Z", "type": "config", "author": "Milan Petrov", "component": "pallet_enrich", "files": [], "summary": "Adjust settings"}

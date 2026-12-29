@@ -1,0 +1,553 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "f22",
+  "generated_at": "2026-12-29T16:37:04+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "1060 of 3021 records went missing at gate_scan_window. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV2",
+    "severity_justification": "1060 records affected (records missing or in excess, 35.1% of input); SLA unknown: no SLA was provided; 4 downstream component(s): gate_windows, dock_dwell_report, dock_dwell, yard_wallboard. Score 4.",
+    "first_affected_component": "gate_scan_window",
+    "onset": "2026-02-12 10:47:00Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "gate_scan_window: 1060 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      }
+    ],
+    "false_alarm_signs": [
+      {
+        "text": "the alerts resolved on their own",
+        "evidence": [
+          "EV-ALERT-0001"
+        ]
+      }
+    ],
+    "notes": [],
+    "domain_scores": {}
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "cc-7733"
+      ],
+      "components": [
+        "gate_gateways"
+      ],
+      "messages": [
+        "PEL: no answer from gateway"
+      ],
+      "first": "2026-02-12 07:22:00Z",
+      "last": "2026-02-12 07:22:00Z",
+      "duplicates": 0,
+      "auto_resolved": true,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    },
+    {
+      "alerts": [
+        "cc-7741"
+      ],
+      "components": [
+        "dock_dwell"
+      ],
+      "messages": [
+        "66% of expected events in the last hour"
+      ],
+      "first": "2026-02-12 08:45:00Z",
+      "last": "2026-02-12 08:45:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0002"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "gate_scan_window",
+    "abnormal_records": 1060,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "gate_scan_ingest",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 3021,
+        "n_out": 3021,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 2904.0,
+          "median_out": 2904.0
+        },
+        "volume": {
+          "median_in": 3021,
+          "baseline_median_in": 2904.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            130,
+            130
+          ]
+        ]
+      },
+      {
+        "name": "gate_scan_window",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 3021,
+        "n_out": 1961,
+        "logged": {
+          "late": 1060
+        },
+        "missing": 1060,
+        "unexplained": 0,
+        "anomalous": {
+          "late": 1060
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 1,
+        "onset": "2026-02-12 10:47:00Z",
+        "onset_end": null,
+        "last_healthy": "2026-02-12 10:32:00Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 2904.0,
+          "median_out": 1944.0
+        },
+        "volume": {
+          "median_in": 3021,
+          "baseline_median_in": 2904.0,
+          "unusual": false
+        },
+        "notes": [
+          "late is at its usual rate, but the code and config we have for this job do not declare it"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            131,
+            131
+          ]
+        ]
+      },
+      {
+        "name": "dock_dwell_report",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 1961,
+        "n_out": 1961,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 1944.0,
+          "median_out": 1944.0
+        },
+        "volume": {
+          "median_in": 1961,
+          "baseline_median_in": 1944.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            132,
+            132
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "CONF-218",
+      "ts": "2026-02-12 07:31:00Z",
+      "type": "config",
+      "components": [
+        "gate_scan_window"
+      ],
+      "summary": "Raise parallelism from 4 to 6 before spring volumes",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches gate_scan_window, where the fault first shows; it was made at 2026-02-12 07:31:00Z, but a healthy run started later, at 2026-02-12 10:32:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "changes.jsonl:1",
+      "ts": "2026-02-10 16:22:00Z",
+      "type": "commit",
+      "components": [
+        "dock_dwell_report"
+      ],
+      "summary": "Show dwell time in minutes instead of seconds",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches dock_dwell_report, which is not gate_scan_window or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change CONF-218 caused the incident: Raise parallelism from 4 to 6 before spring volumes",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change changes.jsonl:1 caused the incident: Show dwell time in minutes instead of seconds",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "The cause is unknown. What is known: 1060 of 3021 records missing or in excess at gate_scan_window",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-02-12 07:31:00Z",
+      "event": "change CONF-218: Raise parallelism from 4 to 6 before spring volumes",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-02-12 10:47:00Z",
+      "event": "first abnormal run at gate_scan_window",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "gate_scan_window: 1060 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change CONF-218 caused the incident: Raise parallelism from 4 to 6 before spring volumes",
+      "Not settled: The cause is unknown. What is known: 1060 of 3021 records missing or in excess at gate_scan_window"
+    ],
+    "could_not_check": [
+      "no metrics provided",
+      "no signal provided",
+      "Change CONF-218 could not be cleared or confirmed: it touches gate_scan_window, where the fault first shows; it was made at 2026-02-12 07:31:00Z, but a healthy run started later, at 2026-02-12 10:32:00Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at gate_scan_window.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "gate_scan_window",
+        "gate_windows",
+        "dock_dwell_report",
+        "dock_dwell",
+        "yard_wallboard"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at gate_scan_window on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002",
+        "EV-CHANGE-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-02-12 10:47:00Z until the fix is live.",
+        "Recover 1060 late records at gate_scan_window. The data does not show whether they were stored. Look for a side output first, and otherwise read them again from gate_scans.",
+        "Merge the recovered records of gate_scan_window into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: gate_windows, dock_dwell_report, dock_dwell, yard_wallboard."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that gate_scan_window can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 1060 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at gate_scan_window on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "aecfa1dc1c998fa89eb052a0202428623290abab8e2dc5ef89cfc8e0fa700f0f",
+    "bundle_hash_after": "aecfa1dc1c998fa89eb052a0202428623290abab8e2dc5ef89cfc8e0fa700f0f",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        130,
+        130
+      ],
+      "excerpt_masked": "gate_scan_ingest: status balanced; in=3021 out=3021 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 20 runs, median in 2904, median out 2904"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        131,
+        131
+      ],
+      "excerpt_masked": "gate_scan_window: status logged_loss; in=3021 out=1961 late=1060 missing=1060 unexplained=0 abnormal=1060; runs checked 1, abnormal 1; onset 2026-02-12 10:47:00Z; baseline of 20 runs, median in 2904, median out 1944; late is at its usual rate, but the code and config we have for this job do not declare it"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        132,
+        132
+      ],
+      "excerpt_masked": "dock_dwell_report: status balanced; in=1961 out=1961 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 20 runs, median in 1944, median out 1944"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "1 alert(s) cc-7733 on gate_gateways, from 2026-02-12 07:22:00Z to 2026-02-12 07:22:00Z, 0 duplicate(s), all resolved on their own. Messages: PEL: no answer from gateway"
+    },
+    {
+      "id": "EV-ALERT-0002",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) cc-7741 on dock_dwell, from 2026-02-12 08:45:00Z to 2026-02-12 08:45:00Z, 0 duplicate(s), still open. Messages: 66% of expected events in the last hour"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA unknown: no SLA was provided"
+    },
+    {
+      "id": "EV-LATE-0001",
+      "kind": "LATE",
+      "source": "freshness",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "1060 late record(s), outcome unknown; no lateness setting found"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "CONF-218 at 2026-02-12 07:31:00Z: Raise parallelism from 4 to 6 before spring volumes [unknown; location yes, timing unknown, size unknown; it touches gate_scan_window, where the fault first shows; it was made at 2026-02-12 07:31:00Z, but a healthy run started later, at 2026-02-12 10:32:00Z; nothing we have links this change to a number of records]\nLines removed (-) and added (+) by this change:\n-parallelism = 4\n+parallelism = 6"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "changes.jsonl:1 at 2026-02-10 16:22:00Z: Show dwell time in minutes instead of seconds [cleared; location no, timing unknown, size unknown; it touches dock_dwell_report, which is not gate_scan_window or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "8 components from lineage data; fault first shows at gate_scan_window; upstream ['gate_scans', 'gate_scan_ingest', 'gate_gateways']; downstream 4: ['gate_windows', 'dock_dwell_report', 'dock_dwell', 'yard_wallboard']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

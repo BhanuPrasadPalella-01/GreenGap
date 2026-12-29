@@ -1,0 +1,1 @@
+{"id": "TW-2087", "ts": "2026-11-17T11:30:00Z", "source": "table_watch", "name": "custody rows per hour", "severity": "critical", "component": "custody_publish", "message": "hourly row count under floor 15000", "status": "open"}

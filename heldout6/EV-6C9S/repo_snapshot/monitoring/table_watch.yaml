@@ -1,0 +1,6 @@
+checks:
+  - name: custody rows per hour
+    table: custody_current_canary
+    floor: 15000
+    every: 1h
+    at_minute: 30

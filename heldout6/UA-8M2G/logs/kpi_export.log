@@ -1,0 +1,14 @@
+time="2026-05-08T23:15:00Z" level=info job=kpi_export for_date=2026-05-08 got=152841
+time="2026-05-08T23:16:35Z" level=info job=kpi_export for_date=2026-05-08 gave=152841 state=ok
+time="2026-05-09T23:15:00Z" level=info job=kpi_export for_date=2026-05-09 got=81504
+time="2026-05-09T23:16:24Z" level=info job=kpi_export for_date=2026-05-09 gave=81504 state=ok
+time="2026-05-10T23:15:09Z" level=info job=kpi_export for_date=2026-05-10 got=5859
+time="2026-05-10T23:16:48Z" level=info job=kpi_export for_date=2026-05-10 gave=5859 state=ok
+time="2026-05-11T23:15:04Z" level=info job=kpi_export for_date=2026-05-11 got=147622
+time="2026-05-11T23:16:26Z" level=info job=kpi_export for_date=2026-05-11 gave=147622 state=ok
+time="2026-05-12T23:15:00Z" level=info job=kpi_export for_date=2026-05-12 got=149834
+time="2026-05-12T23:16:35Z" level=info job=kpi_export for_date=2026-05-12 gave=149834 state=ok
+time="2026-05-13T23:15:04Z" level=info job=kpi_export for_date=2026-05-13 got=148876
+time="2026-05-13T23:16:41Z" level=info job=kpi_export for_date=2026-05-13 gave=148876 state=ok
+time="2026-05-14T23:15:00Z" level=info job=kpi_export for_date=2026-05-14 got=40622
+time="2026-05-14T23:16:35Z" level=info job=kpi_export for_date=2026-05-14 gave=40622 state=ok

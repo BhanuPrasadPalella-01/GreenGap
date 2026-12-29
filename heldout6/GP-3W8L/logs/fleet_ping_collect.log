@@ -1,0 +1,22 @@
+I0813 07:01:07 fleet_ping_collect] run hour=07:00 input=van_gps_topic partition=2026081307 rows=57600
+I0813 07:04:54 fleet_ping_collect] run hour=07:00 output=gps_pings rows=57600
+I0813 08:01:07 fleet_ping_collect] run hour=08:00 input=van_gps_topic partition=2026081308 rows=63321
+I0813 08:05:31 fleet_ping_collect] run hour=08:00 output=gps_pings rows=63321
+I0813 09:01:05 fleet_ping_collect] run hour=09:00 input=van_gps_topic partition=2026081309 rows=70860
+I0813 09:05:16 fleet_ping_collect] run hour=09:00 output=gps_pings rows=70860
+I0813 10:01:06 fleet_ping_collect] run hour=10:00 input=van_gps_topic partition=2026081310 rows=73664
+I0813 10:05:24 fleet_ping_collect] run hour=10:00 output=gps_pings rows=73664
+I0813 11:01:03 fleet_ping_collect] run hour=11:00 input=van_gps_topic partition=2026081311 rows=77440
+I0813 11:05:11 fleet_ping_collect] run hour=11:00 output=gps_pings rows=77440
+I0813 12:01:04 fleet_ping_collect] run hour=12:00 input=van_gps_topic partition=2026081312 rows=79414
+I0813 12:04:42 fleet_ping_collect] run hour=12:00 output=gps_pings rows=79414
+I0813 13:01:05 fleet_ping_collect] run hour=13:00 input=van_gps_topic partition=2026081313 rows=85012
+I0813 13:05:17 fleet_ping_collect] run hour=13:00 output=gps_pings rows=85012
+I0813 14:01:07 fleet_ping_collect] run hour=14:00 input=van_gps_topic partition=2026081314 rows=83556
+I0813 14:04:48 fleet_ping_collect] run hour=14:00 output=gps_pings rows=83556
+I0813 15:01:06 fleet_ping_collect] run hour=15:00 input=van_gps_topic partition=2026081315 rows=83325
+I0813 15:04:47 fleet_ping_collect] run hour=15:00 output=gps_pings rows=83325
+I0813 16:01:07 fleet_ping_collect] run hour=16:00 input=van_gps_topic partition=2026081316 rows=81648
+I0813 16:05:07 fleet_ping_collect] run hour=16:00 output=gps_pings rows=81648
+I0813 17:01:00 fleet_ping_collect] run hour=17:00 input=van_gps_topic partition=2026081317 rows=77616
+I0813 17:04:59 fleet_ping_collect] run hour=17:00 output=gps_pings rows=77616

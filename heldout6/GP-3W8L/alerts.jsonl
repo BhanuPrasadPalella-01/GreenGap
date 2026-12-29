@@ -1,0 +1,1 @@
+{"id": "W-884", "ts": "2026-08-13T12:45:00Z", "source": "eta-watch", "name": "eta_live data age", "severity": "high", "component": "eta_serving_copy", "message": "newest ping behind eta_live is 104 minutes old, limit 60", "status": "open"}

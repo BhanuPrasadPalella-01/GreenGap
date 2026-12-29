@@ -1,0 +1,22 @@
+{
+  "incident_id": "EV-6C9S",
+  "signal": {
+    "type": "row_count",
+    "source": "table_watch",
+    "message": "custody rows per hour far under the floor since 11:00",
+    "ts": "2026-11-17T15:40:00Z"
+  },
+  "window": {
+    "start": "2026-11-17T10:00:00Z",
+    "end": "2026-11-17T15:40:00Z"
+  },
+  "business": {
+    "unit": "custody_events",
+    "sla": {
+      "completeness_pct": 92.0
+    },
+    "criticality": {
+      "custody_current": "high"
+    }
+  }
+}

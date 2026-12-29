@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: label-render-batch
+spec:
+  schedule: "7,37 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: render
+              image: registry.parcel.example/render:5.2
+              resources:
+                limits:
+                  memory: 1Gi

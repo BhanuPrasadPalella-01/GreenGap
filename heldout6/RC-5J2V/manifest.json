@@ -1,0 +1,23 @@
+{
+  "incident_id": "RC-5J2V",
+  "signal": {
+    "type": "filter_rate",
+    "source": "checks",
+    "message": "Share of orders left without a route sheet jumped",
+    "ts": "2026-10-07T14:40:00Z"
+  },
+  "window": {
+    "start": "2026-10-07T09:00:00Z",
+    "end": "2026-10-07T14:40:00Z"
+  },
+  "business": {
+    "unit": "orders",
+    "sla": {
+      "completeness_pct": 97.5
+    },
+    "criticality": {
+      "route_sheets": "high",
+      "address_history": "low"
+    }
+  }
+}

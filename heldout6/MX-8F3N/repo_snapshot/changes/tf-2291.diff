@@ -1,0 +1,9 @@
+--- a/terraform/worker_pools.tf
++++ b/terraform/worker_pools.tf
+@@ -5,5 +5,5 @@
+ 
+ resource "pipeline_worker_pool" "dwell_calculator" {
+   machine_type = "std-4"
+-  max_workers  = 14
++  max_workers  = 4
+ }

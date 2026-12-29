@@ -1,0 +1,48 @@
+<29>Sep 02 14:08:06 hub-liege-03 dwell_board_sink[2640]: window 14:00 opened rows=44111
+<29>Sep 02 14:08:47 hub-liege-03 dwell_board_sink[2676]: window 14:00 closed rows=44111 elapsed=41s
+<29>Sep 02 14:23:04 hub-liege-03 dwell_board_sink[2855]: window 14:15 opened rows=43679
+<29>Sep 02 14:23:45 hub-liege-03 dwell_board_sink[2035]: window 14:15 closed rows=43679 elapsed=41s
+<29>Sep 02 14:38:09 hub-liege-03 dwell_board_sink[2331]: window 14:30 opened rows=43784
+<29>Sep 02 14:38:57 hub-liege-03 dwell_board_sink[2696]: window 14:30 closed rows=43784 elapsed=48s
+<29>Sep 02 14:53:09 hub-liege-03 dwell_board_sink[2460]: window 14:45 opened rows=44079
+<29>Sep 02 14:53:57 hub-liege-03 dwell_board_sink[2459]: window 14:45 closed rows=44079 elapsed=48s
+<29>Sep 02 15:08:07 hub-liege-03 dwell_board_sink[2990]: window 15:00 opened rows=43676
+<29>Sep 02 15:08:55 hub-liege-03 dwell_board_sink[2641]: window 15:00 closed rows=43676 elapsed=48s
+<29>Sep 02 15:23:09 hub-liege-03 dwell_board_sink[2856]: window 15:15 opened rows=44019
+<29>Sep 02 15:23:55 hub-liege-03 dwell_board_sink[2902]: window 15:15 closed rows=44019 elapsed=46s
+<29>Sep 02 15:38:03 hub-liege-03 dwell_board_sink[2704]: window 15:30 opened rows=43043
+<29>Sep 02 15:38:50 hub-liege-03 dwell_board_sink[2455]: window 15:30 closed rows=43043 elapsed=47s
+<29>Sep 02 15:53:06 hub-liege-03 dwell_board_sink[2591]: window 15:45 opened rows=44439
+<29>Sep 02 15:53:50 hub-liege-03 dwell_board_sink[2783]: window 15:45 closed rows=44439 elapsed=44s
+<29>Sep 02 16:08:00 hub-liege-03 dwell_board_sink[2989]: window 16:00 opened rows=45023
+<29>Sep 02 16:08:50 hub-liege-03 dwell_board_sink[2825]: window 16:00 closed rows=45023 elapsed=50s
+<29>Sep 02 16:23:06 hub-liege-03 dwell_board_sink[2485]: window 16:15 opened rows=43234
+<29>Sep 02 16:23:51 hub-liege-03 dwell_board_sink[2002]: window 16:15 closed rows=43234 elapsed=45s
+<29>Sep 02 16:38:08 hub-liege-03 dwell_board_sink[2633]: window 16:30 opened rows=42676
+<29>Sep 02 16:38:50 hub-liege-03 dwell_board_sink[2197]: window 16:30 closed rows=42676 elapsed=42s
+<29>Sep 02 16:53:09 hub-liege-03 dwell_board_sink[2905]: window 16:45 opened rows=43449
+<29>Sep 02 16:53:53 hub-liege-03 dwell_board_sink[2303]: window 16:45 closed rows=43449 elapsed=44s
+<29>Sep 02 17:08:00 hub-liege-03 dwell_board_sink[2366]: window 17:00 opened rows=43311
+<29>Sep 02 17:08:40 hub-liege-03 dwell_board_sink[2074]: window 17:00 closed rows=43311 elapsed=40s
+<29>Sep 02 17:41:01 hub-liege-03 dwell_board_sink[2438]: window 17:15 opened rows=43319
+<29>Sep 02 17:41:43 hub-liege-03 dwell_board_sink[2747]: window 17:15 closed rows=43319 elapsed=42s
+<29>Sep 02 18:05:11 hub-liege-03 dwell_board_sink[2676]: window 17:30 opened rows=43820
+<29>Sep 02 18:05:59 hub-liege-03 dwell_board_sink[2299]: window 17:30 closed rows=43820 elapsed=48s
+<29>Sep 02 18:27:36 hub-liege-03 dwell_board_sink[2731]: window 17:45 opened rows=44231
+<29>Sep 02 18:28:21 hub-liege-03 dwell_board_sink[2049]: window 17:45 closed rows=44231 elapsed=45s
+<29>Sep 02 18:49:56 hub-liege-03 dwell_board_sink[2717]: window 18:00 opened rows=42829
+<29>Sep 02 18:50:45 hub-liege-03 dwell_board_sink[2666]: window 18:00 closed rows=42829 elapsed=49s
+<29>Sep 02 19:12:18 hub-liege-03 dwell_board_sink[2416]: window 18:15 opened rows=42183
+<29>Sep 02 19:12:59 hub-liege-03 dwell_board_sink[2405]: window 18:15 closed rows=42183 elapsed=41s
+<29>Sep 02 19:35:20 hub-liege-03 dwell_board_sink[2285]: window 18:30 opened rows=43508
+<29>Sep 02 19:36:02 hub-liege-03 dwell_board_sink[2484]: window 18:30 closed rows=43508 elapsed=42s
+<29>Sep 02 19:59:09 hub-liege-03 dwell_board_sink[2787]: window 18:45 opened rows=42372
+<29>Sep 02 19:59:56 hub-liege-03 dwell_board_sink[2858]: window 18:45 closed rows=42372 elapsed=47s
+<29>Sep 02 20:19:23 hub-liege-03 dwell_board_sink[2738]: window 19:00 opened rows=42846
+<29>Sep 02 20:20:13 hub-liege-03 dwell_board_sink[2214]: window 19:00 closed rows=42846 elapsed=50s
+<29>Sep 02 20:40:19 hub-liege-03 dwell_board_sink[2532]: window 19:15 opened rows=42482
+<29>Sep 02 20:41:03 hub-liege-03 dwell_board_sink[2956]: window 19:15 closed rows=42482 elapsed=44s
+<29>Sep 02 21:00:48 hub-liege-03 dwell_board_sink[2263]: window 19:30 opened rows=41230
+<29>Sep 02 21:01:36 hub-liege-03 dwell_board_sink[2709]: window 19:30 closed rows=41230 elapsed=48s
+<29>Sep 02 21:22:35 hub-liege-03 dwell_board_sink[2072]: window 19:45 opened rows=42605
+<29>Sep 02 21:23:25 hub-liege-03 dwell_board_sink[2044]: window 19:45 closed rows=42605 elapsed=50s

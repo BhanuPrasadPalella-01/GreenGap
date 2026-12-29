@@ -1,0 +1,3 @@
+{"id": "08be3a1", "ts": "2026-03-09T09:40:00Z", "type": "commit", "author": "Pavel Dorn", "component": "toll_estimator", "files": [], "summary": "Update Swiss toll class names in comments"}
+{"id": "c41f7de", "ts": "2026-03-11T12:22:00Z", "type": "commit", "author": "Ingrid Solheim", "component": "manifest_decoder", "files": ["cmd/manifest_decoder/main.go"], "summary": "Flush decoded manifests every 500 rows instead of 200", "diff_path": "repo_snapshot/changes/c41f7de.diff"}
+{"id": "d77c012", "ts": "2026-03-11T14:35:00Z", "type": "deploy", "author": "Pavel Dorn", "component": "dock_plan_load", "files": [], "summary": "Release 2.8.1, new health endpoint"}

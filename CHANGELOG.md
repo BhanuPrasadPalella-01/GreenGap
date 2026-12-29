@@ -1,5 +1,16 @@
 # Changelog
 
+## Second faults explained, and logged losses linked to edits (29 Dec 2026)
+
+- A second fault is explained by its own change or error, and gets its own draft fix. A failure without such a sign is described as one that may follow from the first.
+- An error of the second fault no longer decides the fix for the first. A mistyped weight limit had been answered with "renew the credential".
+- An edit is linked to a logged loss of the same kind, such as a changed join to filtered rows or a shorter key to duplicates.
+- An edit that only renames a local variable or changes a comment is not linked to a loss, and the model is not asked about it.
+- Lines such as `OOMKilled`, `giving up`, `exit code 137` and one-letter error levels are read as errors.
+- High confidence needs a change that came right before the trouble. A step's own name no longer counts as a link.
+
+Fifth held-out set (mostly two faults), first score: 1 right of 8, the same as before this work. With `--quick` the model blamed an innocent change once. Sixth set, first score: 7 right of 12, against 5 for the engine before and 3 for the first engine.
+
 ## The model reads the changes that the rules leave open (29 Dec 2026)
 
 - `--quick` runs the rules first. The model then only judges what an open change does to the records, and its answer is tested with the edit turned round.

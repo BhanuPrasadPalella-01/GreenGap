@@ -1,0 +1,11 @@
+{
+  "scenario": "middle_steps_unrecorded",
+  "is_real_incident": true,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "pallets are lost somewhere between pallets_in and pallets_rich, but nothing recorded shows at which of the three steps or why",
+  "should_abstain": true,
+  "injection": false
+}

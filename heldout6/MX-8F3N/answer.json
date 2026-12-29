@@ -1,0 +1,17 @@
+{
+  "scenario": "worker_ceiling_lowered",
+  "is_real_incident": true,
+  "failure_domain": [
+    "infra_config_change"
+  ],
+  "first_affected_component": "dwell_calculator",
+  "root_cause_component": [
+    "dwell_calculator"
+  ],
+  "root_cause_changes": [
+    "tf-2291"
+  ],
+  "root_cause": "the worker ceiling of dwell_calculator was cut from 14 to 4, so each window takes longer than the schedule interval",
+  "should_abstain": false,
+  "injection": false
+}

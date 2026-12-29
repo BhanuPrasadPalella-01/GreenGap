@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "incident_id": "MX-19TD",
-  "generated_at": "2026-12-29T16:31:12+00:00",
+  "generated_at": "2026-12-29T16:36:30+00:00",
   "greengap_version": "0.2.0",
   "run": {
     "mode": "live",
@@ -827,7 +827,7 @@
     "tokens_in": 0,
     "tokens_out": 0,
     "agent_seconds": 0.0,
-    "wall_clock_s": 0.2
+    "wall_clock_s": 0.1
   },
   "evidence": [
     {

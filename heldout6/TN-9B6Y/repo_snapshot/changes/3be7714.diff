@@ -1,0 +1,14 @@
+--- a/claims/proof_uploader.py
++++ b/claims/proof_uploader.py
+@@ -4,9 +4,8 @@
+ def upload(rows, store):
+     """Attach proof documents and pass every claim on to claims_proofed."""
+     sent = 0
+-    for start in range(0, len(rows), CHUNK):
++    for start in range(0, len(rows) - CHUNK, CHUNK):
+         part = rows[start:start + CHUNK]
+-        for row in part:
+-            store.put("claims_proofed", row)
++        store.put_many("claims_proofed", part)
+         sent += len(part)
+     return sent

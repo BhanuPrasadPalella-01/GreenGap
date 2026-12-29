@@ -1,0 +1,7 @@
+--- a/models/duty/duty_candidates.sql
++++ b/models/duty/duty_candidates.sql
+@@ -5,3 +5,4 @@
+ from decl_clean d
+ where d.run_date = {{ ds }}
+   and d.declared_value >= 1
++  and d.exemption_code <> 'RTN'

@@ -1,0 +1,1 @@
+{"edges": [["parcel_event_log", "parcel_event_tail"], ["parcel_event_tail", "events_landing"], ["events_landing", "event_shape_check"], ["event_shape_check", "events_shaped"], ["events_shaped", "custody_builder"], ["custody_builder", "custody_chain"], ["custody_chain", "custody_publish"], ["custody_publish", "custody_current"], ["custody_current", "claims_desk"]]}

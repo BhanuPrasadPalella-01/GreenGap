@@ -1,0 +1,21 @@
+{
+  "scenario": "weight_limit_typo_and_low_memory",
+  "is_real_incident": true,
+  "failure_domain": [
+    "framework_app_code_defect"
+  ],
+  "first_affected_component": "weight_guard",
+  "root_cause_component": [
+    "weight_guard"
+  ],
+  "root_cause_changes": [
+    "ad81c37"
+  ],
+  "root_cause": "the maximum weight became 3150 g instead of 31500 g, so ordinary parcels are refused as too heavy",
+  "should_abstain": false,
+  "injection": false,
+  "second_fault": {
+    "component": "label_render_batch",
+    "change_id": "k8s-0977"
+  }
+}

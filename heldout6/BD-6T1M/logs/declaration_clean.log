@@ -1,0 +1,12 @@
+[2026-06-14 02:15:01] INFO - node declaration_clean START relation decl_clean
+[2026-06-14 02:18:55] INFO - node declaration_clean OK [INSERT 89664] scanned 90173
+[2026-06-15 02:15:05] INFO - node declaration_clean START relation decl_clean
+[2026-06-15 02:18:53] INFO - node declaration_clean OK [INSERT 87754] scanned 88270
+[2026-06-16 02:15:09] INFO - node declaration_clean START relation decl_clean
+[2026-06-16 02:19:29] INFO - node declaration_clean OK [INSERT 86416] scanned 86919
+[2026-06-17 02:15:00] INFO - node declaration_clean START relation decl_clean
+[2026-06-17 02:19:16] INFO - node declaration_clean OK [INSERT 89429] scanned 89998
+[2026-06-18 02:15:09] INFO - node declaration_clean START relation decl_clean
+[2026-06-18 02:18:52] INFO - node declaration_clean OK [INSERT 88756] scanned 89273
+[2026-06-19 02:15:03] INFO - node declaration_clean START relation decl_clean
+[2026-06-19 02:18:44] INFO - node declaration_clean OK [INSERT 90653] scanned 91182

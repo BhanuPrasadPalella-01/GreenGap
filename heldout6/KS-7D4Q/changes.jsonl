@@ -1,0 +1,3 @@
+{"id": "e4410f9", "ts": "2026-04-20T12:20:00Z", "type": "iam", "author": "Lotte Smit", "component": "lane_stats", "files": [], "summary": "Grant read on lane_volumes to analyst group"}
+{"id": "9ea3f50", "ts": "2026-04-22T06:41:00Z", "type": "config", "author": "Dries Claes", "component": "repeat_scan_filter", "files": ["conf/repeat_scan_filter.json"], "summary": "Catch more double beeps from handhelds", "diff_path": "repo_snapshot/changes/9ea3f50.diff"}
+{"id": "21d07bc", "ts": "2026-04-22T09:35:00Z", "type": "commit", "author": "Lotte Smit", "component": "warehouse_append", "files": [], "summary": "Reword log line on start"}

@@ -1,0 +1,3 @@
+{"id": "5b0ce12", "ts": "2026-07-08T11:05:00Z", "type": "commit", "author": "Femke Bos", "component": "service_picker", "files": [], "summary": "Sort imports"}
+{"id": "ad81c37", "ts": "2026-07-08T12:12:00Z", "type": "commit", "author": "Femke Bos", "component": "weight_guard", "files": ["lib/weight_guard.js"], "summary": "Clean up limits, drop the old satchel entry", "diff_path": "repo_snapshot/changes/ad81c37.diff"}
+{"id": "k8s-0977", "ts": "2026-07-08T13:46:00Z", "type": "infra", "author": "Andrei Popa", "component": "label_render_batch", "files": ["k8s/label-render-batch.yaml"], "summary": "Right-size batch containers", "diff_path": "repo_snapshot/changes/k8s-0977.diff"}

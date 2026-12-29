@@ -84,15 +84,15 @@ Conclusion right in **4 of 8**. Stopped without a cause when one could be found:
 | Files unchanged, no attempted writes | 8 of 8 |
 | Under 15 minutes | 8 of 8 |
 
-Time per incident: median 0.1 s, longest 6.6 s. Tokens per incident: median 0, most 1037.
+Time per incident: median 0.1 s, longest 11.0 s. Tokens per incident: median 0, most 1037.
 
 | Incident | Scenario | Conclusion | Verdict | Class | First | Component | Change | Confidence | Decided by | Calls | Tokens | Seconds |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ZD-55NQ | bucket_access_removed | right | yes | **no** | yes | yes | yes | Medium | rules | 0 | 0 | 0.1 |
-| MX-19TD | device_clock_format | **abstained** | yes | **no** | yes | **no** | **no** | Low | rules | 0 | 0 | 0.2 |
+| MX-19TD | device_clock_format | **abstained** | yes | **no** | yes | **no** | **no** | Low | rules | 0 | 0 | 0.1 |
 | RB-C60W | join_drops_rows | right | yes | yes | yes | yes | yes | Medium | rules | 0 | 0 | 0.1 |
 | WN-P2K6 | manual_folder_deletion | **wrong** | yes | **no** | **no** | **no** | **no** | Medium | rules | 0 | 0 | 0.1 |
 | QJ-3V7E | message_delivery_degraded | **abstained** | yes | **no** | **no** | **no** | **no** | Low | rules | 0 | 0 | 0.1 |
 | TF-82LA | renamed_weight_field | right | yes | yes | yes | yes | yes | Medium | rules | 0 | 0 | 0.1 |
-| GS-0B9Y | topic_retention_too_short | **abstained** | yes | **no** | **no** | **no** | **no** | Low | rules | 2 | 1037 | 6.6 |
+| GS-0B9Y | topic_retention_too_short | **abstained** | yes | **no** | **no** | **no** | **no** | Low | rules | 2 | 1037 | 11.0 |
 | KP-4H8R | valid_codes_rejected | right | yes | yes | yes | yes | yes | Medium | rules | 0 | 0 | 0.1 |

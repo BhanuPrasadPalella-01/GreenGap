@@ -1,0 +1,14 @@
+time="2026-05-08T22:45:05Z" level=info job=stop_cleaner for_date=2026-05-08 got=155653
+time="2026-05-08T22:49:39Z" level=info job=stop_cleaner for_date=2026-05-08 gave=153562 state=ok
+time="2026-05-09T22:45:01Z" level=info job=stop_cleaner for_date=2026-05-09 got=83043
+time="2026-05-09T22:50:21Z" level=info job=stop_cleaner for_date=2026-05-09 gave=81910 state=ok
+time="2026-05-10T22:45:01Z" level=info job=stop_cleaner for_date=2026-05-10 got=5971
+time="2026-05-10T22:50:35Z" level=info job=stop_cleaner for_date=2026-05-10 gave=5889 state=ok
+time="2026-05-11T22:45:01Z" level=info job=stop_cleaner for_date=2026-05-11 got=150344
+time="2026-05-11T22:50:04Z" level=info job=stop_cleaner for_date=2026-05-11 gave=148397 state=ok
+time="2026-05-12T22:45:03Z" level=info job=stop_cleaner for_date=2026-05-12 got=152485
+time="2026-05-12T22:49:40Z" level=info job=stop_cleaner for_date=2026-05-12 gave=150634 state=ok
+time="2026-05-13T22:45:07Z" level=info job=stop_cleaner for_date=2026-05-13 got=151505
+time="2026-05-13T22:50:28Z" level=info job=stop_cleaner for_date=2026-05-13 gave=149660 state=ok
+time="2026-05-14T22:45:01Z" level=info job=stop_cleaner for_date=2026-05-14 got=41391
+time="2026-05-14T22:50:29Z" level=info job=stop_cleaner for_date=2026-05-14 gave=40834 state=ok

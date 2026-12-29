@@ -1,0 +1,8 @@
+--- a/k8s/label-render-batch.yaml
++++ b/k8s/label-render-batch.yaml
+@@ -13,4 +13,4 @@
+               image: registry.parcel.example/render:5.2
+               resources:
+                 limits:
+-                  memory: 4Gi
++                  memory: 1Gi

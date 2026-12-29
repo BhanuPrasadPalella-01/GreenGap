@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INC-F3C4B: incident package</title>
+<style>:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
+@media (max-width: 860px) { details { overflow-x: auto; } .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
+</head>
+<body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
+<main>
+<section id="top">
+<div class="facts">
+<b>INC-F3C4B</b>
+<span class="status real">&#9650; Real incident</span>
+<span>Severity <b>SEV1</b></span>
+<span>Failure domain <b>schema contract change</b></span>
+<span>First affected <b>parcel_rules</b></span>
+<span>Confidence <b>High</b> <a href="#confidence">why</a></span>
+</div>
+<h1 class="clamp2">12861 shipment scans went missing, first at parcel_rules. Cause: change 36761d2, Rename hub_code to depot_code in the event schema</h1>
+<div class="grid">
+<div class="card">
+<h2><i class="num">1</i> Records through parcel_rules, 4 affected run(s)</h2>
+<div class="fall">
+<span class="clamp1">In</span><span class="track" title="In: 30,686"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">30,686</span><span class="soft clamp1"></span>
+<span class="clamp1">rejected</span><span class="track" title="rejected: -5,376"><i class="bad" style="left:82.48%;width:17.52%"></i></span><span class="n">-5,376</span><span class="soft clamp1">abnormal</span>
+<span class="clamp1">unexplained</span><span class="track" title="unexplained: 0"></span><span class="n">0</span><span class="soft clamp1"></span>
+<span class="clamp1">Out</span><span class="track" title="Out: 25,310"><i class="total" style="left:0.00%;width:82.48%"></i></span><span class="n">25,310</span><span class="soft clamp1"></span>
+</div>
+<p class="hops clamp1"><span class="soft">tracking_intake &#10003;</span> → <b>parcel_rules &#10007;</b> → <span class="soft">repeat_remover &#10003;</span> → <b>event_time_buffer &#10007;</b> → <span class="soft">zone_mapper &#10003;</span> <span class="soft">and 1 more</span> <a href="#ledger">All counts</a></p>
+</div>
+<div class="card">
+<h2><i class="num">2</i> Recent changes</h2>
+<div class="change prime_suspect">
+<span class="tag bad-ink">Named as the cause</span>
+<span class="clamp1"><b>36761d2</b>: Rename hub_code to depot_code in the event schema</span>
+</div>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>98e4caa</b>: Rename a local variable in parcel_rules</span>
+</div>
+<div class="change cleared">
+<span class="tag bad-ink">Cause of a second fault</span>
+<span class="clamp1"><b>2487371</b>: Lower allowed_lateness from 45m to 1m</span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>7ee293f: Rename a local variable in promise_writer</s></span>
+</div>
+<p><a href="#changes">Reasons</a></p></div>
+<div class="card">
+<h2><i class="num">3</i> Impact</h2>
+<p class="clamp3">12861 shipment scans affected (records missing or in excess, 41.9% of input); SLA unknown: no SLA was provided; 11 downstream component(s): events_checked, repeat_remover, events_unique, event_time_buffer, tracking_windowed, zone_mapper; critical: delivery_mart=high. Score 7.</p>
+<p class="clamp1"><b>Still open:</b> Not settled: Change 98e4caa caused the incident: Rename a local variable in parcel_rules</p><p><a href="#open">4 open point(s)</a></p></div>
+<div class="card">
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (code)</h2>
+<p class="clamp2">Let parcel_rules accept both the old and the new field name and map them to one column. Remove the old name when no producer sends it.</p>
+<p class="clamp1"><b>This fix covers the first fault only. A separate fault needs its own fix: event_time_buffer (change 2487371).</b></p><p class="clamp1"><b>Recovery:</b> Recover 5376 rejected records at parcel_rules. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from parcel_events.</p>
+<p><a href="#fix">Risks, validation and rollback</a></p>
+</div>
+</div>
+<div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
+<div class="row">
+<input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
+<input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
+<input class="pick" type="radio" name="pick" id="c2"><label class="button" for="c2">Investigate more</label>
+<span class="soft">Pick one to see the command that records it, or run <code>greengap serve</code> to decide on the page.</span>
+<pre class="command k0">greengap decide INC-F3C4B APPROVE --by &#39;YOUR NAME&#39; --package 9506a74a081a --out heldout6/o21</pre>
+<pre class="command k1">greengap decide INC-F3C4B REJECT --by &#39;YOUR NAME&#39; --package 9506a74a081a --out heldout6/o21</pre>
+<pre class="command k2">greengap decide INC-F3C4B REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 9506a74a081a --out heldout6/o21</pre>
+</div>
+</div>
+</section>
+
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
+<p><b>This fix covers the first fault only. A separate fault needs its own fix: event_time_buffer (change 2487371).</b></p><h3>Stop the leak: NOT APPLIED</h3>
+<p>Let parcel_rules accept both the old and the new field name and map them to one column. Remove the old name when no producer sends it.</p>
+<p>Type: code. Repository: not known. File: not known.</p>
+<p>No diff: the incident data does not hold the change&#39;s own diff, and only exact reversals are drafted.</p>
+<p>Affected components: tracking_intake, parcel_events, parcel_rules, events_checked, repeat_remover, events_unique, event_time_buffer, tracking_windowed, zone_mapper, scans_enriched, promise_writer, delivery_mart, hub_planning_sheet, customer_tracking_page</p>
+<div class="grid"><div><h3>Risks</h3><ul><li>If both names arrive with different values, the wrong one could win. Decide which has priority.</li><li>Supporting both names becomes permanent if nobody removes the old one.</li></ul></div><div><h3>Validation</h3><ul><li>Try the fix on a copy of the affected input, away from production.</li><li>Records in the old form and in the new form both pass through parcel_rules in a test.</li><li>The rejected count returns to its usual level.</li><li>The ledger balances at parcel_rules on the next run, with less than 0.5% of its input unexplained.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Return parcel_rules to the previous mapping. Records in the new form will be rejected again, so keep the rejected records.</li></ul>
+<p>Evidence: <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></p>
+<h3>Fix for the separate fault in event_time_buffer: NOT APPLIED</h3>
+<p>Revert change 2487371 in event_time_buffer, then roll it forward again once the problem is corrected.</p><pre>--- a/jobs/event_time_buffer.yaml
++++ b/jobs/event_time_buffer.yaml
+@@ -2,5 +2,5 @@
+ source: events_unique
+ target: tracking_windowed
+ window: 60m
+-allowed_lateness: 1m
++allowed_lateness: 45m
+ parallelism: 4
+</pre><h3>Recover the data: NOT APPLIED</h3>
+<ol><li>Wait until the fix is live and confirmed. The affected time runs from 2026-06-21 20:04:00Z until the fix is live.</li><li>Recover 5376 rejected records at parcel_rules. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from parcel_events.</li><li>Merge the recovered records of parcel_rules into the destination on the business key. Do not append them.</li><li>Recover 7485 late records at event_time_buffer. They were dropped and not stored, so read them again from events_unique.</li><li>Merge the recovered records of event_time_buffer into the destination on the business key. Do not append them.</li><li>Rerun what depends on it, in this order: events_checked, repeat_remover, events_unique, event_time_buffer, tracking_windowed, zone_mapper, scans_enriched, promise_writer, delivery_mart, hub_planning_sheet.</li></ol>
+<div class="grid"><div><h3>Risks</h3><ul><li>Nothing in the incident data shows that parcel_rules can be rerun safely, so a rerun could add records twice.</li><li>Reports built from the affected time will change. Tell the people who use them.</li></ul></div><div><h3>Validation</h3><ul><li>The recovery accounts for all 12861 affected records found so far, plus any from runs after this analysis.</li><li>The ledger balances at parcel_rules on the next run, with less than 0.5% of its input unexplained.</li><li>No business key appears twice in the destination for the affected time.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Keep a copy of the affected destination data before the first write.</li><li>If the counts do not match, restore that copy and delete the staging data.</li></ul>
+<p>Evidence: <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></p>
+</details>
+
+<details id="confidence" open><summary>Confidence: High <span class="about">Why it is this sure</span></summary>
+<p>Fixed rules set this level. The model does not rate itself.</p>
+<ol><li>Start at Low.</li><li>Raise to Medium: 3 independent source types agree (changes, logs, run records).</li><li>The ledger explains the loss: 0% is unexplained.</li><li>Raise to High: change 36761d2 fits on location, timing and size.</li><li>Result: High.</li></ol>
+</details>
+
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
+<h3>Open points</h3><ul><li>Not settled: Change 98e4caa caused the incident: Rename a local variable in parcel_rules</li></ul><h3>Could not check</h3><ul><li>no alerts provided</li><li>no metrics provided</li><li>Change 98e4caa could not be cleared or confirmed: it touches parcel_rules, where the fault first shows; it was made at 2026-06-19 18:00:00Z, but a healthy run started later, at 2026-06-21 19:04:00Z; nothing we have links this change to a number of records</li></ul></details>
+
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
+<table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
+<tr><td>H1</td><td>confirmed</td><td>Change 36761d2 caused the incident: Rename hub_code to depot_code in the event schema. Effect: 5376 of 30686 records missing or in excess at parcel_rules</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></td><td></td></tr>
+<tr><td>H2</td><td>open</td><td>Change 98e4caa caused the incident: Rename a local variable in parcel_rules</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td><td></td></tr>
+<tr><td>H3</td><td>rejected</td><td>Change 2487371 caused the incident: Lower allowed_lateness from 45m to 1m</td><td></td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+<tr><td>H4</td><td>rejected</td><td>Change 7ee293f caused the incident: Rename a local variable in promise_writer</td><td></td><td><a href="#EV-CHANGE-0004">EV-CHANGE-0004</a></td></tr>
+</table>
+</details>
+
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
+<p><b>Root cause</b> in tracking_intake (change 36761d2): Rename hub_code to depot_code in the event schema. Effect: 5376 of 30686 records missing or in excess at parcel_rules <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></p><p><b>Another fault</b> at the same time: event_time_buffer has a second, separate fault, 7485 records affected. Cause: change 2487371: Lower allowed_lateness from 45m to 1m (it touches event_time_buffer, where the fault first shows; it was made 35 minutes before the onset at 2026-06-21 20:08:00Z; it changes the late step, which accounts for 7485 of 7485 records) <a href="#EV-OTHERFAULT-0001">EV-OTHERFAULT-0001</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a> <a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></p><ol><li>change 36761d2: Rename hub_code to depot_code in the event schema → 5376 of 30686 records missing or in excess at parcel_rules <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></li><li>parcel_rules → downstream: events_checked, repeat_remover, events_unique, event_time_buffer, tracking_windowed <a href="#EV-LINEAGE-0001">EV-LINEAGE-0001</a></li></ol>
+<h3>Symptoms</h3>
+<ul><li>parcel_rules: 5376 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></li><li>event_time_buffer: 7485 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></li></ul>
+</details>
+
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
+<table><tr><td>2026-06-19 18:00:00Z</td><td>change 98e4caa: Rename a local variable in parcel_rules</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td>2026-06-21 19:32:00Z</td><td>change 36761d2: Rename hub_code to depot_code in the event schema</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td>2026-06-21 20:03:00Z</td><td>first new error in parcel_rules</td><td><a href="#EV-ERROR-0001">EV-ERROR-0001</a></td></tr>
+<tr><td>2026-06-21 20:04:00Z</td><td>first abnormal run at parcel_rules</td><td><a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></td></tr>
+<tr><td>2026-06-21 20:05:00Z</td><td>first new error in event_time_buffer</td><td><a href="#EV-ERROR-0002">EV-ERROR-0002</a></td></tr>
+<tr><td>2026-06-21 21:08:00Z</td><td>first new error in event_time_buffer</td><td><a href="#EV-ERROR-0003">EV-ERROR-0003</a></td></tr>
+<tr><td>2026-06-21 22:04:00Z</td><td>first new error in event_time_buffer</td><td><a href="#EV-ERROR-0004">EV-ERROR-0004</a></td></tr>
+<tr><td>2026-06-21 23:07:00Z</td><td>first new error in event_time_buffer</td><td><a href="#EV-ERROR-0005">EV-ERROR-0005</a></td></tr>
+<tr><td>2026-06-22 00:00:00Z</td><td>signal raised</td><td><a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></td></tr>
+</table>
+</details>
+
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
+<table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>36761d2</b> (schema, 2026-06-21 19:32:00Z)<br>Rename hub_code to depot_code in the event schema</td><td>prime suspect</td><td>yes</td><td>yes</td><td>yes</td><td>it touches tracking_intake, upstream of parcel_rules; it was made 32 minutes before the onset at 2026-06-21 20:04:00Z; log lines naming hub_code account for 5218 of 5376 records</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td><b>98e4caa</b> (commit, 2026-06-19 18:00:00Z)<br>Rename a local variable in parcel_rules</td><td>unknown</td><td>yes</td><td>unknown</td><td>unknown</td><td>it touches parcel_rules, where the fault first shows; it was made at 2026-06-19 18:00:00Z, but a healthy run started later, at 2026-06-21 19:04:00Z; nothing we have links this change to a number of records</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td><b>2487371</b> (config, 2026-06-21 19:33:00Z)<br>Lower allowed_lateness from 45m to 1m</td><td>cleared</td><td>no</td><td>yes</td><td>unknown</td><td>it touches event_time_buffer, which is not parcel_rules or upstream of it</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+<tr><td><b>7ee293f</b> (commit, 2026-06-20 10:00:00Z)<br>Rename a local variable in promise_writer</td><td>cleared</td><td>no</td><td>unknown</td><td>unknown</td><td>it touches promise_writer, which is not parcel_rules or upstream of it</td><td><a href="#EV-CHANGE-0004">EV-CHANGE-0004</a></td></tr>
+</table>
+</details>
+
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
+<p>divergent. </p>
+<table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
+<tr><td>tracking_intake</td><td>balanced</td><td>30,686</td><td>30,686</td><td></td><td>0</td><td></td></tr>
+<tr><td>parcel_rules</td><td>logged loss</td><td>30,686</td><td>25,310</td><td>rejected 5,376</td><td>0</td><td>rejected rate is 17.47%, baseline median is 0.52%; rejected rate is 17.58%, baseline median is 0.52%; rejected rate is 17.50%, baseline median is 0.52%; rejected rate is 17.54%, baseline median is 0.52%</td></tr>
+<tr><td>repeat_remover</td><td>balanced</td><td>25,310</td><td>24,935</td><td>dedup removed 375</td><td>0</td><td>dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline</td></tr>
+<tr><td>event_time_buffer</td><td>logged loss</td><td>24,935</td><td>17,450</td><td>late 7,485</td><td>0</td><td>late rate is 30.02%, baseline median is 0.14%; late rate is 30.02%, baseline median is 0.14%; late rate is 30.01%, baseline median is 0.14%; late rate is 30.02%, baseline median is 0.14%</td></tr>
+<tr><td>zone_mapper</td><td>balanced</td><td>17,450</td><td>17,209</td><td>filtered 241</td><td>0</td><td>filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline</td></tr>
+<tr><td>promise_writer</td><td>balanced</td><td>17,209</td><td>17,209</td><td></td><td>0</td><td></td></tr>
+</table>
+</details>
+
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
+<h3>Signs of a real incident</h3><ul><li>parcel_rules: 5376 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></li><li>event_time_buffer: 7485 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></li></ul>
+<h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
+<h3>Alert groups</h3><ul><li>No alerts were provided.</li></ul>
+</details>
+
+
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
+<div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-monitor</span><pre>2026-06-22T00:00:00Z row_count: delivery_mart looks incomplete compared with scanner_topic [signal time 2026-06-22 00:00:00Z]</pre></div>
+<div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 157 to 175</span><pre>tracking_intake: status balanced; in=30686 out=30686 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 7709.5, median out 7709.5</pre></div>
+<div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 158 to 176</span><pre>parcel_rules: status logged_loss; in=30686 out=25310 rejected=5376 missing=5376 unexplained=0 abnormal=5376; runs checked 4, abnormal 4; onset 2026-06-21 20:04:00Z; baseline of 20 runs, median in 7709.5, median out 7671.5; rejected rate is 17.47%, baseline median is 0.52%; rejected rate is 17.58%, baseline median is 0.52%; rejected rate is 17.50%, baseline median is 0.52%; rejected rate is 17.54%, baseline median is 0.52%</pre></div>
+<div class="evidence" id="EV-LEDGER-0003"><b>EV-LEDGER-0003</b> <span class="soft">runs.jsonl, line 159 to 177</span><pre>repeat_remover: status balanced; in=25310 out=24935 dedup_removed=375 missing=375 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 7671.5, median out 7559.5; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0004"><b>EV-LEDGER-0004</b> <span class="soft">runs.jsonl, line 160 to 178</span><pre>event_time_buffer: status logged_loss; in=24935 out=17450 late=7485 missing=7485 unexplained=0 abnormal=7485; runs checked 4, abnormal 4; onset 2026-06-21 20:08:00Z; baseline of 20 runs, median in 7559.5, median out 7548.5; late rate is 30.02%, baseline median is 0.14%; late rate is 30.02%, baseline median is 0.14%; late rate is 30.01%, baseline median is 0.14%; late rate is 30.02%, baseline median is 0.14%</pre></div>
+<div class="evidence" id="EV-LEDGER-0005"><b>EV-LEDGER-0005</b> <span class="soft">runs.jsonl, line 161 to 179</span><pre>zone_mapper: status balanced; in=17450 out=17209 filtered=241 missing=241 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 7548.5, median out 7432; unusual input volume: about 4381 records per run, baseline 7465.5; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0006"><b>EV-LEDGER-0006</b> <span class="soft">runs.jsonl, line 162 to 180</span><pre>promise_writer: status balanced; in=17209 out=17209 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 7432, median out 7432; unusual input volume: about 4316 records per run, baseline 7363</pre></div>
+<div class="evidence" id="EV-ERROR-0001"><b>EV-ERROR-0001</b> <span class="soft">logs/parcel_rules.log, line 7</span><pre>WARN seen 4 time(s) in the window (first 2026-06-21 20:03:00Z, last 2026-06-21 23:05:00Z), 0 before it. Example: [2026-06-21 20:03:00,221] WARN [parcel_rules] 1323 rows rejected: required field hub_code is missing</pre></div>
+<div class="evidence" id="EV-ERROR-0002"><b>EV-ERROR-0002</b> <span class="soft">logs/event_time_buffer.log, line 7</span><pre>WARN seen 1 time(s) in the window (first 2026-06-21 20:05:00Z, last 2026-06-21 20:05:00Z), 0 before it. Example: [2026-06-21 20:05:00,582] WARN [event_time_buffer] dropped 1887 late events (max delay 21m)</pre></div>
+<div class="evidence" id="EV-ERROR-0003"><b>EV-ERROR-0003</b> <span class="soft">logs/event_time_buffer.log, line 10</span><pre>WARN seen 1 time(s) in the window (first 2026-06-21 21:08:00Z, last 2026-06-21 21:08:00Z), 0 before it. Example: [2026-06-21 21:08:00,393] WARN [event_time_buffer] dropped 1803 late events (max delay 28m)</pre></div>
+<div class="evidence" id="EV-ERROR-0004"><b>EV-ERROR-0004</b> <span class="soft">logs/event_time_buffer.log, line 13</span><pre>WARN seen 1 time(s) in the window (first 2026-06-21 22:04:00Z, last 2026-06-21 22:04:00Z), 0 before it. Example: [2026-06-21 22:04:00,535] WARN [event_time_buffer] dropped 1855 late events (max delay 36m)</pre></div>
+<div class="evidence" id="EV-ERROR-0005"><b>EV-ERROR-0005</b> <span class="soft">logs/event_time_buffer.log, line 16</span><pre>WARN seen 1 time(s) in the window (first 2026-06-21 23:07:00Z, last 2026-06-21 23:07:00Z), 0 before it. Example: [2026-06-21 23:07:00,463] WARN [event_time_buffer] dropped 1908 late events (max delay 20m)</pre></div>
+<div class="evidence" id="EV-SLA-0001"><b>EV-SLA-0001</b> <span class="soft">sla</span><pre>SLA unknown: no SLA was provided</pre></div>
+<div class="evidence" id="EV-LATE-0001"><b>EV-LATE-0001</b> <span class="soft">freshness</span><pre>7485 late record(s), outcome dropped; max delay 21 minutes at logs/event_time_buffer.log:7, max delay 28 minutes at logs/event_time_buffer.log:10, max delay 36 minutes at logs/event_time_buffer.log:13, max delay 20 minutes at logs/event_time_buffer.log:16, allowed_lateness 45 minutes at repo_snapshot/changes/2487371.diff:7, allowed_lateness 1 minutes at repo_snapshot/changes/2487371.diff:8, allowed_lateness 1 minutes at repo_snapshot/jobs/event_time_buffer.yaml:1</pre></div>
+<div class="evidence" id="EV-CHANGE-0001"><b>EV-CHANGE-0001</b> <span class="soft">changes.jsonl, line 3</span><pre>36761d2 at 2026-06-21 19:32:00Z: Rename hub_code to depot_code in the event schema [prime_suspect; location yes, timing yes, size yes; it touches tracking_intake, upstream of parcel_rules; it was made 32 minutes before the onset at 2026-06-21 20:04:00Z; log lines naming hub_code account for 5218 of 5376 records]</pre></div>
+<div class="evidence" id="EV-LOG-0001"><b>EV-LOG-0001</b> <span class="soft">logs/parcel_rules.log, line 7</span><pre>[2026-06-21 20:03:00,221] WARN [parcel_rules] 1323 rows rejected: required field hub_code is missing</pre></div>
+<div class="evidence" id="EV-LOG-0002"><b>EV-LOG-0002</b> <span class="soft">logs/parcel_rules.log, line 11</span><pre>[2026-06-21 21:05:00,531] WARN [parcel_rules] 1262 rows rejected: required field hub_code is missing</pre></div>
+<div class="evidence" id="EV-LOG-0003"><b>EV-LOG-0003</b> <span class="soft">logs/parcel_rules.log, line 15</span><pre>[2026-06-21 22:09:00,679] WARN [parcel_rules] 1296 rows rejected: required field hub_code is missing</pre></div>
+<div class="evidence" id="EV-LOG-0004"><b>EV-LOG-0004</b> <span class="soft">logs/parcel_rules.log, line 17</span><pre>[2026-06-21 23:05:00,601] WARN [parcel_rules] 1337 rows rejected: required field hub_code is missing</pre></div>
+<div class="evidence" id="EV-CHANGE-0002"><b>EV-CHANGE-0002</b> <span class="soft">changes.jsonl, line 1</span><pre>98e4caa at 2026-06-19 18:00:00Z: Rename a local variable in parcel_rules [unknown; location yes, timing unknown, size unknown; it touches parcel_rules, where the fault first shows; it was made at 2026-06-19 18:00:00Z, but a healthy run started later, at 2026-06-21 19:04:00Z; nothing we have links this change to a number of records]</pre></div>
+<div class="evidence" id="EV-CHANGE-0003"><b>EV-CHANGE-0003</b> <span class="soft">changes.jsonl, line 4</span><pre>2487371 at 2026-06-21 19:33:00Z: Lower allowed_lateness from 45m to 1m [cleared; location no, timing yes, size unknown; it touches event_time_buffer, which is not parcel_rules or upstream of it]
+Lines removed (-) and added (+) by this change:
+-allowed_lateness: 45m
++allowed_lateness: 1m</pre></div>
+<div class="evidence" id="EV-CHANGE-0004"><b>EV-CHANGE-0004</b> <span class="soft">changes.jsonl, line 2</span><pre>7ee293f at 2026-06-20 10:00:00Z: Rename a local variable in promise_writer [cleared; location no, timing unknown, size unknown; it touches promise_writer, which is not parcel_rules or upstream of it]</pre></div>
+<div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>15 components from lineage data; fault first shows at parcel_rules; upstream [&#39;parcel_events&#39;, &#39;tracking_intake&#39;, &#39;scanner_topic&#39;]; downstream 11: [&#39;events_checked&#39;, &#39;repeat_remover&#39;, &#39;events_unique&#39;, &#39;event_time_buffer&#39;, &#39;tracking_windowed&#39;, &#39;zone_mapper&#39;, &#39;scans_enriched&#39;, &#39;promise_writer&#39;, &#39;delivery_mart&#39;, &#39;hub_planning_sheet&#39;, &#39;customer_tracking_page&#39;]</pre></div>
+<div class="evidence" id="EV-OTHERFAULT-0001"><b>EV-OTHERFAULT-0001</b> <span class="soft">runs.jsonl</span><pre>event_time_buffer, 7485 records affected. Cause: change 2487371: Lower allowed_lateness from 45m to 1m (it touches event_time_buffer, where the fault first shows; it was made 35 minutes before the onset at 2026-06-21 20:08:00Z; it changes the late step, which accounts for 7485 of 7485 records)</pre></div>
+</details>
+
+<details id="trace"><summary>Trace: 13 steps <span class="about">Each step GreenGap took</span></summary>
+<table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;INC-F3C4B&#34;, &#34;bundle_hash&#34;: &#34;369838619d5ed2a17622811fd47597936e3deaadc8c831024744be3e9b2e5a63&#34;, &#34;content_hash&#34;: &#34;152289beddd9a08f8a986b51e7f3ec624a2e039be4fa2dfedce6d993b13476a3&#34;, &#34;provider&#34;: &#34;none&#34;, &#34;model&#34;: null, &#34;version&#34;: &#34;0.2.0&#34;, &#34;quick&#34;: false}</code></td></tr>
+<tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;parcel_rules: 5376 records missing or in excess (logged_loss)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0002&#34;]}, {&#34;text&#34;: &#34;event_time_buffer: 7485 records missing or in excess (logged_loss)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0004&#34;]}], &#34;false_alarm_signs&#34;: [], &#34;notes&#34;: [], &#34;first_affected_component&#34;: &#34;parcel_rules&#34;, &#34;onset&#34;: &#34;2026-06-21 20:04:00Z&#34;, &#34;domain&#34;: &#34;schema_cont [cut]</code></td></tr>
+<tr><td>3</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the model is switched off&#34;}</code></td></tr>
+<tr><td>4</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;statement&#34;: &#34;Change 36761d2 caused the incident: Rename hub_code to depot_code in the event schema. Effect: 5376 of 30686 records missing or in excess at parcel_rules&#34;}</code></td></tr>
+<tr><td>5</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;status&#34;: &#34;confirmed&#34;, &#34;evidence_for&#34;: [&#34;EV-CHANGE-0001&#34;, &#34;EV-LOG-0001&#34;, &#34;EV-LOG-0002&#34;, &#34;EV-LOG-0003&#34;, &#34;EV-LOG-0004&#34;, &#34;EV-LEDGER-0002&#34;], &#34;evidence_against&#34;: []}</code></td></tr>
+<tr><td>6</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;statement&#34;: &#34;Change 98e4caa caused the incident: Rename a local variable in parcel_rules&#34;}</code></td></tr>
+<tr><td>7</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;statement&#34;: &#34;Change 2487371 caused the incident: Lower allowed_lateness from 45m to 1m&#34;}</code></td></tr>
+<tr><td>8</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0003&#34;]}</code></td></tr>
+<tr><td>9</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H4&#34;, &#34;statement&#34;: &#34;Change 7ee293f caused the incident: Rename a local variable in promise_writer&#34;}</code></td></tr>
+<tr><td>10</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H4&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0004&#34;]}</code></td></tr>
+<tr><td>11</td><td>diagnosis</td><td><code>{&#34;decided_by&#34;: &#34;rules&#34;, &#34;confidence&#34;: &#34;High&#34;, &#34;abstain&#34;: false, &#34;rule_trace&#34;: [&#34;Start at Low.&#34;, &#34;Raise to Medium: 3 independent source types agree (changes, logs, run records).&#34;, &#34;The ledger explains the loss: 0% is unexplained.&#34;, &#34;Raise to High: change 36761d2 fits on location, timing and size.&#34;, &#34;Result: High.&#34;], &#34;guards&#34;: [{&#34;guard&#34;: &#34;coverage&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;every type of evidence  [cut]</code></td></tr>
+<tr><td>12</td><td>remediation</td><td><code>{&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;playbook&#34;: &#34;schema_contract_change&#34;, &#34;caution&#34;: &#34;This fix covers the first fault only. A separate fault needs its own fix: event_time_buffer (change 2487371).&#34;, &#34;recommended_decision&#34;: &#34;APPROVE&#34;, &#34;stop_the_leak&#34;: {&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;type&#34;: &#34;code&#34;, &#34;repo&#34;: null, &#34;file&#34;: null, &#34;change_summary&#34;: &#34;Let parcel_rules accept both the old and the new field name and map the [cut]</code></td></tr>
+<tr><td>13</td><td>run end</td><td><code>{&#34;usage&#34;: {&#34;llm_calls&#34;: 0, &#34;tool_calls&#34;: 0, &#34;tokens_in&#34;: 0, &#34;tokens_out&#34;: 0, &#34;agent_seconds&#34;: 0.0, &#34;wall_clock_s&#34;: 0.2}, &#34;bundle_hash&#34;: &#34;369838619d5ed2a17622811fd47597936e3deaadc8c831024744be3e9b2e5a63&#34;, &#34;unchanged&#34;: true}</code></td></tr>
+</table>
+<p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
+</details>
+
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
+<p>Decided by fixed rules, because the model is switched off. Mode: no llm. Provider: none.</p>
+<p>0 model calls, 0 tool calls, 0 tokens in, 0 tokens out, 0.2 seconds.</p>
+<p>Incident files unchanged. Hash before: <code>369838619d5ed2a17622811fd47597936e3deaadc8c831024744be3e9b2e5a63</code>. After: <code>369838619d5ed2a17622811fd47597936e3deaadc8c831024744be3e9b2e5a63</code>.</p>
+<p>Blocked actions: 0.</p>
+<h3>Checks on the diagnosis</h3>
+<ul><li>coverage: passed, every type of evidence was read</li><li>grounding: passed, the conclusion cites real evidence, and its numbers appear there</li><li>consistency: passed, the verdict, the hypotheses and the root cause agree</li><li>change: passed, the change it names is real, was not cleared and is connected to the effect</li><li>upstream: passed, the root cause is at or upstream of the place where the fault first shows</li><li>suspect: passed, no strong suspect was ignored or left undecided</li></ul>
+<p>Masked values: name 4.</p>
+<p>GreenGap 0.2.0, 2026-12-29T16:37:01+00:00. Package <code>9506a74a081a49ce1642539af4e08d26b087a208d91d58cca274287e3af6f30d</code>. <a href="package.json">package.json</a></p>
+</details>
+</main>
+</body>
+</html>

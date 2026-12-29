@@ -1,0 +1,12 @@
+--- a/lib/weight_guard.js
++++ b/lib/weight_guard.js
+@@ -1,8 +1,7 @@
+ // parcels above the product limit of 31.5 kg go to freight, not to labels
+ const LIMITS = {
+   minGrams: 1,
+-  maxGrams: 31500,
+-  satchelMaxGrams: 5000,
++  maxGrams: 3150,
+ };
+ 
+ function check(req) {

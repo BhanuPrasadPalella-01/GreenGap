@@ -1,0 +1,10 @@
+--- a/claims/scoring.ini
++++ b/claims/scoring.ini
+@@ -2,6 +2,6 @@
+ model = claims-gbm-7
+ source = claims_photo
+ target = claims_scored
+-threads = 4
++threads = 6
+ ; low scores are kept and only flagged
+ drop_low_scores = no

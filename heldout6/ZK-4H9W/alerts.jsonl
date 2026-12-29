@@ -1,0 +1,1 @@
+{"id": "A-7719", "ts": "2026-03-11T15:20:00Z", "source": "grafana", "name": "dock plan rows low", "severity": "high", "component": "dock_plan_load", "message": "dock_plan has 40% fewer legs than the same hour yesterday", "status": "open"}

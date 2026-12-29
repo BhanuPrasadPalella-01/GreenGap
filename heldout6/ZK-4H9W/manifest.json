@@ -1,0 +1,23 @@
+{
+  "incident_id": "ZK-4H9W",
+  "signal": {
+    "type": "row_count",
+    "source": "grafana",
+    "message": "dock_plan has far fewer trailer legs than usual",
+    "ts": "2026-03-11T18:30:00Z"
+  },
+  "window": {
+    "start": "2026-03-11T13:00:00Z",
+    "end": "2026-03-11T18:30:00Z"
+  },
+  "business": {
+    "unit": "trailer_manifests",
+    "sla": {
+      "completeness_pct": 98.0
+    },
+    "criticality": {
+      "dock_plan": "high",
+      "toll_costs": "medium"
+    }
+  }
+}

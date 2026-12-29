@@ -1,0 +1,20 @@
+{
+  "incident_id": "UA-8M2G",
+  "signal": {
+    "type": "volume",
+    "source": "trend-check",
+    "message": "daily_stops is 73% below the usual Thursday",
+    "ts": "2026-05-15T03:00:00Z"
+  },
+  "window": {
+    "start": "2026-05-14T00:00:00Z",
+    "end": "2026-05-15T03:00:00Z"
+  },
+  "business": {
+    "unit": "delivery_stops",
+    "sla": {},
+    "criticality": {
+      "daily_stops": "medium"
+    }
+  }
+}

@@ -1,0 +1,585 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "WU-X1UD",
+  "generated_at": "2026-12-29T16:37:05+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "11538 of 89904 parcels went missing at scans_good (scan_validate to status_build). The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV2",
+    "severity_justification": "11538 parcels affected (records missing or in excess, 12.8% of input); SLA met: completeness is 100.00%, target 99% (met); 3 downstream component(s): parcel_status, merchant_export, merchant_files. Score 5.",
+    "first_affected_component": "status_build",
+    "onset": "2026-10-28 19:20:07Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "scans_good (scan_validate to status_build): 11538 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      }
+    ],
+    "false_alarm_signs": [
+      {
+        "text": "all 2 metric(s) with a baseline stayed inside their usual range",
+        "evidence": [
+          "EV-METRIC-0001",
+          "EV-METRIC-0002"
+        ]
+      }
+    ],
+    "notes": [],
+    "domain_scores": {}
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "scans_good (scan_validate to status_build)",
+    "abnormal_records": 11538,
+    "unexplained_pct_before_attribution": 100.0,
+    "notes": [
+      "‮\u0000x: no run inside the incident window"
+    ],
+    "hops": [
+      {
+        "name": "gate_scan_load",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 78723,
+        "n_out": 78723,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 5,
+          "median_in": 82612,
+          "median_out": 82612
+        },
+        "volume": {
+          "median_in": 78723,
+          "baseline_median_in": 82612,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            37,
+            37
+          ]
+        ]
+      },
+      {
+        "name": "scan_validate",
+        "kind": "job",
+        "status": "unknown",
+        "statuses": [
+          "unknown"
+        ],
+        "n_in": 78723,
+        "n_out": null,
+        "logged": {
+          "rejected": 357
+        },
+        "missing": null,
+        "unexplained": null,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 357
+        },
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 7,
+          "median_in": 82612,
+          "median_out": 82291
+        },
+        "volume": {
+          "median_in": 78723,
+          "baseline_median_in": 82612,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "input or output count is missing, so unlogged loss cannot be checked"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            38,
+            38
+          ]
+        ]
+      },
+      {
+        "name": "scans_good (scan_validate to status_build)",
+        "kind": "transfer",
+        "status": "unlogged_leak",
+        "statuses": [
+          "unlogged_leak"
+        ],
+        "n_in": 89904,
+        "n_out": 78366,
+        "logged": {},
+        "missing": 11538,
+        "unexplained": 11538,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 1,
+        "onset": "2026-10-28 19:20:07Z",
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {},
+        "volume": {},
+        "notes": [],
+        "between": [
+          "scan_validate",
+          "status_build"
+        ],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            30,
+            30
+          ],
+          [
+            39,
+            39
+          ]
+        ]
+      },
+      {
+        "name": "status_build",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 78366,
+        "n_out": 78366,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 5,
+          "median_in": 82291,
+          "median_out": 82291
+        },
+        "volume": {
+          "median_in": 78366,
+          "baseline_median_in": 82291,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            39,
+            39
+          ]
+        ]
+      },
+      {
+        "name": "merchant_export",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 78111,
+        "n_out": 78111,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 6,
+          "median_in": 81681.0,
+          "median_out": 81681.0
+        },
+        "volume": {
+          "median_in": 78111,
+          "baseline_median_in": 81681.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "mx-204",
+      "ts": "2026-10-28 18:20:00Z",
+      "type": "deploy",
+      "components": [
+        "merchant_export"
+      ],
+      "summary": "merchant_export 2.0.4: send the file name in the mail subject",
+      "fit": {
+        "location": "no",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches merchant_export, which is not status_build or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change mx-204 caused the incident: merchant_export 2.0.4: send the file name in the mail subject",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "H2",
+      "statement": "The cause is unknown. What is known: 11538 of 89904 records missing or in excess at scans_good (scan_validate to status_build)",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0003"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-10-28 19:20:07Z",
+      "event": "first abnormal run at scans_good (scan_validate to status_build)",
+      "evidence": [
+        "EV-LEDGER-0003"
+      ]
+    },
+    {
+      "ts": "2026-10-28 20:32:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "scans_good (scan_validate to status_build): 11538 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 100.0,
+    "uncertainties": [
+      "Not settled: The cause is unknown. What is known: 11538 of 89904 records missing or in excess at scans_good (scan_validate to status_build)",
+      "100% of the affected records have no explanation yet."
+    ],
+    "could_not_check": [
+      "no alerts provided"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at status_build.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "status_build",
+        "parcel_status",
+        "merchant_export",
+        "merchant_files"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at scans_good (scan_validate to status_build) on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0003"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-10-28 19:20:07Z until the fix is live.",
+        "Recover 11538 records that disappeared at scans_good (scan_validate to status_build) without a log entry. Read the affected time again from scans_good into a staging table, and compare keys to find them.",
+        "Merge the recovered records of scans_good (scan_validate to status_build) into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: parcel_status, merchant_export, merchant_files."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that status_build can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 11538 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at scans_good (scan_validate to status_build) on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0003"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [
+    {
+      "source": "runs.jsonl",
+      "line": 10,
+      "pattern": "hidden_unicode",
+      "text": "‮\u0000x"
+    }
+  ],
+  "masking_summary": {
+    "name": 1
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "089b5d8e851509edb334ca5b2ba28a99d894bc80cd820d84ee98fd62af0271f7",
+    "bundle_hash_after": "089b5d8e851509edb334ca5b2ba28a99d894bc80cd820d84ee98fd62af0271f7",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "merchant-care",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-10-28T20:32:00Z complaint: merchant 30871 says that 214 parcels are missing from the daily file [signal time 2026-10-28 20:32:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        37,
+        37
+      ],
+      "excerpt_masked": "gate_scan_load: status balanced; in=78723 out=78723 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 5 runs, median in 82612, median out 82612"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        38,
+        38
+      ],
+      "excerpt_masked": "scan_validate: status unknown; in=78723 out=None rejected=357 missing=None unexplained=None abnormal=0; runs checked 1, abnormal 0; baseline of 7 runs, median in 82612, median out 82291; rejected is inside its baseline; no code or config was available to confirm that it is declared; input or output count is missing, so unlogged loss cannot be checked"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        30,
+        39
+      ],
+      "excerpt_masked": "scans_good (scan_validate to status_build): status unlogged_leak; in=89904 out=78366 missing=11538 unexplained=11538 abnormal=11538; runs checked 1, abnormal 1; onset 2026-10-28 19:20:07Z"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        39,
+        39
+      ],
+      "excerpt_masked": "status_build: status balanced; in=78366 out=78366 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 5 runs, median in 82291, median out 82291"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "merchant_export: status balanced; in=78111 out=78111 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 6 runs, median in 81681, median out 81681"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "gate_scans",
+      "path": "metrics.csv",
+      "lines": [
+        20,
+        20
+      ],
+      "excerpt_masked": "gate_scans merchant_30871_parcels: furthest value 1486, normal range 1309.61 to 1754.39 from 9 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-METRIC-0002",
+      "kind": "METRIC",
+      "source": "merchant_export",
+      "path": "metrics.csv",
+      "lines": [
+        21,
+        21
+      ],
+      "excerpt_masked": "merchant_export merchant_30871_parcels: furthest value 1486, normal range 1309.61 to 1754.39 from 9 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: completeness is 100.00%, target 99% (met)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "mx-204 at 2026-10-28 18:20:00Z: merchant_export 2.0.4: send the file name in the mail subject [cleared; location no, timing yes, size unknown; it touches merchant_export, which is not status_build or upstream of it]\nLines removed (-) and added (+) by this change:\n-    return 'Daily parcel file';\n+    return 'Daily parcel file ' . $f['name'];"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "10 components from lineage data; fault first shows at status_build; upstream ['scans_good', 'scan_validate', '\\u202e\\x00x', 'scans_day', 'gate_scans', 'gate_scan_load']; downstream 3: ['parcel_status', 'merchant_export', 'merchant_files']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

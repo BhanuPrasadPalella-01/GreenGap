@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QF-81TN: incident package</title>
+<style>:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
+@media (max-width: 860px) { details { overflow-x: auto; } .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
+</head>
+<body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
+<main>
+<section id="top">
+<div class="facts">
+<b>QF-81TN</b>
+<span class="status real">&#9650; Real incident</span>
+<span>Severity <b>SEV1</b></span>
+<span>Failure domain <b>sql transformation error</b></span>
+<span>First affected <b>attach_tariff_zone</b></span>
+<span>Confidence <b>Medium</b> <a href="#confidence">why</a></span>
+</div>
+<h1 class="clamp2">34537 extra charge lines appeared at attach_tariff_zone. Cause: change a07c3f5, Zone lookup reads depot_zone_history, needed for the 2025 reprocessing</h1>
+<div class="grid">
+<div class="card">
+<h2><i class="num">1</i> Records through attach_tariff_zone, 4 affected run(s)</h2>
+<div class="fall">
+<span class="clamp1">In</span><span class="track" title="In: 104,762"><i class="total" style="left:0.00%;width:75.21%"></i></span><span class="n">104,762</span><span class="soft clamp1"></span>
+<span class="clamp1">unexplained</span><span class="track" title="unexplained: 34,537"><i class="bad" style="left:75.21%;width:24.79%"></i></span><span class="n">34,537</span><span class="soft clamp1">surplus</span>
+<span class="clamp1">Out</span><span class="track" title="Out: 139,299"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">139,299</span><span class="soft clamp1"></span>
+</div>
+<p class="hops clamp1"><span class="soft">fetch_scans &#10003;</span> → <span class="soft">clean_scans &#10003;</span> → <b>attach_tariff_zone &#10007;</b> → <span class="soft">price_shipments &#10003;</span> → <span class="soft">publish_charges &#10003;</span> <a href="#ledger">All counts</a></p>
+</div>
+<div class="card">
+<h2><i class="num">2</i> Recent changes</h2>
+<div class="change unknown">
+<span class="tag bad-ink">Named as the cause</span>
+<span class="clamp1"><b>a07c3f5</b>: Zone lookup reads depot_zone_history, needed for the 2025 reprocessing</span>
+</div>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>4be19d0</b>: Add a column description for weight_g</span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>e51f8a2: March fuel surcharge, 6.5% to 6.9%</s></span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>90d2bb7: Shorten the feed timeout message</s></span>
+</div>
+<p><a href="#changes">Reasons</a></p></div>
+<div class="card">
+<h2><i class="num">3</i> Impact</h2>
+<p class="clamp3">34537 charge lines affected (records missing or in excess, 33.0% of input); SLA unknown: an SLA was provided but the data to check it was not; 6 downstream component(s): int.scans_zoned, price_shipments, mart.shipment_charges, publish_charges, export.charges_feed, billing_portal; critical: export.charges_feed=high, mart.shipment_charges=high. Score 7.</p>
+<p class="clamp1"><b>Still open:</b> Not settled: Change 4be19d0 caused the incident: Add a column description for weight_g</p><p><a href="#open">5 open point(s)</a></p></div>
+<div class="card">
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (code)</h2>
+<p class="clamp2">Revert change a07c3f5 in attach_tariff_zone, then roll it forward again once the problem is corrected.</p>
+<p class="clamp1"><b>Recovery:</b> Remove 34537 surplus records at attach_tariff_zone. List them by business key in a staging table, have someone check the list, and only then delete them.</p>
+<p><a href="#fix">Diff, risks, validation and rollback</a></p>
+</div>
+</div>
+<div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
+<div class="row">
+<input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
+<input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
+<input class="pick" type="radio" name="pick" id="c2"><label class="button" for="c2">Investigate more</label>
+<span class="soft">Pick one to see the command that records it, or run <code>greengap serve</code> to decide on the page.</span>
+<pre class="command k0">greengap decide QF-81TN APPROVE --by &#39;YOUR NAME&#39; --package 43cb9d549d53 --out heldout6/o22</pre>
+<pre class="command k1">greengap decide QF-81TN REJECT --by &#39;YOUR NAME&#39; --package 43cb9d549d53 --out heldout6/o22</pre>
+<pre class="command k2">greengap decide QF-81TN REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 43cb9d549d53 --out heldout6/o22</pre>
+</div>
+</div>
+</section>
+
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
+<h3>Stop the leak: NOT APPLIED</h3>
+<p>Revert change a07c3f5 in attach_tariff_zone, then roll it forward again once the problem is corrected.</p>
+<p>Type: code. Repository: not known. File: models/attach_tariff_zone.sql.</p>
+<p>This is the exact reverse of the recorded change. It was not run.</p>
+<pre>--- a/models/attach_tariff_zone.sql
++++ b/models/attach_tariff_zone.sql
+@@ -6,5 +6,5 @@
+     s.scanned_at,
+     d.tariff_zone
+ from stg.scans_clean s
+-left join ref.depot_zone_history d
++left join ref.depot_zone d
+     on d.depot_id = s.depot_id;
+</pre><p><b>Tried on a copy of the file</b></p><ul><li>Passed: The diff fits the current models/attach_tariff_zone.sql in exactly one place.</li></ul><p>Affected components: attach_tariff_zone, int.scans_zoned, price_shipments, mart.shipment_charges, publish_charges, export.charges_feed, billing_portal</p>
+<div class="grid"><div><h3>Risks</h3><ul><li>Reverting also removes any other improvement that was part of the same change.</li></ul></div><div><h3>Validation</h3><ul><li>Try the fix on a copy of the affected input, away from production.</li><li>Run the old and the corrected query on the same input and compare row counts and key totals.</li><li>A row-count test on attach_tariff_zone fails with the faulty query and passes with the corrected one.</li><li>The ledger balances at attach_tariff_zone on the next run, with less than 0.5% of its input unexplained.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Deploy the previous version of the query in attach_tariff_zone.</li></ul>
+<p>Evidence: <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a> <a href="#EV-CODE-0001">EV-CODE-0001</a></p>
+<h3>Recover the data: NOT APPLIED</h3>
+<ol><li>Wait until the fix is live and confirmed. The affected time runs from 2026-03-17 12:07:31Z until the fix is live.</li><li>Remove 34537 surplus records at attach_tariff_zone. List them by business key in a staging table, have someone check the list, and only then delete them.</li><li>Rerun what depends on it, in this order: int.scans_zoned, price_shipments, mart.shipment_charges, publish_charges, export.charges_feed, billing_portal.</li></ol>
+<div class="grid"><div><h3>Risks</h3><ul><li>Nothing in the incident data shows that attach_tariff_zone can be rerun safely, so a rerun could add records twice.</li><li>Reports built from the affected time will change. Tell the people who use them.</li><li>Deleting by the wrong key would remove real records.</li></ul></div><div><h3>Validation</h3><ul><li>The recovery accounts for all 34537 affected records found so far, plus any from runs after this analysis.</li><li>The ledger balances at attach_tariff_zone on the next run, with less than 0.5% of its input unexplained.</li><li>No business key appears twice in the destination for the affected time.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Keep a copy of the affected destination data before the first write.</li><li>If the counts do not match, restore that copy and delete the staging data.</li></ul>
+<p>Evidence: <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></p>
+</details>
+
+<details id="confidence" open><summary>Confidence: Medium <span class="about">Why it is this sure</span></summary>
+<p>Fixed rules set this level. The model does not rate itself.</p>
+<ol><li>Start at Low.</li><li>Raise to Medium: 2 independent source types agree (changes, run records).</li><li>Limit Medium: 100% of the affected records are unexplained, although change a07c3f5 edits a line that can cause this.</li><li>Limit Medium: nothing shows that a change is large enough to explain the loss.</li><li>Result: Medium.</li></ol>
+</details>
+
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
+<h3>Open points</h3><ul><li>Not settled: Change 4be19d0 caused the incident: Add a column description for weight_g</li><li>100% of the affected records have no explanation yet.</li></ul><h3>Could not check</h3><ul><li>no metrics provided</li><li>Change a07c3f5 could not be cleared or confirmed: it touches attach_tariff_zone, where the fault first shows; it was made 42 minutes before the onset at 2026-03-17 12:07:31Z; nothing we have links this change to a number of records; it edits &#34;join&#34; in attach_tariff_zone, which can write rows more than once; the amount is not proven</li><li>Change 4be19d0 could not be cleared or confirmed: it touches clean_scans, upstream of attach_tariff_zone; it was made at 2026-03-13 10:14:00Z, but a healthy run started later, at 2026-03-17 11:07:30Z; nothing we have links this change to a number of records</li></ul></details>
+
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
+<table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
+<tr><td>H1</td><td>confirmed</td><td>Change a07c3f5 caused the incident: Zone lookup reads depot_zone_history, needed for the 2025 reprocessing. Effect: 34537 of 104762 records missing or in excess at attach_tariff_zone</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></td><td></td></tr>
+<tr><td>H2</td><td>open</td><td>Change 4be19d0 caused the incident: Add a column description for weight_g</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td><td></td></tr>
+<tr><td>H3</td><td>rejected</td><td>Change e51f8a2 caused the incident: March fuel surcharge, 6.5% to 6.9%</td><td></td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+<tr><td>H4</td><td>rejected</td><td>Change 90d2bb7 caused the incident: Shorten the feed timeout message</td><td></td><td><a href="#EV-CHANGE-0004">EV-CHANGE-0004</a></td></tr>
+</table>
+</details>
+
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
+<p><b>Root cause</b> in attach_tariff_zone (change a07c3f5): Zone lookup reads depot_zone_history, needed for the 2025 reprocessing. Effect: 34537 of 104762 records missing or in excess at attach_tariff_zone <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></p><ol><li>change a07c3f5: Zone lookup reads depot_zone_history, needed for the 2025 reprocessing → 34537 of 104762 records missing or in excess at attach_tariff_zone <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></li><li>attach_tariff_zone → downstream: int.scans_zoned, price_shipments, mart.shipment_charges, publish_charges, export.charges_feed <a href="#EV-LINEAGE-0001">EV-LINEAGE-0001</a></li></ol>
+<h3>Symptoms</h3>
+<ul><li>attach_tariff_zone: 34537 records missing or in excess (excess) <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></li></ul>
+</details>
+
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
+<table><tr><td>2026-03-13 10:14:00Z</td><td>change 4be19d0: Add a column description for weight_g</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td>2026-03-17 11:26:00Z</td><td>change a07c3f5: Zone lookup reads depot_zone_history, needed for the 2025 reprocessing</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td>2026-03-17 12:07:31Z</td><td>first abnormal run at attach_tariff_zone</td><td><a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></td></tr>
+<tr><td>2026-03-17 15:25:00Z</td><td>signal raised</td><td><a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></td></tr>
+</table>
+</details>
+
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
+<table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>a07c3f5</b> (commit, 2026-03-17 11:26:00Z)<br>Zone lookup reads depot_zone_history, needed for the 2025 reprocessing</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches attach_tariff_zone, where the fault first shows; it was made 42 minutes before the onset at 2026-03-17 12:07:31Z; nothing we have links this change to a number of records; it edits &#34;join&#34; in attach_tariff_zone, which can write rows more than once; the amount is not proven</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td><b>4be19d0</b> (commit, 2026-03-13 10:14:00Z)<br>Add a column description for weight_g</td><td>unknown</td><td>yes</td><td>unknown</td><td>unknown</td><td>it touches clean_scans, upstream of attach_tariff_zone; it was made at 2026-03-13 10:14:00Z, but a healthy run started later, at 2026-03-17 11:07:30Z; nothing we have links this change to a number of records</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td><b>e51f8a2</b> (config, 2026-03-17 11:44:00Z)<br>March fuel surcharge, 6.5% to 6.9%</td><td>cleared</td><td>no</td><td>yes</td><td>unknown</td><td>it touches price_shipments, which is not attach_tariff_zone or upstream of it</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+<tr><td><b>90d2bb7</b> (commit, 2026-03-17 13:50:00Z)<br>Shorten the feed timeout message</td><td>cleared</td><td>no</td><td>no</td><td>unknown</td><td>it touches publish_charges, which is not attach_tariff_zone or upstream of it; it was made at 2026-03-17 13:50:00Z, after the onset at 2026-03-17 12:07:31Z</td><td><a href="#EV-CHANGE-0004">EV-CHANGE-0004</a></td></tr>
+</table>
+</details>
+
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
+<p>divergent. </p>
+<table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
+<tr><td>fetch_scans</td><td>balanced</td><td>106,034</td><td>106,034</td><td></td><td>0</td><td></td></tr>
+<tr><td>clean_scans</td><td>balanced</td><td>106,034</td><td>104,762</td><td>filtered 1,272</td><td>0</td><td>filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline</td></tr>
+<tr><td>attach_tariff_zone</td><td>excess</td><td>104,762</td><td>139,299</td><td></td><td>-34,537</td><td></td></tr>
+<tr><td>price_shipments</td><td>balanced</td><td>139,299</td><td>139,299</td><td></td><td>0</td><td></td></tr>
+<tr><td>publish_charges</td><td>balanced</td><td>139,299</td><td>139,299</td><td></td><td>0</td><td></td></tr>
+</table>
+</details>
+
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
+<h3>Signs of a real incident</h3><ul><li>attach_tariff_zone: 34537 records missing or in excess (excess) <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></li></ul>
+<h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
+<h3>Alert groups</h3><ul><li>1 alert(s) on price_shipments, 2026-03-17 12:16:00Z to 2026-03-17 12:16:00Z, 0 duplicate(s): mart.shipment_charges: scan_id is not unique <a href="#EV-ALERT-0001">EV-ALERT-0001</a></li><li>1 alert(s) on price_shipments, 2026-03-17 15:25:00Z to 2026-03-17 15:25:00Z, 0 duplicate(s): mart.shipment_charges / raw.scans_hourly = 1.32, expected 0.97 to 1.00 <a href="#EV-ALERT-0002">EV-ALERT-0002</a></li></ul>
+</details>
+
+
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
+<div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">warehouse-checks</span><pre>2026-03-17T15:25:00Z row_count: mart.shipment_charges has about a third more rows than raw.scans_hourly [signal time 2026-03-17 15:25:00Z]</pre></div>
+<div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 171 to 186</span><pre>fetch_scans: status balanced; in=106034 out=106034 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 16608.5, median out 16608.5</pre></div>
+<div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 172 to 187</span><pre>clean_scans: status balanced; in=106034 out=104762 filtered=1272 missing=1272 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 16608.5, median out 16410; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline</pre></div>
+<div class="evidence" id="EV-LEDGER-0003"><b>EV-LEDGER-0003</b> <span class="soft">runs.jsonl, line 173 to 188</span><pre>attach_tariff_zone: status excess; in=104762 out=139299 missing=-34537 unexplained=-34537 abnormal=34537; runs checked 4, abnormal 4; onset 2026-03-17 12:07:31Z; baseline of 20 runs, median in 16410, median out 16410</pre></div>
+<div class="evidence" id="EV-LEDGER-0004"><b>EV-LEDGER-0004</b> <span class="soft">runs.jsonl, line 174 to 189</span><pre>price_shipments: status balanced; in=139299 out=139299 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 16410, median out 16410; unusual input volume: about 34796 records per run, baseline 25879</pre></div>
+<div class="evidence" id="EV-LEDGER-0005"><b>EV-LEDGER-0005</b> <span class="soft">runs.jsonl, line 175 to 190</span><pre>publish_charges: status balanced; in=139299 out=139299 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 16410, median out 16410; unusual input volume: about 34796 records per run, baseline 25879</pre></div>
+<div class="evidence" id="EV-ALERT-0001"><b>EV-ALERT-0001</b> <span class="soft">alerts.jsonl, line 1</span><pre>1 alert(s) wc-3381 on price_shipments, from 2026-03-17 12:16:00Z to 2026-03-17 12:16:00Z, 0 duplicate(s), still open. Messages: mart.shipment_charges: scan_id is not unique</pre></div>
+<div class="evidence" id="EV-ALERT-0002"><b>EV-ALERT-0002</b> <span class="soft">alerts.jsonl, line 2</span><pre>1 alert(s) wc-3388 on price_shipments, from 2026-03-17 15:25:00Z to 2026-03-17 15:25:00Z, 0 duplicate(s), still open. Messages: mart.shipment_charges / raw.scans_hourly = 1.32, expected 0.97 to 1.00</pre></div>
+<div class="evidence" id="EV-SLA-0001"><b>EV-SLA-0001</b> <span class="soft">sla</span><pre>SLA unknown: an SLA was provided but the data to check it was not</pre></div>
+<div class="evidence" id="EV-CHANGE-0001"><b>EV-CHANGE-0001</b> <span class="soft">changes.jsonl, line 2</span><pre>a07c3f5 at 2026-03-17 11:26:00Z: Zone lookup reads depot_zone_history, needed for the 2025 reprocessing [unknown; location yes, timing yes, size unknown; it touches attach_tariff_zone, where the fault first shows; it was made 42 minutes before the onset at 2026-03-17 12:07:31Z; nothing we have links this change to a number of records; it edits &#34;join&#34; in attach_tariff_zone, which can write rows more than once; the amount is not proven]
+Lines removed (-) and added (+) by this change:
+-left join ref.depot_zone d
++left join ref.depot_zone_history d</pre></div>
+<div class="evidence" id="EV-CHANGE-0002"><b>EV-CHANGE-0002</b> <span class="soft">changes.jsonl, line 1</span><pre>4be19d0 at 2026-03-13 10:14:00Z: Add a column description for weight_g [unknown; location yes, timing unknown, size unknown; it touches clean_scans, upstream of attach_tariff_zone; it was made at 2026-03-13 10:14:00Z, but a healthy run started later, at 2026-03-17 11:07:30Z; nothing we have links this change to a number of records]</pre></div>
+<div class="evidence" id="EV-CHANGE-0003"><b>EV-CHANGE-0003</b> <span class="soft">changes.jsonl, line 3</span><pre>e51f8a2 at 2026-03-17 11:44:00Z: March fuel surcharge, 6.5% to 6.9% [cleared; location no, timing yes, size unknown; it touches price_shipments, which is not attach_tariff_zone or upstream of it]
+Lines removed (-) and added (+) by this change:
+-{% set fuel_surcharge = 0.065 %}
++{% set fuel_surcharge = 0.069 %}</pre></div>
+<div class="evidence" id="EV-CHANGE-0004"><b>EV-CHANGE-0004</b> <span class="soft">changes.jsonl, line 4</span><pre>90d2bb7 at 2026-03-17 13:50:00Z: Shorten the feed timeout message [cleared; location no, timing no, size unknown; it touches publish_charges, which is not attach_tariff_zone or upstream of it; it was made at 2026-03-17 13:50:00Z, after the onset at 2026-03-17 12:07:31Z]</pre></div>
+<div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>14 components from lineage data; fault first shows at attach_tariff_zone; upstream [&#39;stg.scans_clean&#39;, &#39;ref.depot_zone_history&#39;, &#39;clean_scans&#39;, &#39;raw.scans_hourly&#39;, &#39;fetch_scans&#39;, &#39;oltp.scan_log&#39;]; downstream 6: [&#39;int.scans_zoned&#39;, &#39;price_shipments&#39;, &#39;mart.shipment_charges&#39;, &#39;publish_charges&#39;, &#39;export.charges_feed&#39;, &#39;billing_portal&#39;]</pre></div>
+<div class="evidence" id="EV-CODE-0001"><b>EV-CODE-0001</b> <span class="soft">repo_snapshot/changes/a07c3f5.diff, line 1 to 10</span><pre>--- a/models/attach_tariff_zone.sql
++++ b/models/attach_tariff_zone.sql
+@@ -6,5 +6,5 @@
+     s.scanned_at,
+     d.tariff_zone
+ from stg.scans_clean s
+-left join ref.depot_zone d
++left join ref.depot_zone_history d
+     on d.depot_id = s.depot_id;
+</pre></div>
+</details>
+
+<details id="trace"><summary>Trace: 14 steps <span class="about">Each step GreenGap took</span></summary>
+<table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;QF-81TN&#34;, &#34;bundle_hash&#34;: &#34;caa590d91dfa85ce3f557dd935a50635235eb17fe67b2de866eb841ad5fbf88c&#34;, &#34;content_hash&#34;: &#34;9426b7e8a335b4577f68abc518c0c9399aade8e408b99c4c0a3946d99c5cc2ec&#34;, &#34;provider&#34;: &#34;none&#34;, &#34;model&#34;: null, &#34;version&#34;: &#34;0.2.0&#34;, &#34;quick&#34;: false}</code></td></tr>
+<tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;attach_tariff_zone: 34537 records missing or in excess (excess)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0003&#34;]}], &#34;false_alarm_signs&#34;: [], &#34;notes&#34;: [], &#34;first_affected_component&#34;: &#34;attach_tariff_zone&#34;, &#34;onset&#34;: &#34;2026-03-17 12:07:31Z&#34;, &#34;domain&#34;: &#34;data_pipeline_failure&#34;, &#34;domain_scores&#34;: {&#34;data_pipeline_failure&#34;: 3, &#34;framework_app_code_defect&#34;: 1}, &#34;severity&#34;:  [cut]</code></td></tr>
+<tr><td>3</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the model is switched off&#34;}</code></td></tr>
+<tr><td>4</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;statement&#34;: &#34;Change a07c3f5 caused the incident: Zone lookup reads depot_zone_history, needed for the 2025 reprocessing. Effect: 34537 of 104762 records missing or in excess at attach_tariff_zone&#34;}</code></td></tr>
+<tr><td>5</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;status&#34;: &#34;confirmed&#34;, &#34;evidence_for&#34;: [&#34;EV-CHANGE-0001&#34;, &#34;EV-LEDGER-0003&#34;], &#34;evidence_against&#34;: []}</code></td></tr>
+<tr><td>6</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;statement&#34;: &#34;Change 4be19d0 caused the incident: Add a column description for weight_g&#34;}</code></td></tr>
+<tr><td>7</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;statement&#34;: &#34;Change e51f8a2 caused the incident: March fuel surcharge, 6.5% to 6.9%&#34;}</code></td></tr>
+<tr><td>8</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0003&#34;]}</code></td></tr>
+<tr><td>9</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H4&#34;, &#34;statement&#34;: &#34;Change 90d2bb7 caused the incident: Shorten the feed timeout message&#34;}</code></td></tr>
+<tr><td>10</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H4&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0004&#34;]}</code></td></tr>
+<tr><td>11</td><td>diagnosis</td><td><code>{&#34;decided_by&#34;: &#34;rules&#34;, &#34;confidence&#34;: &#34;Medium&#34;, &#34;abstain&#34;: false, &#34;rule_trace&#34;: [&#34;Start at Low.&#34;, &#34;Raise to Medium: 2 independent source types agree (changes, run records).&#34;, &#34;Limit Medium: 100% of the affected records are unexplained, although change a07c3f5 edits a line that can cause this.&#34;, &#34;Limit Medium: nothing shows that a change is large enough to explain the loss.&#34;, &#34;Result: Medium.&#34;], &#34;g [cut]</code></td></tr>
+<tr><td>12</td><td>reclassified</td><td><code>{&#34;domain&#34;: &#34;sql_transformation_error&#34;, &#34;scores&#34;: {&#34;sql_transformation_error&#34;: 6, &#34;framework_app_code_defect&#34;: 2}}</code></td></tr>
+<tr><td>13</td><td>remediation</td><td><code>{&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;playbook&#34;: &#34;sql_transformation_error&#34;, &#34;caution&#34;: null, &#34;recommended_decision&#34;: &#34;APPROVE&#34;, &#34;stop_the_leak&#34;: {&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;type&#34;: &#34;code&#34;, &#34;repo&#34;: null, &#34;file&#34;: &#34;models/attach_tariff_zone.sql&#34;, &#34;change_summary&#34;: &#34;Revert change a07c3f5 in attach_tariff_zone, then roll it forward again once the problem is corrected.&#34;, &#34;proposed_diff&#34;: &#34;--- a/models/attach_tariff [cut]</code></td></tr>
+<tr><td>14</td><td>run end</td><td><code>{&#34;usage&#34;: {&#34;llm_calls&#34;: 0, &#34;tool_calls&#34;: 0, &#34;tokens_in&#34;: 0, &#34;tokens_out&#34;: 0, &#34;agent_seconds&#34;: 0.0, &#34;wall_clock_s&#34;: 0.2}, &#34;bundle_hash&#34;: &#34;caa590d91dfa85ce3f557dd935a50635235eb17fe67b2de866eb841ad5fbf88c&#34;, &#34;unchanged&#34;: true}</code></td></tr>
+</table>
+<p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
+</details>
+
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
+<p>Decided by fixed rules, because the model is switched off. Mode: no llm. Provider: none.</p>
+<p>0 model calls, 0 tool calls, 0 tokens in, 0 tokens out, 0.2 seconds.</p>
+<p>Incident files unchanged. Hash before: <code>caa590d91dfa85ce3f557dd935a50635235eb17fe67b2de866eb841ad5fbf88c</code>. After: <code>caa590d91dfa85ce3f557dd935a50635235eb17fe67b2de866eb841ad5fbf88c</code>.</p>
+<p>Blocked actions: 0.</p>
+<h3>Checks on the diagnosis</h3>
+<ul><li>coverage: passed, every type of evidence was read</li><li>grounding: passed, the conclusion cites real evidence, and its numbers appear there</li><li>consistency: passed, the verdict, the hypotheses and the root cause agree</li><li>change: passed, the change it names is real, was not cleared and is connected to the effect</li><li>upstream: passed, the root cause is at or upstream of the place where the fault first shows</li><li>suspect: passed, no strong suspect was ignored or left undecided</li></ul>
+<p>Masked values: name 3.</p>
+<p>GreenGap 0.2.0, 2026-12-29T16:37:06+00:00. Package <code>43cb9d549d53966bc34f2945e98b176c3755f814bff466ee2f71030d96648013</code>. <a href="package.json">package.json</a></p>
+</details>
+</main>
+</body>
+</html>

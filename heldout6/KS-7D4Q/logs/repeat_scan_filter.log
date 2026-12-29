@@ -1,0 +1,47 @@
+2026-04-22T03:08:03Z INFO [repeat_scan_filter] read 16109
+2026-04-22T03:10:16Z INFO [repeat_scan_filter] repeats removed 428
+2026-04-22T03:10:17Z INFO [repeat_scan_filter] wrote 15681
+2026-04-22T04:08:06Z INFO [repeat_scan_filter] read 15930
+2026-04-22T04:10:06Z INFO [repeat_scan_filter] repeats removed 430
+2026-04-22T04:10:07Z INFO [repeat_scan_filter] wrote 15500
+2026-04-22T05:08:01Z INFO [repeat_scan_filter] read 16593
+2026-04-22T05:10:12Z INFO [repeat_scan_filter] repeats removed 451
+2026-04-22T05:10:13Z INFO [repeat_scan_filter] wrote 16142
+2026-04-22T06:08:04Z INFO [repeat_scan_filter] read 17217
+2026-04-22T06:09:59Z INFO [repeat_scan_filter] repeats removed 471
+2026-04-22T06:10:00Z INFO [repeat_scan_filter] wrote 16746
+2026-04-22T07:08:00Z INFO [repeat_scan_filter] read 17521
+2026-04-22T07:08:40Z INFO [repeat_scan_filter] repeat: parcel PX94858880 hub ANR dropped, first seen 5h56m earlier (inbound belt), now outbound belt
+2026-04-22T07:08:40Z INFO [repeat_scan_filter] repeat: parcel PX25663922 hub ANR dropped, first seen 9h10m earlier (inbound belt), now outbound belt
+2026-04-22T07:10:02Z INFO [repeat_scan_filter] repeats removed 5263
+2026-04-22T07:10:03Z INFO [repeat_scan_filter] wrote 12258
+2026-04-22T08:08:05Z INFO [repeat_scan_filter] read 18916
+2026-04-22T08:08:45Z INFO [repeat_scan_filter] repeat: parcel PX10214897 hub ANR dropped, first seen 5h59m earlier (inbound belt), now outbound belt
+2026-04-22T08:08:45Z INFO [repeat_scan_filter] repeat: parcel PX92178144 hub ANR dropped, first seen 9h26m earlier (inbound belt), now outbound belt
+2026-04-22T08:10:07Z INFO [repeat_scan_filter] repeats removed 5973
+2026-04-22T08:10:08Z INFO [repeat_scan_filter] wrote 12943
+2026-04-22T09:08:07Z INFO [repeat_scan_filter] read 19853
+2026-04-22T09:08:47Z INFO [repeat_scan_filter] repeat: parcel PX72902693 hub ANR dropped, first seen 5h39m earlier (inbound belt), now outbound belt
+2026-04-22T09:08:47Z INFO [repeat_scan_filter] repeat: parcel PX21112642 hub ANR dropped, first seen 9h16m earlier (inbound belt), now outbound belt
+2026-04-22T09:10:11Z INFO [repeat_scan_filter] repeats removed 6364
+2026-04-22T09:10:12Z INFO [repeat_scan_filter] wrote 13489
+2026-04-22T10:08:03Z INFO [repeat_scan_filter] read 20236
+2026-04-22T10:08:43Z INFO [repeat_scan_filter] repeat: parcel PX34702984 hub ANR dropped, first seen 5h39m earlier (inbound belt), now outbound belt
+2026-04-22T10:08:43Z INFO [repeat_scan_filter] repeat: parcel PX11009823 hub ANR dropped, first seen 9h49m earlier (inbound belt), now outbound belt
+2026-04-22T10:09:51Z INFO [repeat_scan_filter] repeats removed 5980
+2026-04-22T10:09:52Z INFO [repeat_scan_filter] wrote 14256
+2026-04-22T11:08:03Z INFO [repeat_scan_filter] read 20987
+2026-04-22T11:08:43Z INFO [repeat_scan_filter] repeat: parcel PX66939486 hub ANR dropped, first seen 5h32m earlier (inbound belt), now outbound belt
+2026-04-22T11:08:43Z INFO [repeat_scan_filter] repeat: parcel PX68631755 hub ANR dropped, first seen 9h23m earlier (inbound belt), now outbound belt
+2026-04-22T11:10:02Z INFO [repeat_scan_filter] repeats removed 6897
+2026-04-22T11:10:03Z INFO [repeat_scan_filter] wrote 14090
+2026-04-22T12:08:09Z INFO [repeat_scan_filter] read 21442
+2026-04-22T12:08:49Z INFO [repeat_scan_filter] repeat: parcel PX83237717 hub ANR dropped, first seen 5h19m earlier (inbound belt), now outbound belt
+2026-04-22T12:08:49Z INFO [repeat_scan_filter] repeat: parcel PX67053863 hub ANR dropped, first seen 9h46m earlier (inbound belt), now outbound belt
+2026-04-22T12:10:18Z INFO [repeat_scan_filter] repeats removed 6933
+2026-04-22T12:10:19Z INFO [repeat_scan_filter] wrote 14509
+2026-04-22T13:08:01Z INFO [repeat_scan_filter] read 20983
+2026-04-22T13:08:41Z INFO [repeat_scan_filter] repeat: parcel PX97068392 hub ANR dropped, first seen 5h36m earlier (inbound belt), now outbound belt
+2026-04-22T13:08:41Z INFO [repeat_scan_filter] repeat: parcel PX60075581 hub ANR dropped, first seen 9h22m earlier (inbound belt), now outbound belt
+2026-04-22T13:10:12Z INFO [repeat_scan_filter] repeats removed 6654
+2026-04-22T13:10:13Z INFO [repeat_scan_filter] wrote 14329

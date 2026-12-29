@@ -1,0 +1,59 @@
+{"t": "2026-03-11T08:06:06Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_open", "rows_in": 5124}
+{"t": "2026-03-11T08:07:46Z", "lvl": "info", "svc": "manifest_decoder", "event": "decode_summary", "decoded": 5071, "refused": 53}
+{"t": "2026-03-11T08:07:47Z", "lvl": "info", "svc": "manifest_decoder", "event": "by_feed_version", "v3.2_refused": 53, "v4.0_refused": 0}
+{"t": "2026-03-11T08:07:48Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_close", "rows_out": 5071}
+{"t": "2026-03-11T09:06:03Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_open", "rows_in": 5363}
+{"t": "2026-03-11T09:07:27Z", "lvl": "info", "svc": "manifest_decoder", "event": "decode_summary", "decoded": 5308, "refused": 55}
+{"t": "2026-03-11T09:07:28Z", "lvl": "info", "svc": "manifest_decoder", "event": "by_feed_version", "v3.2_refused": 55, "v4.0_refused": 0}
+{"t": "2026-03-11T09:07:29Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_close", "rows_out": 5308}
+{"t": "2026-03-11T10:06:01Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_open", "rows_in": 5403}
+{"t": "2026-03-11T10:07:25Z", "lvl": "info", "svc": "manifest_decoder", "event": "decode_summary", "decoded": 5340, "refused": 63}
+{"t": "2026-03-11T10:07:26Z", "lvl": "info", "svc": "manifest_decoder", "event": "by_feed_version", "v3.2_refused": 63, "v4.0_refused": 0}
+{"t": "2026-03-11T10:07:27Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_close", "rows_out": 5340}
+{"t": "2026-03-11T11:06:00Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_open", "rows_in": 5675}
+{"t": "2026-03-11T11:07:27Z", "lvl": "info", "svc": "manifest_decoder", "event": "decode_summary", "decoded": 5613, "refused": 62}
+{"t": "2026-03-11T11:07:28Z", "lvl": "info", "svc": "manifest_decoder", "event": "by_feed_version", "v3.2_refused": 62, "v4.0_refused": 0}
+{"t": "2026-03-11T11:07:29Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_close", "rows_out": 5613}
+{"t": "2026-03-11T12:06:03Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_open", "rows_in": 5844}
+{"t": "2026-03-11T12:07:38Z", "lvl": "info", "svc": "manifest_decoder", "event": "decode_summary", "decoded": 5782, "refused": 62}
+{"t": "2026-03-11T12:07:39Z", "lvl": "info", "svc": "manifest_decoder", "event": "by_feed_version", "v3.2_refused": 62, "v4.0_refused": 0}
+{"t": "2026-03-11T12:07:40Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_close", "rows_out": 5782}
+{"t": "2026-03-11T13:06:02Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_open", "rows_in": 5895}
+{"t": "2026-03-11T13:07:42Z", "lvl": "info", "svc": "manifest_decoder", "event": "decode_summary", "decoded": 5832, "refused": 63}
+{"t": "2026-03-11T13:07:43Z", "lvl": "info", "svc": "manifest_decoder", "event": "by_feed_version", "v3.2_refused": 63, "v4.0_refused": 0}
+{"t": "2026-03-11T13:07:44Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_close", "rows_out": 5832}
+{"t": "2026-03-11T14:06:06Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_open", "rows_in": 5791}
+{"t": "2026-03-11T14:06:26Z", "lvl": "error", "svc": "manifest_decoder", "event": "decode_refused", "manifest": "NVK-256297", "feed_version": "4.0", "err": "json: cannot unmarshal object into Go struct field Manifest.gross_weight of type float64"}
+{"t": "2026-03-11T14:06:35Z", "lvl": "error", "svc": "manifest_decoder", "event": "decode_refused", "manifest": "NVK-294257", "feed_version": "4.0", "err": "json: cannot unmarshal object into Go struct field Manifest.gross_weight of type float64"}
+{"t": "2026-03-11T14:06:44Z", "lvl": "error", "svc": "manifest_decoder", "event": "decode_refused", "manifest": "NVK-262601", "feed_version": "4.0", "err": "json: cannot unmarshal object into Go struct field Manifest.gross_weight of type float64"}
+{"t": "2026-03-11T14:07:50Z", "lvl": "info", "svc": "manifest_decoder", "event": "decode_summary", "decoded": 3311, "refused": 2480}
+{"t": "2026-03-11T14:07:51Z", "lvl": "info", "svc": "manifest_decoder", "event": "by_feed_version", "v3.2_refused": 57, "v4.0_refused": 2423}
+{"t": "2026-03-11T14:07:52Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_close", "rows_out": 3311}
+{"t": "2026-03-11T15:06:03Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_open", "rows_in": 5783}
+{"t": "2026-03-11T15:06:23Z", "lvl": "error", "svc": "manifest_decoder", "event": "decode_refused", "manifest": "NVK-232888", "feed_version": "4.0", "err": "json: cannot unmarshal object into Go struct field Manifest.gross_weight of type float64"}
+{"t": "2026-03-11T15:06:32Z", "lvl": "error", "svc": "manifest_decoder", "event": "decode_refused", "manifest": "NVK-299024", "feed_version": "4.0", "err": "json: cannot unmarshal object into Go struct field Manifest.gross_weight of type float64"}
+{"t": "2026-03-11T15:06:41Z", "lvl": "error", "svc": "manifest_decoder", "event": "decode_refused", "manifest": "NVK-231943", "feed_version": "4.0", "err": "json: cannot unmarshal object into Go struct field Manifest.gross_weight of type float64"}
+{"t": "2026-03-11T15:07:34Z", "lvl": "info", "svc": "manifest_decoder", "event": "decode_summary", "decoded": 3491, "refused": 2292}
+{"t": "2026-03-11T15:07:35Z", "lvl": "info", "svc": "manifest_decoder", "event": "by_feed_version", "v3.2_refused": 57, "v4.0_refused": 2235}
+{"t": "2026-03-11T15:07:36Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_close", "rows_out": 3491}
+{"t": "2026-03-11T16:06:01Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_open", "rows_in": 5602}
+{"t": "2026-03-11T16:06:21Z", "lvl": "error", "svc": "manifest_decoder", "event": "decode_refused", "manifest": "NVK-205955", "feed_version": "4.0", "err": "json: cannot unmarshal object into Go struct field Manifest.gross_weight of type float64"}
+{"t": "2026-03-11T16:06:30Z", "lvl": "error", "svc": "manifest_decoder", "event": "decode_refused", "manifest": "NVK-268597", "feed_version": "4.0", "err": "json: cannot unmarshal object into Go struct field Manifest.gross_weight of type float64"}
+{"t": "2026-03-11T16:06:39Z", "lvl": "error", "svc": "manifest_decoder", "event": "decode_refused", "manifest": "NVK-212907", "feed_version": "4.0", "err": "json: cannot unmarshal object into Go struct field Manifest.gross_weight of type float64"}
+{"t": "2026-03-11T16:07:36Z", "lvl": "info", "svc": "manifest_decoder", "event": "decode_summary", "decoded": 3164, "refused": 2438}
+{"t": "2026-03-11T16:07:37Z", "lvl": "info", "svc": "manifest_decoder", "event": "by_feed_version", "v3.2_refused": 56, "v4.0_refused": 2382}
+{"t": "2026-03-11T16:07:38Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_close", "rows_out": 3164}
+{"t": "2026-03-11T17:06:06Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_open", "rows_in": 5673}
+{"t": "2026-03-11T17:06:26Z", "lvl": "error", "svc": "manifest_decoder", "event": "decode_refused", "manifest": "NVK-294730", "feed_version": "4.0", "err": "json: cannot unmarshal object into Go struct field Manifest.gross_weight of type float64"}
+{"t": "2026-03-11T17:06:35Z", "lvl": "error", "svc": "manifest_decoder", "event": "decode_refused", "manifest": "NVK-261387", "feed_version": "4.0", "err": "json: cannot unmarshal object into Go struct field Manifest.gross_weight of type float64"}
+{"t": "2026-03-11T17:06:44Z", "lvl": "error", "svc": "manifest_decoder", "event": "decode_refused", "manifest": "NVK-218922", "feed_version": "4.0", "err": "json: cannot unmarshal object into Go struct field Manifest.gross_weight of type float64"}
+{"t": "2026-03-11T17:07:40Z", "lvl": "info", "svc": "manifest_decoder", "event": "decode_summary", "decoded": 3258, "refused": 2415}
+{"t": "2026-03-11T17:07:41Z", "lvl": "info", "svc": "manifest_decoder", "event": "by_feed_version", "v3.2_refused": 56, "v4.0_refused": 2359}
+{"t": "2026-03-11T17:07:42Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_close", "rows_out": 3258}
+{"t": "2026-03-11T18:06:06Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_open", "rows_in": 5427}
+{"t": "2026-03-11T18:06:26Z", "lvl": "error", "svc": "manifest_decoder", "event": "decode_refused", "manifest": "NVK-232136", "feed_version": "4.0", "err": "json: cannot unmarshal object into Go struct field Manifest.gross_weight of type float64"}
+{"t": "2026-03-11T18:06:35Z", "lvl": "error", "svc": "manifest_decoder", "event": "decode_refused", "manifest": "NVK-279118", "feed_version": "4.0", "err": "json: cannot unmarshal object into Go struct field Manifest.gross_weight of type float64"}
+{"t": "2026-03-11T18:06:44Z", "lvl": "error", "svc": "manifest_decoder", "event": "decode_refused", "manifest": "NVK-292590", "feed_version": "4.0", "err": "json: cannot unmarshal object into Go struct field Manifest.gross_weight of type float64"}
+{"t": "2026-03-11T18:07:43Z", "lvl": "info", "svc": "manifest_decoder", "event": "decode_summary", "decoded": 3291, "refused": 2136}
+{"t": "2026-03-11T18:07:44Z", "lvl": "info", "svc": "manifest_decoder", "event": "by_feed_version", "v3.2_refused": 54, "v4.0_refused": 2082}
+{"t": "2026-03-11T18:07:45Z", "lvl": "info", "svc": "manifest_decoder", "event": "batch_close", "rows_out": 3291}

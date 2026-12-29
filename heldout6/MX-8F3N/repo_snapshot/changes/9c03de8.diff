@@ -1,0 +1,9 @@
+--- a/sink/board.rb
++++ b/sink/board.rb
+@@ -1,5 +1,5 @@
+ class BoardSink
+-  RETRIES = 3
++  RETRIES = 4
+ 
+   def push(rows)
+     rows.each_slice(1000) { |s| with_retry(RETRIES) { @db.upsert(:dwell_board, s, key: :tray_id) } }

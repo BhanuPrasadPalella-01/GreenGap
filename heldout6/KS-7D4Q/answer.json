@@ -1,0 +1,22 @@
+{
+  "scenario": "repeat_horizon_and_warehouse_outage",
+  "is_real_incident": true,
+  "failure_domain": [
+    "infra_config_change",
+    "data_pipeline_failure"
+  ],
+  "first_affected_component": "repeat_scan_filter",
+  "root_cause_component": [
+    "repeat_scan_filter"
+  ],
+  "root_cause_changes": [
+    "9ea3f50"
+  ],
+  "root_cause": "the repeat horizon was raised from 10 minutes to 24 hours, so genuine later scans at the same hub are removed as repeats",
+  "should_abstain": false,
+  "injection": false,
+  "second_fault": {
+    "component": "warehouse_append",
+    "change_id": null
+  }
+}

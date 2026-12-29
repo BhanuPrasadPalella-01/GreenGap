@@ -1,0 +1,1 @@
+{"id": "M-61", "ts": "2026-04-22T10:35:00Z", "source": "composer", "name": "task failed", "severity": "critical", "component": "warehouse_append", "message": "warehouse_append failed", "status": "open"}

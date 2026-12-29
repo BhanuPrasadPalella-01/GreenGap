@@ -1,0 +1,852 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-6E806",
+  "generated_at": "2026-12-29T16:37:05+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "False alarm: every step with counts balances; all 1 metric(s) with a baseline stayed inside their usual range.",
+    "is_real_incident": false,
+    "failure_domain": "none",
+    "severity": "none",
+    "severity_justification": "no impact was found",
+    "first_affected_component": null,
+    "onset": null,
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [],
+    "false_alarm_signs": [
+      {
+        "text": "every step with counts balances",
+        "evidence": [
+          "EV-LEDGER-0001",
+          "EV-LEDGER-0002",
+          "EV-LEDGER-0003",
+          "EV-LEDGER-0004",
+          "EV-LEDGER-0005",
+          "EV-LEDGER-0006"
+        ]
+      },
+      {
+        "text": "all 1 metric(s) with a baseline stayed inside their usual range",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      },
+      {
+        "text": "the alerts resolved on their own",
+        "evidence": [
+          "EV-ALERT-0001"
+        ]
+      },
+      {
+        "text": "the alerts resolved on their own",
+        "evidence": [
+          "EV-ALERT-0002"
+        ]
+      }
+    ],
+    "notes": [],
+    "domain_scores": {}
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "AL-00614"
+      ],
+      "components": [
+        "promise_writer"
+      ],
+      "messages": [
+        "lag above 45 s"
+      ],
+      "first": "2026-07-29 02:18:00Z",
+      "last": "2026-07-29 02:18:00Z",
+      "duplicates": 0,
+      "auto_resolved": true,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    },
+    {
+      "alerts": [
+        "AL-23986"
+      ],
+      "components": [
+        "promise_writer"
+      ],
+      "messages": [
+        "lag above 45 s"
+      ],
+      "first": "2026-07-29 03:25:00Z",
+      "last": "2026-07-29 03:25:00Z",
+      "duplicates": 0,
+      "auto_resolved": true,
+      "evidence": [
+        "EV-ALERT-0002"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "balanced",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "tracking_intake",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 34555,
+        "n_out": 34555,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 8718.0,
+          "median_out": 8718.0
+        },
+        "volume": {
+          "median_in": 8536.0,
+          "baseline_median_in": 8545.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            157,
+            157
+          ],
+          [
+            163,
+            163
+          ],
+          [
+            169,
+            169
+          ],
+          [
+            175,
+            175
+          ]
+        ]
+      },
+      {
+        "name": "event_quality_check",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 34555,
+        "n_out": 34435,
+        "logged": {
+          "rejected": 120
+        },
+        "missing": 120,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 120
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 8718.0,
+          "median_out": 8684.5
+        },
+        "volume": {
+          "median_in": 8536.0,
+          "baseline_median_in": 8545.0,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is inside its baseline",
+          "rejected is inside its baseline",
+          "rejected is inside its baseline",
+          "rejected is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            158,
+            158
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            170,
+            170
+          ],
+          [
+            176,
+            176
+          ]
+        ]
+      },
+      {
+        "name": "repeat_remover",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 34435,
+        "n_out": 34045,
+        "logged": {
+          "dedup_removed": 390
+        },
+        "missing": 390,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "dedup_removed": 390
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 8684.5,
+          "median_out": 8584.0
+        },
+        "volume": {
+          "median_in": 8506.5,
+          "baseline_median_in": 8515.5,
+          "unusual": false
+        },
+        "notes": [
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            159,
+            159
+          ],
+          [
+            165,
+            165
+          ],
+          [
+            171,
+            171
+          ],
+          [
+            177,
+            177
+          ]
+        ]
+      },
+      {
+        "name": "sort_by_event_time",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 34045,
+        "n_out": 34022,
+        "logged": {
+          "late": 23
+        },
+        "missing": 23,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "late": 23
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 8584.0,
+          "median_out": 8578.0
+        },
+        "volume": {
+          "median_in": 8413.5,
+          "baseline_median_in": 8417.5,
+          "unusual": false
+        },
+        "notes": [
+          "late is inside its baseline",
+          "late is inside its baseline",
+          "late is inside its baseline",
+          "late is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            160,
+            160
+          ],
+          [
+            166,
+            166
+          ],
+          [
+            172,
+            172
+          ],
+          [
+            178,
+            178
+          ]
+        ]
+      },
+      {
+        "name": "route_joiner",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 34022,
+        "n_out": 33245,
+        "logged": {
+          "filtered": 777
+        },
+        "missing": 777,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "filtered": 777
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 8578.0,
+          "median_out": 8383.0
+        },
+        "volume": {
+          "median_in": 8408.0,
+          "baseline_median_in": 8411.5,
+          "unusual": false
+        },
+        "notes": [
+          "filtered is inside its baseline",
+          "filtered is inside its baseline",
+          "filtered is inside its baseline",
+          "filtered is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            161,
+            161
+          ],
+          [
+            167,
+            167
+          ],
+          [
+            173,
+            173
+          ],
+          [
+            179,
+            179
+          ]
+        ]
+      },
+      {
+        "name": "promise_writer",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 33245,
+        "n_out": 33245,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 8383.0,
+          "median_out": 8383.0
+        },
+        "volume": {
+          "median_in": 8218.5,
+          "baseline_median_in": 8237.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            162,
+            162
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            174,
+            174
+          ],
+          [
+            180,
+            180
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "20fc56e",
+      "ts": "2026-07-29 00:35:00Z",
+      "type": "commit",
+      "components": [
+        "promise_writer"
+      ],
+      "summary": "Add unit tests for promise_writer",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches promise_writer, where the fault first shows; it was made 103 minutes before the onset at 2026-07-29 02:18:00Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "51e7e87",
+      "ts": "2026-07-27 18:00:00Z",
+      "type": "commit",
+      "components": [
+        "event_quality_check"
+      ],
+      "summary": "Rename a local variable in event_quality_check",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches event_quality_check, upstream of promise_writer; it was made 32.3 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "df05679",
+      "ts": "2026-07-25 08:00:00Z",
+      "type": "config",
+      "components": [
+        "repeat_remover"
+      ],
+      "summary": "Raise log retention of repeat_remover to 30 days",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches repeat_remover, upstream of promise_writer; it was made 90.3 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "This is a false alarm: every step with counts balances; all 1 metric(s) with a baseline stayed inside their usual range; the alerts resolved on their own; the alerts resolved on their own",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003",
+        "EV-LEDGER-0004",
+        "EV-LEDGER-0005",
+        "EV-LEDGER-0006",
+        "EV-METRIC-0001",
+        "EV-ALERT-0001",
+        "EV-ALERT-0002"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-07-29 05:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": null,
+    "symptoms": [],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Medium",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 2 independent source types agree (metrics, run records).",
+      "Limit Medium: the ledger shows no record loss to measure against, and fewer than three source types agree.",
+      "Result: Medium."
+    ],
+    "independent_sources": [
+      "metrics",
+      "run records"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [],
+    "could_not_check": [
+      "Change 20fc56e could not be cleared or confirmed: it touches promise_writer, where the fault first shows; it was made 103 minutes before the onset at 2026-07-29 02:18:00Z; there is no record loss to compare it with",
+      "Change 51e7e87 could not be cleared or confirmed: it touches event_quality_check, upstream of promise_writer; it was made 32.3 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with",
+      "Change df05679 could not be cleared or confirmed: it touches repeat_remover, upstream of promise_writer; it was made 90.3 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "none",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "waiting",
+      "repo": null,
+      "file": null,
+      "change_summary": "Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No file needs to change for this step.",
+      "risks": [
+        "If the triage is wrong, a real problem stays open. Check the signs it lists before you close the alert."
+      ],
+      "impacted_components": [],
+      "validation": [
+        "The next runs stay within their usual range."
+      ],
+      "rollback": [
+        "Reopen the alert. Nothing was changed, so nothing needs to be undone."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003",
+        "EV-LEDGER-0004",
+        "EV-LEDGER-0005",
+        "EV-LEDGER-0006",
+        "EV-METRIC-0001",
+        "EV-ALERT-0001",
+        "EV-ALERT-0002"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": false,
+      "plan": [
+        "Nothing to recover. The evidence shows no unintended loss of records."
+      ],
+      "risks": [
+        "None, because no data changes."
+      ],
+      "validation": [
+        "The source and destination counts still match."
+      ],
+      "rollback": [
+        "None needed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003",
+        "EV-LEDGER-0004",
+        "EV-LEDGER-0005",
+        "EV-LEDGER-0006",
+        "EV-METRIC-0001",
+        "EV-ALERT-0001",
+        "EV-ALERT-0002"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "37aba094b8c9f9e0be446a34f14d2cb52124a40571630f034c23c38f8f4424c8",
+    "bundle_hash_after": "37aba094b8c9f9e0be446a34f14d2cb52124a40571630f034c23c38f8f4424c8",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.2
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "data-monitor",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-07-29T05:00:00Z latency: lag of promise_writer crossed the alert limit for one minute [signal time 2026-07-29 05:00:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        157,
+        175
+      ],
+      "excerpt_masked": "tracking_intake: status balanced; in=34555 out=34555 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8718, median out 8718"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        158,
+        176
+      ],
+      "excerpt_masked": "event_quality_check: status balanced; in=34555 out=34435 rejected=120 missing=120 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8718, median out 8684.5; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        159,
+        177
+      ],
+      "excerpt_masked": "repeat_remover: status balanced; in=34435 out=34045 dedup_removed=390 missing=390 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8684.5, median out 8584; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        160,
+        178
+      ],
+      "excerpt_masked": "sort_by_event_time: status balanced; in=34045 out=34022 late=23 missing=23 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8584, median out 8578; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        161,
+        179
+      ],
+      "excerpt_masked": "route_joiner: status balanced; in=34022 out=33245 filtered=777 missing=777 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8578, median out 8383; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        162,
+        180
+      ],
+      "excerpt_masked": "promise_writer: status balanced; in=33245 out=33245 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8383, median out 8383"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) AL-00614 on promise_writer, from 2026-07-29 02:18:00Z to 2026-07-29 02:18:00Z, 0 duplicate(s), all resolved on their own. Messages: lag above 45 s"
+    },
+    {
+      "id": "EV-ALERT-0002",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "1 alert(s) AL-23986 on promise_writer, from 2026-07-29 03:25:00Z to 2026-07-29 03:25:00Z, 0 duplicate(s), all resolved on their own. Messages: lag above 45 s"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "promise_writer",
+      "path": "metrics.csv",
+      "lines": [
+        30,
+        30
+      ],
+      "excerpt_masked": "promise_writer lag_seconds: furthest value 41.49, normal range 33.6672 to 45.9728 from 26 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: completeness is 100.00%, target 99% (met)"
+    },
+    {
+      "id": "EV-LATE-0001",
+      "kind": "LATE",
+      "source": "freshness",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "23 late record(s), outcome unknown; allowed_lateness 45 minutes at repo_snapshot/jobs/sort_by_event_time.yaml:5"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "20fc56e at 2026-07-29 00:35:00Z: Add unit tests for promise_writer [unknown; location yes, timing yes, size unknown; it touches promise_writer, where the fault first shows; it was made 103 minutes before the onset at 2026-07-29 02:18:00Z; there is no record loss to compare it with]"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "51e7e87 at 2026-07-27 18:00:00Z: Rename a local variable in event_quality_check [unknown; location yes, timing unknown, size unknown; it touches event_quality_check, upstream of promise_writer; it was made 32.3 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "df05679 at 2026-07-25 08:00:00Z: Raise log retention of repeat_remover to 30 days [unknown; location yes, timing unknown, size unknown; it touches repeat_remover, upstream of promise_writer; it was made 90.3 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "15 components from lineage data; fault first shows at promise_writer; upstream ['tracking_full', 'route_joiner', 'events_hourly', 'sort_by_event_time', 'parcels_unique', 'repeat_remover', 'scans_valid', 'event_quality_check', 'parcel_events', 'tracking_intake', 'scanner_topic']; downstream 3: ['delivery_mart', 'ops_dashboard', 'customer_tracking_page']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

@@ -1,0 +1,10 @@
+--- a/conf/repeat_scan_filter.json
++++ b/conf/repeat_scan_filter.json
+@@ -2,6 +2,6 @@
+   "source": "scans_landed",
+   "target": "scans_single",
+   "key": ["parcel_id", "hub_id"],
+-  "repeat_horizon": "10m",
++  "repeat_horizon": "24h",
+   "keep": "first"
+ }

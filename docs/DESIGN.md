@@ -69,7 +69,7 @@ A rejected answer goes back to the model with the reason. After three rejections
 
 With `--quick`, the rules diagnose first. If they leave a real incident open, `judge.py` asks the model one narrow question about each open change at the right place and time that has a recorded edit: what does this edit do to the records? Code compares the predicted effect with the measured one. Then it asks again with the edit turned round and without its description. A model that expects the same damage from both directions did not read the edit, so its answer is dropped. A change is named only if exactly one passes, it goes through the same checks, and confidence stays at Medium or lower.
 
-We tested this on 40 incidents with the true cause removed. Without the second question the model blamed an innocent change in 2 of them, and with it in none. After the last fixes the count was 0 of 47, but the model was asked in only 3 of those. The second question also costs right answers: on set 3 the model found 4 changes without it and 2 with it.
+We tested this on 40 incidents with the true cause removed. Without the second question the model blamed an innocent change in 2 of them, and with it in none. After later fixes the count was 0 of 53, but the model was asked in only 4 of those. The second question also costs right answers: on set 3 the model found 4 changes without it and 2 with it.
 
 ## Confidence
 
@@ -77,7 +77,7 @@ The model's own rating is never read. Fixed rules set the level:
 
 - **Low** is the start. If nothing is confirmed, GreenGap names no cause and asks for more investigation.
 - **Medium** needs two independent sources, such as run records and logs. A ledger built from a log counts as a log.
-- **High** needs a change that fits on place, time and size with at most 5% of the affected records unexplained, or three independent sources when no records are missing.
+- **High** needs a change that came right before the trouble and fits on place, time and size with at most 5% of the affected records unexplained, or three independent sources when no records are missing.
 - Contradicting evidence, another suspect that fits, or evidence that contains planted instructions limits the level to Medium.
 
 The package lists each rule that was applied.
@@ -88,7 +88,7 @@ Each of the nine failure classes is one YAML file with signals, a checklist, fix
 
 A proposed edit is the exact reversal of the recorded change or a corrected lateness limit. In a review by hand, six of seven edits written by the model were useless or harmful, so `fix.model_edits` is off. `sandbox.py` tries each diff on a copy of the file in memory: it must fit in exactly one place, and a Python, JSON, YAML or TOML file must still parse. No code is run.
 
-If another step loses records for a reason of its own, the package names that second fault with its evidence, and says that it needs its own fix. A later step that got records and still failed is also listed, with its cause marked as not established.
+If another step loses records for a reason of its own, the package names that second fault with its evidence, and says that it needs its own fix. The cause can be a change at that step, one source, or an error of its own, such as an expired certificate. Each such fault gets its own draft fix. A later step that failed without such a sign is listed as a failure that may follow from the first one.
 
 Every fix and recovery plan is marked NOT APPLIED. The run ends when the package is written, and a person approves, rejects or asks for more investigation.
 
@@ -120,7 +120,7 @@ The generator writes 30 scenarios: all nine classes, false alarms, planted instr
 - Three incidents run three times each gave the same conclusion every time.
 - On 300 more generated incidents, the rules got 290 right, stopped on 10 and got none wrong.
 
-The engine was improved between the first and final scores, on incidents by the same author. These are results on known problems. Separate Claude helpers that were not shown the engine wrote four held-out sets. These are the first runs:
+The engine was improved between the first and final scores, on incidents by the same author. These are results on known problems. Separate Claude helpers that were not shown the engine wrote six held-out sets. These are the first runs:
 
 | Held-out | Right | Stopped | Wrong |
 |---|---|---|---|
@@ -128,8 +128,10 @@ The engine was improved between the first and final scores, on incidents by the 
 | Set 2 (12), live model / rules | 6 / 5 | 4 / 6 | 2 / 1 |
 | Set 3 (18), rules | 5 | 9 | 4 |
 | Set 4 (18), rules / rules first with `--quick` | 9 / 9 | 8 / 8 | 1 / 1 |
+| Set 5 (8, mostly two faults), rules / `--quick` | 1 / 1 | 7 / 6 | 0 / 1 |
+| Set 6 (12), rules / `--quick` | 7 / 7 | 4 / 4 | 1 / 1 |
 
-General fixes followed each set, but the engine from before all fixes also got 5 right on set 2 and on set 3, and 9 on set 4. More rules did not help with new incidents.
+General fixes followed each set, but the engine from before all fixes also got 5 right on set 2 and on set 3, and 9 on set 4. More rules did not help there. On set 6 the same old engine got 3 and the current one 7, on 12 incidents.
 
 ## Known limits
 

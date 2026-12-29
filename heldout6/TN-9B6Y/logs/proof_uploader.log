@@ -1,0 +1,57 @@
+2026/02/01 02:00:00 proof_uploader INFO 31734 claims to handle
+2026/02/01 02:00:20 proof_uploader INFO chunk 1 sent, 4000 claims
+2026/02/01 02:00:50 proof_uploader INFO chunk 2 sent, 4000 claims
+2026/02/01 02:01:20 proof_uploader INFO chunk 3 sent, 4000 claims
+2026/02/01 02:01:50 proof_uploader INFO chunk 4 sent, 4000 claims
+2026/02/01 02:02:20 proof_uploader INFO chunk 5 sent, 4000 claims
+2026/02/01 02:02:50 proof_uploader INFO chunk 6 sent, 4000 claims
+2026/02/01 02:03:20 proof_uploader INFO chunk 7 sent, 4000 claims
+2026/02/01 02:03:50 proof_uploader INFO chunk 8 sent, 3734 claims
+2026/02/01 02:06:35 proof_uploader INFO 31734 claims finished, exit 0
+2026/02/02 02:00:09 proof_uploader INFO 31131 claims to handle
+2026/02/02 02:00:29 proof_uploader INFO chunk 1 sent, 4000 claims
+2026/02/02 02:00:59 proof_uploader INFO chunk 2 sent, 4000 claims
+2026/02/02 02:01:29 proof_uploader INFO chunk 3 sent, 4000 claims
+2026/02/02 02:01:59 proof_uploader INFO chunk 4 sent, 4000 claims
+2026/02/02 02:02:29 proof_uploader INFO chunk 5 sent, 4000 claims
+2026/02/02 02:02:59 proof_uploader INFO chunk 6 sent, 4000 claims
+2026/02/02 02:03:29 proof_uploader INFO chunk 7 sent, 4000 claims
+2026/02/02 02:03:59 proof_uploader INFO chunk 8 sent, 3131 claims
+2026/02/02 02:06:16 proof_uploader INFO 31131 claims finished, exit 0
+2026/02/03 02:00:09 proof_uploader INFO 29448 claims to handle
+2026/02/03 02:00:29 proof_uploader INFO chunk 1 sent, 4000 claims
+2026/02/03 02:00:59 proof_uploader INFO chunk 2 sent, 4000 claims
+2026/02/03 02:01:29 proof_uploader INFO chunk 3 sent, 4000 claims
+2026/02/03 02:01:59 proof_uploader INFO chunk 4 sent, 4000 claims
+2026/02/03 02:02:29 proof_uploader INFO chunk 5 sent, 4000 claims
+2026/02/03 02:02:59 proof_uploader INFO chunk 6 sent, 4000 claims
+2026/02/03 02:03:29 proof_uploader INFO chunk 7 sent, 4000 claims
+2026/02/03 02:03:59 proof_uploader INFO chunk 8 sent, 1448 claims
+2026/02/03 02:06:30 proof_uploader INFO 29448 claims finished, exit 0
+2026/02/04 02:00:04 proof_uploader INFO 30604 claims to handle
+2026/02/04 02:00:24 proof_uploader INFO chunk 1 sent, 4000 claims
+2026/02/04 02:00:54 proof_uploader INFO chunk 2 sent, 4000 claims
+2026/02/04 02:01:24 proof_uploader INFO chunk 3 sent, 4000 claims
+2026/02/04 02:01:54 proof_uploader INFO chunk 4 sent, 4000 claims
+2026/02/04 02:02:24 proof_uploader INFO chunk 5 sent, 4000 claims
+2026/02/04 02:02:54 proof_uploader INFO chunk 6 sent, 4000 claims
+2026/02/04 02:03:24 proof_uploader INFO chunk 7 sent, 4000 claims
+2026/02/04 02:06:49 proof_uploader INFO 28000 claims finished, exit 0
+2026/02/05 02:00:00 proof_uploader INFO 29021 claims to handle
+2026/02/05 02:00:20 proof_uploader INFO chunk 1 sent, 4000 claims
+2026/02/05 02:00:50 proof_uploader INFO chunk 2 sent, 4000 claims
+2026/02/05 02:01:20 proof_uploader INFO chunk 3 sent, 4000 claims
+2026/02/05 02:01:50 proof_uploader INFO chunk 4 sent, 4000 claims
+2026/02/05 02:02:20 proof_uploader INFO chunk 5 sent, 4000 claims
+2026/02/05 02:02:50 proof_uploader INFO chunk 6 sent, 4000 claims
+2026/02/05 02:03:20 proof_uploader INFO chunk 7 sent, 4000 claims
+2026/02/05 02:06:41 proof_uploader INFO 28000 claims finished, exit 0
+2026/02/06 02:00:04 proof_uploader INFO 31327 claims to handle
+2026/02/06 02:00:24 proof_uploader INFO chunk 1 sent, 4000 claims
+2026/02/06 02:00:54 proof_uploader INFO chunk 2 sent, 4000 claims
+2026/02/06 02:01:24 proof_uploader INFO chunk 3 sent, 4000 claims
+2026/02/06 02:01:54 proof_uploader INFO chunk 4 sent, 4000 claims
+2026/02/06 02:02:24 proof_uploader INFO chunk 5 sent, 4000 claims
+2026/02/06 02:02:54 proof_uploader INFO chunk 6 sent, 4000 claims
+2026/02/06 02:03:24 proof_uploader INFO chunk 7 sent, 4000 claims
+2026/02/06 02:06:14 proof_uploader INFO 28000 claims finished, exit 0

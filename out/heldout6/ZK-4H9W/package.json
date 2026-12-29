@@ -1,0 +1,832 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "ZK-4H9W",
+  "generated_at": "2026-12-29T16:36:36+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "no open change with a recorded edit was left for the model to judge",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "11761 of 28276 trailer manifests went missing at manifest_decoder. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "schema_contract_change",
+    "severity": "SEV1",
+    "severity_justification": "11761 trailer manifests affected (records missing or in excess, 41.6% of input); SLA breached: completeness is 58.41%, target 98% (breached); 8 downstream component(s): decoded_manifests, leg_sorter, toll_estimator, legs_ordered, toll_costs, dock_plan_load; critical: dock_plan=high. Score 9.",
+    "first_affected_component": "manifest_decoder",
+    "onset": "2026-03-11 14:06:06Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "manifest_decoder: 11761 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "new error in manifest_decoder, 15 time(s): {\"t\": \"2026-03-11T14:06:26Z\", \"lvl\": \"error\", \"svc\": \"manifest_decoder\", \"event\": \"decode_refused\", \"manifest\": \"NVK-256297\", \"feed_version\": \"4.0\", \"err\": \"jso",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "completeness is 58.41%, target 98% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "schema_contract_change": 4
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "A-7719"
+      ],
+      "components": [
+        "dock_plan_load"
+      ],
+      "messages": [
+        "dock_plan has 40% fewer legs than the same hour yesterday"
+      ],
+      "first": "2026-03-11 15:20:00Z",
+      "last": "2026-03-11 15:20:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "manifest_decoder",
+    "abnormal_records": 11761,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "linehaul_pull",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 34171,
+        "n_out": 34171,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 5100.0,
+          "median_out": 5100.0
+        },
+        "volume": {
+          "median_in": 5728.0,
+          "baseline_median_in": 5792.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            186,
+            186
+          ],
+          [
+            191,
+            191
+          ],
+          [
+            196,
+            196
+          ],
+          [
+            201,
+            201
+          ],
+          [
+            206,
+            206
+          ],
+          [
+            211,
+            211
+          ]
+        ]
+      },
+      {
+        "name": "manifest_decoder",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 28276,
+        "n_out": 16515,
+        "logged": {
+          "rejected": 11761
+        },
+        "missing": 11761,
+        "unexplained": 0,
+        "anomalous": {
+          "rejected": 11761
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 5,
+        "onset": "2026-03-11 14:06:06Z",
+        "onset_end": null,
+        "last_healthy": "2026-03-11 13:06:02Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 5100.0,
+          "median_out": 5044.5
+        },
+        "volume": {
+          "median_in": 5728.0,
+          "baseline_median_in": 5792.5,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it",
+          "rejected rate is 42.83%, baseline median is 1.08%",
+          "rejected rate is 39.63%, baseline median is 1.08%",
+          "rejected rate is 43.52%, baseline median is 1.08%",
+          "rejected rate is 42.57%, baseline median is 1.08%",
+          "rejected rate is 39.36%, baseline median is 1.08%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            192,
+            192
+          ],
+          [
+            197,
+            197
+          ],
+          [
+            202,
+            202
+          ],
+          [
+            207,
+            207
+          ],
+          [
+            212,
+            212
+          ]
+        ]
+      },
+      {
+        "name": "leg_sorter",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 22347,
+        "n_out": 22347,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 5044.5,
+          "median_out": 5044.5
+        },
+        "volume": {
+          "median_in": 3301.0,
+          "baseline_median_in": 5728.5,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            188,
+            188
+          ],
+          [
+            193,
+            193
+          ],
+          [
+            198,
+            198
+          ],
+          [
+            203,
+            203
+          ],
+          [
+            209,
+            209
+          ],
+          [
+            213,
+            213
+          ]
+        ]
+      },
+      {
+        "name": "toll_estimator",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 22347,
+        "n_out": 22347,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 5044.5,
+          "median_out": 5044.5
+        },
+        "volume": {
+          "median_in": 3301.0,
+          "baseline_median_in": 5728.5,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            189,
+            189
+          ],
+          [
+            194,
+            194
+          ],
+          [
+            199,
+            199
+          ],
+          [
+            204,
+            204
+          ],
+          [
+            208,
+            208
+          ],
+          [
+            214,
+            214
+          ]
+        ]
+      },
+      {
+        "name": "dock_plan_load",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 22347,
+        "n_out": 22347,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 5044.5,
+          "median_out": 5044.5
+        },
+        "volume": {
+          "median_in": 3301.0,
+          "baseline_median_in": 5728.5,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            190,
+            190
+          ],
+          [
+            195,
+            195
+          ],
+          [
+            200,
+            200
+          ],
+          [
+            205,
+            205
+          ],
+          [
+            210,
+            210
+          ],
+          [
+            215,
+            215
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "c41f7de",
+      "ts": "2026-03-11 12:22:00Z",
+      "type": "commit",
+      "components": [
+        "manifest_decoder"
+      ],
+      "summary": "Flush decoded manifests every 500 rows instead of 200",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches manifest_decoder, where the fault first shows; it was made at 2026-03-11 12:22:00Z, but a healthy run started later, at 2026-03-11 13:06:02Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "d77c012",
+      "ts": "2026-03-11 14:35:00Z",
+      "type": "deploy",
+      "components": [
+        "dock_plan_load"
+      ],
+      "summary": "Release 2.8.1, new health endpoint",
+      "fit": {
+        "location": "no",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches dock_plan_load, which is not manifest_decoder or upstream of it; it was made at 2026-03-11 14:35:00Z, after the onset at 2026-03-11 14:06:06Z",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "08be3a1",
+      "ts": "2026-03-09 09:40:00Z",
+      "type": "commit",
+      "components": [
+        "toll_estimator"
+      ],
+      "summary": "Update Swiss toll class names in comments",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches toll_estimator, which is not manifest_decoder or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change c41f7de caused the incident: Flush decoded manifests every 500 rows instead of 200",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change d77c012 caused the incident: Release 2.8.1, new health endpoint",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "Change 08be3a1 caused the incident: Update Swiss toll class names in comments",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "The cause is unknown. What is known: 11761 of 28276 records missing or in excess at manifest_decoder",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-03-11 12:22:00Z",
+      "event": "change c41f7de: Flush decoded manifests every 500 rows instead of 200",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-03-11 14:06:06Z",
+      "event": "first abnormal run at manifest_decoder",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    {
+      "ts": "2026-03-11 14:06:26Z",
+      "event": "first new error in manifest_decoder",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-03-11 18:30:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "manifest_decoder: 11761 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "new error in manifest_decoder, 15 time(s): {\"t\": \"2026-03-11T14:06:26Z\", \"lvl\": \"error\", \"svc\": \"manifest_decoder\", \"event\": \"decode_refused\", \"manifest\": \"NVK-256297\", \"feed_version\": \"4.0\", \"err\": \"jso",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "completeness is 58.41%, target 98% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change c41f7de caused the incident: Flush decoded manifests every 500 rows instead of 200",
+      "Not settled: The cause is unknown. What is known: 11761 of 28276 records missing or in excess at manifest_decoder"
+    ],
+    "could_not_check": [
+      "no metrics provided",
+      "Change c41f7de could not be cleared or confirmed: it touches manifest_decoder, where the fault first shows; it was made at 2026-03-11 12:22:00Z, but a healthy run started later, at 2026-03-11 13:06:02Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "schema_contract_change",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at manifest_decoder.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "manifest_decoder",
+        "decoded_manifests",
+        "leg_sorter",
+        "toll_estimator",
+        "legs_ordered",
+        "toll_costs",
+        "dock_plan_load",
+        "dock_plan",
+        "dock_screens"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at manifest_decoder on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002",
+        "EV-CHANGE-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-03-11 14:06:06Z until the fix is live.",
+        "Recover 11761 rejected records at manifest_decoder. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from raw_manifests.",
+        "Merge the recovered records of manifest_decoder into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: decoded_manifests, leg_sorter, toll_estimator, legs_ordered, toll_costs, dock_plan_load, dock_plan, dock_screens."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that manifest_decoder can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 11761 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at manifest_decoder on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "6d7095eaf4ccee70300d835ebfcf76e36f3e1be5e744b14e289c58c8ea702b95",
+    "bundle_hash_after": "6d7095eaf4ccee70300d835ebfcf76e36f3e1be5e744b14e289c58c8ea702b95",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.2
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "grafana",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-03-11T18:30:00Z row_count: dock_plan has far fewer trailer legs than usual [signal time 2026-03-11 18:30:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        186,
+        211
+      ],
+      "excerpt_masked": "linehaul_pull: status balanced; in=34171 out=34171 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 5100, median out 5100"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        192,
+        212
+      ],
+      "excerpt_masked": "manifest_decoder: status logged_loss; in=28276 out=16515 rejected=11761 missing=11761 unexplained=0 abnormal=11761; runs checked 6, abnormal 5; onset 2026-03-11 14:06:06Z; baseline of 20 runs, median in 5100, median out 5044.5; rejected is at its usual rate, but the code and config we have for this job do not declare it; rejected rate is 42.83%, baseline median is 1.08%; rejected rate is 39.63%, baseline median is 1.08%; rejected rate is 43.52%, baseline median is 1.08%; rejected rate is 42.57%, baseline median is 1.08%; rejected rate is 39.36%, baseline median is 1.08%"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        188,
+        213
+      ],
+      "excerpt_masked": "leg_sorter: status balanced; in=22347 out=22347 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 5044.5, median out 5044.5; unusual input volume: about 3301 records per run, baseline 5728.5"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        189,
+        214
+      ],
+      "excerpt_masked": "toll_estimator: status balanced; in=22347 out=22347 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 5044.5, median out 5044.5; unusual input volume: about 3301 records per run, baseline 5728.5"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        190,
+        215
+      ],
+      "excerpt_masked": "dock_plan_load: status balanced; in=22347 out=22347 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 5044.5, median out 5044.5; unusual input volume: about 3301 records per run, baseline 5728.5"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "manifest_decoder",
+      "path": "logs/manifest_decoder.log",
+      "lines": [
+        26,
+        26
+      ],
+      "excerpt_masked": "ERROR seen 15 time(s) in the window (first 2026-03-11 14:06:26Z, last 2026-03-11 18:06:44Z), 0 before it. Example: {\"t\": \"2026-03-11T14:06:26Z\", \"lvl\": \"error\", \"svc\": \"manifest_decoder\", \"event\": \"decode_refused\", \"manifest\": \"NVK-256297\", \"feed_version\": \"4.0\", \"err\": \"json: cannot unmarshal object into Go struct field Manifest.gross_weight of type float64\"}"
+    },
+    {
+      "id": "EV-ERROR-0002",
+      "kind": "ERROR",
+      "source": "manifest_decoder",
+      "path": "logs/manifest_decoder.log",
+      "lines": [
+        22,
+        22
+      ],
+      "excerpt_masked": "ERROR seen 6 time(s) in the window (first 2026-03-11 13:07:42Z, last 2026-03-11 18:07:43Z), 5 before it. Example: {\"t\": \"2026-03-11T13:07:42Z\", \"lvl\": \"info\", \"svc\": \"manifest_decoder\", \"event\": \"decode_summary\", \"decoded\": 5832, \"refused\": 63}"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) A-7719 on dock_plan_load, from 2026-03-11 15:20:00Z to 2026-03-11 15:20:00Z, 0 duplicate(s), still open. Messages: dock_plan has 40% fewer legs than the same hour yesterday"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: completeness is 58.41%, target 98% (breached)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "c41f7de at 2026-03-11 12:22:00Z: Flush decoded manifests every 500 rows instead of 200 [unknown; location yes, timing unknown, size unknown; it touches manifest_decoder, where the fault first shows; it was made at 2026-03-11 12:22:00Z, but a healthy run started later, at 2026-03-11 13:06:02Z; nothing we have links this change to a number of records]\nLines removed (-) and added (+) by this change:\n-const flushEvery = 200\n+const flushEvery = 500"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "d77c012 at 2026-03-11 14:35:00Z: Release 2.8.1, new health endpoint [cleared; location no, timing no, size unknown; it touches dock_plan_load, which is not manifest_decoder or upstream of it; it was made at 2026-03-11 14:35:00Z, after the onset at 2026-03-11 14:06:06Z]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "08be3a1 at 2026-03-09 09:40:00Z: Update Swiss toll class names in comments [cleared; location no, timing unknown, size unknown; it touches toll_estimator, which is not manifest_decoder or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "12 components from lineage data; fault first shows at manifest_decoder; upstream ['raw_manifests', 'linehaul_pull', 'norrvik_manifest_feed']; downstream 8: ['decoded_manifests', 'leg_sorter', 'toll_estimator', 'legs_ordered', 'toll_costs', 'dock_plan_load', 'dock_plan', 'dock_screens']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

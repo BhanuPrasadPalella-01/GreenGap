@@ -1,0 +1,1 @@
+{"edges": [["van_gps_topic", "fleet_ping_collect"], ["fleet_ping_collect", "gps_pings"], ["gps_pings", "ping_stitcher"], ["ping_stitcher", "trip_segments"], ["trip_segments", "eta_model_score"], ["eta_model_score", "eta_scored"], ["eta_scored", "eta_serving_copy"], ["eta_serving_copy", "eta_live"], ["eta_live", "tracking_page"]]}

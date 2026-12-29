@@ -1,0 +1,917 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "KS-7D4Q",
+  "generated_at": "2026-12-29T16:36:35+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the model judged 1 open change(s), and none fit the fault",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "44064 of 139938 hub scans went missing at repeat_scan_filter. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV1",
+    "severity_justification": "44064 hub scans affected (records missing or in excess, 31.5% of input); SLA breached: completeness is 68.51%, target 96.5% (breached); 9 downstream component(s): scans_single, service_level_tagger, scans_tagged, lane_stats, warehouse_append, lane_volumes; critical: scan_facts=high. Score 9.",
+    "first_affected_component": "repeat_scan_filter",
+    "onset": "2026-04-22 07:08:00Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "repeat_scan_filter: 44064 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "warehouse_append: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "text": "new error in warehouse_append, 4 time(s): 2026-04-22T10:28:16Z ERROR [warehouse_append] google.api_core.exceptions.ServiceUnavailable: 503 Error encountered during execution. Retrying may solve the prob",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "completeness is 68.51%, target 96.5% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [
+      "warehouse_append: a run took 11.2 minutes; the baseline median is 2.5 minutes"
+    ],
+    "domain_scores": {
+      "data_pipeline_failure": 2,
+      "infra_config_change": 1
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "M-61"
+      ],
+      "components": [
+        "warehouse_append"
+      ],
+      "messages": [
+        "warehouse_append failed"
+      ],
+      "first": "2026-04-22 10:35:00Z",
+      "last": "2026-04-22 10:35:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "repeat_scan_filter",
+    "abnormal_records": 44064,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "hub_scan_loader",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 157155,
+        "n_out": 157155,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 19182.5,
+          "median_out": 19182.5
+        },
+        "volume": {
+          "median_in": 20044.5,
+          "baseline_median_in": 19618.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            181,
+            181
+          ],
+          [
+            186,
+            186
+          ],
+          [
+            191,
+            191
+          ],
+          [
+            196,
+            196
+          ],
+          [
+            201,
+            201
+          ],
+          [
+            206,
+            206
+          ],
+          [
+            211,
+            211
+          ],
+          [
+            216,
+            216
+          ]
+        ]
+      },
+      {
+        "name": "repeat_scan_filter",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 139938,
+        "n_out": 95874,
+        "logged": {
+          "dedup_removed": 44064
+        },
+        "missing": 44064,
+        "unexplained": 0,
+        "anomalous": {
+          "dedup_removed": 44064
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 7,
+        "onset": "2026-04-22 07:08:00Z",
+        "onset_end": null,
+        "last_healthy": "2026-04-22 06:08:04Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 19182.5,
+          "median_out": 18674.5
+        },
+        "volume": {
+          "median_in": 20044.5,
+          "baseline_median_in": 19618.0,
+          "unusual": false
+        },
+        "notes": [
+          "dedup_removed is at its usual rate, but the code and config we have for this job do not declare it",
+          "dedup_removed rate is 30.04%, baseline median is 2.72%",
+          "dedup_removed rate is 31.58%, baseline median is 2.72%",
+          "dedup_removed rate is 32.06%, baseline median is 2.72%",
+          "dedup_removed rate is 29.55%, baseline median is 2.72%",
+          "dedup_removed rate is 32.86%, baseline median is 2.72%",
+          "dedup_removed rate is 32.33%, baseline median is 2.72%",
+          "dedup_removed rate is 31.71%, baseline median is 2.72%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            187,
+            187
+          ],
+          [
+            192,
+            192
+          ],
+          [
+            197,
+            197
+          ],
+          [
+            202,
+            202
+          ],
+          [
+            207,
+            207
+          ],
+          [
+            212,
+            212
+          ],
+          [
+            217,
+            217
+          ]
+        ]
+      },
+      {
+        "name": "service_level_tagger",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 112620,
+        "n_out": 112620,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 18674.5,
+          "median_out": 18674.5
+        },
+        "volume": {
+          "median_in": 14173.0,
+          "baseline_median_in": 19077.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            183,
+            183
+          ],
+          [
+            188,
+            188
+          ],
+          [
+            193,
+            193
+          ],
+          [
+            198,
+            198
+          ],
+          [
+            203,
+            203
+          ],
+          [
+            208,
+            208
+          ],
+          [
+            213,
+            213
+          ],
+          [
+            218,
+            218
+          ]
+        ]
+      },
+      {
+        "name": "lane_stats",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 112620,
+        "n_out": 112620,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 18674.5,
+          "median_out": 18674.5
+        },
+        "volume": {
+          "median_in": 14173.0,
+          "baseline_median_in": 19077.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            184,
+            184
+          ],
+          [
+            190,
+            190
+          ],
+          [
+            194,
+            194
+          ],
+          [
+            199,
+            199
+          ],
+          [
+            204,
+            204
+          ],
+          [
+            210,
+            210
+          ],
+          [
+            215,
+            215
+          ],
+          [
+            220,
+            220
+          ]
+        ]
+      },
+      {
+        "name": "warehouse_append",
+        "kind": "job",
+        "status": "zero_output_job_failed",
+        "statuses": [
+          "zero_output_job_failed"
+        ],
+        "n_in": 57184,
+        "n_out": null,
+        "logged": {},
+        "missing": null,
+        "unexplained": null,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 4,
+        "onset": "2026-04-22 10:17:05Z",
+        "onset_end": null,
+        "last_healthy": "2026-04-22 09:17:02Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 18674.5,
+          "median_out": 18674.5
+        },
+        "volume": {
+          "median_in": 14173.0,
+          "baseline_median_in": 19077.5,
+          "unusual": false
+        },
+        "notes": [
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            205,
+            205
+          ],
+          [
+            209,
+            209
+          ],
+          [
+            214,
+            214
+          ],
+          [
+            219,
+            219
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "9ea3f50",
+      "ts": "2026-04-22 06:41:00Z",
+      "type": "config",
+      "components": [
+        "repeat_scan_filter"
+      ],
+      "summary": "Catch more double beeps from handhelds",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches repeat_scan_filter, where the fault first shows; it was made 27 minutes before the onset at 2026-04-22 07:08:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "21d07bc",
+      "ts": "2026-04-22 09:35:00Z",
+      "type": "commit",
+      "components": [
+        "warehouse_append"
+      ],
+      "summary": "Reword log line on start",
+      "fit": {
+        "location": "no",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches warehouse_append, which is not repeat_scan_filter or upstream of it; it was made at 2026-04-22 09:35:00Z, after the onset at 2026-04-22 07:08:00Z",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "e4410f9",
+      "ts": "2026-04-20 12:20:00Z",
+      "type": "iam",
+      "components": [
+        "lane_stats"
+      ],
+      "summary": "Grant read on lane_volumes to analyst group",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches lane_stats, which is not repeat_scan_filter or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change 9ea3f50 caused the incident: Catch more double beeps from handhelds",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change 21d07bc caused the incident: Reword log line on start",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "Change e4410f9 caused the incident: Grant read on lane_volumes to analyst group",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "The cause is unknown. What is known: 44064 of 139938 records missing or in excess at repeat_scan_filter",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-04-22 06:41:00Z",
+      "event": "change 9ea3f50: Catch more double beeps from handhelds",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-04-22 07:08:00Z",
+      "event": "first abnormal run at repeat_scan_filter",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    {
+      "ts": "2026-04-22 10:18:05Z",
+      "event": "first new error in warehouse_append",
+      "evidence": [
+        "EV-ERROR-0002"
+      ]
+    },
+    {
+      "ts": "2026-04-22 10:28:16Z",
+      "event": "first new error in warehouse_append",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-04-22 13:45:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "repeat_scan_filter: 44064 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "warehouse_append: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "text": "new error in warehouse_append, 4 time(s): 2026-04-22T10:28:16Z ERROR [warehouse_append] google.api_core.exceptions.ServiceUnavailable: 503 Error encountered during execution. Retrying may solve the prob",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "completeness is 68.51%, target 96.5% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [
+      {
+        "component": "warehouse_append",
+        "change_id": null,
+        "text": "warehouse_append also failed with no output. It may follow from the first fault or have a cause of its own. Cause: not established. Its log says: 2026-04-22T10:28:16Z ERROR [warehouse_append] google.api_core.exceptions.ServiceUnavailable: 503 Error encountered during execution. Retrying may solve the problem.",
+        "evidence": [
+          "EV-OTHERFAULT-0001",
+          "EV-LEDGER-0005",
+          "EV-ERROR-0001"
+        ],
+        "fix": "No fix is proposed for warehouse_append, because its cause is not established.",
+        "proposed_diff": null
+      }
+    ],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change 9ea3f50 caused the incident: Catch more double beeps from handhelds",
+      "Not settled: The cause is unknown. What is known: 44064 of 139938 records missing or in excess at repeat_scan_filter"
+    ],
+    "could_not_check": [
+      "no metrics provided",
+      "Change 9ea3f50 could not be cleared or confirmed: it touches repeat_scan_filter, where the fault first shows; it was made 27 minutes before the onset at 2026-04-22 07:08:00Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at repeat_scan_filter. Check these changes first: 9ea3f50.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "repeat_scan_filter",
+        "scans_single",
+        "service_level_tagger",
+        "scans_tagged",
+        "lane_stats",
+        "warehouse_append",
+        "lane_volumes",
+        "scan_facts",
+        "lane_report",
+        "network_dashboard"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at repeat_scan_filter on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0002"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-04-22 07:08:00Z until the fix is live.",
+        "Recover 44064 records that repeat_scan_filter removed as duplicates. Read them again from scans_landed.",
+        "Merge the recovered records of repeat_scan_filter into the destination on the business key. Do not append them.",
+        "Rerun warehouse_append from scans_tagged for the failed runs, writing to a staging table first.",
+        "Rerun what depends on it, in this order: scans_single, service_level_tagger, scans_tagged, lane_stats, warehouse_append, lane_volumes, scan_facts, lane_report, network_dashboard."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that repeat_scan_filter can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 44064 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at repeat_scan_filter on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0005"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "2c4a74f213f3716da25385745815c41adcab0e181f20843dd5b37f9b8db32cde",
+    "bundle_hash_after": "2c4a74f213f3716da25385745815c41adcab0e181f20843dd5b37f9b8db32cde",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 2,
+    "tool_calls": 0,
+    "tokens_in": 1163,
+    "tokens_out": 190,
+    "agent_seconds": 14.9,
+    "wall_clock_s": 15.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "data-quality",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-04-22T13:45:00Z row_count: scan_facts is short since the morning and has no new rows since 10:00 [signal time 2026-04-22 13:45:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        181,
+        216
+      ],
+      "excerpt_masked": "hub_scan_loader: status balanced; in=157155 out=157155 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 19182.5, median out 19182.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        187,
+        217
+      ],
+      "excerpt_masked": "repeat_scan_filter: status logged_loss; in=139938 out=95874 dedup_removed=44064 missing=44064 unexplained=0 abnormal=44064; runs checked 8, abnormal 7; onset 2026-04-22 07:08:00Z; baseline of 20 runs, median in 19182.5, median out 18674.5; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed rate is 30.04%, baseline median is 2.72%; dedup_removed rate is 31.58%, baseline median is 2.72%; dedup_removed rate is 32.06%, baseline median is 2.72%; dedup_removed rate is 29.55%, baseline median is 2.72%; dedup_removed rate is 32.86%, baseline median is 2.72%; dedup_removed rate is 32.33%, baseline median is 2.72%; dedup_removed rate is 31.71%, baseline median is 2.72%"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        183,
+        218
+      ],
+      "excerpt_masked": "service_level_tagger: status balanced; in=112620 out=112620 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 18674.5, median out 18674.5"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        184,
+        220
+      ],
+      "excerpt_masked": "lane_stats: status balanced; in=112620 out=112620 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 18674.5, median out 18674.5"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        205,
+        219
+      ],
+      "excerpt_masked": "warehouse_append: status zero_output_job_failed; in=57184 out=None missing=None unexplained=None abnormal=0; runs checked 8, abnormal 4; onset 2026-04-22 10:17:05Z; baseline of 20 runs, median in 18674.5, median out 18674.5; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "warehouse_append",
+      "path": "logs/warehouse_append.log",
+      "lines": [
+        19,
+        19
+      ],
+      "excerpt_masked": "ERROR seen 4 time(s) in the window (first 2026-04-22 10:28:16Z, last 2026-04-22 13:26:34Z), 0 before it. Example: 2026-04-22T10:28:16Z ERROR [warehouse_append] google.api_core.exceptions.ServiceUnavailable: 503 Error encountered during execution. Retrying may solve the problem."
+    },
+    {
+      "id": "EV-ERROR-0002",
+      "kind": "ERROR",
+      "source": "warehouse_append",
+      "path": "logs/warehouse_append.log",
+      "lines": [
+        16,
+        16
+      ],
+      "excerpt_masked": "WARN seen 12 time(s) in the window (first 2026-04-22 10:18:05Z, last 2026-04-22 13:23:02Z), 0 before it. Example: 2026-04-22T10:18:05Z WARN [warehouse_append] BigQuery insert job: 503 backendError, region europe-west4, attempt 1"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) M-61 on warehouse_append, from 2026-04-22 10:35:00Z to 2026-04-22 10:35:00Z, 0 duplicate(s), still open. Messages: warehouse_append failed"
+    },
+    {
+      "id": "EV-RUN-0001",
+      "kind": "RUN",
+      "source": "warehouse_append",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "warehouse_append: a run took 11.2 minutes; the baseline median is 2.5 minutes"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: completeness is 68.51%, target 96.5% (breached)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "9ea3f50 at 2026-04-22 06:41:00Z: Catch more double beeps from handhelds [unknown; location yes, timing yes, size unknown; it touches repeat_scan_filter, where the fault first shows; it was made 27 minutes before the onset at 2026-04-22 07:08:00Z; nothing we have links this change to a number of records]\nLines removed (-) and added (+) by this change:\n-  \"repeat_horizon\": \"10m\",\n+  \"repeat_horizon\": \"24h\","
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "21d07bc at 2026-04-22 09:35:00Z: Reword log line on start [cleared; location no, timing no, size unknown; it touches warehouse_append, which is not repeat_scan_filter or upstream of it; it was made at 2026-04-22 09:35:00Z, after the onset at 2026-04-22 07:08:00Z]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "iam",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "e4410f9 at 2026-04-20 12:20:00Z: Grant read on lane_volumes to analyst group [cleared; location no, timing unknown, size unknown; it touches lane_stats, which is not repeat_scan_filter or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "13 components from lineage data; fault first shows at repeat_scan_filter; upstream ['scans_landed', 'hub_scan_loader', 'hub_scan_files']; downstream 9: ['scans_single', 'service_level_tagger', 'scans_tagged', 'lane_stats', 'warehouse_append', 'lane_volumes', 'scan_facts', 'lane_report', 'network_dashboard']"
+    },
+    {
+      "id": "EV-OTHERFAULT-0001",
+      "kind": "OTHERFAULT",
+      "source": "warehouse_append",
+      "path": "runs.jsonl",
+      "lines": null,
+      "excerpt_masked": "warehouse_append, failed with no output. Cause: not established. Its log says: 2026-04-22T10:28:16Z ERROR [warehouse_append] google.api_core.exceptions.ServiceUnavailable: 503 Error encountered during execution. Retrying may solve the problem."
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

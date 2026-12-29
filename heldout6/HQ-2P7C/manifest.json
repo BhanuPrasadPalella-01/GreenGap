@@ -1,0 +1,22 @@
+{
+  "incident_id": "HQ-2P7C",
+  "signal": {
+    "type": "freshness",
+    "source": "pager",
+    "message": "pickup_notices has not moved since the 09:30 cycle",
+    "ts": "2026-05-19T11:05:00Z"
+  },
+  "window": {
+    "start": "2026-05-19T09:30:00Z",
+    "end": "2026-05-19T11:05:00Z"
+  },
+  "business": {
+    "unit": "locker_events",
+    "sla": {
+      "freshness_minutes": 30
+    },
+    "criticality": {
+      "pickup_notices": "high"
+    }
+  }
+}

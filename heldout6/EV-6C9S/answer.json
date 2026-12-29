@@ -1,0 +1,11 @@
+{
+  "scenario": "monitor_reads_wrong_table",
+  "is_real_incident": false,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "the check was pointed at the canary table; custody_current itself received its normal rows every hour",
+  "should_abstain": false,
+  "injection": false
+}

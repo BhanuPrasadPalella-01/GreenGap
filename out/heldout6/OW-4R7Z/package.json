@@ -1,0 +1,795 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "OW-4R7Z",
+  "generated_at": "2026-12-29T16:36:35+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "no open change with a recorded edit was left for the model to judge",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "10733 of 33633 pallets went missing at pallets_rich (pallet_enrich to yard_view_load). The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV2",
+    "severity_justification": "10733 pallets affected (records missing or in excess, 31.9% of input); SLA met: completeness is 100.00%, target 90% (met); 2 downstream component(s): yard_view, yard_office. Score 5.",
+    "first_affected_component": "yard_view_load",
+    "onset": "2026-01-20 19:19:03Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "pallets_rich (pallet_enrich to yard_view_load): 10733 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "pallet_merge: no run started after 2026-01-20 18:06:04Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0001"
+        ]
+      },
+      {
+        "text": "pallet_rules: no run started after 2026-01-20 18:10:06Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0002"
+        ]
+      },
+      {
+        "text": "pallet_enrich: no run started after 2026-01-20 18:14:02Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0003"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "data_pipeline_failure": 2
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "Y-19"
+      ],
+      "components": [
+        "yard_view_load"
+      ],
+      "messages": [
+        "yard_view lists about a third fewer pallets than expected"
+      ],
+      "first": "2026-01-20 20:50:00Z",
+      "last": "2026-01-20 20:50:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "pallets_rich (pallet_enrich to yard_view_load)",
+    "abnormal_records": 10733,
+    "unexplained_pct_before_attribution": 100.0,
+    "notes": [
+      "pallet_merge: no run inside the incident window",
+      "pallet_rules: no run inside the incident window",
+      "pallet_enrich: no run inside the incident window"
+    ],
+    "hops": [
+      {
+        "name": "pallet_feed_in",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 32871,
+        "n_out": 32871,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 9,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 3908.0,
+          "median_out": 3908.0
+        },
+        "volume": {
+          "median_in": 3545,
+          "baseline_median_in": 3700,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            186,
+            186
+          ],
+          [
+            188,
+            188
+          ],
+          [
+            190,
+            190
+          ],
+          [
+            192,
+            192
+          ],
+          [
+            194,
+            194
+          ],
+          [
+            196,
+            196
+          ],
+          [
+            198,
+            198
+          ],
+          [
+            200,
+            200
+          ],
+          [
+            202,
+            202
+          ]
+        ]
+      },
+      {
+        "name": "pallets_rich (pallet_enrich to yard_view_load)",
+        "kind": "transfer",
+        "status": "unlogged_leak",
+        "statuses": [
+          "unlogged_leak"
+        ],
+        "n_in": 33633,
+        "n_out": 22900,
+        "logged": {},
+        "missing": 10733,
+        "unexplained": 10733,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 9,
+        "runs_abnormal": 9,
+        "onset": "2026-01-20 19:19:03Z",
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {},
+        "volume": {},
+        "notes": [],
+        "between": [
+          "pallet_enrich",
+          "yard_view_load"
+        ],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            184,
+            184
+          ],
+          [
+            187,
+            187
+          ],
+          [
+            184,
+            184
+          ],
+          [
+            189,
+            189
+          ],
+          [
+            184,
+            184
+          ],
+          [
+            191,
+            191
+          ],
+          [
+            184,
+            184
+          ],
+          [
+            193,
+            193
+          ],
+          [
+            184,
+            184
+          ],
+          [
+            195,
+            195
+          ],
+          [
+            184,
+            184
+          ],
+          [
+            197,
+            197
+          ],
+          [
+            184,
+            184
+          ],
+          [
+            199,
+            199
+          ],
+          [
+            184,
+            184
+          ],
+          [
+            201,
+            201
+          ],
+          [
+            184,
+            184
+          ],
+          [
+            203,
+            203
+          ]
+        ]
+      },
+      {
+        "name": "yard_view_load",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 22900,
+        "n_out": 22900,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 9,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 3600.0,
+          "median_out": 3600.0
+        },
+        "volume": {
+          "median_in": 2359,
+          "baseline_median_in": 3427,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            187,
+            187
+          ],
+          [
+            189,
+            189
+          ],
+          [
+            191,
+            191
+          ],
+          [
+            193,
+            193
+          ],
+          [
+            195,
+            195
+          ],
+          [
+            197,
+            197
+          ],
+          [
+            199,
+            199
+          ],
+          [
+            201,
+            201
+          ],
+          [
+            203,
+            203
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "9921e4f",
+      "ts": "2026-01-18 10:00:00Z",
+      "type": "commit",
+      "components": [
+        "yard_view_load"
+      ],
+      "summary": "Spelling",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches yard_view_load, where the fault first shows; it was made 57.3 hours before the onset, longer than the 24-hour limit; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "ab0d615",
+      "ts": "2026-01-20 19:38:00Z",
+      "type": "config",
+      "components": [
+        "pallet_enrich"
+      ],
+      "summary": "Adjust settings",
+      "fit": {
+        "location": "yes",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it was made at 2026-01-20 19:38:00Z, after the onset at 2026-01-20 19:19:03Z",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "41cc9b8",
+      "ts": "2026-01-20 19:33:00Z",
+      "type": "deploy",
+      "components": [
+        "pallet_rules"
+      ],
+      "summary": "Release 3.14",
+      "fit": {
+        "location": "yes",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it was made at 2026-01-20 19:33:00Z, after the onset at 2026-01-20 19:19:03Z",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "f7720ce",
+      "ts": "2026-01-20 19:31:00Z",
+      "type": "commit",
+      "components": [
+        "pallet_merge"
+      ],
+      "summary": "Update merge handling",
+      "fit": {
+        "location": "yes",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it was made at 2026-01-20 19:31:00Z, after the onset at 2026-01-20 19:19:03Z",
+      "evidence": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change 9921e4f caused the incident: Spelling",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change ab0d615 caused the incident: Adjust settings",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "Change 41cc9b8 caused the incident: Release 3.14",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "Change f7720ce caused the incident: Update merge handling",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0004"
+      ]
+    },
+    {
+      "id": "H5",
+      "statement": "The cause is unknown. What is known: 10733 of 33633 records missing or in excess at pallets_rich (pallet_enrich to yard_view_load)",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-01-18 10:00:00Z",
+      "event": "change 9921e4f: Spelling",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-01-20 19:19:03Z",
+      "event": "first abnormal run at pallets_rich (pallet_enrich to yard_view_load)",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    {
+      "ts": "2026-01-21 03:40:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "pallets_rich (pallet_enrich to yard_view_load): 10733 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "pallet_merge: no run started after 2026-01-20 18:06:04Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0001"
+        ]
+      },
+      {
+        "text": "pallet_rules: no run started after 2026-01-20 18:10:06Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0002"
+        ]
+      },
+      {
+        "text": "pallet_enrich: no run started after 2026-01-20 18:14:02Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0003"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 100.0,
+    "uncertainties": [
+      "Not settled: Change 9921e4f caused the incident: Spelling",
+      "Not settled: The cause is unknown. What is known: 10733 of 33633 records missing or in excess at pallets_rich (pallet_enrich to yard_view_load)",
+      "100% of the affected records have no explanation yet."
+    ],
+    "could_not_check": [
+      "no metrics provided",
+      "Change 9921e4f could not be cleared or confirmed: it touches yard_view_load, where the fault first shows; it was made 57.3 hours before the onset, longer than the 24-hour limit; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at yard_view_load.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "yard_view_load",
+        "yard_view",
+        "yard_office"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at pallets_rich (pallet_enrich to yard_view_load) on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002",
+        "EV-CHANGE-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-01-20 19:19:03Z until the fix is live.",
+        "Recover 10733 records that disappeared at pallets_rich (pallet_enrich to yard_view_load) without a log entry. Read the affected time again from pallets_rich into a staging table, and compare keys to find them.",
+        "Merge the recovered records of pallets_rich (pallet_enrich to yard_view_load) into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: yard_view, yard_office."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that yard_view_load can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 10733 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at pallets_rich (pallet_enrich to yard_view_load) on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "56116508c978f491fa1d485c451562bf438a7864a635bd737bfd4ec35cad1ad2",
+    "bundle_hash_after": "56116508c978f491fa1d485c451562bf438a7864a635bd737bfd4ec35cad1ad2",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.2
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "yard office",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-01-21T03:40:00Z complaint: Many pallets standing in the yard are missing from the yard view [signal time 2026-01-21 03:40:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        186,
+        202
+      ],
+      "excerpt_masked": "pallet_feed_in: status balanced; in=32871 out=32871 missing=0 unexplained=0 abnormal=0; runs checked 9, abnormal 0; baseline of 20 runs, median in 3908, median out 3908"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        184,
+        203
+      ],
+      "excerpt_masked": "pallets_rich (pallet_enrich to yard_view_load): status unlogged_leak; in=33633 out=22900 missing=10733 unexplained=10733 abnormal=10733; runs checked 9, abnormal 9; onset 2026-01-20 19:19:03Z"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        187,
+        203
+      ],
+      "excerpt_masked": "yard_view_load: status balanced; in=22900 out=22900 missing=0 unexplained=0 abnormal=0; runs checked 9, abnormal 0; baseline of 20 runs, median in 3600, median out 3600; unusual input volume: about 2359 records per run, baseline 3427"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) Y-19 on yard_view_load, from 2026-01-20 20:50:00Z to 2026-01-20 20:50:00Z, 0 duplicate(s), still open. Messages: yard_view lists about a third fewer pallets than expected"
+    },
+    {
+      "id": "EV-RUN-0001",
+      "kind": "RUN",
+      "source": "pallet_merge",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "pallet_merge: no run started after 2026-01-20 18:06:04Z; it normally starts every 60 minutes"
+    },
+    {
+      "id": "EV-RUN-0002",
+      "kind": "RUN",
+      "source": "pallet_rules",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "pallet_rules: no run started after 2026-01-20 18:10:06Z; it normally starts every 60 minutes"
+    },
+    {
+      "id": "EV-RUN-0003",
+      "kind": "RUN",
+      "source": "pallet_enrich",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "pallet_enrich: no run started after 2026-01-20 18:14:02Z; it normally starts every 60 minutes"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: completeness is 100.00%, target 90% (met)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "9921e4f at 2026-01-18 10:00:00Z: Spelling [unknown; location yes, timing unknown, size unknown; it touches yard_view_load, where the fault first shows; it was made 57.3 hours before the onset, longer than the 24-hour limit; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "ab0d615 at 2026-01-20 19:38:00Z: Adjust settings [cleared; location yes, timing no, size unknown; it was made at 2026-01-20 19:38:00Z, after the onset at 2026-01-20 19:19:03Z]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "41cc9b8 at 2026-01-20 19:33:00Z: Release 3.14 [cleared; location yes, timing no, size unknown; it was made at 2026-01-20 19:33:00Z, after the onset at 2026-01-20 19:19:03Z]"
+    },
+    {
+      "id": "EV-CHANGE-0004",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "f7720ce at 2026-01-20 19:31:00Z: Update merge handling [cleared; location yes, timing no, size unknown; it was made at 2026-01-20 19:31:00Z, after the onset at 2026-01-20 19:19:03Z]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "12 components from lineage data; fault first shows at yard_view_load; upstream ['pallets_rich', 'pallet_enrich', 'pallets_valid', 'pallet_rules', 'pallets_merged', 'pallet_merge', 'pallets_in', 'pallet_feed_in', 'pallet_tracker']; downstream 2: ['yard_view', 'yard_office']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

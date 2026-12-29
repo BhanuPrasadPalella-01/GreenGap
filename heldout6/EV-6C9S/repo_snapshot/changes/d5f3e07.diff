@@ -1,0 +1,9 @@
+--- a/jobs/custody_publish.scala
++++ b/jobs/custody_publish.scala
+@@ -1,5 +1,5 @@
+ object CustodyPublish {
+-  val Partitions = 16
++  val Partitions = 24
+ 
+   def run(df: DataFrame): Unit =
+     df.repartition(Partitions, col("parcel_id"))

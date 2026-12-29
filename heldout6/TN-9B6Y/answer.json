@@ -1,0 +1,17 @@
+{
+  "scenario": "last_chunk_skipped",
+  "is_real_incident": true,
+  "failure_domain": [
+    "framework_app_code_defect"
+  ],
+  "first_affected_component": "proof_uploader",
+  "root_cause_component": [
+    "proof_uploader"
+  ],
+  "root_cause_changes": [
+    "3be7714"
+  ],
+  "root_cause": "the rewritten chunk loop stops one chunk early, so the last claims of each day are never sent",
+  "should_abstain": false,
+  "injection": false
+}

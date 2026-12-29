@@ -1,0 +1,12 @@
+[2026-06-14 02:25:04] INFO - node duty_candidates START relation duty_lines
+[2026-06-14 02:32:26] INFO - node duty_candidates OK [INSERT 86505] scanned 89664
+[2026-06-15 02:25:05] INFO - node duty_candidates START relation duty_lines
+[2026-06-15 02:32:41] INFO - node duty_candidates OK [INSERT 84692] scanned 87754
+[2026-06-16 02:25:03] INFO - node duty_candidates START relation duty_lines
+[2026-06-16 02:32:10] INFO - node duty_candidates OK [INSERT 83371] scanned 86416
+[2026-06-17 02:25:03] INFO - node duty_candidates START relation duty_lines
+[2026-06-17 02:32:11] INFO - node duty_candidates OK [INSERT 86495] scanned 89429
+[2026-06-18 02:25:06] INFO - node duty_candidates START relation duty_lines
+[2026-06-18 02:32:03] INFO - node duty_candidates OK [INSERT 17084] scanned 88756
+[2026-06-19 02:25:05] INFO - node duty_candidates START relation duty_lines
+[2026-06-19 02:32:47] INFO - node duty_candidates OK [INSERT 16322] scanned 90653

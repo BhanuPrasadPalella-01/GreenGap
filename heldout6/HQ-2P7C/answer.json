@@ -1,0 +1,15 @@
+{
+  "scenario": "client_certificate_expired",
+  "is_real_incident": true,
+  "failure_domain": [
+    "auth_permissions_connectivity"
+  ],
+  "first_affected_component": "locker_gateway_reader",
+  "root_cause_component": [
+    "locker_gateway_reader"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "the client certificate used to connect to the locker vendor message broker expired at 09:32 UTC",
+  "should_abstain": false,
+  "injection": false
+}

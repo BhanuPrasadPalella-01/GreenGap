@@ -1,0 +1,1 @@
+{"edges": [["handheld_uploads", "delivery_scan_pull"], ["delivery_scan_pull", "stops_raw"], ["stops_raw", "stop_cleaner"], ["stop_cleaner", "stops_ok"], ["stops_ok", "driver_match"], ["driver_match", "stops_driver"], ["stops_driver", "stop_rollup"], ["stop_rollup", "stops_final"], ["stops_final", "kpi_export"], ["kpi_export", "daily_stops"], ["daily_stops", "management_report"]]}

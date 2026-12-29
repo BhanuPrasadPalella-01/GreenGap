@@ -1,0 +1,1 @@
+{"id": "4471", "ts": "2026-09-09T13:20:00Z", "source": "grafana", "name": "notices below forecast", "severity": "high", "component": "notice_sender", "message": "notices sent are 70% below the forecast for this hour", "status": "open"}

@@ -1,0 +1,59 @@
+<29>Sep 02 14:02:06 hub-liege-03 dwell_calculator[2517]: window 14:00 opened rows=44234 workers=14
+<29>Sep 02 14:07:22 hub-liege-03 dwell_calculator[2114]: window 14:00 closed rows=44111 elapsed=316s
+<29>Sep 02 14:17:00 hub-liege-03 dwell_calculator[2720]: window 14:15 opened rows=43809 workers=14
+<29>Sep 02 14:22:24 hub-liege-03 dwell_calculator[2932]: window 14:15 closed rows=43679 elapsed=324s
+<29>Sep 02 14:32:03 hub-liege-03 dwell_calculator[2925]: window 14:30 opened rows=43907 workers=14
+<29>Sep 02 14:37:16 hub-liege-03 dwell_calculator[2938]: window 14:30 closed rows=43784 elapsed=313s
+<29>Sep 02 14:47:08 hub-liege-03 dwell_calculator[2801]: window 14:45 opened rows=44214 workers=14
+<29>Sep 02 14:52:05 hub-liege-03 dwell_calculator[2579]: window 14:45 closed rows=44079 elapsed=297s
+<29>Sep 02 15:02:09 hub-liege-03 dwell_calculator[2372]: window 15:00 opened rows=43809 workers=14
+<29>Sep 02 15:07:15 hub-liege-03 dwell_calculator[2472]: window 15:00 closed rows=43676 elapsed=306s
+<29>Sep 02 15:17:09 hub-liege-03 dwell_calculator[2993]: window 15:15 opened rows=44149 workers=14
+<29>Sep 02 15:22:26 hub-liege-03 dwell_calculator[2873]: window 15:15 closed rows=44019 elapsed=317s
+<29>Sep 02 15:32:03 hub-liege-03 dwell_calculator[2268]: window 15:30 opened rows=43174 workers=14
+<29>Sep 02 15:37:23 hub-liege-03 dwell_calculator[2691]: window 15:30 closed rows=43043 elapsed=320s
+<29>Sep 02 15:47:07 hub-liege-03 dwell_calculator[2617]: window 15:45 opened rows=44564 workers=14
+<29>Sep 02 15:52:04 hub-liege-03 dwell_calculator[2563]: window 15:45 closed rows=44439 elapsed=297s
+<29>Sep 02 16:02:01 hub-liege-03 dwell_calculator[2104]: window 16:00 opened rows=45157 workers=14
+<29>Sep 02 16:06:47 hub-liege-03 dwell_calculator[2711]: window 16:00 closed rows=45023 elapsed=286s
+<29>Sep 02 16:17:02 hub-liege-03 dwell_calculator[2754]: window 16:15 opened rows=43360 workers=14
+<29>Sep 02 16:22:26 hub-liege-03 dwell_calculator[2679]: window 16:15 closed rows=43234 elapsed=324s
+<29>Sep 02 16:32:00 hub-liege-03 dwell_calculator[2819]: window 16:30 opened rows=42797 workers=14
+<29>Sep 02 16:36:36 hub-liege-03 dwell_calculator[2029]: window 16:30 closed rows=42676 elapsed=276s
+<29>Sep 02 16:47:03 hub-liege-03 dwell_calculator[2360]: window 16:45 opened rows=43584 workers=14
+<29>Sep 02 16:52:03 hub-liege-03 dwell_calculator[2213]: window 16:45 closed rows=43449 elapsed=300s
+<29>Sep 02 17:02:05 hub-liege-03 dwell_calculator[2009]: window 17:00 opened rows=43442 workers=14
+<29>Sep 02 17:06:26 hub-liege-03 dwell_calculator[2151]: window 17:00 closed rows=43311 elapsed=261s
+<29>Sep 02 17:17:09 hub-liege-03 dwell_calculator[2344]: window 17:15 opened rows=43453 workers=4
+<28>Sep 02 17:22:09 hub-liege-03 dwell_calculator[2831]: pool at ceiling (4 of 4), 10 more workers wanted, all workers busy
+<29>Sep 02 17:40:41 hub-liege-03 dwell_calculator[2995]: window 17:15 closed rows=43319 elapsed=1412s
+<29>Sep 02 17:40:46 hub-liege-03 dwell_calculator[2767]: window 17:30 opened rows=43957 workers=4
+<28>Sep 02 17:45:46 hub-liege-03 dwell_calculator[2777]: pool at ceiling (4 of 4), 10 more workers wanted, all workers busy
+<29>Sep 02 18:05:02 hub-liege-03 dwell_calculator[2956]: window 17:30 closed rows=43820 elapsed=1456s
+<29>Sep 02 18:05:07 hub-liege-03 dwell_calculator[2346]: window 17:45 opened rows=44355 workers=4
+<28>Sep 02 18:10:07 hub-liege-03 dwell_calculator[2850]: pool at ceiling (4 of 4), 10 more workers wanted, all workers busy
+<29>Sep 02 18:27:22 hub-liege-03 dwell_calculator[2870]: window 17:45 closed rows=44231 elapsed=1335s
+<29>Sep 02 18:27:27 hub-liege-03 dwell_calculator[2660]: window 18:00 opened rows=42963 workers=4
+<28>Sep 02 18:32:27 hub-liege-03 dwell_calculator[2087]: pool at ceiling (4 of 4), 10 more workers wanted, all workers busy
+<29>Sep 02 18:49:41 hub-liege-03 dwell_calculator[2385]: window 18:00 closed rows=42829 elapsed=1334s
+<29>Sep 02 18:49:46 hub-liege-03 dwell_calculator[2755]: window 18:15 opened rows=42307 workers=4
+<28>Sep 02 18:54:46 hub-liege-03 dwell_calculator[2426]: pool at ceiling (4 of 4), 10 more workers wanted, all workers busy
+<29>Sep 02 19:12:09 hub-liege-03 dwell_calculator[2566]: window 18:15 closed rows=42183 elapsed=1343s
+<29>Sep 02 19:12:14 hub-liege-03 dwell_calculator[2490]: window 18:30 opened rows=43630 workers=4
+<28>Sep 02 19:17:14 hub-liege-03 dwell_calculator[2942]: pool at ceiling (4 of 4), 10 more workers wanted, all workers busy
+<29>Sep 02 19:35:00 hub-liege-03 dwell_calculator[2301]: window 18:30 closed rows=43508 elapsed=1366s
+<29>Sep 02 19:35:05 hub-liege-03 dwell_calculator[2788]: window 18:45 opened rows=42499 workers=4
+<28>Sep 02 19:40:05 hub-liege-03 dwell_calculator[2355]: pool at ceiling (4 of 4), 10 more workers wanted, all workers busy
+<29>Sep 02 19:58:52 hub-liege-03 dwell_calculator[2503]: window 18:45 closed rows=42372 elapsed=1427s
+<29>Sep 02 19:58:57 hub-liege-03 dwell_calculator[2361]: window 19:00 opened rows=42970 workers=4
+<28>Sep 02 20:03:57 hub-liege-03 dwell_calculator[2302]: pool at ceiling (4 of 4), 10 more workers wanted, all workers busy
+<29>Sep 02 20:19:13 hub-liege-03 dwell_calculator[2449]: window 19:00 closed rows=42846 elapsed=1216s
+<29>Sep 02 20:19:18 hub-liege-03 dwell_calculator[2221]: window 19:15 opened rows=42609 workers=4
+<28>Sep 02 20:24:18 hub-liege-03 dwell_calculator[2473]: pool at ceiling (4 of 4), 10 more workers wanted, all workers busy
+<29>Sep 02 20:40:09 hub-liege-03 dwell_calculator[2380]: window 19:15 closed rows=42482 elapsed=1251s
+<29>Sep 02 20:40:14 hub-liege-03 dwell_calculator[2196]: window 19:30 opened rows=41358 workers=4
+<28>Sep 02 20:45:14 hub-liege-03 dwell_calculator[2852]: pool at ceiling (4 of 4), 10 more workers wanted, all workers busy
+<29>Sep 02 21:00:29 hub-liege-03 dwell_calculator[2457]: window 19:30 closed rows=41230 elapsed=1215s
+<29>Sep 02 21:00:34 hub-liege-03 dwell_calculator[2861]: window 19:45 opened rows=42741 workers=4
+<28>Sep 02 21:05:34 hub-liege-03 dwell_calculator[2054]: pool at ceiling (4 of 4), 10 more workers wanted, all workers busy
+<29>Sep 02 21:22:25 hub-liege-03 dwell_calculator[2667]: window 19:45 closed rows=42605 elapsed=1311s

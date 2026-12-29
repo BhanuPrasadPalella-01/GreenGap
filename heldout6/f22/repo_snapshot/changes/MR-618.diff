@@ -1,0 +1,8 @@
+--- a/dedupe/dedupe.properties
++++ b/dedupe/dedupe.properties
+@@ -1,4 +1,4 @@
+ window.minutes=180
+ key=parcel_id,status_code,carrier_ts
+ state.dir=/var/lib/dedupe
+-log.level=DEBUG
++log.level=INFO

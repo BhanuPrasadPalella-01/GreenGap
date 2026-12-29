@@ -1,0 +1,22 @@
+{
+  "incident_id": "OW-4R7Z",
+  "signal": {
+    "type": "complaint",
+    "source": "yard office",
+    "message": "Many pallets standing in the yard are missing from the yard view",
+    "ts": "2026-01-21T03:40:00Z"
+  },
+  "window": {
+    "start": "2026-01-20T19:00:00Z",
+    "end": "2026-01-21T03:40:00Z"
+  },
+  "business": {
+    "unit": "pallets",
+    "sla": {
+      "completeness_pct": 90.0
+    },
+    "criticality": {
+      "yard_view": "medium"
+    }
+  }
+}

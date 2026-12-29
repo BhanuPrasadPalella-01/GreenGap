@@ -169,3 +169,9 @@ def test_an_edit_is_cosmetic_only_if_the_code_still_does_the_same(name, old, new
 def test_a_logged_loss_is_linked_to_an_edit_of_the_same_kind():
     cards = build_cards(load(SET.parent / "heldout3" / "WU-2CFQ"))
     assert "removed as duplicates" in next(c for c in cards.changes if c["id"] == "0bd4f3")["link"]
+
+
+def test_an_expired_certificate_outranks_a_change_that_a_healthy_run_followed(tmp_path):
+    package = run_incident(SET.parent / "heldout6" / "HQ-2P7C", tmp_path, "none")["diagnosis"]
+    assert package["root_cause"]["change_id"] is None and "expired" in package["root_cause"]["mechanism"]
+    assert package["confidence"] == "Medium"

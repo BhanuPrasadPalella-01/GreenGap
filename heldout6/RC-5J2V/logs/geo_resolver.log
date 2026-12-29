@@ -1,0 +1,40 @@
+2026-10-07T05:07:08Z | INFO | take 5959 from addresses_std
+2026-10-07T05:11:15Z | INFO | answers: ok=5884 http_429=0 not_found=75
+2026-10-07T05:11:16Z | INFO | put 5884 to addresses_geo
+2026-10-07T06:07:03Z | INFO | take 6422 from addresses_std
+2026-10-07T06:10:51Z | INFO | answers: ok=6337 http_429=0 not_found=85
+2026-10-07T06:10:52Z | INFO | put 6337 to addresses_geo
+2026-10-07T07:07:09Z | INFO | take 6874 from addresses_std
+2026-10-07T07:11:18Z | INFO | answers: ok=6783 http_429=0 not_found=91
+2026-10-07T07:11:19Z | INFO | put 6783 to addresses_geo
+2026-10-07T08:07:08Z | INFO | take 7092 from addresses_std
+2026-10-07T08:11:02Z | INFO | answers: ok=6999 http_429=0 not_found=93
+2026-10-07T08:11:03Z | INFO | put 6999 to addresses_geo
+2026-10-07T09:07:01Z | INFO | take 7711 from addresses_std
+2026-10-07T09:10:37Z | INFO | answers: ok=7610 http_429=0 not_found=101
+2026-10-07T09:10:38Z | INFO | put 7610 to addresses_geo
+2026-10-07T10:07:06Z | INFO | take 7997 from addresses_std
+2026-10-07T10:07:12Z | WARN | mapline /v2/geocode -> 429 {"code":"RATE_EXCEEDED","detail":"key pk-fleet limit 25 req/s, observed 212 req/s"}
+2026-10-07T10:07:37Z | WARN | mapline /v2/geocode -> 429, giving up after 2 tries, row left out
+2026-10-07T10:09:24Z | INFO | answers: ok=4386 http_429=3513 not_found=98
+2026-10-07T10:09:25Z | INFO | put 4386 to addresses_geo
+2026-10-07T11:07:09Z | INFO | take 8515 from addresses_std
+2026-10-07T11:07:15Z | WARN | mapline /v2/geocode -> 429 {"code":"RATE_EXCEEDED","detail":"key pk-fleet limit 25 req/s, observed 212 req/s"}
+2026-10-07T11:07:40Z | WARN | mapline /v2/geocode -> 429, giving up after 2 tries, row left out
+2026-10-07T11:09:29Z | INFO | answers: ok=4720 http_429=3692 not_found=103
+2026-10-07T11:09:30Z | INFO | put 4720 to addresses_geo
+2026-10-07T12:07:01Z | INFO | take 8664 from addresses_std
+2026-10-07T12:07:07Z | WARN | mapline /v2/geocode -> 429 {"code":"RATE_EXCEEDED","detail":"key pk-fleet limit 25 req/s, observed 212 req/s"}
+2026-10-07T12:07:32Z | WARN | mapline /v2/geocode -> 429, giving up after 2 tries, row left out
+2026-10-07T12:09:23Z | INFO | answers: ok=4876 http_429=3685 not_found=103
+2026-10-07T12:09:24Z | INFO | put 4876 to addresses_geo
+2026-10-07T13:07:03Z | INFO | take 9128 from addresses_std
+2026-10-07T13:07:09Z | WARN | mapline /v2/geocode -> 429 {"code":"RATE_EXCEEDED","detail":"key pk-fleet limit 25 req/s, observed 212 req/s"}
+2026-10-07T13:07:34Z | WARN | mapline /v2/geocode -> 429, giving up after 2 tries, row left out
+2026-10-07T13:09:21Z | INFO | answers: ok=4593 http_429=4412 not_found=123
+2026-10-07T13:09:22Z | INFO | put 4593 to addresses_geo
+2026-10-07T14:07:01Z | INFO | take 8826 from addresses_std
+2026-10-07T14:07:07Z | WARN | mapline /v2/geocode -> 429 {"code":"RATE_EXCEEDED","detail":"key pk-fleet limit 25 req/s, observed 212 req/s"}
+2026-10-07T14:07:32Z | WARN | mapline /v2/geocode -> 429, giving up after 2 tries, row left out
+2026-10-07T14:09:26Z | INFO | answers: ok=4721 http_429=3994 not_found=111
+2026-10-07T14:09:27Z | INFO | put 4721 to addresses_geo

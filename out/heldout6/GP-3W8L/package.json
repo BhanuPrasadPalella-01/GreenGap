@@ -1,0 +1,886 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "GP-3W8L",
+  "generated_at": "2026-12-29T16:36:19+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "no open change with a recorded edit was left for the model to judge",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "64331 gps pings went missing, first at ping_stitcher. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV1",
+    "severity_justification": "64331 gps pings affected (records missing or in excess, 10.0% of input); SLA met: last successful run ended 15 minutes before the signal, limit 60 minutes (met); 6 downstream component(s): trip_segments, eta_model_score, eta_scored, eta_serving_copy, eta_live, tracking_page; critical: eta_live=high. Score 7.",
+    "first_affected_component": "ping_stitcher",
+    "onset": "2026-08-13 10:06:04Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "ping_stitcher: 56689 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "trip_segments (ping_stitcher to eta_model_score): 3584 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "eta_model_score: 4058 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "framework_app_code_defect": 1
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "W-884"
+      ],
+      "components": [
+        "eta_serving_copy"
+      ],
+      "messages": [
+        "newest ping behind eta_live is 104 minutes old, limit 60"
+      ],
+      "first": "2026-08-13 12:45:00Z",
+      "last": "2026-08-13 12:45:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "ping_stitcher",
+    "abnormal_records": 64331,
+    "unexplained_pct_before_attribution": 5.57,
+    "notes": [],
+    "hops": [
+      {
+        "name": "fleet_ping_collect",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 641675,
+        "n_out": 641675,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 58109.5,
+          "median_out": 58109.5
+        },
+        "volume": {
+          "median_in": 80531.0,
+          "baseline_median_in": 80659.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            137,
+            137
+          ],
+          [
+            141,
+            141
+          ],
+          [
+            145,
+            145
+          ],
+          [
+            149,
+            149
+          ],
+          [
+            153,
+            153
+          ],
+          [
+            157,
+            157
+          ],
+          [
+            161,
+            161
+          ],
+          [
+            165,
+            165
+          ]
+        ]
+      },
+      {
+        "name": "ping_stitcher",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 641675,
+        "n_out": 584986,
+        "logged": {
+          "dedup_removed": 56689
+        },
+        "missing": 56689,
+        "unexplained": 0,
+        "anomalous": {
+          "dedup_removed": 56689
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 8,
+        "onset": "2026-08-13 10:06:04Z",
+        "onset_end": null,
+        "last_healthy": "2026-08-13 09:06:02Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 58109.5,
+          "median_out": 53007.0
+        },
+        "volume": {
+          "median_in": 80531.0,
+          "baseline_median_in": 80659.5,
+          "unusual": false
+        },
+        "notes": [
+          "dedup_removed is at its usual rate, but the code and config we have for this job do not declare it",
+          "dedup_removed is at its usual rate, but the code and config we have for this job do not declare it",
+          "dedup_removed is at its usual rate, but the code and config we have for this job do not declare it",
+          "dedup_removed is at its usual rate, but the code and config we have for this job do not declare it",
+          "dedup_removed is at its usual rate, but the code and config we have for this job do not declare it",
+          "dedup_removed is at its usual rate, but the code and config we have for this job do not declare it",
+          "dedup_removed is at its usual rate, but the code and config we have for this job do not declare it",
+          "dedup_removed is at its usual rate, but the code and config we have for this job do not declare it"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            138,
+            138
+          ],
+          [
+            142,
+            142
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            150,
+            150
+          ],
+          [
+            154,
+            154
+          ],
+          [
+            158,
+            158
+          ],
+          [
+            162,
+            162
+          ],
+          [
+            166,
+            166
+          ]
+        ]
+      },
+      {
+        "name": "trip_segments (ping_stitcher to eta_model_score)",
+        "kind": "transfer",
+        "status": "unlogged_leak",
+        "statuses": [
+          "unlogged_leak"
+        ],
+        "n_in": 517953,
+        "n_out": 514369,
+        "logged": {},
+        "missing": 3584,
+        "unexplained": 3584,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 7,
+        "runs_abnormal": 7,
+        "onset": "2026-08-13 11:08:06Z",
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {},
+        "volume": {},
+        "notes": [],
+        "between": [
+          "ping_stitcher",
+          "eta_model_score"
+        ],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            142,
+            142
+          ],
+          [
+            143,
+            143
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            147,
+            147
+          ],
+          [
+            150,
+            150
+          ],
+          [
+            151,
+            151
+          ],
+          [
+            154,
+            154
+          ],
+          [
+            155,
+            155
+          ],
+          [
+            158,
+            158
+          ],
+          [
+            159,
+            159
+          ],
+          [
+            162,
+            162
+          ],
+          [
+            163,
+            163
+          ],
+          [
+            166,
+            166
+          ],
+          [
+            167,
+            167
+          ]
+        ]
+      },
+      {
+        "name": "eta_model_score",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 581402,
+        "n_out": 577344,
+        "logged": {
+          "filtered": 4058
+        },
+        "missing": 4058,
+        "unexplained": 0,
+        "anomalous": {
+          "filtered": 4058
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 8,
+        "onset": "2026-08-13 10:25:06Z",
+        "onset_end": null,
+        "last_healthy": "2026-08-13 09:25:06Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 53007.0,
+          "median_out": 52632.0
+        },
+        "volume": {
+          "median_in": 73448.5,
+          "baseline_median_in": 53007.0,
+          "unusual": false
+        },
+        "notes": [
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            139,
+            139
+          ],
+          [
+            143,
+            143
+          ],
+          [
+            147,
+            147
+          ],
+          [
+            151,
+            151
+          ],
+          [
+            155,
+            155
+          ],
+          [
+            159,
+            159
+          ],
+          [
+            163,
+            163
+          ],
+          [
+            167,
+            167
+          ]
+        ]
+      },
+      {
+        "name": "eta_serving_copy",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 577344,
+        "n_out": 577344,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 52632.0,
+          "median_out": 52632.0
+        },
+        "volume": {
+          "median_in": 72934.5,
+          "baseline_median_in": 73045.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            140,
+            140
+          ],
+          [
+            144,
+            144
+          ],
+          [
+            148,
+            148
+          ],
+          [
+            152,
+            152
+          ],
+          [
+            156,
+            156
+          ],
+          [
+            160,
+            160
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            168,
+            168
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "70ad4fe",
+      "ts": "2026-08-13 09:27:00Z",
+      "type": "commit",
+      "components": [
+        "ping_stitcher"
+      ],
+      "summary": "Document the gap threshold",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches ping_stitcher, where the fault first shows; it was made 39 minutes before the onset at 2026-08-13 10:06:04Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "sch-118",
+      "ts": "2026-08-13 10:40:00Z",
+      "type": "config",
+      "components": [
+        "eta_model_score"
+      ],
+      "summary": "Start scoring earlier in the hour",
+      "fit": {
+        "location": "no",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches eta_model_score, which is not ping_stitcher or upstream of it; it was made at 2026-08-13 10:40:00Z, after the onset at 2026-08-13 10:06:04Z",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "12bb9d6",
+      "ts": "2026-08-12 15:00:00Z",
+      "type": "deploy",
+      "components": [
+        "eta_serving_copy"
+      ],
+      "summary": "Base image update",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches eta_serving_copy, which is not ping_stitcher or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change 70ad4fe caused the incident: Document the gap threshold",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change sch-118 caused the incident: Start scoring earlier in the hour",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "Change 12bb9d6 caused the incident: Base image update",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "The cause is unknown. What is known: 56689 of 641675 records missing or in excess at ping_stitcher",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-08-13 09:27:00Z",
+      "event": "change 70ad4fe: Document the gap threshold",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-08-13 10:06:04Z",
+      "event": "first abnormal run at ping_stitcher",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    {
+      "ts": "2026-08-13 17:50:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "ping_stitcher: 56689 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "trip_segments (ping_stitcher to eta_model_score): 3584 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "eta_model_score: 4058 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 5.57,
+    "uncertainties": [
+      "Not settled: Change 70ad4fe caused the incident: Document the gap threshold",
+      "Not settled: The cause is unknown. What is known: 56689 of 641675 records missing or in excess at ping_stitcher",
+      "5.57% of the affected records have no explanation yet."
+    ],
+    "could_not_check": [
+      "no metrics provided",
+      "Change 70ad4fe could not be cleared or confirmed: it touches ping_stitcher, where the fault first shows; it was made 39 minutes before the onset at 2026-08-13 10:06:04Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at ping_stitcher. Check these changes first: 70ad4fe.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "ping_stitcher",
+        "trip_segments",
+        "eta_model_score",
+        "eta_scored",
+        "eta_serving_copy",
+        "eta_live",
+        "tracking_page"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at ping_stitcher on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0002"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-08-13 10:06:04Z until the fix is live.",
+        "Recover 56689 records that ping_stitcher removed as duplicates. Read them again from gps_pings.",
+        "Merge the recovered records of ping_stitcher into the destination on the business key. Do not append them.",
+        "Recover 3584 records that disappeared at trip_segments (ping_stitcher to eta_model_score) without a log entry. Read the affected time again from trip_segments into a staging table, and compare keys to find them.",
+        "Merge the recovered records of trip_segments (ping_stitcher to eta_model_score) into the destination on the business key. Do not append them.",
+        "Recover 4058 records that eta_model_score removed as filtered. Read them again from trip_segments.",
+        "Merge the recovered records of eta_model_score into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: trip_segments, eta_model_score, eta_scored, eta_serving_copy, eta_live, tracking_page."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that ping_stitcher can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 64331 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at ping_stitcher on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003",
+        "EV-LEDGER-0004"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "44600620220fcc9a6bad03e7dee50122a2156bb2ca5bf9b2efb6d348c3bd1d42",
+    "bundle_hash_after": "44600620220fcc9a6bad03e7dee50122a2156bb2ca5bf9b2efb6d348c3bd1d42",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "eta-watch",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-08-13T17:50:00Z freshness: ETAs shown to customers lag the vans by an extra hour [signal time 2026-08-13 17:50:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        137,
+        165
+      ],
+      "excerpt_masked": "fleet_ping_collect: status balanced; in=641675 out=641675 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 58109.5, median out 58109.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        138,
+        166
+      ],
+      "excerpt_masked": "ping_stitcher: status logged_loss; in=641675 out=584986 dedup_removed=56689 missing=56689 unexplained=0 abnormal=56689; runs checked 8, abnormal 8; onset 2026-08-13 10:06:04Z; baseline of 20 runs, median in 58109.5, median out 53007; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        142,
+        167
+      ],
+      "excerpt_masked": "trip_segments (ping_stitcher to eta_model_score): status unlogged_leak; in=517953 out=514369 missing=3584 unexplained=3584 abnormal=3584; runs checked 7, abnormal 7; onset 2026-08-13 11:08:06Z"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        139,
+        167
+      ],
+      "excerpt_masked": "eta_model_score: status logged_loss; in=581402 out=577344 filtered=4058 missing=4058 unexplained=0 abnormal=4058; runs checked 8, abnormal 8; onset 2026-08-13 10:25:06Z; baseline of 20 runs, median in 53007, median out 52632; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        140,
+        168
+      ],
+      "excerpt_masked": "eta_serving_copy: status balanced; in=577344 out=577344 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 52632, median out 52632"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) W-884 on eta_serving_copy, from 2026-08-13 12:45:00Z to 2026-08-13 12:45:00Z, 0 duplicate(s), still open. Messages: newest ping behind eta_live is 104 minutes old, limit 60"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: last successful run ended 15 minutes before the signal, limit 60 minutes (met)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "70ad4fe at 2026-08-13 09:27:00Z: Document the gap threshold [unknown; location yes, timing yes, size unknown; it touches ping_stitcher, where the fault first shows; it was made 39 minutes before the onset at 2026-08-13 10:06:04Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "sch-118 at 2026-08-13 10:40:00Z: Start scoring earlier in the hour [cleared; location no, timing no, size unknown; it touches eta_model_score, which is not ping_stitcher or upstream of it; it was made at 2026-08-13 10:40:00Z, after the onset at 2026-08-13 10:06:04Z]\nLines removed (-) and added (+) by this change:\n-    cron: \"25 * * * *\"\n+    cron: \"8 * * * *\""
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "12bb9d6 at 2026-08-12 15:00:00Z: Base image update [cleared; location no, timing unknown, size unknown; it touches eta_serving_copy, which is not ping_stitcher or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "10 components from lineage data; fault first shows at ping_stitcher; upstream ['gps_pings', 'fleet_ping_collect', 'van_gps_topic']; downstream 6: ['trip_segments', 'eta_model_score', 'eta_scored', 'eta_serving_copy', 'eta_live', 'tracking_page']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

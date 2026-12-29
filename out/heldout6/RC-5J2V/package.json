@@ -1,0 +1,1012 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "RC-5J2V",
+  "generated_at": "2026-12-29T16:36:36+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the rules settled it without the model",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "19834 of 43130 orders went missing at geo_resolver. Cause: change cfg-0644, Speed up geocoding before peak season",
+    "is_real_incident": true,
+    "failure_domain": "api_failure_rate_limit_dependency",
+    "severity": "SEV1",
+    "severity_justification": "19834 orders affected (records missing or in excess, 46.0% of input); SLA breached: completeness is 54.01%, target 97.5% (breached); 8 downstream component(s): addresses_geo, zone_tagger, orders_zoned, slot_planner, delivery_slots, route_sheet_writer; critical: route_sheets=high. Score 9.",
+    "first_affected_component": "geo_resolver",
+    "onset": "2026-10-07 10:07:06Z",
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "geo_resolver: 19834 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "completeness is 54.01%, target 97.5% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "api_failure_rate_limit_dependency": 4,
+      "infra_config_change": 1
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "OPS-5120"
+      ],
+      "components": [
+        "route_sheet_writer"
+      ],
+      "messages": [
+        "route_sheets 45% below forecast"
+      ],
+      "first": "2026-10-07 11:25:00Z",
+      "last": "2026-10-07 11:25:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "geo_resolver",
+    "abnormal_records": 19834,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "order_intake",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 51248,
+        "n_out": 51248,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 6864.5,
+          "median_out": 6864.5
+        },
+        "volume": {
+          "median_in": 8660.0,
+          "baseline_median_in": 8661.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            232,
+            232
+          ],
+          [
+            239,
+            239
+          ],
+          [
+            246,
+            246
+          ],
+          [
+            253,
+            253
+          ],
+          [
+            260,
+            260
+          ],
+          [
+            267,
+            267
+          ]
+        ]
+      },
+      {
+        "name": "address_normalizer",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 51248,
+        "n_out": 50841,
+        "logged": {
+          "rejected": 407
+        },
+        "missing": 407,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 407
+        },
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 6864.5,
+          "median_out": 6810.0
+        },
+        "volume": {
+          "median_in": 8660.0,
+          "baseline_median_in": 8661.5,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            233,
+            233
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            247,
+            247
+          ],
+          [
+            254,
+            254
+          ],
+          [
+            261,
+            261
+          ],
+          [
+            268,
+            268
+          ]
+        ]
+      },
+      {
+        "name": "address_audit",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 50841,
+        "n_out": 50841,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 6810.0,
+          "median_out": 6810.0
+        },
+        "volume": {
+          "median_in": 8589.5,
+          "baseline_median_in": 8590.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            235,
+            235
+          ],
+          [
+            242,
+            242
+          ],
+          [
+            248,
+            248
+          ],
+          [
+            255,
+            255
+          ],
+          [
+            263,
+            263
+          ],
+          [
+            270,
+            270
+          ]
+        ]
+      },
+      {
+        "name": "geo_resolver",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 43130,
+        "n_out": 23296,
+        "logged": {
+          "filtered": 19834
+        },
+        "missing": 19834,
+        "unexplained": 0,
+        "anomalous": {
+          "filtered": 19834
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 5,
+        "onset": "2026-10-07 10:07:06Z",
+        "onset_end": null,
+        "last_healthy": "2026-10-07 09:07:01Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 6810.0,
+          "median_out": 6723.5
+        },
+        "volume": {
+          "median_in": 8589.5,
+          "baseline_median_in": 8590.0,
+          "unusual": false
+        },
+        "notes": [
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered rate is 45.15%, baseline median is 1.30%",
+          "filtered rate is 44.57%, baseline median is 1.30%",
+          "filtered rate is 43.72%, baseline median is 1.30%",
+          "filtered rate is 49.68%, baseline median is 1.30%",
+          "filtered rate is 46.51%, baseline median is 1.30%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            241,
+            241
+          ],
+          [
+            249,
+            249
+          ],
+          [
+            256,
+            256
+          ],
+          [
+            262,
+            262
+          ],
+          [
+            269,
+            269
+          ]
+        ]
+      },
+      {
+        "name": "zone_tagger",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 30906,
+        "n_out": 30906,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 6723.5,
+          "median_out": 6723.5
+        },
+        "volume": {
+          "median_in": 4720.5,
+          "baseline_median_in": 8477.5,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            236,
+            236
+          ],
+          [
+            243,
+            243
+          ],
+          [
+            250,
+            250
+          ],
+          [
+            257,
+            257
+          ],
+          [
+            264,
+            264
+          ],
+          [
+            271,
+            271
+          ]
+        ]
+      },
+      {
+        "name": "slot_planner",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 30906,
+        "n_out": 30906,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 6723.5,
+          "median_out": 6723.5
+        },
+        "volume": {
+          "median_in": 4720.5,
+          "baseline_median_in": 8477.5,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            237,
+            237
+          ],
+          [
+            244,
+            244
+          ],
+          [
+            251,
+            251
+          ],
+          [
+            258,
+            258
+          ],
+          [
+            265,
+            265
+          ],
+          [
+            272,
+            272
+          ]
+        ]
+      },
+      {
+        "name": "route_sheet_writer",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 30906,
+        "n_out": 30906,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 6723.5,
+          "median_out": 6723.5
+        },
+        "volume": {
+          "median_in": 4720.5,
+          "baseline_median_in": 8477.5,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            238,
+            238
+          ],
+          [
+            245,
+            245
+          ],
+          [
+            252,
+            252
+          ],
+          [
+            259,
+            259
+          ],
+          [
+            266,
+            266
+          ],
+          [
+            273,
+            273
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "cfg-0644",
+      "ts": "2026-10-07 09:18:00Z",
+      "type": "config",
+      "components": [
+        "geo_resolver"
+      ],
+      "summary": "Speed up geocoding before peak season",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches geo_resolver, where the fault first shows; it was made 49 minutes before the onset at 2026-10-07 10:07:06Z; nothing we have links this change to a number of records; it edits \"parallel_requests = 4\", and the new error is about request rates; the amount is not proven",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "a6d9071",
+      "ts": "2026-10-07 08:33:00Z",
+      "type": "commit",
+      "components": [
+        "zone_tagger"
+      ],
+      "summary": "Rename zone constants",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches zone_tagger, which is not geo_resolver or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "f21c8b9",
+      "ts": "2026-10-05 16:02:00Z",
+      "type": "schema",
+      "components": [
+        "address_audit"
+      ],
+      "summary": "Add nullable column checked_by to address_history",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches address_audit, which is not geo_resolver or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change cfg-0644 caused the incident: Speed up geocoding before peak season. Effect: 19834 of 43130 records missing or in excess at geo_resolver",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0004"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change a6d9071 caused the incident: Rename zone constants",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "Change f21c8b9 caused the incident: Add nullable column checked_by to address_history",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-10-07 09:18:00Z",
+      "event": "change cfg-0644: Speed up geocoding before peak season",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-10-07 10:07:06Z",
+      "event": "first abnormal run at geo_resolver",
+      "evidence": [
+        "EV-LEDGER-0004"
+      ]
+    },
+    {
+      "ts": "2026-10-07 10:07:12Z",
+      "event": "first new error in geo_resolver",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-10-07 10:07:37Z",
+      "event": "first new error in geo_resolver",
+      "evidence": [
+        "EV-ERROR-0002"
+      ]
+    },
+    {
+      "ts": "2026-10-07 14:40:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": {
+      "component": "geo_resolver",
+      "change_id": "cfg-0644",
+      "mechanism": "Speed up geocoding before peak season. Effect: 19834 of 43130 records missing or in excess at geo_resolver",
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0004"
+      ]
+    },
+    "symptoms": [
+      {
+        "text": "geo_resolver: 19834 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "completeness is 54.01%, target 97.5% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "from": "change cfg-0644: Speed up geocoding before peak season",
+        "to": "19834 of 43130 records missing or in excess at geo_resolver",
+        "evidence": [
+          "EV-CHANGE-0001",
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "from": "geo_resolver",
+        "to": "downstream: addresses_geo, zone_tagger, orders_zoned, slot_planner, delivery_slots",
+        "evidence": [
+          "EV-LINEAGE-0001"
+        ]
+      }
+    ],
+    "other_faults": [],
+    "confidence": "Medium",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 2 independent source types agree (changes, run records).",
+      "The ledger explains the loss: 0% is unexplained.",
+      "Limit Medium: nothing shows that a change is large enough to explain the loss.",
+      "Result: Medium."
+    ],
+    "independent_sources": [
+      "changes",
+      "run records"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [],
+    "could_not_check": [
+      "no metrics provided",
+      "Change cfg-0644 could not be cleared or confirmed: it touches geo_resolver, where the fault first shows; it was made 49 minutes before the onset at 2026-10-07 10:07:06Z; nothing we have links this change to a number of records; it edits \"parallel_requests = 4\", and the new error is about request rates; the amount is not proven"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "api_failure_rate_limit_dependency",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "configuration",
+      "repo": null,
+      "file": "services/geo_resolver/settings.toml",
+      "change_summary": "Lower the request rate of geo_resolver below the limit, respect the wait time that the service returns, and combine requests where the service allows it.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the incident data does not hold the change's own diff, and only exact reversals are drafted.",
+      "risks": [
+        "A lower rate makes the job slower. Check that it still finishes in time."
+      ],
+      "impacted_components": [
+        "geo_resolver",
+        "addresses_geo",
+        "zone_tagger",
+        "orders_zoned",
+        "slot_planner",
+        "delivery_slots",
+        "route_sheet_writer",
+        "route_sheets",
+        "driver_app"
+      ],
+      "validation": [
+        "Try the fix on a copy of the affected input, away from production.",
+        "The share of failed requests returns to its usual level.",
+        "Every stored request has been repeated successfully.",
+        "The ledger balances at geo_resolver on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "Return the client settings of geo_resolver to their previous values."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0004"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-10-07 10:07:06Z until the fix is live.",
+        "Recover 19834 records that geo_resolver removed as filtered. Read them again from addresses_std.",
+        "Merge the recovered records of geo_resolver into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: addresses_geo, zone_tagger, orders_zoned, slot_planner, delivery_slots, route_sheet_writer, route_sheets, driver_app."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that geo_resolver can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 19834 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at geo_resolver on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0004"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "change",
+      "passed": true,
+      "detail": "the change it names is real, was not cleared and is connected to the effect"
+    },
+    {
+      "guard": "upstream",
+      "passed": true,
+      "detail": "the root cause is at or upstream of the place where the fault first shows"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "ffd7c101573401ccd7d8694b469d438c67b9921d244bf7527fc7b3efbf800913",
+    "bundle_hash_after": "ffd7c101573401ccd7d8694b469d438c67b9921d244bf7527fc7b3efbf800913",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.2
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "checks",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-10-07T14:40:00Z filter_rate: Share of orders left without a route sheet jumped [signal time 2026-10-07 14:40:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        232,
+        267
+      ],
+      "excerpt_masked": "order_intake: status balanced; in=51248 out=51248 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 6864.5, median out 6864.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        233,
+        268
+      ],
+      "excerpt_masked": "address_normalizer: status balanced; in=51248 out=50841 rejected=407 missing=407 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 6864.5, median out 6810; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        235,
+        270
+      ],
+      "excerpt_masked": "address_audit: status balanced; in=50841 out=50841 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 6810, median out 6810"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        241,
+        269
+      ],
+      "excerpt_masked": "geo_resolver: status logged_loss; in=43130 out=23296 filtered=19834 missing=19834 unexplained=0 abnormal=19834; runs checked 6, abnormal 5; onset 2026-10-07 10:07:06Z; baseline of 20 runs, median in 6810, median out 6723.5; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered rate is 45.15%, baseline median is 1.30%; filtered rate is 44.57%, baseline median is 1.30%; filtered rate is 43.72%, baseline median is 1.30%; filtered rate is 49.68%, baseline median is 1.30%; filtered rate is 46.51%, baseline median is 1.30%"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        236,
+        271
+      ],
+      "excerpt_masked": "zone_tagger: status balanced; in=30906 out=30906 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 6723.5, median out 6723.5; unusual input volume: about 4720.5 records per run, baseline 8477.5"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        237,
+        272
+      ],
+      "excerpt_masked": "slot_planner: status balanced; in=30906 out=30906 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 6723.5, median out 6723.5; unusual input volume: about 4720.5 records per run, baseline 8477.5"
+    },
+    {
+      "id": "EV-LEDGER-0007",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        238,
+        273
+      ],
+      "excerpt_masked": "route_sheet_writer: status balanced; in=30906 out=30906 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 6723.5, median out 6723.5; unusual input volume: about 4720.5 records per run, baseline 8477.5"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "geo_resolver",
+      "path": "logs/geo_resolver.log",
+      "lines": [
+        17,
+        17
+      ],
+      "excerpt_masked": "WARN seen 5 time(s) in the window (first 2026-10-07 10:07:12Z, last 2026-10-07 14:07:07Z), 0 before it. Example: 2026-10-07T10:07:12Z | WARN | mapline /v2/geocode -> 429 {\"code\":\"RATE_EXCEEDED\",\"detail\":\"key pk-fleet limit 25 req/s, observed 212 req/s\"}"
+    },
+    {
+      "id": "EV-ERROR-0002",
+      "kind": "ERROR",
+      "source": "geo_resolver",
+      "path": "logs/geo_resolver.log",
+      "lines": [
+        18,
+        18
+      ],
+      "excerpt_masked": "WARN seen 5 time(s) in the window (first 2026-10-07 10:07:37Z, last 2026-10-07 14:07:32Z), 0 before it. Example: 2026-10-07T10:07:37Z | WARN | mapline /v2/geocode -> 429, giving up after 2 tries, row left out"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) OPS-5120 on route_sheet_writer, from 2026-10-07 11:25:00Z to 2026-10-07 11:25:00Z, 0 duplicate(s), still open. Messages: route_sheets 45% below forecast"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: completeness is 54.01%, target 97.5% (breached)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "cfg-0644 at 2026-10-07 09:18:00Z: Speed up geocoding before peak season [unknown; location yes, timing yes, size unknown; it touches geo_resolver, where the fault first shows; it was made 49 minutes before the onset at 2026-10-07 10:07:06Z; nothing we have links this change to a number of records; it edits \"parallel_requests = 4\", and the new error is about request rates; the amount is not proven]\nLines removed (-) and added (+) by this change:\n-parallel_requests = 4\n+parallel_requests = 40"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "a6d9071 at 2026-10-07 08:33:00Z: Rename zone constants [cleared; location no, timing unknown, size unknown; it touches zone_tagger, which is not geo_resolver or upstream of it]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "schema",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "f21c8b9 at 2026-10-05 16:02:00Z: Add nullable column checked_by to address_history [cleared; location no, timing unknown, size unknown; it touches address_audit, which is not geo_resolver or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "16 components from lineage data; fault first shows at geo_resolver; upstream ['addresses_std', 'address_normalizer', 'orders_new', 'order_intake', 'shop_orders']; downstream 8: ['addresses_geo', 'zone_tagger', 'orders_zoned', 'slot_planner', 'delivery_slots', 'route_sheet_writer', 'route_sheets', 'driver_app']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

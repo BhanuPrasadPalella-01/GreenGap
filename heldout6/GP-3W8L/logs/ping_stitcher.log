@@ -1,0 +1,22 @@
+I0813 07:06:04 ping_stitcher] run hour=07:00 input=gps_pings partition=2026081307 rows=57600
+I0813 07:17:46 ping_stitcher] run hour=07:00 output=trip_segments rows=52378
+I0813 08:06:00 ping_stitcher] run hour=08:00 input=gps_pings partition=2026081308 rows=63321
+I0813 08:16:25 ping_stitcher] run hour=08:00 output=trip_segments rows=57506
+I0813 09:06:02 ping_stitcher] run hour=09:00 input=gps_pings partition=2026081309 rows=70860
+I0813 09:17:55 ping_stitcher] run hour=09:00 output=trip_segments rows=64149
+I0813 10:06:04 ping_stitcher] run hour=10:00 input=gps_pings partition=2026081310 rows=73664
+I0813 10:16:51 ping_stitcher] run hour=10:00 output=trip_segments rows=67033
+I0813 11:06:03 ping_stitcher] run hour=11:00 input=gps_pings partition=2026081311 rows=77440
+I0813 11:17:34 ping_stitcher] run hour=11:00 output=trip_segments rows=70756
+I0813 12:06:04 ping_stitcher] run hour=12:00 input=gps_pings partition=2026081312 rows=79414
+I0813 12:17:10 ping_stitcher] run hour=12:00 output=trip_segments rows=72339
+I0813 13:06:05 ping_stitcher] run hour=13:00 input=gps_pings partition=2026081313 rows=85012
+I0813 13:18:14 ping_stitcher] run hour=13:00 output=trip_segments rows=76949
+I0813 14:06:00 ping_stitcher] run hour=14:00 input=gps_pings partition=2026081314 rows=83556
+I0813 14:17:19 ping_stitcher] run hour=14:00 output=trip_segments rows=76402
+I0813 15:06:03 ping_stitcher] run hour=15:00 input=gps_pings partition=2026081315 rows=83325
+I0813 15:16:36 ping_stitcher] run hour=15:00 output=trip_segments rows=76332
+I0813 16:06:02 ping_stitcher] run hour=16:00 input=gps_pings partition=2026081316 rows=81648
+I0813 16:16:51 ping_stitcher] run hour=16:00 output=trip_segments rows=74558
+I0813 17:06:04 ping_stitcher] run hour=17:00 input=gps_pings partition=2026081317 rows=77616
+I0813 17:16:40 ping_stitcher] run hour=17:00 output=trip_segments rows=70617

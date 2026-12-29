@@ -1,0 +1,2 @@
+{"id": "b8e61c0", "ts": "2026-05-18T10:12:00Z", "type": "commit", "author": "Hanna Virtanen", "component": "locker_state_builder", "files": [], "summary": "Extra unit tests for door-open state"}
+{"id": "4d2a9f3", "ts": "2026-05-19T08:51:00Z", "type": "config", "author": "Rui Tavares", "component": "locker_gateway_reader", "files": ["locker-reader/src/main/resources/reader.properties"], "summary": "Raise broker connect timeout to 8 seconds", "diff_path": "repo_snapshot/changes/4d2a9f3.diff"}

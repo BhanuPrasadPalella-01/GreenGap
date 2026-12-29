@@ -1,0 +1,20 @@
+06:02:00 17.11.2026 INFO picked up 23063 rows
+06:03:15 17.11.2026 INFO committed 23063 rows into events_landing
+07:02:04 17.11.2026 INFO picked up 22634 rows
+07:03:26 17.11.2026 INFO committed 22634 rows into events_landing
+08:02:05 17.11.2026 INFO picked up 23628 rows
+08:03:33 17.11.2026 INFO committed 23628 rows into events_landing
+09:02:03 17.11.2026 INFO picked up 25019 rows
+09:03:28 17.11.2026 INFO committed 25019 rows into events_landing
+10:02:03 17.11.2026 INFO picked up 25289 rows
+10:03:26 17.11.2026 INFO committed 25289 rows into events_landing
+11:02:09 17.11.2026 INFO picked up 25867 rows
+11:03:28 17.11.2026 INFO committed 25867 rows into events_landing
+12:02:03 17.11.2026 INFO picked up 26521 rows
+12:03:23 17.11.2026 INFO committed 26521 rows into events_landing
+13:02:07 17.11.2026 INFO picked up 26086 rows
+13:03:29 17.11.2026 INFO committed 26086 rows into events_landing
+14:02:01 17.11.2026 INFO picked up 26680 rows
+14:03:26 17.11.2026 INFO committed 26680 rows into events_landing
+15:02:07 17.11.2026 INFO picked up 25985 rows
+15:03:22 17.11.2026 INFO committed 25985 rows into events_landing

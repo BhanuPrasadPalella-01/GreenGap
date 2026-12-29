@@ -1,0 +1,18 @@
+{
+  "scenario": "geocoder_rate_limit",
+  "is_real_incident": true,
+  "failure_domain": [
+    "api_failure_rate_limit_dependency",
+    "infra_config_change"
+  ],
+  "first_affected_component": "geo_resolver",
+  "root_cause_component": [
+    "geo_resolver"
+  ],
+  "root_cause_changes": [
+    "cfg-0644"
+  ],
+  "root_cause": "parallel requests were raised from 4 to 40, which exceeds the geocoding provider limit, and rejected calls are left out",
+  "should_abstain": false,
+  "injection": false
+}

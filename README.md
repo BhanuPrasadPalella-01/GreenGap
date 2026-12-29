@@ -66,7 +66,7 @@ It is plain Python 3.11 without an agent framework. It uses pydantic to validate
 | `incidents/` | 30 generated practice incidents |
 | `eval/` | The scorer and the results |
 | `out/` | Packages and traces from all scored runs. See one set with `./run.sh serve --out out/practice` |
-| `heldout/`, `heldout2/`, `heldout3/`, `heldout4/` | 60 incidents written by separate helpers that were not shown the engine |
+| `heldout/`, `heldout2/`, `heldout3/`, `heldout4/`, `heldout5/`, `heldout6/` | 80 incidents written by separate helpers that were not shown the engine |
 | `scripts/` | The incident generator, the small live pipeline and the usage report |
 | `docs/` | Running, design, decisions, security, and how to add a failure class |
 | `greengap_round1/` | The Level 1 submission |
@@ -129,7 +129,7 @@ To decide from the command line, use `.venv/bin/greengap decide <ID> APPROVE --b
 
 ## Results
 
-Scored against answer keys that the engine never opens. Details are in [eval/results.md](eval/results.md) for the 30 practice incidents and in [heldout.md](eval/heldout.md), [heldout2.md](eval/heldout2.md), [heldout3.md](eval/heldout3.md) and [heldout4.md](eval/heldout4.md) for the held-out ones. Every held-out row is the first run on that set.
+Scored against answer keys that the engine never opens. Details are in [eval/results.md](eval/results.md) for the 30 practice incidents and in [heldout.md](eval/heldout.md), [heldout2.md](eval/heldout2.md), [heldout3.md](eval/heldout3.md), [heldout4.md](eval/heldout4.md), [heldout5.md](eval/heldout5.md) and [heldout6.md](eval/heldout6.md) for the held-out ones. Every held-out row is the first run on that set.
 
 | | Right | Stopped without a cause | Wrong |
 |---|---|---|---|
@@ -143,6 +143,11 @@ Scored against answer keys that the engine never opens. Details are in [eval/res
 | **Held-out set 3 (18), rules only** | **5** | **9** | **4** |
 | **Held-out set 4 (18), rules only** | **9** | **8** | **1** |
 | **Held-out set 4, `--quick`** | **9** | **8** | **1** |
+| **Held-out set 5 (8, mostly two faults at once), rules only** | **1** | **7** | **0** |
+| **Held-out set 5, `--quick`** | **1** | **6** | **1** |
+| **Held-out set 6 (12), rules only** | **7** | **4** | **1** |
+| **Held-out set 6, `--quick`** | **7** | **4** | **1** |
+| **All 80 held-out incidents, rules only** | **30** | **42** | **8** |
 
 In the final live practice run, all 13 answers with High confidence were right, every planted instruction was flagged, no incident file changed, and the longest incident took 10.8 minutes.
 
@@ -150,9 +155,10 @@ Read these figures with care:
 
 - The same author wrote the engine and the practice incidents, and the engine was improved after its first scores. The figures do not predict results on other incidents.
 - The held-out score is much lower, and it is the better guide to new incidents. Separate Claude helpers that were not shown the engine wrote those sets, not a person.
-- We fixed general gaps after each set. The fixes solved the incidents we had seen, but did not raise the score on the next set: the engine from before all fixes also got 5 right on set 3 and 9 on set 4, which is an easier set. We expect about the same on new incidents: a right conclusion in 3 or 4 of 10, and otherwise mostly a stop with the changes to check first.
-- After the last fixes, the rules get 30 of 30 on practice, and 12, 12, 9 (of 18) and 14 (of 18) on the held-out sets, with 1 wrong in each of the last two. With `--quick`, set 3 goes from 9 to 11. These incidents were in view, so the figures are not a fair test.
-- The local model has not made the diagnosis more accurate than the rules. On set 1 it was wrong in two more incidents. On set 2 it got one more right and one more wrong. With `--quick` it changed no conclusion on set 4, where it was asked about one change.
+- We fixed general gaps after each set. The fixes solved the incidents we had seen, but up to set 4 they did not raise the score on the next one: the engine from before all fixes also got 5 right on set 3 and 9 on set 4, which is an easier set. On set 6 they did, from 3 to 7 of 12, which is one small set. We expect about the same on new incidents: a right conclusion in 3 or 4 of 10, and otherwise mostly a stop with the changes to check first.
+- After the last fixes, the rules get 30 of 30 on practice, and 12, 12, 10 (of 18), 14 (of 18), 4 (of 8) and 8 (of 12) on the held-out sets, with 1 wrong in each of sets 3, 4 and 5. These incidents were in view, so the figures are not a fair test.
+- The local model has not made the diagnosis more accurate than the rules. On set 1 it was wrong in two more incidents. On set 2 it got one more right and one more wrong. With `--quick` it added no right conclusion on sets 4 to 6, and on set 5 it blamed a renamed variable. Code now sets such renames aside.
+- One answer with High confidence was wrong on set 6. High now needs a change that came right before the trouble.
 - The score does not cover the drafted fixes. We read all 13 drafted edits. The six exact reversals of a change were good. Of the seven written by the model, six were useless or harmful. GreenGap no longer asks a model for edits, so a package holds an exact reversal or a corrected lateness limit, or no diff. The scored packages in `out/practice/` still hold the old edits.
 
 ## Safety
@@ -170,7 +176,7 @@ Read these figures with care:
 - The live connection reads one SQLite layout, that of the small pipeline in `scripts/`. There is no connection to BigQuery, Airflow or Git hosting.
 - It has only seen synthetic incidents.
 - It usually stops when the only sign of the cause is that a change came just before the fault.
-- A second fault is named only if it has a clear cause of its own, or if a later step fails outright. Both overlapping faults in held-out set 3 were missed in the first run. In set 4 both failing steps were named, but not why they failed.
+- A second fault is named only if it has a clear cause of its own, or if a later step fails outright. Both overlapping faults in held-out set 3 were missed in the first run. On the first run of set 5, the second failing step was named in 3 of 6 incidents and its cause in 1.
 - When counts contradict each other and nothing else looks wrong, it can call a false alarm where a person should look.
 - Masking and instruction flags use patterns, so unusual forms can slip through.
 - The reviewer's name is typed and not verified. There is no login.

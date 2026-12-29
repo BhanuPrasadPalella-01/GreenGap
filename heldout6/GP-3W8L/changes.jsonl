@@ -1,0 +1,3 @@
+{"id": "12bb9d6", "ts": "2026-08-12T15:00:00Z", "type": "deploy", "author": "Selin Kaya", "component": "eta_serving_copy", "files": [], "summary": "Base image update"}
+{"id": "70ad4fe", "ts": "2026-08-13T09:27:00Z", "type": "commit", "author": "Selin Kaya", "component": "ping_stitcher", "files": [], "summary": "Document the gap threshold"}
+{"id": "sch-118", "ts": "2026-08-13T10:40:00Z", "type": "config", "author": "Matteo Ricci", "component": "eta_model_score", "files": ["scheduler/crontab.yaml"], "summary": "Start scoring earlier in the hour", "diff_path": "repo_snapshot/changes/sch-118.diff"}

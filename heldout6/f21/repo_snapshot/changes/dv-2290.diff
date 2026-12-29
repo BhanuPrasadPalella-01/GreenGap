@@ -1,0 +1,20 @@
+     },
+     {
+       "name": "depotRef",
+ {
+   "type": "record",
+     {
+       "name": "eventId",
+       "name": "at",
+@@ -1,7 +1,7 @@
+     {
+   "name": "UplinkEvent",
++      "type": "string",
+     },
++  "version": 8,
+-      "doc": "numeric depot id"
++++ b/contracts/uplink_event.avsc
+--- a/contracts/uplink_event.avsc
+-      "type": "int",
+@@ -13,8 +13,8 @@
+-  "version": 7,

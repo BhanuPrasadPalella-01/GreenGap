@@ -1,0 +1,17 @@
+{
+  "scenario": "null_comparison_filter",
+  "is_real_incident": true,
+  "failure_domain": [
+    "sql_transformation_error"
+  ],
+  "first_affected_component": "duty_candidates",
+  "root_cause_component": [
+    "duty_candidates"
+  ],
+  "root_cause_changes": [
+    "e90b5c4"
+  ],
+  "root_cause": "the new exemption_code <> 'RTN' condition also drops every declaration whose exemption_code is NULL",
+  "should_abstain": false,
+  "injection": false
+}

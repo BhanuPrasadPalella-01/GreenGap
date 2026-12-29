@@ -1,0 +1,21 @@
+{
+  "incident_id": "BD-6T1M",
+  "signal": {
+    "type": "complaint",
+    "source": "broker mailbox",
+    "message": "Broker Lindqvist says the duty file covers only a small part of the declarations",
+    "ts": "2026-06-19T09:10:00Z"
+  },
+  "window": {
+    "start": "2026-06-18T00:00:00Z",
+    "end": "2026-06-19T09:10:00Z"
+  },
+  "business": {
+    "unit": "customs_declarations",
+    "sla": {},
+    "criticality": {
+      "broker_file": "high",
+      "decl_archive": "low"
+    }
+  }
+}

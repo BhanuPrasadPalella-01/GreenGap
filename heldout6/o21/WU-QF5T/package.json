@@ -1,0 +1,722 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "WU-QF5T",
+  "generated_at": "2026-12-29T16:37:06+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "15599 of 72780 parcel weights went missing at weight_merge. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV1",
+    "severity_justification": "15599 parcel weights affected (records missing or in excess, 21.4% of input); SLA breached: completeness is 78.57%, target 99% (breached); 3 downstream component(s): weights_final, surcharge_calc, surcharges; critical: surcharges=high. Score 8.",
+    "first_affected_component": "weight_merge",
+    "onset": "2026-07-08 07:06:24Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "weight_merge: 15599 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "completeness is 78.57%, target 99% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [
+      {
+        "text": "all 2 metric(s) with a baseline stayed inside their usual range",
+        "evidence": [
+          "EV-METRIC-0001",
+          "EV-METRIC-0002"
+        ]
+      },
+      {
+        "text": "the alerts resolved on their own",
+        "evidence": [
+          "EV-ALERT-0002"
+        ]
+      }
+    ],
+    "notes": [],
+    "domain_scores": {
+      "infra_config_change": 1
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "ZB-4410"
+      ],
+      "components": [
+        "weight_merge"
+      ],
+      "messages": [
+        "run records show fewer rows out than in"
+      ],
+      "first": "2026-07-08 09:30:00Z",
+      "last": "2026-07-08 09:30:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    },
+    {
+      "alerts": [
+        "ZB-4412"
+      ],
+      "components": [
+        "weight_merge"
+      ],
+      "messages": [
+        "table count equals input"
+      ],
+      "first": "2026-07-08 10:10:00Z",
+      "last": "2026-07-08 10:10:00Z",
+      "duplicates": 0,
+      "auto_resolved": true,
+      "evidence": [
+        "EV-ALERT-0002"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "weight_merge",
+    "abnormal_records": 15599,
+    "unexplained_pct_before_attribution": 100.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "scale_reader",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 79539,
+        "n_out": 79539,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 9012.5,
+          "median_out": 9012.5
+        },
+        "volume": {
+          "median_in": 10302.5,
+          "baseline_median_in": 10459.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            82,
+            82
+          ],
+          [
+            85,
+            85
+          ],
+          [
+            88,
+            88
+          ],
+          [
+            91,
+            91
+          ],
+          [
+            94,
+            94
+          ],
+          [
+            97,
+            97
+          ],
+          [
+            100,
+            100
+          ],
+          [
+            103,
+            103
+          ]
+        ]
+      },
+      {
+        "name": "weight_merge",
+        "kind": "job",
+        "status": "unlogged_leak",
+        "statuses": [
+          "unlogged_leak"
+        ],
+        "n_in": 72780,
+        "n_out": 57181,
+        "logged": {},
+        "missing": 15599,
+        "unexplained": 15599,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 7,
+        "onset": "2026-07-08 07:06:24Z",
+        "onset_end": null,
+        "last_healthy": "2026-07-08 06:06:20Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 9012.5,
+          "median_out": 9012.5
+        },
+        "volume": {
+          "median_in": 10302.5,
+          "baseline_median_in": 10459.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            86,
+            86
+          ],
+          [
+            89,
+            89
+          ],
+          [
+            92,
+            92
+          ],
+          [
+            95,
+            95
+          ],
+          [
+            98,
+            98
+          ],
+          [
+            101,
+            101
+          ],
+          [
+            104,
+            104
+          ]
+        ]
+      },
+      {
+        "name": "surcharge_calc",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 63940,
+        "n_out": 63940,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 9012.5,
+          "median_out": 9012.5
+        },
+        "volume": {
+          "median_in": 8089.5,
+          "baseline_median_in": 10459.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            84,
+            84
+          ],
+          [
+            87,
+            87
+          ],
+          [
+            90,
+            90
+          ],
+          [
+            93,
+            93
+          ],
+          [
+            96,
+            96
+          ],
+          [
+            99,
+            99
+          ],
+          [
+            102,
+            102
+          ],
+          [
+            105,
+            105
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "wdb-19",
+      "ts": "2026-07-08 06:41:00Z",
+      "type": "config",
+      "components": [
+        "weightdb"
+      ],
+      "summary": "Shorter statement timeout (applied)",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches weightdb, upstream of weight_merge; it was made 25 minutes before the onset at 2026-07-08 07:06:24Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "wdb-19r",
+      "ts": "2026-07-08 06:44:00Z",
+      "type": "config",
+      "components": [],
+      "summary": "wdb-19 was never applied, withdrawn before the reload",
+      "fit": {
+        "location": "unknown",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "the changed component is not in the lineage we have; it was made 22 minutes before the onset at 2026-07-08 07:06:24Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "NaN",
+      "ts": "2026-07-08 08:12:00Z",
+      "type": "deploy",
+      "components": [
+        "weight_merge"
+      ],
+      "summary": "Roll out weight_merge 5.3 to all hosts",
+      "fit": {
+        "location": "yes",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it was made at 2026-07-08 08:12:00Z, after the onset at 2026-07-08 07:06:24Z",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change wdb-19 caused the incident: Shorter statement timeout (applied)",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change wdb-19r caused the incident: wdb-19 was never applied, withdrawn before the reload",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change NaN caused the incident: Roll out weight_merge 5.3 to all hosts",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "The cause is unknown. What is known: 15599 of 72780 records missing or in excess at weight_merge",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-07-08 06:41:00Z",
+      "event": "change wdb-19: Shorter statement timeout (applied)",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-07-08 06:44:00Z",
+      "event": "change wdb-19r: wdb-19 was never applied, withdrawn before the reload",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-07-08 07:06:24Z",
+      "event": "first abnormal run at weight_merge",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    {
+      "ts": "2026-07-08 14:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "weight_merge: 15599 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "completeness is 78.57%, target 99% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 100.0,
+    "uncertainties": [
+      "Not settled: Change wdb-19 caused the incident: Shorter statement timeout (applied)",
+      "Not settled: Change wdb-19r caused the incident: wdb-19 was never applied, withdrawn before the reload",
+      "Not settled: The cause is unknown. What is known: 15599 of 72780 records missing or in excess at weight_merge",
+      "100% of the affected records have no explanation yet."
+    ],
+    "could_not_check": [
+      "Change wdb-19 could not be cleared or confirmed: it touches weightdb, upstream of weight_merge; it was made 25 minutes before the onset at 2026-07-08 07:06:24Z; nothing we have links this change to a number of records",
+      "Change wdb-19r could not be cleared or confirmed: the changed component is not in the lineage we have; it was made 22 minutes before the onset at 2026-07-08 07:06:24Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at weight_merge. Check these changes first: wdb-19.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "weight_merge",
+        "weights_final",
+        "surcharge_calc",
+        "surcharges"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at weight_merge on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0002",
+        "EV-CHANGE-0002"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-07-08 07:06:24Z until the fix is live.",
+        "Recover 15599 records that disappeared at weight_merge without a log entry. Read the affected time again from weights_raw into a staging table, and compare keys to find them.",
+        "Merge the recovered records of weight_merge into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: weights_final, surcharge_calc, surcharges."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that weight_merge can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 15599 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at weight_merge on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "4ee7c0725fe060011375482dfc53f2587b7af1583372b6c5fdd8a6151a330f8f",
+    "bundle_hash_after": "4ee7c0725fe060011375482dfc53f2587b7af1583372b6c5fdd8a6151a330f8f",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "zabbix",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-07-08T14:00:00Z row_count: surcharges are calculated for about a fifth fewer parcels than were weighed [signal time 2026-07-08 14:00:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        82,
+        103
+      ],
+      "excerpt_masked": "scale_reader: status balanced; in=79539 out=79539 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 9012.5, median out 9012.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        86,
+        104
+      ],
+      "excerpt_masked": "weight_merge: status unlogged_leak; in=72780 out=57181 missing=15599 unexplained=15599 abnormal=15599; runs checked 8, abnormal 7; onset 2026-07-08 07:06:24Z; baseline of 20 runs, median in 9012.5, median out 9012.5"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        84,
+        105
+      ],
+      "excerpt_masked": "surcharge_calc: status balanced; in=63940 out=63940 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 9012.5, median out 9012.5"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) ZB-4410 on weight_merge, from 2026-07-08 09:30:00Z to 2026-07-08 09:30:00Z, 0 duplicate(s), still open. Messages: run records show fewer rows out than in"
+    },
+    {
+      "id": "EV-ALERT-0002",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "1 alert(s) ZB-4412 on weight_merge, from 2026-07-08 10:10:00Z to 2026-07-08 10:10:00Z, 0 duplicate(s), all resolved on their own. Messages: table count equals input"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "weights_final",
+      "path": "metrics.csv",
+      "lines": [
+        70,
+        70
+      ],
+      "excerpt_masked": "weights_final rows_added: furthest value 12553, normal range -10941.238 to 26509.238 from 27 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-METRIC-0002",
+      "kind": "METRIC",
+      "source": "weightdb",
+      "path": "metrics.csv",
+      "lines": [
+        59,
+        59
+      ],
+      "excerpt_masked": "weightdb lock_wait_s: furthest value 0.1, normal range -0.3413 to 1.1413 from 27 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: completeness is 78.57%, target 99% (breached)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "wdb-19 at 2026-07-08 06:41:00Z: Shorter statement timeout (applied) [unknown; location yes, timing yes, size unknown; it touches weightdb, upstream of weight_merge; it was made 25 minutes before the onset at 2026-07-08 07:06:24Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "wdb-19r at 2026-07-08 06:44:00Z: wdb-19 was never applied, withdrawn before the reload [unknown; location unknown, timing yes, size unknown; the changed component is not in the lineage we have; it was made 22 minutes before the onset at 2026-07-08 07:06:24Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "NaN at 2026-07-08 08:12:00Z: Roll out weight_merge 5.3 to all hosts [cleared; location yes, timing no, size unknown; it was made at 2026-07-08 08:12:00Z, after the onset at 2026-07-08 07:06:24Z]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "8 components from lineage data; fault first shows at weight_merge; upstream ['weights_raw', 'weightdb', 'scale_reader', 'belt_scales']; downstream 3: ['weights_final', 'surcharge_calc', 'surcharges']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

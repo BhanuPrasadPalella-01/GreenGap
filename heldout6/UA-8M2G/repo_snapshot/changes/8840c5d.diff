@@ -1,0 +1,8 @@
+--- a/etl/delivery_scan_pull.py
++++ b/etl/delivery_scan_pull.py
+@@ -1,4 +1,4 @@
+-PAGE = 1000
++PAGE = 2000
+ 
+ 
+ def pull(api, day):

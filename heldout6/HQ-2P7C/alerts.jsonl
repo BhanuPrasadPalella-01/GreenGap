@@ -1,0 +1,2 @@
+{"id": "P-3301", "ts": "2026-05-19T09:48:00Z", "source": "pager", "name": "locker reader failing", "severity": "critical", "component": "locker_gateway_reader", "message": "locker_gateway_reader failed", "status": "open"}
+{"id": "P-3304", "ts": "2026-05-19T10:20:00Z", "source": "pager", "name": "pickup notices stale", "severity": "high", "component": "pickup_notice_load", "message": "no new rows in pickup_notices for 40 minutes", "status": "open"}

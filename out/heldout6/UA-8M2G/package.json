@@ -1,0 +1,677 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "UA-8M2G",
+  "generated_at": "2026-12-29T16:36:36+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "no open change with a recorded edit was left for the model to judge",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "delivery_scan_pull received about 41391 records per run, baseline 148806. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV1",
+    "severity_justification": "107415 delivery stops affected (records per run away from the usual volume, 72.2% of input); SLA unknown: no SLA was provided; 10 downstream component(s): stops_raw, stop_cleaner, stops_ok, driver_match, stops_driver, stop_rollup. Score 7.",
+    "first_affected_component": "delivery_scan_pull",
+    "onset": "2026-05-14 22:30:06Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "delivery_scan_pull received about 41391 records per run, baseline 148806",
+        "evidence": [
+          "EV-LEDGER-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [
+      {
+        "text": "every step with counts balances",
+        "evidence": [
+          "EV-LEDGER-0001",
+          "EV-LEDGER-0002",
+          "EV-LEDGER-0003",
+          "EV-LEDGER-0004",
+          "EV-LEDGER-0005"
+        ]
+      }
+    ],
+    "notes": [],
+    "domain_scores": {
+      "data_quality_source_condition": 2
+    }
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "balanced",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "delivery_scan_pull",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 41391,
+        "n_out": 41391,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 148806.0,
+          "median_out": 148806.0
+        },
+        "volume": {
+          "median_in": 41391,
+          "baseline_median_in": 148806.0,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            141,
+            141
+          ]
+        ]
+      },
+      {
+        "name": "stop_cleaner",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 41391,
+        "n_out": 40834,
+        "logged": {
+          "rejected": 557
+        },
+        "missing": 557,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 557
+        },
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 148806.0,
+          "median_out": 146962.5
+        },
+        "volume": {
+          "median_in": 41391,
+          "baseline_median_in": 148806.0,
+          "unusual": true
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            142,
+            142
+          ]
+        ]
+      },
+      {
+        "name": "driver_match",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 40834,
+        "n_out": 40622,
+        "logged": {
+          "filtered": 212
+        },
+        "missing": 212,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "filtered": 212
+        },
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 146962.5,
+          "median_out": 146231.0
+        },
+        "volume": {
+          "median_in": 40834,
+          "baseline_median_in": 146962.5,
+          "unusual": true
+        },
+        "notes": [
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            143,
+            143
+          ]
+        ]
+      },
+      {
+        "name": "stop_rollup",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 40622,
+        "n_out": 40622,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 146231.0,
+          "median_out": 146231.0
+        },
+        "volume": {
+          "median_in": 40622,
+          "baseline_median_in": 146231.0,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            144,
+            144
+          ]
+        ]
+      },
+      {
+        "name": "kpi_export",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 40622,
+        "n_out": 40622,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 146231.0,
+          "median_out": 146231.0
+        },
+        "volume": {
+          "median_in": 40622,
+          "baseline_median_in": 146231.0,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            145,
+            145
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "cal-0514",
+      "ts": "2026-05-14 00:00:00Z",
+      "type": "event",
+      "components": [
+        "handheld_uploads"
+      ],
+      "summary": "Ascension Day: depots in Germany and Austria closed, Italy delivers",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches handheld_uploads, upstream of delivery_scan_pull; it was made 1350 minutes before the onset at 2026-05-14 22:30:06Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "8840c5d",
+      "ts": "2026-05-13 17:20:00Z",
+      "type": "commit",
+      "components": [
+        "delivery_scan_pull"
+      ],
+      "summary": "Fetch uploads in pages of 2000",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches delivery_scan_pull, where the fault first shows; it was made at 2026-05-13 17:20:00Z, but a healthy run started later, at 2026-05-13 22:30:05Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "b13f6a2",
+      "ts": "2026-05-07 09:00:00Z",
+      "type": "commit",
+      "components": [
+        "kpi_export"
+      ],
+      "summary": "Fix column order in docs",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches kpi_export, which is not delivery_scan_pull or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change cal-0514 caused the incident: Ascension Day: depots in Germany and Austria closed, Italy delivers",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change 8840c5d caused the incident: Fetch uploads in pages of 2000",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change b13f6a2 caused the incident: Fix column order in docs",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "The cause is unknown. What is known: unusual input volume at delivery_scan_pull",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0001"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-05-13 17:20:00Z",
+      "event": "change 8840c5d: Fetch uploads in pages of 2000",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-05-14 00:00:00Z",
+      "event": "change cal-0514: Ascension Day: depots in Germany and Austria closed, Italy delivers",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-05-15 03:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "delivery_scan_pull received about 41391 records per run, baseline 148806",
+        "evidence": [
+          "EV-LEDGER-0001"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change cal-0514 caused the incident: Ascension Day: depots in Germany and Austria closed, Italy delivers",
+      "Not settled: Change 8840c5d caused the incident: Fetch uploads in pages of 2000",
+      "Not settled: The cause is unknown. What is known: unusual input volume at delivery_scan_pull"
+    ],
+    "could_not_check": [
+      "no alerts provided",
+      "no metrics provided",
+      "Change cal-0514 could not be cleared or confirmed: it touches handheld_uploads, upstream of delivery_scan_pull; it was made 1350 minutes before the onset at 2026-05-14 22:30:06Z; there is no record loss to compare it with",
+      "Change 8840c5d could not be cleared or confirmed: it touches delivery_scan_pull, where the fault first shows; it was made at 2026-05-13 17:20:00Z, but a healthy run started later, at 2026-05-13 22:30:05Z; there is no record loss to compare it with"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at delivery_scan_pull. Check these changes first: cal-0514.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence."
+      ],
+      "impacted_components": [
+        "delivery_scan_pull",
+        "stops_raw",
+        "stop_cleaner",
+        "stops_ok",
+        "driver_match",
+        "stops_driver",
+        "stop_rollup",
+        "stops_final",
+        "kpi_export",
+        "daily_stops",
+        "management_report"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "delivery_scan_pull finishes its next run, and its output count matches its input count."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-CHANGE-0002",
+        "EV-LEDGER-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": null,
+      "plan": [
+        "Ask the source whether it holds records that delivery_scan_pull never received.",
+        "If it does, have them sent again for the affected time only."
+      ],
+      "risks": [
+        "Asking for everything again would create duplicates."
+      ],
+      "validation": [
+        "The input volume matches the count that the source reports."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2,
+    "secret": 1
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "9f8db1779ccab69ce167d9c79b2240e8430e4659172a50cc6fcc20499fd56d8e",
+    "bundle_hash_after": "9f8db1779ccab69ce167d9c79b2240e8430e4659172a50cc6fcc20499fd56d8e",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "trend-check",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-05-15T03:00:00Z volume: daily_stops is 73% below the usual Thursday [signal time 2026-05-15 03:00:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        141,
+        141
+      ],
+      "excerpt_masked": "delivery_scan_pull: status balanced; in=41391 out=41391 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 20 runs, median in 148806, median out 148806; unusual input volume: about 41391 records per run, baseline 148806"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        142,
+        142
+      ],
+      "excerpt_masked": "stop_cleaner: status balanced; in=41391 out=40834 rejected=557 missing=557 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 20 runs, median in 148806, median out 146962.5; unusual input volume: about 41391 records per run, baseline 148806; rejected is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        143,
+        143
+      ],
+      "excerpt_masked": "driver_match: status balanced; in=40834 out=40622 filtered=212 missing=212 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 20 runs, median in 146962.5, median out 146231; unusual input volume: about 40834 records per run, baseline 146962.5; filtered is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        144,
+        144
+      ],
+      "excerpt_masked": "stop_rollup: status balanced; in=40622 out=40622 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 20 runs, median in 146231, median out 146231; unusual input volume: about 40622 records per run, baseline 146231"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        145,
+        145
+      ],
+      "excerpt_masked": "kpi_export: status balanced; in=40622 out=40622 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 20 runs, median in 146231, median out 146231; unusual input volume: about 40622 records per run, baseline 146231"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA unknown: no SLA was provided"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "event",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "cal-0514 at 2026-05-14 00:00:00Z: Ascension Day: depots in Germany and Austria closed, Italy delivers [unknown; location yes, timing yes, size unknown; it touches handheld_uploads, upstream of delivery_scan_pull; it was made 1350 minutes before the onset at 2026-05-14 22:30:06Z; there is no record loss to compare it with]"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "8840c5d at 2026-05-13 17:20:00Z: Fetch uploads in pages of 2000 [unknown; location yes, timing unknown, size unknown; it touches delivery_scan_pull, where the fault first shows; it was made at 2026-05-13 17:20:00Z, but a healthy run started later, at 2026-05-13 22:30:05Z; there is no record loss to compare it with]\nLines removed (-) and added (+) by this change:\n-PAGE = 1000\n+PAGE = 2000"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "b13f6a2 at 2026-05-07 09:00:00Z: Fix column order in docs [cleared; location no, timing unknown, size unknown; it touches kpi_export, which is not delivery_scan_pull or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "12 components from lineage data; fault first shows at delivery_scan_pull; upstream ['handheld_uploads']; downstream 10: ['stops_raw', 'stop_cleaner', 'stops_ok', 'driver_match', 'stops_driver', 'stop_rollup', 'stops_final', 'kpi_export', 'daily_stops', 'management_report']"
+    },
+    {
+      "id": "EV-PAST-0001",
+      "kind": "PAST",
+      "source": "past incidents",
+      "path": "past_incidents.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "PI-0529 shares below, daily_stops, thursday: PI-0529 2025-05-30T03:00:00Z daily_stops daily_stops 71% below a normal Thursday on Ascension Day, volume came back the next day, closed without action"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

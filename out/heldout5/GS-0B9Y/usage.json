@@ -6,6 +6,6 @@
   "tool_calls": 0,
   "tokens_in": 905,
   "tokens_out": 132,
-  "agent_seconds": 6.4,
-  "wall_clock_s": 6.6
+  "agent_seconds": 10.8,
+  "wall_clock_s": 11.0
 }

@@ -1,0 +1,11 @@
+[source]
+table = "addresses_std"
+
+[mapline]
+base_url = "https://api.mapline.example/v2"
+parallel_requests = 40
+tries = 2
+on_error = "leave_out"
+
+[target]
+table = "addresses_geo"

@@ -1,0 +1,1 @@
+{"id": "NG-402", "ts": "2026-07-08T14:12:00Z", "source": "nagios", "name": "label render down", "severity": "critical", "component": "label_render_batch", "message": "label_render_batch failed", "status": "open"}

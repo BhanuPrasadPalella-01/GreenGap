@@ -1,0 +1,60 @@
+<29>Sep 02 14:00:09 hub-liege-03 belt_ingest[2404]: window 14:00 opened rows=44234
+<29>Sep 02 14:01:15 hub-liege-03 belt_ingest[2274]: window 14:00 closed rows=44234 elapsed=66s
+<29>Sep 02 14:15:08 hub-liege-03 belt_ingest[2275]: window 14:15 opened rows=43809
+<29>Sep 02 14:16:03 hub-liege-03 belt_ingest[2407]: window 14:15 closed rows=43809 elapsed=55s
+<29>Sep 02 14:30:01 hub-liege-03 belt_ingest[2237]: window 14:30 opened rows=43907
+<29>Sep 02 14:30:59 hub-liege-03 belt_ingest[2514]: window 14:30 closed rows=43907 elapsed=58s
+<29>Sep 02 14:45:07 hub-liege-03 belt_ingest[2701]: window 14:45 opened rows=44214
+<29>Sep 02 14:46:01 hub-liege-03 belt_ingest[2275]: window 14:45 closed rows=44214 elapsed=54s
+<29>Sep 02 15:00:00 hub-liege-03 belt_ingest[2059]: window 15:00 opened rows=43809
+<29>Sep 02 15:00:56 hub-liege-03 belt_ingest[2360]: window 15:00 closed rows=43809 elapsed=56s
+<29>Sep 02 15:15:01 hub-liege-03 belt_ingest[2307]: window 15:15 opened rows=44149
+<29>Sep 02 15:16:02 hub-liege-03 belt_ingest[2818]: window 15:15 closed rows=44149 elapsed=61s
+<29>Sep 02 15:30:03 hub-liege-03 belt_ingest[2258]: window 15:30 opened rows=43174
+<29>Sep 02 15:31:01 hub-liege-03 belt_ingest[2818]: window 15:30 closed rows=43174 elapsed=58s
+<29>Sep 02 15:45:05 hub-liege-03 belt_ingest[2933]: window 15:45 opened rows=44564
+<29>Sep 02 15:46:02 hub-liege-03 belt_ingest[2258]: window 15:45 closed rows=44564 elapsed=57s
+<29>Sep 02 16:00:04 hub-liege-03 belt_ingest[2726]: window 16:00 opened rows=45157
+<29>Sep 02 16:01:07 hub-liege-03 belt_ingest[2577]: window 16:00 closed rows=45157 elapsed=63s
+<29>Sep 02 16:15:00 hub-liege-03 belt_ingest[2922]: window 16:15 opened rows=43360
+<29>Sep 02 16:16:03 hub-liege-03 belt_ingest[2109]: window 16:15 closed rows=43360 elapsed=63s
+<29>Sep 02 16:30:04 hub-liege-03 belt_ingest[2920]: window 16:30 opened rows=42797
+<29>Sep 02 16:30:59 hub-liege-03 belt_ingest[2642]: window 16:30 closed rows=42797 elapsed=55s
+<29>Sep 02 16:45:04 hub-liege-03 belt_ingest[2515]: window 16:45 opened rows=43584
+<29>Sep 02 16:46:06 hub-liege-03 belt_ingest[2635]: window 16:45 closed rows=43584 elapsed=62s
+<29>Sep 02 17:00:01 hub-liege-03 belt_ingest[2274]: window 17:00 opened rows=43442
+<29>Sep 02 17:00:55 hub-liege-03 belt_ingest[2184]: window 17:00 closed rows=43442 elapsed=54s
+<29>Sep 02 17:15:09 hub-liege-03 belt_ingest[2587]: window 17:15 opened rows=43453
+<29>Sep 02 17:16:05 hub-liege-03 belt_ingest[2862]: window 17:15 closed rows=43453 elapsed=56s
+<29>Sep 02 17:30:07 hub-liege-03 belt_ingest[2794]: window 17:30 opened rows=43957
+<29>Sep 02 17:31:12 hub-liege-03 belt_ingest[2625]: window 17:30 closed rows=43957 elapsed=65s
+<29>Sep 02 17:45:01 hub-liege-03 belt_ingest[2989]: window 17:45 opened rows=44355
+<29>Sep 02 17:46:04 hub-liege-03 belt_ingest[2748]: window 17:45 closed rows=44355 elapsed=63s
+<29>Sep 02 18:00:08 hub-liege-03 belt_ingest[2274]: window 18:00 opened rows=42963
+<29>Sep 02 18:01:06 hub-liege-03 belt_ingest[2739]: window 18:00 closed rows=42963 elapsed=58s
+<29>Sep 02 18:15:09 hub-liege-03 belt_ingest[2156]: window 18:15 opened rows=42307
+<29>Sep 02 18:16:03 hub-liege-03 belt_ingest[2496]: window 18:15 closed rows=42307 elapsed=54s
+<29>Sep 02 18:30:04 hub-liege-03 belt_ingest[2796]: window 18:30 opened rows=43630
+<29>Sep 02 18:30:59 hub-liege-03 belt_ingest[2769]: window 18:30 closed rows=43630 elapsed=55s
+<29>Sep 02 18:45:07 hub-liege-03 belt_ingest[2768]: window 18:45 opened rows=42499
+<29>Sep 02 18:46:11 hub-liege-03 belt_ingest[2744]: window 18:45 closed rows=42499 elapsed=64s
+<29>Sep 02 19:00:02 hub-liege-03 belt_ingest[2236]: window 19:00 opened rows=42970
+<29>Sep 02 19:00:59 hub-liege-03 belt_ingest[2621]: window 19:00 closed rows=42970 elapsed=57s
+<29>Sep 02 19:15:07 hub-liege-03 belt_ingest[2453]: window 19:15 opened rows=42609
+<29>Sep 02 19:16:13 hub-liege-03 belt_ingest[2194]: window 19:15 closed rows=42609 elapsed=66s
+<29>Sep 02 19:30:09 hub-liege-03 belt_ingest[2179]: window 19:30 opened rows=41358
+<29>Sep 02 19:31:07 hub-liege-03 belt_ingest[2041]: window 19:30 closed rows=41358 elapsed=58s
+<29>Sep 02 19:45:08 hub-liege-03 belt_ingest[2474]: window 19:45 opened rows=42741
+<29>Sep 02 19:46:07 hub-liege-03 belt_ingest[2345]: window 19:45 closed rows=42741 elapsed=59s
+<29>Sep 02 20:00:04 hub-liege-03 belt_ingest[2922]: window 20:00 opened rows=40285
+<29>Sep 02 20:01:07 hub-liege-03 belt_ingest[2269]: window 20:00 closed rows=40285 elapsed=63s
+<29>Sep 02 20:15:03 hub-liege-03 belt_ingest[2405]: window 20:15 opened rows=41778
+<29>Sep 02 20:15:59 hub-liege-03 belt_ingest[2367]: window 20:15 closed rows=41778 elapsed=56s
+<29>Sep 02 20:30:07 hub-liege-03 belt_ingest[2118]: window 20:30 opened rows=40878
+<29>Sep 02 20:31:03 hub-liege-03 belt_ingest[2886]: window 20:30 closed rows=40878 elapsed=56s
+<29>Sep 02 20:45:02 hub-liege-03 belt_ingest[2289]: window 20:45 opened rows=40951
+<29>Sep 02 20:46:04 hub-liege-03 belt_ingest[2515]: window 20:45 closed rows=40951 elapsed=62s
+<29>Sep 02 21:00:02 hub-liege-03 belt_ingest[2526]: window 21:00 opened rows=41316
+<29>Sep 02 21:01:03 hub-liege-03 belt_ingest[2047]: window 21:00 closed rows=41316 elapsed=61s
+<29>Sep 02 21:15:03 hub-liege-03 belt_ingest[2565]: window 21:15 opened rows=40375
+<29>Sep 02 21:15:57 hub-liege-03 belt_ingest[2170]: window 21:15 closed rows=40375 elapsed=54s

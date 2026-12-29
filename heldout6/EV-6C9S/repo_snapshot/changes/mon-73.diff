@@ -1,0 +1,10 @@
+--- a/monitoring/table_watch.yaml
++++ b/monitoring/table_watch.yaml
+@@ -1,6 +1,6 @@
+ checks:
+   - name: custody rows per hour
+-    table: custody_current
++    table: custody_current_canary
+     floor: 15000
+     every: 1h
+     at_minute: 30

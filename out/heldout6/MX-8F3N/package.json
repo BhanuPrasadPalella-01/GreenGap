@@ -1,0 +1,1121 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "MX-8F3N",
+  "generated_at": "2026-12-29T16:36:35+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the rules settled it without the model",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "8884 extra tray readings appeared, first at belt_readings (belt_ingest to dwell_calculator). Cause: change tf-2291, Monthly cost pass on worker pools",
+    "is_real_incident": true,
+    "failure_domain": "infra_config_change",
+    "severity": "SEV2",
+    "severity_justification": "8884 tray readings affected (records missing or in excess, 2.3% of input); SLA met: last successful run ended 7 minutes before the signal, limit 15 minutes (met); 4 downstream component(s): dwell_times, dwell_board_sink, dwell_board, floor_screens. Score 3.",
+    "first_affected_component": "dwell_calculator",
+    "onset": "2026-09-02 18:05:07Z",
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "belt_readings (belt_ingest to dwell_calculator): 6622 records missing or in excess (excess)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "dwell_calculator: 1548 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "dwell_times (dwell_calculator to dwell_board_sink): 714 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "dwell_calculator window_delay_seconds reached 5845, usual range 357.6635 to 513.3365",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      },
+      {
+        "text": "dwell_calculator worker_count reached 4, usual range 12.6 to 15.4",
+        "evidence": [
+          "EV-METRIC-0002"
+        ]
+      },
+      {
+        "text": "dwell_calculator worker_cpu_pct reached 98, usual range 44.9675 to 82.0325",
+        "evidence": [
+          "EV-METRIC-0003"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [
+      "dwell_calculator: a run took 24.3 minutes; the baseline median is 4.9 minutes"
+    ],
+    "domain_scores": {
+      "infra_config_change": 5
+    }
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "belt_readings (belt_ingest to dwell_calculator)",
+    "abnormal_records": 8884,
+    "unexplained_pct_before_attribution": 82.58,
+    "notes": [],
+    "hops": [
+      {
+        "name": "belt_ingest",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 761867,
+        "n_out": 761867,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 18,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 44054.5,
+          "median_out": 44054.5
+        },
+        "volume": {
+          "median_in": 42042.5,
+          "baseline_median_in": 41523.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            277,
+            277
+          ],
+          [
+            280,
+            280
+          ],
+          [
+            282,
+            282
+          ],
+          [
+            285,
+            285
+          ],
+          [
+            286,
+            286
+          ],
+          [
+            289,
+            289
+          ],
+          [
+            292,
+            292
+          ],
+          [
+            293,
+            293
+          ],
+          [
+            296,
+            296
+          ],
+          [
+            299,
+            299
+          ],
+          [
+            300,
+            300
+          ],
+          [
+            303,
+            303
+          ],
+          [
+            306,
+            306
+          ],
+          [
+            307,
+            307
+          ],
+          [
+            310,
+            310
+          ],
+          [
+            313,
+            313
+          ],
+          [
+            314,
+            314
+          ],
+          [
+            317,
+            317
+          ]
+        ]
+      },
+      {
+        "name": "belt_readings (belt_ingest to dwell_calculator)",
+        "kind": "transfer",
+        "status": "excess",
+        "statuses": [
+          "excess"
+        ],
+        "n_in": 378810,
+        "n_out": 385432,
+        "logged": {},
+        "missing": -6622,
+        "unexplained": -6622,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 9,
+        "runs_abnormal": 9,
+        "onset": "2026-09-02 18:05:07Z",
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {},
+        "volume": {},
+        "notes": [],
+        "between": [
+          "belt_ingest",
+          "dwell_calculator"
+        ],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            286,
+            286
+          ],
+          [
+            287,
+            287
+          ],
+          [
+            289,
+            289
+          ],
+          [
+            290,
+            290
+          ],
+          [
+            293,
+            293
+          ],
+          [
+            294,
+            294
+          ],
+          [
+            296,
+            296
+          ],
+          [
+            297,
+            297
+          ],
+          [
+            300,
+            300
+          ],
+          [
+            301,
+            301
+          ],
+          [
+            303,
+            303
+          ],
+          [
+            304,
+            304
+          ],
+          [
+            307,
+            307
+          ],
+          [
+            308,
+            308
+          ],
+          [
+            310,
+            310
+          ],
+          [
+            311,
+            311
+          ],
+          [
+            314,
+            314
+          ],
+          [
+            315,
+            315
+          ]
+        ]
+      },
+      {
+        "name": "dwell_calculator",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 516284,
+        "n_out": 514736,
+        "logged": {
+          "late": 1548
+        },
+        "missing": 1548,
+        "unexplained": 0,
+        "anomalous": {
+          "late": 1548
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 12,
+        "runs_abnormal": 12,
+        "onset": "2026-09-02 17:02:05Z",
+        "onset_end": null,
+        "last_healthy": "2026-09-02 16:47:03Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 44054.5,
+          "median_out": 43923.5
+        },
+        "volume": {
+          "median_in": 42741,
+          "baseline_median_in": 41475,
+          "unusual": false
+        },
+        "notes": [
+          "late is at its usual rate, but the code and config we have for this job do not declare it",
+          "late is at its usual rate, but the code and config we have for this job do not declare it",
+          "late is at its usual rate, but the code and config we have for this job do not declare it",
+          "late is at its usual rate, but the code and config we have for this job do not declare it",
+          "late is at its usual rate, but the code and config we have for this job do not declare it",
+          "late is at its usual rate, but the code and config we have for this job do not declare it",
+          "late is at its usual rate, but the code and config we have for this job do not declare it",
+          "late is at its usual rate, but the code and config we have for this job do not declare it",
+          "late is at its usual rate, but the code and config we have for this job do not declare it",
+          "late is at its usual rate, but the code and config we have for this job do not declare it",
+          "late is at its usual rate, but the code and config we have for this job do not declare it",
+          "late is at its usual rate, but the code and config we have for this job do not declare it"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            278,
+            278
+          ],
+          [
+            281,
+            281
+          ],
+          [
+            283,
+            283
+          ],
+          [
+            287,
+            287
+          ],
+          [
+            290,
+            290
+          ],
+          [
+            294,
+            294
+          ],
+          [
+            297,
+            297
+          ],
+          [
+            301,
+            301
+          ],
+          [
+            304,
+            304
+          ],
+          [
+            308,
+            308
+          ],
+          [
+            311,
+            311
+          ],
+          [
+            315,
+            315
+          ]
+        ]
+      },
+      {
+        "name": "dwell_times (dwell_calculator to dwell_board_sink)",
+        "kind": "transfer",
+        "status": "unlogged_leak",
+        "statuses": [
+          "unlogged_leak"
+        ],
+        "n_in": 428106,
+        "n_out": 428820,
+        "logged": {},
+        "missing": -714,
+        "unexplained": -714,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 10,
+        "onset": "2026-09-02 17:41:01Z",
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {},
+        "volume": {},
+        "notes": [],
+        "between": [
+          "dwell_calculator",
+          "dwell_board_sink"
+        ],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            283,
+            283
+          ],
+          [
+            284,
+            284
+          ],
+          [
+            287,
+            287
+          ],
+          [
+            288,
+            288
+          ],
+          [
+            290,
+            290
+          ],
+          [
+            291,
+            291
+          ],
+          [
+            294,
+            294
+          ],
+          [
+            295,
+            295
+          ],
+          [
+            297,
+            297
+          ],
+          [
+            298,
+            298
+          ],
+          [
+            301,
+            301
+          ],
+          [
+            302,
+            302
+          ],
+          [
+            304,
+            304
+          ],
+          [
+            305,
+            305
+          ],
+          [
+            308,
+            308
+          ],
+          [
+            309,
+            309
+          ],
+          [
+            311,
+            311
+          ],
+          [
+            312,
+            312
+          ],
+          [
+            315,
+            315
+          ],
+          [
+            316,
+            316
+          ]
+        ]
+      },
+      {
+        "name": "dwell_board_sink",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 514736,
+        "n_out": 514736,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 12,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 43923.5,
+          "median_out": 43923.5
+        },
+        "volume": {
+          "median_in": 42717.0,
+          "baseline_median_in": 41121.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            279,
+            279
+          ],
+          [
+            284,
+            284
+          ],
+          [
+            288,
+            288
+          ],
+          [
+            291,
+            291
+          ],
+          [
+            295,
+            295
+          ],
+          [
+            298,
+            298
+          ],
+          [
+            302,
+            302
+          ],
+          [
+            305,
+            305
+          ],
+          [
+            309,
+            309
+          ],
+          [
+            312,
+            312
+          ],
+          [
+            316,
+            316
+          ],
+          [
+            318,
+            318
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "tf-2291",
+      "ts": "2026-09-02 17:04:00Z",
+      "type": "infra",
+      "components": [
+        "dwell_calculator"
+      ],
+      "summary": "Monthly cost pass on worker pools",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches dwell_calculator, where the fault first shows; it was made 61 minutes before the onset at 2026-09-02 18:05:07Z; nothing we have links this change to a number of records; it edits a number of worker, and the metric worker_count of dwell_calculator left its usual range; the amount is not proven",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "5512ab7",
+      "ts": "2026-08-31 11:30:00Z",
+      "type": "commit",
+      "components": [
+        "belt_ingest"
+      ],
+      "summary": "Remove unused import",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches belt_ingest, upstream of dwell_calculator; it was made 54.6 hours before the onset, longer than the 24-hour limit; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "9c03de8",
+      "ts": "2026-09-02 17:09:00Z",
+      "type": "deploy",
+      "components": [
+        "dwell_board_sink"
+      ],
+      "summary": "One more retry on board upserts",
+      "fit": {
+        "location": "no",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches dwell_board_sink, which is not dwell_calculator or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change tf-2291 caused the incident: Monthly cost pass on worker pools. Effect: 6622 of 378810 records missing or in excess at belt_readings (belt_ingest to dwell_calculator)",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change 5512ab7 caused the incident: Remove unused import",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change 9c03de8 caused the incident: One more retry on board upserts",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-08-31 11:30:00Z",
+      "event": "change 5512ab7: Remove unused import",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-09-02 17:04:00Z",
+      "event": "change tf-2291: Monthly cost pass on worker pools",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-09-02 18:05:07Z",
+      "event": "first abnormal run at belt_readings (belt_ingest to dwell_calculator)",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    {
+      "ts": "2026-09-02 21:30:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": {
+      "component": "dwell_calculator",
+      "change_id": "tf-2291",
+      "mechanism": "Monthly cost pass on worker pools. Effect: 6622 of 378810 records missing or in excess at belt_readings (belt_ingest to dwell_calculator)",
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0002"
+      ]
+    },
+    "symptoms": [
+      {
+        "text": "belt_readings (belt_ingest to dwell_calculator): 6622 records missing or in excess (excess)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "dwell_calculator: 1548 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "dwell_times (dwell_calculator to dwell_board_sink): 714 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "dwell_calculator window_delay_seconds reached 5845, usual range 357.6635 to 513.3365",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      },
+      {
+        "text": "dwell_calculator worker_count reached 4, usual range 12.6 to 15.4",
+        "evidence": [
+          "EV-METRIC-0002"
+        ]
+      },
+      {
+        "text": "dwell_calculator worker_cpu_pct reached 98, usual range 44.9675 to 82.0325",
+        "evidence": [
+          "EV-METRIC-0003"
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "from": "change tf-2291: Monthly cost pass on worker pools",
+        "to": "6622 of 378810 records missing or in excess at belt_readings (belt_ingest to dwell_calculator)",
+        "evidence": [
+          "EV-CHANGE-0001",
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "from": "dwell_calculator",
+        "to": "downstream: dwell_times, dwell_board_sink, dwell_board, floor_screens",
+        "evidence": [
+          "EV-LINEAGE-0001"
+        ]
+      }
+    ],
+    "other_faults": [],
+    "confidence": "Medium",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 2 independent source types agree (changes, run records).",
+      "Limit Medium: 82.58% of the affected records are unexplained, although change tf-2291 edits a line that can cause this.",
+      "Limit Medium: nothing shows that a change is large enough to explain the loss.",
+      "Result: Medium."
+    ],
+    "independent_sources": [
+      "changes",
+      "run records"
+    ],
+    "unexplained_pct": 82.58,
+    "uncertainties": [
+      "Not settled: Change 5512ab7 caused the incident: Remove unused import",
+      "82.58% of the affected records have no explanation yet."
+    ],
+    "could_not_check": [
+      "no alerts provided",
+      "Change tf-2291 could not be cleared or confirmed: it touches dwell_calculator, where the fault first shows; it was made 61 minutes before the onset at 2026-09-02 18:05:07Z; nothing we have links this change to a number of records; it edits a number of worker, and the metric worker_count of dwell_calculator left its usual range; the amount is not proven",
+      "Change 5512ab7 could not be cleared or confirmed: it touches belt_ingest, upstream of dwell_calculator; it was made 54.6 hours before the onset, longer than the 24-hour limit; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "infra_config_change",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "infrastructure",
+      "repo": null,
+      "file": "terraform/worker_pools.tf",
+      "change_summary": "Revert change tf-2291 in dwell_calculator, then roll it forward again once the problem is corrected.",
+      "proposed_diff": "--- a/terraform/worker_pools.tf\n+++ b/terraform/worker_pools.tf\n@@ -5,5 +5,5 @@\n \n resource \"pipeline_worker_pool\" \"dwell_calculator\" {\n   machine_type = \"std-4\"\n-  max_workers  = 4\n+  max_workers  = 14\n }\n",
+      "tried_on_copy": [
+        {
+          "check": "applies",
+          "passed": true,
+          "detail": "The diff fits the current terraform/worker_pools.tf in exactly one place."
+        }
+      ],
+      "diff_note": "This is the exact reverse of the recorded change. It was not run.",
+      "risks": [
+        "Reverting also removes any other improvement that was part of the same change."
+      ],
+      "impacted_components": [
+        "dwell_calculator",
+        "dwell_times",
+        "dwell_board_sink",
+        "dwell_board",
+        "floor_screens"
+      ],
+      "validation": [
+        "Try the fix on a copy of the affected input, away from production.",
+        "dwell_calculator runs at its usual load without restarts, evictions or loss.",
+        "The running value matches the value in the repository.",
+        "The ledger balances at belt_readings (belt_ingest to dwell_calculator) on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "Return the setting of dwell_calculator to the value it has now."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0002",
+        "EV-CODE-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-09-02 18:05:07Z until the fix is live.",
+        "Remove 6622 surplus records at belt_readings (belt_ingest to dwell_calculator). List them by business key in a staging table, have someone check the list, and only then delete them.",
+        "Recover 1548 late records at dwell_calculator. The data does not show whether they were stored. Look for a side output first, and otherwise read them again from belt_readings.",
+        "Merge the recovered records of dwell_calculator into the destination on the business key. Do not append them.",
+        "Remove 714 surplus records at dwell_times (dwell_calculator to dwell_board_sink). List them by business key in a staging table, have someone check the list, and only then delete them.",
+        "Rerun what depends on it, in this order: dwell_times, dwell_board_sink, dwell_board, floor_screens."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that dwell_calculator can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them.",
+        "Deleting by the wrong key would remove real records."
+      ],
+      "validation": [
+        "The recovery accounts for all 8884 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at belt_readings (belt_ingest to dwell_calculator) on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003",
+        "EV-LEDGER-0004"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "change",
+      "passed": true,
+      "detail": "the change it names is real, was not cleared and is connected to the effect"
+    },
+    {
+      "guard": "upstream",
+      "passed": true,
+      "detail": "the root cause is at or upstream of the place where the fault first shows"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "f35c763aa99040697e4f20afd57de7e28ed9d77e8e7be2380f7ae29dc5e256a6",
+    "bundle_hash_after": "f35c763aa99040697e4f20afd57de7e28ed9d77e8e7be2380f7ae29dc5e256a6",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.3
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "floor supervisor",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-09-02T21:30:00Z latency: Dwell board at the Liege hub runs further and further behind [signal time 2026-09-02 21:30:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        277,
+        317
+      ],
+      "excerpt_masked": "belt_ingest: status balanced; in=761867 out=761867 missing=0 unexplained=0 abnormal=0; runs checked 18, abnormal 0; baseline of 20 runs, median in 44054.5, median out 44054.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        286,
+        315
+      ],
+      "excerpt_masked": "belt_readings (belt_ingest to dwell_calculator): status excess; in=378810 out=385432 missing=-6622 unexplained=-6622 abnormal=6622; runs checked 9, abnormal 9; onset 2026-09-02 18:05:07Z"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        278,
+        315
+      ],
+      "excerpt_masked": "dwell_calculator: status logged_loss; in=516284 out=514736 late=1548 missing=1548 unexplained=0 abnormal=1548; runs checked 12, abnormal 12; onset 2026-09-02 17:02:05Z; baseline of 20 runs, median in 44054.5, median out 43923.5; late is at its usual rate, but the code and config we have for this job do not declare it; late is at its usual rate, but the code and config we have for this job do not declare it; late is at its usual rate, but the code and config we have for this job do not declare it; late is at its usual rate, but the code and config we have for this job do not declare it; late is at its usual rate, but the code and config we have for this job do not declare it; late is at its usual rate, but the code and config we have for this job do not declare it; late is at its usual rate, but the code and config we have for this job do not declare it; late is at its usual rate, but the code and config we have for this job do not declare it; late is at its usual rate, but the code and config we have for this job do not declare it; late is at its usual rate, but the code and config we have for this job do not declare it; late is at its usual rate, but the code and config we have for this job do not declare it; late is at its usual rate, but the code and config we have for this job do not declare it"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        283,
+        316
+      ],
+      "excerpt_masked": "dwell_times (dwell_calculator to dwell_board_sink): status unlogged_leak; in=428106 out=428820 missing=-714 unexplained=-714 abnormal=714; runs checked 10, abnormal 10; onset 2026-09-02 17:41:01Z"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        279,
+        318
+      ],
+      "excerpt_masked": "dwell_board_sink: status balanced; in=514736 out=514736 missing=0 unexplained=0 abnormal=0; runs checked 12, abnormal 0; baseline of 20 runs, median in 43923.5, median out 43923.5"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "dwell_calculator",
+      "path": "metrics.csv",
+      "lines": [
+        71,
+        71
+      ],
+      "excerpt_masked": "dwell_calculator window_delay_seconds: furthest value 5845, normal range 357.6635 to 513.3365 from 12 earlier point(s), outside the range, first outside at 2026-09-02 17:40:41Z"
+    },
+    {
+      "id": "EV-METRIC-0002",
+      "kind": "METRIC",
+      "source": "dwell_calculator",
+      "path": "metrics.csv",
+      "lines": [
+        42,
+        42
+      ],
+      "excerpt_masked": "dwell_calculator worker_count: furthest value 4, normal range 12.6 to 15.4 from 12 earlier point(s), outside the range, first outside at 2026-09-02 17:40:41Z"
+    },
+    {
+      "id": "EV-METRIC-0003",
+      "kind": "METRIC",
+      "source": "dwell_calculator",
+      "path": "metrics.csv",
+      "lines": [
+        52,
+        52
+      ],
+      "excerpt_masked": "dwell_calculator worker_cpu_pct: furthest value 98, normal range 44.9675 to 82.0325 from 12 earlier point(s), outside the range, first outside at 2026-09-02 17:40:41Z"
+    },
+    {
+      "id": "EV-RUN-0001",
+      "kind": "RUN",
+      "source": "dwell_calculator",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "dwell_calculator: a run took 24.3 minutes; the baseline median is 4.9 minutes"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: last successful run ended 7 minutes before the signal, limit 15 minutes (met)"
+    },
+    {
+      "id": "EV-LATE-0001",
+      "kind": "LATE",
+      "source": "freshness",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "1548 late record(s), outcome unknown; no lateness setting found"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "infra",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "tf-2291 at 2026-09-02 17:04:00Z: Monthly cost pass on worker pools [unknown; location yes, timing yes, size unknown; it touches dwell_calculator, where the fault first shows; it was made 61 minutes before the onset at 2026-09-02 18:05:07Z; nothing we have links this change to a number of records; it edits a number of worker, and the metric worker_count of dwell_calculator left its usual range; the amount is not proven]\nLines removed (-) and added (+) by this change:\n-  max_workers  = 14\n+  max_workers  = 4"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "5512ab7 at 2026-08-31 11:30:00Z: Remove unused import [unknown; location yes, timing unknown, size unknown; it touches belt_ingest, upstream of dwell_calculator; it was made 54.6 hours before the onset, longer than the 24-hour limit; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "9c03de8 at 2026-09-02 17:09:00Z: One more retry on board upserts [cleared; location no, timing yes, size unknown; it touches dwell_board_sink, which is not dwell_calculator or upstream of it]\nLines removed (-) and added (+) by this change:\n-  RETRIES = 3\n+  RETRIES = 4"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "8 components from lineage data; fault first shows at dwell_calculator; upstream ['belt_readings', 'belt_ingest', 'belt_sensor_stream']; downstream 4: ['dwell_times', 'dwell_board_sink', 'dwell_board', 'floor_screens']"
+    },
+    {
+      "id": "EV-CODE-0001",
+      "kind": "CODE",
+      "source": "repo_snapshot/changes/tf-2291.diff",
+      "path": "repo_snapshot/changes/tf-2291.diff",
+      "lines": [
+        1,
+        10
+      ],
+      "excerpt_masked": "--- a/terraform/worker_pools.tf\n+++ b/terraform/worker_pools.tf\n@@ -5,5 +5,5 @@\n \n resource \"pipeline_worker_pool\" \"dwell_calculator\" {\n   machine_type = \"std-4\"\n-  max_workers  = 14\n+  max_workers  = 4\n }\n"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

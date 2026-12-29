@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "WU-6JNO",
+  "generated_at": "2026-12-29T16:37:04+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "The data does not show whether this is a real incident.",
+    "is_real_incident": null,
+    "failure_domain": "unclassified",
+    "severity": "none",
+    "severity_justification": "no impact was found",
+    "first_affected_component": null,
+    "onset": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "framework_app_code_defect": 1,
+      "infra_config_change": 1
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "NG-15"
+      ],
+      "components": [
+        "belt_assignment"
+      ],
+      "messages": [
+        "belt_plan has fewer rows than hub_flat"
+      ],
+      "first": "2026-12-08 17:05:00Z",
+      "last": "2026-12-08 17:05:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "unavailable",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [
+      "no record counts in run records or logs"
+    ],
+    "hops": []
+  },
+  "changes": [
+    {
+      "id": "n-77",
+      "ts": "2026-12-08 14:40:00Z",
+      "type": "infra",
+      "components": [
+        "zone_assigner"
+      ],
+      "summary": "node image update, batch pool",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches zone_assigner, upstream of belt_assignment; it was made 145 minutes before the onset at 2026-12-08 17:05:00Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "z-118",
+      "ts": "2026-12-08 14:31:00Z",
+      "type": "config",
+      "components": [
+        "zone_table_refresh"
+      ],
+      "summary": "sync settings with master",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches zone_table_refresh, upstream of belt_assignment; it was made 154 minutes before the onset at 2026-12-08 17:05:00Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "m-3321",
+      "ts": "2026-12-08 14:22:00Z",
+      "type": "commit",
+      "components": [
+        "zone_assigner"
+      ],
+      "summary": "misc updates",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches zone_assigner, upstream of belt_assignment; it was made 163 minutes before the onset at 2026-12-08 17:05:00Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change n-77 caused the incident: node image update, batch pool",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change z-118 caused the incident: sync settings with master",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change m-3321 caused the incident: misc updates",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0003"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-12-08 14:22:00Z",
+      "event": "change m-3321: misc updates",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "ts": "2026-12-08 14:31:00Z",
+      "event": "change z-118: sync settings with master",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-12-08 14:40:00Z",
+      "event": "change n-77: node image update, batch pool",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-12-08 21:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change n-77 caused the incident: node image update, batch pool",
+      "Not settled: Change z-118 caused the incident: sync settings with master",
+      "Not settled: Change m-3321 caused the incident: misc updates"
+    ],
+    "could_not_check": [
+      "no logs provided",
+      "no metrics provided",
+      "no runs provided",
+      "Change n-77 could not be cleared or confirmed: it touches zone_assigner, upstream of belt_assignment; it was made 145 minutes before the onset at 2026-12-08 17:05:00Z; there is no record loss to compare it with",
+      "Change z-118 could not be cleared or confirmed: it touches zone_table_refresh, upstream of belt_assignment; it was made 154 minutes before the onset at 2026-12-08 17:05:00Z; there is no record loss to compare it with",
+      "Change m-3321 could not be cleared or confirmed: it touches zone_assigner, upstream of belt_assignment; it was made 163 minutes before the onset at 2026-12-08 17:05:00Z; there is no record loss to compare it with"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. Check these changes first: n-77, z-118, m-3321.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence."
+      ],
+      "impacted_components": [
+        "belt_assignment",
+        "belt_plan",
+        "plan_mailer",
+        "plan_mails"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "belt_assignment finishes its next run, and its output count matches its input count."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-CHANGE-0002",
+        "EV-CHANGE-0003"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": null,
+      "plan": [
+        "Count the records at the source and at the destination for the affected time. The incident data does not hold these counts, so the loss is unknown.",
+        "If records are missing, rerun the failed job for that time after the fix, writing to a staging table first."
+      ],
+      "risks": [
+        "A rerun can add records twice if part of the output was already written."
+      ],
+      "validation": [
+        "The two counts match after the rerun."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 3
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "34285410ef3e8618d1f260703f7e7ddd724d30ddaed3c80938296def3c320fd9",
+    "bundle_hash_after": "34285410ef3e8618d1f260703f7e7ddd724d30ddaed3c80938296def3c320fd9",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.0
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "nagios",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-12-08T21:00:00Z row_count: belt_plan has about a quarter fewer rows than hub_flat [signal time 2026-12-08 21:00:00Z]"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) NG-15 on belt_assignment, from 2026-12-08 17:05:00Z to 2026-12-08 17:05:00Z, 0 duplicate(s), still open. Messages: belt_plan has fewer rows than hub_flat"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA unknown: an SLA was provided but the data to check it was not"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "infra",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "n-77 at 2026-12-08 14:40:00Z: node image update, batch pool [unknown; location yes, timing yes, size unknown; it touches zone_assigner, upstream of belt_assignment; it was made 145 minutes before the onset at 2026-12-08 17:05:00Z; there is no record loss to compare it with]"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "z-118 at 2026-12-08 14:31:00Z: sync settings with master [unknown; location yes, timing yes, size unknown; it touches zone_table_refresh, upstream of belt_assignment; it was made 154 minutes before the onset at 2026-12-08 17:05:00Z; there is no record loss to compare it with]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "m-3321 at 2026-12-08 14:22:00Z: misc updates [unknown; location yes, timing yes, size unknown; it touches zone_assigner, upstream of belt_assignment; it was made 163 minutes before the onset at 2026-12-08 17:05:00Z; there is no record loss to compare it with]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "16 components from lineage data; fault first shows at belt_assignment; upstream ['hub_zoned', 'zone_assigner', 'zones', 'hub_flat', 'zone_table_refresh', 'hub_flatten', 'zone_master', 'hub_raw', 'hub_ingest', 'hub_topic']; downstream 3: ['belt_plan', 'plan_mailer', 'plan_mails']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

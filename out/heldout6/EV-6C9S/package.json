@@ -1,0 +1,685 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "EV-6C9S",
+  "generated_at": "2026-12-29T16:36:19+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the rules settled it without the model",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "False alarm: every step with counts balances.",
+    "is_real_incident": false,
+    "failure_domain": "none",
+    "severity": "none",
+    "severity_justification": "no impact was found",
+    "first_affected_component": null,
+    "onset": null,
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [],
+    "false_alarm_signs": [
+      {
+        "text": "every step with counts balances",
+        "evidence": [
+          "EV-LEDGER-0001",
+          "EV-LEDGER-0002",
+          "EV-LEDGER-0003",
+          "EV-LEDGER-0004"
+        ]
+      }
+    ],
+    "notes": [],
+    "domain_scores": {}
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "TW-2087"
+      ],
+      "components": [
+        "custody_publish"
+      ],
+      "messages": [
+        "hourly row count under floor 15000"
+      ],
+      "first": "2026-11-17 11:30:00Z",
+      "last": "2026-11-17 11:30:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "balanced",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "parcel_event_tail",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 156428,
+        "n_out": 156428,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 22816.0,
+          "median_out": 22816.0
+        },
+        "volume": {
+          "median_in": 26035.5,
+          "baseline_median_in": 25542.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            137,
+            137
+          ],
+          [
+            141,
+            141
+          ],
+          [
+            145,
+            145
+          ],
+          [
+            149,
+            149
+          ],
+          [
+            153,
+            153
+          ],
+          [
+            157,
+            157
+          ]
+        ]
+      },
+      {
+        "name": "event_shape_check",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 156428,
+        "n_out": 154117,
+        "logged": {
+          "rejected": 2311
+        },
+        "missing": 2311,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 2311
+        },
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 22816.0,
+          "median_out": 22480.5
+        },
+        "volume": {
+          "median_in": 26035.5,
+          "baseline_median_in": 25542.5,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            138,
+            138
+          ],
+          [
+            142,
+            142
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            150,
+            150
+          ],
+          [
+            154,
+            154
+          ],
+          [
+            158,
+            158
+          ]
+        ]
+      },
+      {
+        "name": "custody_builder",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 154117,
+        "n_out": 147421,
+        "logged": {
+          "dedup_removed": 6696
+        },
+        "missing": 6696,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "dedup_removed": 6696
+        },
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 22480.5,
+          "median_out": 21481.0
+        },
+        "volume": {
+          "median_in": 25662.5,
+          "baseline_median_in": 25167.0,
+          "unusual": false
+        },
+        "notes": [
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            139,
+            139
+          ],
+          [
+            143,
+            143
+          ],
+          [
+            147,
+            147
+          ],
+          [
+            151,
+            151
+          ],
+          [
+            155,
+            155
+          ],
+          [
+            159,
+            159
+          ]
+        ]
+      },
+      {
+        "name": "custody_publish",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 147421,
+        "n_out": 147421,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 21481.0,
+          "median_out": 21481.0
+        },
+        "volume": {
+          "median_in": 24495.0,
+          "baseline_median_in": 24045.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            140,
+            140
+          ],
+          [
+            144,
+            144
+          ],
+          [
+            148,
+            148
+          ],
+          [
+            152,
+            152
+          ],
+          [
+            156,
+            156
+          ],
+          [
+            160,
+            160
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "d5f3e07",
+      "ts": "2026-11-17 10:38:00Z",
+      "type": "commit",
+      "components": [
+        "custody_publish"
+      ],
+      "summary": "Write with 24 partitions",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches custody_publish, where the fault first shows; it was made 52 minutes before the onset at 2026-11-17 11:30:00Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "mon-73",
+      "ts": "2026-11-17 10:52:00Z",
+      "type": "config",
+      "components": [],
+      "summary": "Point checks at the canary set for the drill",
+      "fit": {
+        "location": "unknown",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "table_watch is not in the lineage we have; it was made 38 minutes before the onset at 2026-11-17 11:30:00Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "0a7be91",
+      "ts": "2026-11-15 13:10:00Z",
+      "type": "commit",
+      "components": [
+        "event_shape_check"
+      ],
+      "summary": "Drop dead helper",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches event_shape_check, upstream of custody_publish; it was made 46.3 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "This is a false alarm: every step with counts balances",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003",
+        "EV-LEDGER-0004"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-11-17 11:30:00Z",
+      "event": "first new error in custody_current",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-11-17 15:40:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": null,
+    "symptoms": [],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Limit Low: only 1 independent source type supports it (run records).",
+      "Limit Medium: the ledger shows no record loss to measure against, and fewer than three source types agree.",
+      "Result: Low."
+    ],
+    "independent_sources": [
+      "run records"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [],
+    "could_not_check": [
+      "no metrics provided",
+      "Change d5f3e07 could not be cleared or confirmed: it touches custody_publish, where the fault first shows; it was made 52 minutes before the onset at 2026-11-17 11:30:00Z; there is no record loss to compare it with",
+      "Change mon-73 could not be cleared or confirmed: table_watch is not in the lineage we have; it was made 38 minutes before the onset at 2026-11-17 11:30:00Z; there is no record loss to compare it with",
+      "Change 0a7be91 could not be cleared or confirmed: it touches event_shape_check, upstream of custody_publish; it was made 46.3 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "none",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "waiting",
+      "repo": null,
+      "file": null,
+      "change_summary": "Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No file needs to change for this step.",
+      "risks": [
+        "If the triage is wrong, a real problem stays open. Check the signs it lists before you close the alert."
+      ],
+      "impacted_components": [],
+      "validation": [
+        "The next runs stay within their usual range."
+      ],
+      "rollback": [
+        "Reopen the alert. Nothing was changed, so nothing needs to be undone."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003",
+        "EV-LEDGER-0004"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": false,
+      "plan": [
+        "Nothing to recover. The evidence shows no unintended loss of records."
+      ],
+      "risks": [
+        "None, because no data changes."
+      ],
+      "validation": [
+        "The source and destination counts still match."
+      ],
+      "rollback": [
+        "None needed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003",
+        "EV-LEDGER-0004"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "d6346730a5803fbf08d49c3d313b60a80c52cf2fdde3484a2cd34498273259eb",
+    "bundle_hash_after": "d6346730a5803fbf08d49c3d313b60a80c52cf2fdde3484a2cd34498273259eb",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "table_watch",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-11-17T15:40:00Z row_count: custody rows per hour far under the floor since 11:00 [signal time 2026-11-17 15:40:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        137,
+        157
+      ],
+      "excerpt_masked": "parcel_event_tail: status balanced; in=156428 out=156428 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 22816, median out 22816"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        138,
+        158
+      ],
+      "excerpt_masked": "event_shape_check: status balanced; in=156428 out=154117 rejected=2311 missing=2311 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 22816, median out 22480.5; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        139,
+        159
+      ],
+      "excerpt_masked": "custody_builder: status balanced; in=154117 out=147421 dedup_removed=6696 missing=6696 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 22480.5, median out 21481; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        140,
+        160
+      ],
+      "excerpt_masked": "custody_publish: status balanced; in=147421 out=147421 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 21481, median out 21481"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "custody_current",
+      "path": "logs/table_watch.log",
+      "lines": [
+        6,
+        6
+      ],
+      "excerpt_masked": "WARN seen 5 time(s) in the window (first 2026-11-17 11:30:00Z, last 2026-11-17 15:30:00Z), 0 before it. Example: 11:30:00 17.11.2026 WARN counted 236 rows for hour 11 in custody_current_canary, floor 15000"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) TW-2087 on custody_publish, from 2026-11-17 11:30:00Z to 2026-11-17 11:30:00Z, 0 duplicate(s), still open. Messages: hourly row count under floor 15000"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: completeness is 100.00%, target 92% (met)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "d5f3e07 at 2026-11-17 10:38:00Z: Write with 24 partitions [unknown; location yes, timing yes, size unknown; it touches custody_publish, where the fault first shows; it was made 52 minutes before the onset at 2026-11-17 11:30:00Z; there is no record loss to compare it with]\nLines removed (-) and added (+) by this change:\n-  val Partitions = 16\n+  val Partitions = 24"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "mon-73 at 2026-11-17 10:52:00Z: Point checks at the canary set for the drill [unknown; location unknown, timing yes, size unknown; table_watch is not in the lineage we have; it was made 38 minutes before the onset at 2026-11-17 11:30:00Z; there is no record loss to compare it with]\nLines removed (-) and added (+) by this change:\n-    table: custody_current\n+    table: custody_current_canary"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "0a7be91 at 2026-11-15 13:10:00Z: Drop dead helper [unknown; location yes, timing unknown, size unknown; it touches event_shape_check, upstream of custody_publish; it was made 46.3 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "10 components from lineage data; fault first shows at custody_publish; upstream ['custody_chain', 'custody_builder', 'events_shaped', 'event_shape_check', 'events_landing', 'parcel_event_tail', 'parcel_event_log']; downstream 2: ['custody_current', 'claims_desk']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

@@ -1,0 +1,3 @@
+{"id": "5512ab7", "ts": "2026-08-31T11:30:00Z", "type": "commit", "author": "Aoife Brennan", "component": "belt_ingest", "files": [], "summary": "Remove unused import"}
+{"id": "tf-2291", "ts": "2026-09-02T17:04:00Z", "type": "infra", "author": "Bogdan Ilic", "component": "dwell_calculator", "files": ["terraform/worker_pools.tf"], "summary": "Monthly cost pass on worker pools", "diff_path": "repo_snapshot/changes/tf-2291.diff"}
+{"id": "9c03de8", "ts": "2026-09-02T17:09:00Z", "type": "deploy", "author": "Aoife Brennan", "component": "dwell_board_sink", "files": ["sink/board.rb"], "summary": "One more retry on board upserts", "diff_path": "repo_snapshot/changes/9c03de8.diff"}

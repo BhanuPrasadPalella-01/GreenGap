@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KS-7D4Q: incident package</title>
+<style>:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
+@media (max-width: 860px) { details { overflow-x: auto; } .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
+</head>
+<body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
+<main>
+<section id="top">
+<div class="facts">
+<b>KS-7D4Q</b>
+<span class="status real">&#9650; Real incident</span>
+<span>Severity <b>SEV1</b></span>
+<span>Failure domain <b>unclassified</b></span>
+<span>First affected <b>repeat_scan_filter</b></span>
+<span>Confidence <b>Low</b> <a href="#confidence">why</a></span>
+</div>
+<h1 class="clamp2">44064 of 139938 hub scans went missing at repeat_scan_filter. The cause is not established.</h1>
+<div class="grid">
+<div class="card">
+<h2><i class="num">1</i> Records through repeat_scan_filter, 7 affected run(s)</h2>
+<div class="fall">
+<span class="clamp1">In</span><span class="track" title="In: 139,938"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">139,938</span><span class="soft clamp1"></span>
+<span class="clamp1">dedup removed</span><span class="track" title="dedup removed: -44,064"><i class="bad" style="left:68.51%;width:31.49%"></i></span><span class="n">-44,064</span><span class="soft clamp1">abnormal</span>
+<span class="clamp1">unexplained</span><span class="track" title="unexplained: 0"></span><span class="n">0</span><span class="soft clamp1"></span>
+<span class="clamp1">Out</span><span class="track" title="Out: 95,874"><i class="total" style="left:0.00%;width:68.51%"></i></span><span class="n">95,874</span><span class="soft clamp1"></span>
+</div>
+<p class="hops clamp1"><span class="soft">hub_scan_loader &#10003;</span> → <b>repeat_scan_filter &#10007;</b> → <span class="soft">service_level_tagger &#10003;</span> → <span class="soft">lane_stats &#10003;</span> → <b>warehouse_append &#10007;</b> <a href="#ledger">All counts</a></p>
+</div>
+<div class="card">
+<h2><i class="num">2</i> Recent changes</h2>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>9ea3f50</b>: Catch more double beeps from handhelds</span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>21d07bc: Reword log line on start</s></span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>e4410f9: Grant read on lane_volumes to analyst group</s></span>
+</div>
+<p><a href="#changes">Reasons</a></p></div>
+<div class="card">
+<h2><i class="num">3</i> Impact</h2>
+<p class="clamp3">44064 hub scans affected (records missing or in excess, 31.5% of input); SLA breached: completeness is 68.51%, target 96.5% (breached); 9 downstream component(s): scans_single, service_level_tagger, scans_tagged, lane_stats, warehouse_append, lane_volumes; critical: scan_facts=high. Score 9.</p>
+<p class="clamp1"><b>Still open:</b> Not settled: Change 9ea3f50 caused the incident: Catch more double beeps from handhelds</p><p><a href="#open">4 open point(s)</a></p></div>
+<div class="card">
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (escalation)</h2>
+<p class="clamp2">No fix is proposed, because the cause is not established. It first shows at repeat_scan_filter. Check these changes first: 9ea3f50.</p>
+<p class="clamp1"><b>Recovery:</b> Recover 44064 records that repeat_scan_filter removed as duplicates. Read them again from scans_landed.</p>
+<p><a href="#fix">Risks, validation and rollback</a></p>
+</div>
+</div>
+<div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
+<div class="row">
+<input class="pick" type="radio" name="pick" id="c0"><label class="button" for="c0">Approve</label>
+<input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
+<input class="pick" type="radio" name="pick" id="c2"><label class="button first" for="c2">Investigate more (recommended)</label>
+<span class="soft">Pick one to see the command that records it, or run <code>greengap serve</code> to decide on the page.</span>
+<pre class="command k0">greengap decide KS-7D4Q APPROVE --by &#39;YOUR NAME&#39; --package a6e485dda6df --out out/heldout6</pre>
+<pre class="command k1">greengap decide KS-7D4Q REJECT --by &#39;YOUR NAME&#39; --package a6e485dda6df --out out/heldout6</pre>
+<pre class="command k2">greengap decide KS-7D4Q REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package a6e485dda6df --out out/heldout6</pre>
+</div>
+</div>
+</section>
+
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
+<h3>Stop the leak: NOT APPLIED</h3>
+<p>No fix is proposed, because the cause is not established. It first shows at repeat_scan_filter. Check these changes first: 9ea3f50.</p>
+<p>Type: escalation. Repository: not known. File: not known.</p>
+<p>No diff: the cause is not established.</p>
+<p>Affected components: repeat_scan_filter, scans_single, service_level_tagger, scans_tagged, lane_stats, warehouse_append, lane_volumes, scan_facts, lane_report, network_dashboard</p>
+<div class="grid"><div><h3>Risks</h3><ul><li>A fix based on a guess could make the damage worse or hide the evidence.</li><li>Records may continue to go missing while the investigation goes on.</li></ul></div><div><h3>Validation</h3><ul><li>One hypothesis is confirmed by at least two independent kinds of evidence.</li><li>The ledger balances at repeat_scan_filter on the next run, with less than 0.5% of its input unexplained.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>None needed, because no change is proposed.</li></ul>
+<p>Evidence: <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></p>
+<h3>Fix for the separate fault in warehouse_append: NOT APPLIED</h3>
+<p>No fix is proposed for warehouse_append, because its cause is not established.</p><h3>Recover the data: NOT APPLIED</h3>
+<ol><li>Wait until the fix is live and confirmed. The affected time runs from 2026-04-22 07:08:00Z until the fix is live.</li><li>Recover 44064 records that repeat_scan_filter removed as duplicates. Read them again from scans_landed.</li><li>Merge the recovered records of repeat_scan_filter into the destination on the business key. Do not append them.</li><li>Rerun warehouse_append from scans_tagged for the failed runs, writing to a staging table first.</li><li>Rerun what depends on it, in this order: scans_single, service_level_tagger, scans_tagged, lane_stats, warehouse_append, lane_volumes, scan_facts, lane_report, network_dashboard.</li></ol>
+<div class="grid"><div><h3>Risks</h3><ul><li>Nothing in the incident data shows that repeat_scan_filter can be rerun safely, so a rerun could add records twice.</li><li>Reports built from the affected time will change. Tell the people who use them.</li></ul></div><div><h3>Validation</h3><ul><li>The recovery accounts for all 44064 affected records found so far, plus any from runs after this analysis.</li><li>The ledger balances at repeat_scan_filter on the next run, with less than 0.5% of its input unexplained.</li><li>No business key appears twice in the destination for the affected time.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Keep a copy of the affected destination data before the first write.</li><li>If the counts do not match, restore that copy and delete the staging data.</li></ul>
+<p>Evidence: <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></p>
+</details>
+
+<details id="confidence" open><summary>Confidence: Low <span class="about">Why it is this sure</span></summary>
+<p>Fixed rules set this level. The model does not rate itself.</p>
+<ol><li>No hypothesis is confirmed, so GreenGap abstains and asks for more investigation.</li></ol>
+</details>
+
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
+<h3>Open points</h3><ul><li>Not settled: Change 9ea3f50 caused the incident: Catch more double beeps from handhelds</li><li>Not settled: The cause is unknown. What is known: 44064 of 139938 records missing or in excess at repeat_scan_filter</li></ul><h3>Could not check</h3><ul><li>no metrics provided</li><li>Change 9ea3f50 could not be cleared or confirmed: it touches repeat_scan_filter, where the fault first shows; it was made 27 minutes before the onset at 2026-04-22 07:08:00Z; nothing we have links this change to a number of records</li></ul></details>
+
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
+<table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
+<tr><td>H1</td><td>open</td><td>Change 9ea3f50 caused the incident: Catch more double beeps from handhelds</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td><td></td></tr>
+<tr><td>H2</td><td>rejected</td><td>Change 21d07bc caused the incident: Reword log line on start</td><td></td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td>H3</td><td>rejected</td><td>Change e4410f9 caused the incident: Grant read on lane_volumes to analyst group</td><td></td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+<tr><td>H4</td><td>open</td><td>The cause is unknown. What is known: 44064 of 139938 records missing or in excess at repeat_scan_filter</td><td><a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></td><td></td></tr>
+</table>
+</details>
+
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
+<p>No root cause was established.</p><p><b>Another fault</b> at the same time: warehouse_append also failed with no output. It may follow from the first fault or have a cause of its own. Cause: not established. Its log says: 2026-04-22T10:28:16Z ERROR [warehouse_append] google.api_core.exceptions.ServiceUnavailable: 503 Error encountered during execution. Retrying may solve the problem. <a href="#EV-OTHERFAULT-0001">EV-OTHERFAULT-0001</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a> <a href="#EV-ERROR-0001">EV-ERROR-0001</a></p><ol></ol>
+<h3>Symptoms</h3>
+<ul><li>repeat_scan_filter: 44064 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></li><li>warehouse_append: job failed with no output <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></li><li>new error in warehouse_append, 4 time(s): 2026-04-22T10:28:16Z ERROR [warehouse_append] google.api_core.exceptions.ServiceUnavailable: 503 Error encountered during execution. Retrying may solve the prob <a href="#EV-ERROR-0001">EV-ERROR-0001</a></li><li>completeness is 68.51%, target 96.5% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
+</details>
+
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
+<table><tr><td>2026-04-22 06:41:00Z</td><td>change 9ea3f50: Catch more double beeps from handhelds</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td>2026-04-22 07:08:00Z</td><td>first abnormal run at repeat_scan_filter</td><td><a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></td></tr>
+<tr><td>2026-04-22 10:18:05Z</td><td>first new error in warehouse_append</td><td><a href="#EV-ERROR-0002">EV-ERROR-0002</a></td></tr>
+<tr><td>2026-04-22 10:28:16Z</td><td>first new error in warehouse_append</td><td><a href="#EV-ERROR-0001">EV-ERROR-0001</a></td></tr>
+<tr><td>2026-04-22 13:45:00Z</td><td>signal raised</td><td><a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></td></tr>
+</table>
+</details>
+
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
+<table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>9ea3f50</b> (config, 2026-04-22 06:41:00Z)<br>Catch more double beeps from handhelds</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches repeat_scan_filter, where the fault first shows; it was made 27 minutes before the onset at 2026-04-22 07:08:00Z; nothing we have links this change to a number of records</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td><b>21d07bc</b> (commit, 2026-04-22 09:35:00Z)<br>Reword log line on start</td><td>cleared</td><td>no</td><td>no</td><td>unknown</td><td>it touches warehouse_append, which is not repeat_scan_filter or upstream of it; it was made at 2026-04-22 09:35:00Z, after the onset at 2026-04-22 07:08:00Z</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td><b>e4410f9</b> (iam, 2026-04-20 12:20:00Z)<br>Grant read on lane_volumes to analyst group</td><td>cleared</td><td>no</td><td>unknown</td><td>unknown</td><td>it touches lane_stats, which is not repeat_scan_filter or upstream of it</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+</table>
+</details>
+
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
+<p>divergent. </p>
+<table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
+<tr><td>hub_scan_loader</td><td>balanced</td><td>157,155</td><td>157,155</td><td></td><td>0</td><td></td></tr>
+<tr><td>repeat_scan_filter</td><td>logged loss</td><td>139,938</td><td>95,874</td><td>dedup removed 44,064</td><td>0</td><td>dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed rate is 30.04%, baseline median is 2.72%; dedup_removed rate is 31.58%, baseline median is 2.72%; dedup_removed rate is 32.06%, baseline median is 2.72%; dedup_removed rate is 29.55%, baseline median is 2.72%; dedup_removed rate is 32.86%, baseline median is 2.72%; dedup_removed rate is 32.33%, baseline median is 2.72%; dedup_removed rate is 31.71%, baseline median is 2.72%</td></tr>
+<tr><td>service_level_tagger</td><td>balanced</td><td>112,620</td><td>112,620</td><td></td><td>0</td><td></td></tr>
+<tr><td>lane_stats</td><td>balanced</td><td>112,620</td><td>112,620</td><td></td><td>0</td><td></td></tr>
+<tr><td>warehouse_append</td><td>zero output job failed</td><td>57,184</td><td>unknown</td><td></td><td>unknown</td><td>the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost</td></tr>
+</table>
+</details>
+
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
+<h3>Signs of a real incident</h3><ul><li>repeat_scan_filter: 44064 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></li><li>warehouse_append: job failed with no output <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></li><li>new error in warehouse_append, 4 time(s): 2026-04-22T10:28:16Z ERROR [warehouse_append] google.api_core.exceptions.ServiceUnavailable: 503 Error encountered during execution. Retrying may solve the prob <a href="#EV-ERROR-0001">EV-ERROR-0001</a></li><li>completeness is 68.51%, target 96.5% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
+<h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
+<h3>Notes</h3><ul><li>warehouse_append: a run took 11.2 minutes; the baseline median is 2.5 minutes</li></ul><h3>Alert groups</h3><ul><li>1 alert(s) on warehouse_append, 2026-04-22 10:35:00Z to 2026-04-22 10:35:00Z, 0 duplicate(s): warehouse_append failed <a href="#EV-ALERT-0001">EV-ALERT-0001</a></li></ul>
+</details>
+
+
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
+<div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">data-quality</span><pre>2026-04-22T13:45:00Z row_count: scan_facts is short since the morning and has no new rows since 10:00 [signal time 2026-04-22 13:45:00Z]</pre></div>
+<div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 181 to 216</span><pre>hub_scan_loader: status balanced; in=157155 out=157155 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 19182.5, median out 19182.5</pre></div>
+<div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 187 to 217</span><pre>repeat_scan_filter: status logged_loss; in=139938 out=95874 dedup_removed=44064 missing=44064 unexplained=0 abnormal=44064; runs checked 8, abnormal 7; onset 2026-04-22 07:08:00Z; baseline of 20 runs, median in 19182.5, median out 18674.5; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed rate is 30.04%, baseline median is 2.72%; dedup_removed rate is 31.58%, baseline median is 2.72%; dedup_removed rate is 32.06%, baseline median is 2.72%; dedup_removed rate is 29.55%, baseline median is 2.72%; dedup_removed rate is 32.86%, baseline median is 2.72%; dedup_removed rate is 32.33%, baseline median is 2.72%; dedup_removed rate is 31.71%, baseline median is 2.72%</pre></div>
+<div class="evidence" id="EV-LEDGER-0003"><b>EV-LEDGER-0003</b> <span class="soft">runs.jsonl, line 183 to 218</span><pre>service_level_tagger: status balanced; in=112620 out=112620 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 18674.5, median out 18674.5</pre></div>
+<div class="evidence" id="EV-LEDGER-0004"><b>EV-LEDGER-0004</b> <span class="soft">runs.jsonl, line 184 to 220</span><pre>lane_stats: status balanced; in=112620 out=112620 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 18674.5, median out 18674.5</pre></div>
+<div class="evidence" id="EV-LEDGER-0005"><b>EV-LEDGER-0005</b> <span class="soft">runs.jsonl, line 205 to 219</span><pre>warehouse_append: status zero_output_job_failed; in=57184 out=None missing=None unexplained=None abnormal=0; runs checked 8, abnormal 4; onset 2026-04-22 10:17:05Z; baseline of 20 runs, median in 18674.5, median out 18674.5; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost</pre></div>
+<div class="evidence" id="EV-ERROR-0001"><b>EV-ERROR-0001</b> <span class="soft">logs/warehouse_append.log, line 19</span><pre>ERROR seen 4 time(s) in the window (first 2026-04-22 10:28:16Z, last 2026-04-22 13:26:34Z), 0 before it. Example: 2026-04-22T10:28:16Z ERROR [warehouse_append] google.api_core.exceptions.ServiceUnavailable: 503 Error encountered during execution. Retrying may solve the problem.</pre></div>
+<div class="evidence" id="EV-ERROR-0002"><b>EV-ERROR-0002</b> <span class="soft">logs/warehouse_append.log, line 16</span><pre>WARN seen 12 time(s) in the window (first 2026-04-22 10:18:05Z, last 2026-04-22 13:23:02Z), 0 before it. Example: 2026-04-22T10:18:05Z WARN [warehouse_append] BigQuery insert job: 503 backendError, region europe-west4, attempt 1</pre></div>
+<div class="evidence" id="EV-ALERT-0001"><b>EV-ALERT-0001</b> <span class="soft">alerts.jsonl, line 1</span><pre>1 alert(s) M-61 on warehouse_append, from 2026-04-22 10:35:00Z to 2026-04-22 10:35:00Z, 0 duplicate(s), still open. Messages: warehouse_append failed</pre></div>
+<div class="evidence" id="EV-RUN-0001"><b>EV-RUN-0001</b> <span class="soft">warehouse_append</span><pre>warehouse_append: a run took 11.2 minutes; the baseline median is 2.5 minutes</pre></div>
+<div class="evidence" id="EV-SLA-0001"><b>EV-SLA-0001</b> <span class="soft">sla</span><pre>SLA breached: completeness is 68.51%, target 96.5% (breached)</pre></div>
+<div class="evidence" id="EV-CHANGE-0001"><b>EV-CHANGE-0001</b> <span class="soft">changes.jsonl, line 2</span><pre>9ea3f50 at 2026-04-22 06:41:00Z: Catch more double beeps from handhelds [unknown; location yes, timing yes, size unknown; it touches repeat_scan_filter, where the fault first shows; it was made 27 minutes before the onset at 2026-04-22 07:08:00Z; nothing we have links this change to a number of records]
+Lines removed (-) and added (+) by this change:
+-  &#34;repeat_horizon&#34;: &#34;10m&#34;,
++  &#34;repeat_horizon&#34;: &#34;24h&#34;,</pre></div>
+<div class="evidence" id="EV-CHANGE-0002"><b>EV-CHANGE-0002</b> <span class="soft">changes.jsonl, line 3</span><pre>21d07bc at 2026-04-22 09:35:00Z: Reword log line on start [cleared; location no, timing no, size unknown; it touches warehouse_append, which is not repeat_scan_filter or upstream of it; it was made at 2026-04-22 09:35:00Z, after the onset at 2026-04-22 07:08:00Z]</pre></div>
+<div class="evidence" id="EV-CHANGE-0003"><b>EV-CHANGE-0003</b> <span class="soft">changes.jsonl, line 1</span><pre>e4410f9 at 2026-04-20 12:20:00Z: Grant read on lane_volumes to analyst group [cleared; location no, timing unknown, size unknown; it touches lane_stats, which is not repeat_scan_filter or upstream of it]</pre></div>
+<div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>13 components from lineage data; fault first shows at repeat_scan_filter; upstream [&#39;scans_landed&#39;, &#39;hub_scan_loader&#39;, &#39;hub_scan_files&#39;]; downstream 9: [&#39;scans_single&#39;, &#39;service_level_tagger&#39;, &#39;scans_tagged&#39;, &#39;lane_stats&#39;, &#39;warehouse_append&#39;, &#39;lane_volumes&#39;, &#39;scan_facts&#39;, &#39;lane_report&#39;, &#39;network_dashboard&#39;]</pre></div>
+<div class="evidence" id="EV-OTHERFAULT-0001"><b>EV-OTHERFAULT-0001</b> <span class="soft">runs.jsonl</span><pre>warehouse_append, failed with no output. Cause: not established. Its log says: 2026-04-22T10:28:16Z ERROR [warehouse_append] google.api_core.exceptions.ServiceUnavailable: 503 Error encountered during execution. Retrying may solve the problem.</pre></div>
+</details>
+
+<details id="trace"><summary>Trace: 16 steps <span class="about">Each step GreenGap took</span></summary>
+<table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;KS-7D4Q&#34;, &#34;bundle_hash&#34;: &#34;2c4a74f213f3716da25385745815c41adcab0e181f20843dd5b37f9b8db32cde&#34;, &#34;content_hash&#34;: &#34;4b555855e514e21ce9d8bfae980772fb83bfd587f4c84e9dbadb6f90db1a2734&#34;, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;version&#34;: &#34;0.2.0&#34;, &#34;quick&#34;: true}</code></td></tr>
+<tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;repeat_scan_filter: 44064 records missing or in excess (logged_loss)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0002&#34;]}, {&#34;text&#34;: &#34;warehouse_append: job failed with no output&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0005&#34;]}, {&#34;text&#34;: &#34;new error in warehouse_append, 4 time(s): 2026-04-22T10:28:16Z ERROR [warehouse_append] google.api_core.exceptions.ServiceUnavailable: 503 Error [cut]</code></td></tr>
+<tr><td>3</td><td>llm request</td><td><code>{&#34;call&#34;: 1, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: false}</code></td></tr>
+<tr><td>4</td><td>llm reply</td><td><code>{&#34;call&#34;: 1, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;{\n  \&#34;old\&#34;: \&#34;repeat_scan_filter kept the horizon at 10 minutes and processed scans based on parcel_id and hub_id, keeping the first record.\&#34;,\n  \&#34;new\&#34;: \&#34;repeat_scan_filter now keeps the horizon at 24 hours and processes scans based on parcel_id and hub_id, keeping the first record.\&#34;,\n  \&#34;follows\&#34;: \&#34;fewer records\&#34;,\n  \&#34;m [cut]</code></td></tr>
+<tr><td>5</td><td>llm request</td><td><code>{&#34;call&#34;: 2, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: false}</code></td></tr>
+<tr><td>6</td><td>llm reply</td><td><code>{&#34;call&#34;: 2, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;{\n  \&#34;old\&#34;: \&#34;Before the change, the repeat_scan_filter used a &#39;repeat_horizon&#39; of &#39;24h&#39; to filter records based on &#39;parcel_id&#39; and &#39;hub_id&#39;.\&#34;,\n  \&#34;new\&#34;: \&#34;Now, the repeat_scan_filter uses a &#39;repeat_horizon&#39; of &#39;10m&#39; instead of &#39;24h&#39; to filter records based on &#39;parcel_id&#39; and &#39;hub_id&#39;.\&#34;,\n  \&#34;follows\&#34;: \&#34;fewer records\&#34;,\n  \ [cut]</code></td></tr>
+<tr><td>7</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the model judged 1 open change(s), and none fit the fault&#34;}</code></td></tr>
+<tr><td>8</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;statement&#34;: &#34;Change 9ea3f50 caused the incident: Catch more double beeps from handhelds&#34;}</code></td></tr>
+<tr><td>9</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;statement&#34;: &#34;Change 21d07bc caused the incident: Reword log line on start&#34;}</code></td></tr>
+<tr><td>10</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0002&#34;]}</code></td></tr>
+<tr><td>11</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;statement&#34;: &#34;Change e4410f9 caused the incident: Grant read on lane_volumes to analyst group&#34;}</code></td></tr>
+<tr><td>12</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0003&#34;]}</code></td></tr>
+<tr><td>13</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H4&#34;, &#34;statement&#34;: &#34;The cause is unknown. What is known: 44064 of 139938 records missing or in excess at repeat_scan_filter&#34;}</code></td></tr>
+<tr><td>14</td><td>diagnosis</td><td><code>{&#34;decided_by&#34;: &#34;rules&#34;, &#34;confidence&#34;: &#34;Low&#34;, &#34;abstain&#34;: true, &#34;rule_trace&#34;: [&#34;No hypothesis is confirmed, so GreenGap abstains and asks for more investigation.&#34;], &#34;guards&#34;: [{&#34;guard&#34;: &#34;coverage&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;every type of evidence was read&#34;}, {&#34;guard&#34;: &#34;grounding&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;the conclusion cites real evidence, and its numbers appear there&#34;}, {&#34;guard&#34;: &#34;consistency&#34;, [cut]</code></td></tr>
+<tr><td>15</td><td>remediation</td><td><code>{&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;playbook&#34;: &#34;unclassified&#34;, &#34;caution&#34;: null, &#34;recommended_decision&#34;: &#34;REQUEST_MORE_INVESTIGATION&#34;, &#34;stop_the_leak&#34;: {&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;type&#34;: &#34;escalation&#34;, &#34;repo&#34;: null, &#34;file&#34;: null, &#34;change_summary&#34;: &#34;No fix is proposed, because the cause is not established. It first shows at repeat_scan_filter. Check these changes first: 9ea3f50.&#34;, &#34;proposed_diff&#34;: null, &#34;tried [cut]</code></td></tr>
+<tr><td>16</td><td>run end</td><td><code>{&#34;usage&#34;: {&#34;llm_calls&#34;: 2, &#34;tool_calls&#34;: 0, &#34;tokens_in&#34;: 1163, &#34;tokens_out&#34;: 190, &#34;agent_seconds&#34;: 14.9, &#34;wall_clock_s&#34;: 15.1}, &#34;bundle_hash&#34;: &#34;2c4a74f213f3716da25385745815c41adcab0e181f20843dd5b37f9b8db32cde&#34;, &#34;unchanged&#34;: true}</code></td></tr>
+</table>
+<p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
+</details>
+
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
+<p>Decided by fixed rules, because the model judged 1 open change(s), and none fit the fault. Mode: live. Provider: ollama.</p>
+<p>2 model calls, 0 tool calls, 1,163 tokens in, 190 tokens out, 15.1 seconds.</p>
+<p>Incident files unchanged. Hash before: <code>2c4a74f213f3716da25385745815c41adcab0e181f20843dd5b37f9b8db32cde</code>. After: <code>2c4a74f213f3716da25385745815c41adcab0e181f20843dd5b37f9b8db32cde</code>.</p>
+<p>Blocked actions: 0.</p>
+<h3>Checks on the diagnosis</h3>
+<ul><li>coverage: passed, every type of evidence was read</li><li>grounding: passed, the conclusion cites real evidence, and its numbers appear there</li><li>consistency: passed, the verdict, the hypotheses and the root cause agree</li><li>suspect: passed, no strong suspect was ignored or left undecided</li></ul>
+<p>Masked values: name 2.</p>
+<p>GreenGap 0.2.0, 2026-12-29T16:36:35+00:00. Package <code>a6e485dda6df916e81e846b0dd394d8e4a41cf98059cfc9d80d01becd04dd153</code>. <a href="package.json">package.json</a></p>
+</details>
+</main>
+</body>
+</html>

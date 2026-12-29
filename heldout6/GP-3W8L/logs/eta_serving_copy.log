@@ -1,0 +1,22 @@
+I0813 07:34:01 eta_serving_copy] run hour=07:00 input=eta_scored partition=2026081307 rows=52005
+I0813 07:35:02 eta_serving_copy] run hour=07:00 output=eta_live rows=52005
+I0813 08:34:09 eta_serving_copy] run hour=08:00 input=eta_scored partition=2026081308 rows=57091
+I0813 08:35:05 eta_serving_copy] run hour=08:00 output=eta_live rows=57091
+I0813 09:34:06 eta_serving_copy] run hour=09:00 input=eta_scored partition=2026081309 rows=63681
+I0813 09:35:00 eta_serving_copy] run hour=09:00 output=eta_live rows=63681
+I0813 10:34:05 eta_serving_copy] run hour=10:00 input=eta_scored partition=2026081310 rows=66549
+I0813 10:35:07 eta_serving_copy] run hour=10:00 output=eta_live rows=66549
+I0813 11:34:00 eta_serving_copy] run hour=11:00 input=eta_scored partition=2026081311 rows=66568
+I0813 11:35:06 eta_serving_copy] run hour=11:00 output=eta_live rows=66568
+I0813 12:34:00 eta_serving_copy] run hour=12:00 input=eta_scored partition=2026081312 rows=70260
+I0813 12:35:02 eta_serving_copy] run hour=12:00 output=eta_live rows=70260
+I0813 13:34:09 eta_serving_copy] run hour=13:00 input=eta_scored partition=2026081313 rows=71822
+I0813 13:35:13 eta_serving_copy] run hour=13:00 output=eta_live rows=71822
+I0813 14:34:00 eta_serving_copy] run hour=14:00 input=eta_scored partition=2026081314 rows=76448
+I0813 14:34:59 eta_serving_copy] run hour=14:00 output=eta_live rows=76448
+I0813 15:34:06 eta_serving_copy] run hour=15:00 input=eta_scored partition=2026081315 rows=75869
+I0813 15:35:04 eta_serving_copy] run hour=15:00 output=eta_live rows=75869
+I0813 16:34:04 eta_serving_copy] run hour=16:00 input=eta_scored partition=2026081316 rows=75781
+I0813 16:35:03 eta_serving_copy] run hour=16:00 output=eta_live rows=75781
+I0813 17:34:00 eta_serving_copy] run hour=17:00 input=eta_scored partition=2026081317 rows=74047
+I0813 17:34:58 eta_serving_copy] run hour=17:00 output=eta_live rows=74047

@@ -1,0 +1,22 @@
+{
+  "incident_id": "TN-9B6Y",
+  "signal": {
+    "type": "row_count",
+    "source": "finance reconciliation",
+    "message": "claims_ledger falls further short of claims_inbox than usual, three days running",
+    "ts": "2026-02-06T08:00:00Z"
+  },
+  "window": {
+    "start": "2026-02-04T00:00:00Z",
+    "end": "2026-02-06T08:00:00Z"
+  },
+  "business": {
+    "unit": "damage_claims",
+    "sla": {
+      "completeness_pct": 95.0
+    },
+    "criticality": {
+      "claims_ledger": "high"
+    }
+  }
+}

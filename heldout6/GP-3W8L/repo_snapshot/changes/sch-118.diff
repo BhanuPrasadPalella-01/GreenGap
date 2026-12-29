@@ -1,0 +1,11 @@
+--- a/scheduler/crontab.yaml
++++ b/scheduler/crontab.yaml
+@@ -4,7 +4,7 @@
+   ping_stitcher:
+     cron: "6 * * * *"
+   eta_model_score:
+-    cron: "25 * * * *"
++    cron: "8 * * * *"
+     input: newest partition of trip_segments
+   eta_serving_copy:
+     cron: "34 * * * *"

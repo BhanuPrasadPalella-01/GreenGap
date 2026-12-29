@@ -1,0 +1,580 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "WU-E8T3",
+  "generated_at": "2026-12-29T16:36:54+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "False alarm: every step with counts balances.",
+    "is_real_incident": false,
+    "failure_domain": "none",
+    "severity": "none",
+    "severity_justification": "no impact was found",
+    "first_affected_component": null,
+    "onset": null,
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [],
+    "false_alarm_signs": [
+      {
+        "text": "every step with counts balances",
+        "evidence": [
+          "EV-LEDGER-0001",
+          "EV-LEDGER-0002",
+          "EV-LEDGER-0003"
+        ]
+      }
+    ],
+    "notes": [],
+    "domain_scores": {}
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "FB-2207"
+      ],
+      "components": [
+        "dock_slots"
+      ],
+      "messages": [
+        "last write to yard.dock_slots 09:09Z"
+      ],
+      "first": "2026-09-15 11:00:00Z",
+      "last": "2026-09-15 11:00:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "balanced",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "yard_sync",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 26129,
+        "n_out": 26129,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 2578.5,
+          "median_out": 2578.5
+        },
+        "volume": {
+          "median_in": 2627.5,
+          "baseline_median_in": 2585.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            100,
+            100
+          ],
+          [
+            103,
+            103
+          ],
+          [
+            106,
+            106
+          ],
+          [
+            109,
+            109
+          ],
+          [
+            112,
+            112
+          ],
+          [
+            115,
+            115
+          ],
+          [
+            118,
+            118
+          ],
+          [
+            121,
+            121
+          ],
+          [
+            124,
+            124
+          ],
+          [
+            127,
+            127
+          ]
+        ]
+      },
+      {
+        "name": "slot_builder",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 26129,
+        "n_out": 26129,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 2578.5,
+          "median_out": 2578.5
+        },
+        "volume": {
+          "median_in": 2627.5,
+          "baseline_median_in": 2585.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            101,
+            101
+          ],
+          [
+            104,
+            104
+          ],
+          [
+            107,
+            107
+          ],
+          [
+            110,
+            110
+          ],
+          [
+            113,
+            113
+          ],
+          [
+            116,
+            116
+          ],
+          [
+            119,
+            119
+          ],
+          [
+            122,
+            122
+          ],
+          [
+            125,
+            125
+          ],
+          [
+            128,
+            128
+          ]
+        ]
+      },
+      {
+        "name": "gate_screen",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 26129,
+        "n_out": 26129,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 2578.5,
+          "median_out": 2578.5
+        },
+        "volume": {
+          "median_in": 2627.5,
+          "baseline_median_in": 2585.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            102,
+            102
+          ],
+          [
+            105,
+            105
+          ],
+          [
+            108,
+            108
+          ],
+          [
+            111,
+            111
+          ],
+          [
+            114,
+            114
+          ],
+          [
+            117,
+            117
+          ],
+          [
+            120,
+            120
+          ],
+          [
+            123,
+            123
+          ],
+          [
+            126,
+            126
+          ],
+          [
+            129,
+            129
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "YD-52",
+      "ts": "2026-09-15 09:40:00Z",
+      "type": "config",
+      "components": [
+        "slot_builder"
+      ],
+      "summary": "Cutover to dock_slots_v2 as planned in YD-40",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches slot_builder, upstream of dock_slots; it was made 80 minutes before the onset at 2026-09-15 11:00:00Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "YD-53",
+      "ts": "2026-09-15 09:41:00Z",
+      "type": "config",
+      "components": [
+        "gate_screen"
+      ],
+      "summary": "Read from dock_slots_v2 (YD-40)",
+      "fit": {
+        "location": "no",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches gate_screen, which is not dock_slots or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "This is a false alarm: every step with counts balances",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-09-15 19:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": null,
+    "symptoms": [],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Limit Low: only 1 independent source type supports it (run records).",
+      "Limit Medium: the ledger shows no record loss to measure against, and fewer than three source types agree.",
+      "Result: Low."
+    ],
+    "independent_sources": [
+      "run records"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [],
+    "could_not_check": [
+      "no metrics provided",
+      "Change YD-52 could not be cleared or confirmed: it touches slot_builder, upstream of dock_slots; it was made 80 minutes before the onset at 2026-09-15 11:00:00Z; there is no record loss to compare it with"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "none",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "waiting",
+      "repo": null,
+      "file": null,
+      "change_summary": "Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No file needs to change for this step.",
+      "risks": [
+        "If the triage is wrong, a real problem stays open. Check the signs it lists before you close the alert."
+      ],
+      "impacted_components": [],
+      "validation": [
+        "The next runs stay within their usual range."
+      ],
+      "rollback": [
+        "Reopen the alert. Nothing was changed, so nothing needs to be undone."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": false,
+      "plan": [
+        "Nothing to recover. The evidence shows no unintended loss of records."
+      ],
+      "risks": [
+        "None, because no data changes."
+      ],
+      "validation": [
+        "The source and destination counts still match."
+      ],
+      "rollback": [
+        "None needed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 1
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "f3ab5c5c42d5a4d4901895e04943f3e36fd3a899ce4c365f6ffb74c8a8a85e7f",
+    "bundle_hash_after": "f3ab5c5c42d5a4d4901895e04943f3e36fd3a899ce4c365f6ffb74c8a8a85e7f",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "freshness-bot",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-09-15T19:00:00Z freshness: yard.dock_slots has not been written since 09:09Z [signal time 2026-09-15 19:00:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        100,
+        127
+      ],
+      "excerpt_masked": "yard_sync: status balanced; in=26129 out=26129 missing=0 unexplained=0 abnormal=0; runs checked 10, abnormal 0; baseline of 20 runs, median in 2578.5, median out 2578.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        101,
+        128
+      ],
+      "excerpt_masked": "slot_builder: status balanced; in=26129 out=26129 missing=0 unexplained=0 abnormal=0; runs checked 10, abnormal 0; baseline of 20 runs, median in 2578.5, median out 2578.5"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        102,
+        129
+      ],
+      "excerpt_masked": "gate_screen: status balanced; in=26129 out=26129 missing=0 unexplained=0 abnormal=0; runs checked 10, abnormal 0; baseline of 20 runs, median in 2578.5, median out 2578.5"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) FB-2207 on dock_slots, from 2026-09-15 11:00:00Z to 2026-09-15 11:00:00Z, 0 duplicate(s), still open. Messages: last write to yard.dock_slots 09:09Z"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: last successful run ended 47 minutes before the signal, limit 90 minutes (met)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "YD-52 at 2026-09-15 09:40:00Z: Cutover to dock_slots_v2 as planned in YD-40 [unknown; location yes, timing yes, size unknown; it touches slot_builder, upstream of dock_slots; it was made 80 minutes before the onset at 2026-09-15 11:00:00Z; there is no record loss to compare it with]\nLines removed (-) and added (+) by this change:\n-target: yard.dock_slots\n+target: yard.dock_slots_v2"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "YD-53 at 2026-09-15 09:41:00Z: Read from dock_slots_v2 (YD-40) [cleared; location no, timing yes, size unknown; it touches gate_screen, which is not dock_slots or upstream of it]\nLines removed (-) and added (+) by this change:\n-source: yard.dock_slots\n+source: yard.dock_slots_v2"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "8 components from lineage data; fault first shows at dock_slots; upstream ['slot_builder', 'yard_events', 'yard_sync', 'yard_system']; downstream 2: ['gate_screen', 'gate_view']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

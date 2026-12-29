@@ -1,0 +1,10 @@
+--- a/cmd/manifest_decoder/main.go
++++ b/cmd/manifest_decoder/main.go
+@@ -1,6 +1,6 @@
+ package main
+ 
+-const flushEvery = 200
++const flushEvery = 500
+ 
+ type Manifest struct {
+ 	ManifestID  string  `json:"manifest_id"`

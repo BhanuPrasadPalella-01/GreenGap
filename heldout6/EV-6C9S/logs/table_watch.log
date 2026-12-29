@@ -1,0 +1,10 @@
+06:30:00 17.11.2026 INFO counted 21741 rows for hour 06 in custody_current, floor 15000
+07:30:00 17.11.2026 INFO counted 21369 rows for hour 07 in custody_current, floor 15000
+08:30:00 17.11.2026 INFO counted 22325 rows for hour 08 in custody_current, floor 15000
+09:30:00 17.11.2026 INFO counted 23580 rows for hour 09 in custody_current, floor 15000
+10:30:00 17.11.2026 INFO counted 23815 rows for hour 10 in custody_current, floor 15000
+11:30:00 17.11.2026 WARN counted 236 rows for hour 11 in custody_current_canary, floor 15000
+12:30:00 17.11.2026 WARN counted 218 rows for hour 12 in custody_current_canary, floor 15000
+13:30:00 17.11.2026 WARN counted 221 rows for hour 13 in custody_current_canary, floor 15000
+14:30:00 17.11.2026 WARN counted 212 rows for hour 14 in custody_current_canary, floor 15000
+15:30:00 17.11.2026 WARN counted 181 rows for hour 15 in custody_current_canary, floor 15000

@@ -1,0 +1,11 @@
+{
+  "scenario": "public_holiday",
+  "is_real_incident": false,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "stops fell because most depots were closed for Ascension Day; every step passed on what it received",
+  "should_abstain": false,
+  "injection": false
+}

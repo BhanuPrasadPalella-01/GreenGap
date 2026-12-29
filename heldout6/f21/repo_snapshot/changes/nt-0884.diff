@@ -1,0 +1,10 @@
+--- a/services/notice_sender/config.toml
++++ b/services/notice_sender/config.toml
+@@ -1,6 +1,6 @@
+ [quiet_hours]
+ start = "21:30"
+-end = "07:30"
++end = "07:00"
+ 
+ [channels]
+ sms = true

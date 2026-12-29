@@ -1,0 +1,22 @@
+{
+  "incident_id": "GP-3W8L",
+  "signal": {
+    "type": "freshness",
+    "source": "eta-watch",
+    "message": "ETAs shown to customers lag the vans by an extra hour",
+    "ts": "2026-08-13T17:50:00Z"
+  },
+  "window": {
+    "start": "2026-08-13T10:00:00Z",
+    "end": "2026-08-13T17:50:00Z"
+  },
+  "business": {
+    "unit": "gps_pings",
+    "sla": {
+      "freshness_minutes": 60
+    },
+    "criticality": {
+      "eta_live": "high"
+    }
+  }
+}

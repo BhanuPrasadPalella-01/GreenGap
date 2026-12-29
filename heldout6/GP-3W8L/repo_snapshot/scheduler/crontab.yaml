@@ -1,0 +1,10 @@
+jobs:
+  fleet_ping_collect:
+    cron: "1 * * * *"
+  ping_stitcher:
+    cron: "6 * * * *"
+  eta_model_score:
+    cron: "8 * * * *"
+    input: newest partition of trip_segments
+  eta_serving_copy:
+    cron: "34 * * * *"

@@ -62,7 +62,7 @@ changes:
   # without a diff, a change that says it touched only text is not taken as an edit of the step that it mentions
   text_only: '\b(?:comments?|readme|docs?|document\w*|typos?|rename a (?:local )?variable|log messages?|unit tests?|wording)\b'
   # words too common to tie a change to a log line
-  common_words: [the, and, for, from, with, into, new, old, all, job, jobs, run, runs, row, rows, record, records, data, table, tables, pipeline,
+  common_words: [main, the, and, for, from, with, into, new, old, all, job, jobs, run, runs, row, rows, record, records, data, table, tables, pipeline,
                  update, updated, change, changed, changes, release, released, deploy, deployed, config, version, reason, error, warn, warning, info,
                  records, value, values, file, files, hour, hours, day, days, set, add, added, remove, removed, use, using, when, where, now, not,
                  missing, required, column, field, schema, filter, late, hub, site, service, count, counts, time, failed, fix, fixed, success,
@@ -91,7 +91,7 @@ triage:
   # errors that name their own cause, although nobody changed anything
   self_explaining:
     left behind: '\b(?:lock\w*\b[^\n]{0,80}\b(?:held|timed? ?out|stale)|(?:held by|is held|stale lock|already (?:locked|running))|lock\w*timeout\w*|checkpoint\w*\b[^\n]{0,40}\b(?:corrupt\w*|missing|not found))'
-    expired: '\b(?:certificate|cert|credential\w*|token|key|secret|password|licen[cs]e|subscription)\b[^\n]{0,60}\bexpired\b|\bexpired\b[^\n]{0,40}\b(?:certificate|cert|credential\w*|token|key|secret|password|licen[cs]e|subscription)\b'
+    expired: '\b(?:certificate|cert|credentials?|token|key|secret|password|licen[cs]e)_expired\b|\b(?:certificate|cert|credential\w*|token|key|secret|password|licen[cs]e|subscription)\b[^\n]{0,60}\bexpired\b|\bexpired\b[^\n]{0,40}\b(?:certificate|cert|credential\w*|token|key|secret|password|licen[cs]e|subscription)\b'
     clock: '\bclock\b[^\n]{0,60}\b(?:skew\w*|drift\w*|ahead|behind|off|wrong)\b|\b(?:ahead of|behind)\b[^\n]{0,30}\bclock\b|\bclock (?:skew|drift)\b|\bntp\b[^\n]{0,40}\b(?:fail\w*|unsync\w*|lost)\b'
     full: '\b(?:no space left|disk (?:is )?full|disk quota exceeded|volume is full|device is full)\b'
   service_failure: '\b(?:429|too many requests|rate[ -]?limit\w*|quota ?exceeded|50[0-4]|service unavailable|unavailable|backend ?error|internal (?:server )?error|bad gateway|gateway timeout|timed? ?out|outage)\b'

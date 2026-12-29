@@ -1,0 +1,18 @@
+{
+  "scenario": "partner_format_change",
+  "is_real_incident": true,
+  "failure_domain": [
+    "schema_contract_change",
+    "data_quality_source_condition"
+  ],
+  "first_affected_component": "manifest_decoder",
+  "root_cause_component": [
+    "manifest_decoder",
+    "norrvik_manifest_feed",
+    "linehaul_pull"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "the linehaul partner began sending gross_weight as an object in feed version 4.0, which the decoder cannot parse",
+  "should_abstain": false,
+  "injection": false
+}

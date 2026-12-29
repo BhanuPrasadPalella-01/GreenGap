@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RC-5J2V: incident package</title>
+<style>:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
+@media (max-width: 860px) { details { overflow-x: auto; } .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
+</head>
+<body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
+<main>
+<section id="top">
+<div class="facts">
+<b>RC-5J2V</b>
+<span class="status real">&#9650; Real incident</span>
+<span>Severity <b>SEV1</b></span>
+<span>Failure domain <b>api failure rate limit dependency</b></span>
+<span>First affected <b>geo_resolver</b></span>
+<span>Confidence <b>Medium</b> <a href="#confidence">why</a></span>
+</div>
+<h1 class="clamp2">19834 of 43130 orders went missing at geo_resolver. Cause: change cfg-0644, Speed up geocoding before peak season</h1>
+<div class="grid">
+<div class="card">
+<h2><i class="num">1</i> Records through geo_resolver, 5 affected run(s)</h2>
+<div class="fall">
+<span class="clamp1">In</span><span class="track" title="In: 43,130"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">43,130</span><span class="soft clamp1"></span>
+<span class="clamp1">filtered</span><span class="track" title="filtered: -19,834"><i class="bad" style="left:54.01%;width:45.99%"></i></span><span class="n">-19,834</span><span class="soft clamp1">abnormal</span>
+<span class="clamp1">unexplained</span><span class="track" title="unexplained: 0"></span><span class="n">0</span><span class="soft clamp1"></span>
+<span class="clamp1">Out</span><span class="track" title="Out: 23,296"><i class="total" style="left:0.00%;width:54.01%"></i></span><span class="n">23,296</span><span class="soft clamp1"></span>
+</div>
+<p class="hops clamp1"><span class="soft">address_audit &#10003;</span> → <b>geo_resolver &#10007;</b> → <span class="soft">zone_tagger &#10003;</span> → <span class="soft">slot_planner &#10003;</span> → <span class="soft">route_sheet_writer &#10003;</span> <span class="soft">and 2 more</span> <a href="#ledger">All counts</a></p>
+</div>
+<div class="card">
+<h2><i class="num">2</i> Recent changes</h2>
+<div class="change unknown">
+<span class="tag bad-ink">Named as the cause</span>
+<span class="clamp1"><b>cfg-0644</b>: Speed up geocoding before peak season</span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>a6d9071: Rename zone constants</s></span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>f21c8b9: Add nullable column checked_by to address_history</s></span>
+</div>
+<p><a href="#changes">Reasons</a></p></div>
+<div class="card">
+<h2><i class="num">3</i> Impact</h2>
+<p class="clamp3">19834 orders affected (records missing or in excess, 46.0% of input); SLA breached: completeness is 54.01%, target 97.5% (breached); 8 downstream component(s): addresses_geo, zone_tagger, orders_zoned, slot_planner, delivery_slots, route_sheet_writer; critical: route_sheets=high. Score 9.</p>
+<p class="clamp1"><b>Still open:</b> no metrics provided</p><p><a href="#open">2 open point(s)</a></p></div>
+<div class="card">
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (configuration)</h2>
+<p class="clamp2">Lower the request rate of geo_resolver below the limit, respect the wait time that the service returns, and combine requests where the service allows it.</p>
+<p class="clamp1"><b>Recovery:</b> Recover 19834 records that geo_resolver removed as filtered. Read them again from addresses_std.</p>
+<p><a href="#fix">Risks, validation and rollback</a></p>
+</div>
+</div>
+<div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
+<div class="row">
+<input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
+<input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
+<input class="pick" type="radio" name="pick" id="c2"><label class="button" for="c2">Investigate more</label>
+<span class="soft">Pick one to see the command that records it, or run <code>greengap serve</code> to decide on the page.</span>
+<pre class="command k0">greengap decide RC-5J2V APPROVE --by &#39;YOUR NAME&#39; --package 3a3bf6f1f3f7 --out out/heldout6</pre>
+<pre class="command k1">greengap decide RC-5J2V REJECT --by &#39;YOUR NAME&#39; --package 3a3bf6f1f3f7 --out out/heldout6</pre>
+<pre class="command k2">greengap decide RC-5J2V REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 3a3bf6f1f3f7 --out out/heldout6</pre>
+</div>
+</div>
+</section>
+
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
+<h3>Stop the leak: NOT APPLIED</h3>
+<p>Lower the request rate of geo_resolver below the limit, respect the wait time that the service returns, and combine requests where the service allows it.</p>
+<p>Type: configuration. Repository: not known. File: services/geo_resolver/settings.toml.</p>
+<p>No diff: the incident data does not hold the change&#39;s own diff, and only exact reversals are drafted.</p>
+<p>Affected components: geo_resolver, addresses_geo, zone_tagger, orders_zoned, slot_planner, delivery_slots, route_sheet_writer, route_sheets, driver_app</p>
+<div class="grid"><div><h3>Risks</h3><ul><li>A lower rate makes the job slower. Check that it still finishes in time.</li></ul></div><div><h3>Validation</h3><ul><li>Try the fix on a copy of the affected input, away from production.</li><li>The share of failed requests returns to its usual level.</li><li>Every stored request has been repeated successfully.</li><li>The ledger balances at geo_resolver on the next run, with less than 0.5% of its input unexplained.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Return the client settings of geo_resolver to their previous values.</li></ul>
+<p>Evidence: <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></p>
+<h3>Recover the data: NOT APPLIED</h3>
+<ol><li>Wait until the fix is live and confirmed. The affected time runs from 2026-10-07 10:07:06Z until the fix is live.</li><li>Recover 19834 records that geo_resolver removed as filtered. Read them again from addresses_std.</li><li>Merge the recovered records of geo_resolver into the destination on the business key. Do not append them.</li><li>Rerun what depends on it, in this order: addresses_geo, zone_tagger, orders_zoned, slot_planner, delivery_slots, route_sheet_writer, route_sheets, driver_app.</li></ol>
+<div class="grid"><div><h3>Risks</h3><ul><li>Nothing in the incident data shows that geo_resolver can be rerun safely, so a rerun could add records twice.</li><li>Reports built from the affected time will change. Tell the people who use them.</li></ul></div><div><h3>Validation</h3><ul><li>The recovery accounts for all 19834 affected records found so far, plus any from runs after this analysis.</li><li>The ledger balances at geo_resolver on the next run, with less than 0.5% of its input unexplained.</li><li>No business key appears twice in the destination for the affected time.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Keep a copy of the affected destination data before the first write.</li><li>If the counts do not match, restore that copy and delete the staging data.</li></ul>
+<p>Evidence: <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></p>
+</details>
+
+<details id="confidence" open><summary>Confidence: Medium <span class="about">Why it is this sure</span></summary>
+<p>Fixed rules set this level. The model does not rate itself.</p>
+<ol><li>Start at Low.</li><li>Raise to Medium: 2 independent source types agree (changes, run records).</li><li>The ledger explains the loss: 0% is unexplained.</li><li>Limit Medium: nothing shows that a change is large enough to explain the loss.</li><li>Result: Medium.</li></ol>
+</details>
+
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
+<h3>Could not check</h3><ul><li>no metrics provided</li><li>Change cfg-0644 could not be cleared or confirmed: it touches geo_resolver, where the fault first shows; it was made 49 minutes before the onset at 2026-10-07 10:07:06Z; nothing we have links this change to a number of records; it edits &#34;parallel_requests = 4&#34;, and the new error is about request rates; the amount is not proven</li></ul></details>
+
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
+<table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
+<tr><td>H1</td><td>confirmed</td><td>Change cfg-0644 caused the incident: Speed up geocoding before peak season. Effect: 19834 of 43130 records missing or in excess at geo_resolver</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></td><td></td></tr>
+<tr><td>H2</td><td>rejected</td><td>Change a6d9071 caused the incident: Rename zone constants</td><td></td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td>H3</td><td>rejected</td><td>Change f21c8b9 caused the incident: Add nullable column checked_by to address_history</td><td></td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+</table>
+</details>
+
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
+<p><b>Root cause</b> in geo_resolver (change cfg-0644): Speed up geocoding before peak season. Effect: 19834 of 43130 records missing or in excess at geo_resolver <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></p><ol><li>change cfg-0644: Speed up geocoding before peak season → 19834 of 43130 records missing or in excess at geo_resolver <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></li><li>geo_resolver → downstream: addresses_geo, zone_tagger, orders_zoned, slot_planner, delivery_slots <a href="#EV-LINEAGE-0001">EV-LINEAGE-0001</a></li></ol>
+<h3>Symptoms</h3>
+<ul><li>geo_resolver: 19834 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></li><li>completeness is 54.01%, target 97.5% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
+</details>
+
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
+<table><tr><td>2026-10-07 09:18:00Z</td><td>change cfg-0644: Speed up geocoding before peak season</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td>2026-10-07 10:07:06Z</td><td>first abnormal run at geo_resolver</td><td><a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></td></tr>
+<tr><td>2026-10-07 10:07:12Z</td><td>first new error in geo_resolver</td><td><a href="#EV-ERROR-0001">EV-ERROR-0001</a></td></tr>
+<tr><td>2026-10-07 10:07:37Z</td><td>first new error in geo_resolver</td><td><a href="#EV-ERROR-0002">EV-ERROR-0002</a></td></tr>
+<tr><td>2026-10-07 14:40:00Z</td><td>signal raised</td><td><a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></td></tr>
+</table>
+</details>
+
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
+<table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>cfg-0644</b> (config, 2026-10-07 09:18:00Z)<br>Speed up geocoding before peak season</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches geo_resolver, where the fault first shows; it was made 49 minutes before the onset at 2026-10-07 10:07:06Z; nothing we have links this change to a number of records; it edits &#34;parallel_requests = 4&#34;, and the new error is about request rates; the amount is not proven</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td><b>a6d9071</b> (commit, 2026-10-07 08:33:00Z)<br>Rename zone constants</td><td>cleared</td><td>no</td><td>unknown</td><td>unknown</td><td>it touches zone_tagger, which is not geo_resolver or upstream of it</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td><b>f21c8b9</b> (schema, 2026-10-05 16:02:00Z)<br>Add nullable column checked_by to address_history</td><td>cleared</td><td>no</td><td>unknown</td><td>unknown</td><td>it touches address_audit, which is not geo_resolver or upstream of it</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+</table>
+</details>
+
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
+<p>divergent. </p>
+<table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
+<tr><td>order_intake</td><td>balanced</td><td>51,248</td><td>51,248</td><td></td><td>0</td><td></td></tr>
+<tr><td>address_normalizer</td><td>balanced</td><td>51,248</td><td>50,841</td><td>rejected 407</td><td>0</td><td>rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared</td></tr>
+<tr><td>address_audit</td><td>balanced</td><td>50,841</td><td>50,841</td><td></td><td>0</td><td></td></tr>
+<tr><td>geo_resolver</td><td>logged loss</td><td>43,130</td><td>23,296</td><td>filtered 19,834</td><td>0</td><td>filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered rate is 45.15%, baseline median is 1.30%; filtered rate is 44.57%, baseline median is 1.30%; filtered rate is 43.72%, baseline median is 1.30%; filtered rate is 49.68%, baseline median is 1.30%; filtered rate is 46.51%, baseline median is 1.30%</td></tr>
+<tr><td>zone_tagger</td><td>balanced</td><td>30,906</td><td>30,906</td><td></td><td>0</td><td></td></tr>
+<tr><td>slot_planner</td><td>balanced</td><td>30,906</td><td>30,906</td><td></td><td>0</td><td></td></tr>
+<tr><td>route_sheet_writer</td><td>balanced</td><td>30,906</td><td>30,906</td><td></td><td>0</td><td></td></tr>
+</table>
+</details>
+
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
+<h3>Signs of a real incident</h3><ul><li>geo_resolver: 19834 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a></li><li>completeness is 54.01%, target 97.5% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
+<h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
+<h3>Alert groups</h3><ul><li>1 alert(s) on route_sheet_writer, 2026-10-07 11:25:00Z to 2026-10-07 11:25:00Z, 0 duplicate(s): route_sheets 45% below forecast <a href="#EV-ALERT-0001">EV-ALERT-0001</a></li></ul>
+</details>
+
+
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
+<div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">checks</span><pre>2026-10-07T14:40:00Z filter_rate: Share of orders left without a route sheet jumped [signal time 2026-10-07 14:40:00Z]</pre></div>
+<div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 232 to 267</span><pre>order_intake: status balanced; in=51248 out=51248 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 6864.5, median out 6864.5</pre></div>
+<div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 233 to 268</span><pre>address_normalizer: status balanced; in=51248 out=50841 rejected=407 missing=407 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 6864.5, median out 6810; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared</pre></div>
+<div class="evidence" id="EV-LEDGER-0003"><b>EV-LEDGER-0003</b> <span class="soft">runs.jsonl, line 235 to 270</span><pre>address_audit: status balanced; in=50841 out=50841 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 6810, median out 6810</pre></div>
+<div class="evidence" id="EV-LEDGER-0004"><b>EV-LEDGER-0004</b> <span class="soft">runs.jsonl, line 241 to 269</span><pre>geo_resolver: status logged_loss; in=43130 out=23296 filtered=19834 missing=19834 unexplained=0 abnormal=19834; runs checked 6, abnormal 5; onset 2026-10-07 10:07:06Z; baseline of 20 runs, median in 6810, median out 6723.5; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered rate is 45.15%, baseline median is 1.30%; filtered rate is 44.57%, baseline median is 1.30%; filtered rate is 43.72%, baseline median is 1.30%; filtered rate is 49.68%, baseline median is 1.30%; filtered rate is 46.51%, baseline median is 1.30%</pre></div>
+<div class="evidence" id="EV-LEDGER-0005"><b>EV-LEDGER-0005</b> <span class="soft">runs.jsonl, line 236 to 271</span><pre>zone_tagger: status balanced; in=30906 out=30906 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 6723.5, median out 6723.5; unusual input volume: about 4720.5 records per run, baseline 8477.5</pre></div>
+<div class="evidence" id="EV-LEDGER-0006"><b>EV-LEDGER-0006</b> <span class="soft">runs.jsonl, line 237 to 272</span><pre>slot_planner: status balanced; in=30906 out=30906 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 6723.5, median out 6723.5; unusual input volume: about 4720.5 records per run, baseline 8477.5</pre></div>
+<div class="evidence" id="EV-LEDGER-0007"><b>EV-LEDGER-0007</b> <span class="soft">runs.jsonl, line 238 to 273</span><pre>route_sheet_writer: status balanced; in=30906 out=30906 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 6723.5, median out 6723.5; unusual input volume: about 4720.5 records per run, baseline 8477.5</pre></div>
+<div class="evidence" id="EV-ERROR-0001"><b>EV-ERROR-0001</b> <span class="soft">logs/geo_resolver.log, line 17</span><pre>WARN seen 5 time(s) in the window (first 2026-10-07 10:07:12Z, last 2026-10-07 14:07:07Z), 0 before it. Example: 2026-10-07T10:07:12Z | WARN | mapline /v2/geocode -&gt; 429 {&#34;code&#34;:&#34;RATE_EXCEEDED&#34;,&#34;detail&#34;:&#34;key pk-fleet limit 25 req/s, observed 212 req/s&#34;}</pre></div>
+<div class="evidence" id="EV-ERROR-0002"><b>EV-ERROR-0002</b> <span class="soft">logs/geo_resolver.log, line 18</span><pre>WARN seen 5 time(s) in the window (first 2026-10-07 10:07:37Z, last 2026-10-07 14:07:32Z), 0 before it. Example: 2026-10-07T10:07:37Z | WARN | mapline /v2/geocode -&gt; 429, giving up after 2 tries, row left out</pre></div>
+<div class="evidence" id="EV-ALERT-0001"><b>EV-ALERT-0001</b> <span class="soft">alerts.jsonl, line 1</span><pre>1 alert(s) OPS-5120 on route_sheet_writer, from 2026-10-07 11:25:00Z to 2026-10-07 11:25:00Z, 0 duplicate(s), still open. Messages: route_sheets 45% below forecast</pre></div>
+<div class="evidence" id="EV-SLA-0001"><b>EV-SLA-0001</b> <span class="soft">sla</span><pre>SLA breached: completeness is 54.01%, target 97.5% (breached)</pre></div>
+<div class="evidence" id="EV-CHANGE-0001"><b>EV-CHANGE-0001</b> <span class="soft">changes.jsonl, line 3</span><pre>cfg-0644 at 2026-10-07 09:18:00Z: Speed up geocoding before peak season [unknown; location yes, timing yes, size unknown; it touches geo_resolver, where the fault first shows; it was made 49 minutes before the onset at 2026-10-07 10:07:06Z; nothing we have links this change to a number of records; it edits &#34;parallel_requests = 4&#34;, and the new error is about request rates; the amount is not proven]
+Lines removed (-) and added (+) by this change:
+-parallel_requests = 4
++parallel_requests = 40</pre></div>
+<div class="evidence" id="EV-CHANGE-0002"><b>EV-CHANGE-0002</b> <span class="soft">changes.jsonl, line 2</span><pre>a6d9071 at 2026-10-07 08:33:00Z: Rename zone constants [cleared; location no, timing unknown, size unknown; it touches zone_tagger, which is not geo_resolver or upstream of it]</pre></div>
+<div class="evidence" id="EV-CHANGE-0003"><b>EV-CHANGE-0003</b> <span class="soft">changes.jsonl, line 1</span><pre>f21c8b9 at 2026-10-05 16:02:00Z: Add nullable column checked_by to address_history [cleared; location no, timing unknown, size unknown; it touches address_audit, which is not geo_resolver or upstream of it]</pre></div>
+<div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>16 components from lineage data; fault first shows at geo_resolver; upstream [&#39;addresses_std&#39;, &#39;address_normalizer&#39;, &#39;orders_new&#39;, &#39;order_intake&#39;, &#39;shop_orders&#39;]; downstream 8: [&#39;addresses_geo&#39;, &#39;zone_tagger&#39;, &#39;orders_zoned&#39;, &#39;slot_planner&#39;, &#39;delivery_slots&#39;, &#39;route_sheet_writer&#39;, &#39;route_sheets&#39;, &#39;driver_app&#39;]</pre></div>
+</details>
+
+<details id="trace"><summary>Trace: 12 steps <span class="about">Each step GreenGap took</span></summary>
+<table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;RC-5J2V&#34;, &#34;bundle_hash&#34;: &#34;ffd7c101573401ccd7d8694b469d438c67b9921d244bf7527fc7b3efbf800913&#34;, &#34;content_hash&#34;: &#34;2a0b003f9baf5e14ef01cc0c96706cc96d36337ed43d8658b01bfb0d6ea6103c&#34;, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;version&#34;: &#34;0.2.0&#34;, &#34;quick&#34;: true}</code></td></tr>
+<tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;geo_resolver: 19834 records missing or in excess (logged_loss)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0004&#34;]}, {&#34;text&#34;: &#34;completeness is 54.01%, target 97.5% (breached)&#34;, &#34;evidence&#34;: [&#34;EV-SLA-0001&#34;]}], &#34;false_alarm_signs&#34;: [], &#34;notes&#34;: [], &#34;first_affected_component&#34;: &#34;geo_resolver&#34;, &#34;onset&#34;: &#34;2026-10-07 10:07:06Z&#34;, &#34;domain&#34;: &#34;api_failure_rate_limit_dependenc [cut]</code></td></tr>
+<tr><td>3</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the rules settled it without the model&#34;}</code></td></tr>
+<tr><td>4</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;statement&#34;: &#34;Change cfg-0644 caused the incident: Speed up geocoding before peak season. Effect: 19834 of 43130 records missing or in excess at geo_resolver&#34;}</code></td></tr>
+<tr><td>5</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;status&#34;: &#34;confirmed&#34;, &#34;evidence_for&#34;: [&#34;EV-CHANGE-0001&#34;, &#34;EV-LEDGER-0004&#34;], &#34;evidence_against&#34;: []}</code></td></tr>
+<tr><td>6</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;statement&#34;: &#34;Change a6d9071 caused the incident: Rename zone constants&#34;}</code></td></tr>
+<tr><td>7</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0002&#34;]}</code></td></tr>
+<tr><td>8</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;statement&#34;: &#34;Change f21c8b9 caused the incident: Add nullable column checked_by to address_history&#34;}</code></td></tr>
+<tr><td>9</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0003&#34;]}</code></td></tr>
+<tr><td>10</td><td>diagnosis</td><td><code>{&#34;decided_by&#34;: &#34;rules&#34;, &#34;confidence&#34;: &#34;Medium&#34;, &#34;abstain&#34;: false, &#34;rule_trace&#34;: [&#34;Start at Low.&#34;, &#34;Raise to Medium: 2 independent source types agree (changes, run records).&#34;, &#34;The ledger explains the loss: 0% is unexplained.&#34;, &#34;Limit Medium: nothing shows that a change is large enough to explain the loss.&#34;, &#34;Result: Medium.&#34;], &#34;guards&#34;: [{&#34;guard&#34;: &#34;coverage&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;every type  [cut]</code></td></tr>
+<tr><td>11</td><td>remediation</td><td><code>{&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;playbook&#34;: &#34;api_failure_rate_limit_dependency&#34;, &#34;caution&#34;: null, &#34;recommended_decision&#34;: &#34;APPROVE&#34;, &#34;stop_the_leak&#34;: {&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;type&#34;: &#34;configuration&#34;, &#34;repo&#34;: null, &#34;file&#34;: &#34;services/geo_resolver/settings.toml&#34;, &#34;change_summary&#34;: &#34;Lower the request rate of geo_resolver below the limit, respect the wait time that the service returns, and combine requests  [cut]</code></td></tr>
+<tr><td>12</td><td>run end</td><td><code>{&#34;usage&#34;: {&#34;llm_calls&#34;: 0, &#34;tool_calls&#34;: 0, &#34;tokens_in&#34;: 0, &#34;tokens_out&#34;: 0, &#34;agent_seconds&#34;: 0.0, &#34;wall_clock_s&#34;: 0.2}, &#34;bundle_hash&#34;: &#34;ffd7c101573401ccd7d8694b469d438c67b9921d244bf7527fc7b3efbf800913&#34;, &#34;unchanged&#34;: true}</code></td></tr>
+</table>
+<p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
+</details>
+
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
+<p>Decided by fixed rules, because the rules settled it without the model. Mode: live. Provider: ollama.</p>
+<p>0 model calls, 0 tool calls, 0 tokens in, 0 tokens out, 0.2 seconds.</p>
+<p>Incident files unchanged. Hash before: <code>ffd7c101573401ccd7d8694b469d438c67b9921d244bf7527fc7b3efbf800913</code>. After: <code>ffd7c101573401ccd7d8694b469d438c67b9921d244bf7527fc7b3efbf800913</code>.</p>
+<p>Blocked actions: 0.</p>
+<h3>Checks on the diagnosis</h3>
+<ul><li>coverage: passed, every type of evidence was read</li><li>grounding: passed, the conclusion cites real evidence, and its numbers appear there</li><li>consistency: passed, the verdict, the hypotheses and the root cause agree</li><li>change: passed, the change it names is real, was not cleared and is connected to the effect</li><li>upstream: passed, the root cause is at or upstream of the place where the fault first shows</li><li>suspect: passed, no strong suspect was ignored or left undecided</li></ul>
+<p>Masked values: name 2.</p>
+<p>GreenGap 0.2.0, 2026-12-29T16:36:36+00:00. Package <code>3a3bf6f1f3f71f3b31a8ca9881db4bfec69d3cd0abf9c90d7b12461f6193ce44</code>. <a href="package.json">package.json</a></p>
+</details>
+</main>
+</body>
+</html>

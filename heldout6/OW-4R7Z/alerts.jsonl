@@ -1,0 +1,1 @@
+{"id": "Y-19", "ts": "2026-01-20T20:50:00Z", "source": "yard-check", "name": "yard_view low", "severity": "high", "component": "yard_view_load", "message": "yard_view lists about a third fewer pallets than expected", "status": "open"}
