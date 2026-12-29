@@ -34,6 +34,11 @@ fixes:
     risks:
       - Results become final later, because {step} waits longer.
       - The job keeps more data in memory.
+  - when: '\b(?:no space left|disk (?:is )?full|disk quota exceeded)\b'
+    type: infrastructure
+    summary: Free space on the disk that {component} writes to by removing files that finished runs left behind, and add an alert before it fills up again.
+    risks:
+      - A file that is still in use must not be removed. Check which run each one belongs to.
   - when: '\b(?:memory|oom|disk|cpu|evicted|replicas?|workers?)\b'
     type: infrastructure
     summary: Raise the resource limit of {component} to fit its measured use, and add an alert below the new limit.

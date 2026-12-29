@@ -134,35 +134,54 @@ def _other_faults(cards, config):
         )
         here = [c for c in changes.suspects(fitted) if hop.name in c["components"] and c["id"] not in main]
         source = None if here else outside.one_source(cards.bundle, cards.graph, hop, cards.window, config)
+        kind = said = None
         amount = (
             "failed with no output" if hop.status == "zero_output_job_failed" else f"{hop.abnormal} records affected"
         )
         if len(here) == 1:
             change, text = here[0], f"change {here[0]['id']}: {here[0]['summary'][:200]} ({here[0]['reason'][:300]})"
         elif source and not (cards.one_source and cards.one_source["value"] == source["value"]):
-            change, text = None, source["text"]
-        elif hop.status == "zero_output_job_failed" and first.status != hop.status and hop.n_in:
-            # it got records from the first fault and still failed, which missing or extra records rarely explain
-            change, text = None, "not established. Check it apart from the first fault"
+            change, text, kind = None, source["text"], "source"
         else:
-            continue
+            kind, said = outside.own_error(cards, hop.name, config)
+            recent = [c for c in fitted if hop.name in c["components"] and c["fit"]["timing"] == "yes"]
+            swamped = kind in ("service", "full") and ((first.unexplained or 0) < 0 or first.not_removed)
+            if recent or swamped:  # a person has to rule out that change, or that too many records caused it
+                kind = None
+            failed = hop.status == "zero_output_job_failed" and first.status != hop.status and hop.n_in
+            if not kind and not failed:
+                continue
+            change = None
+            text = outside.EXPLAIN[kind].format(hop.name) if kind else "not established"
+            if said is not None:
+                text += f". Its log says: {cards.errors[said]['sample'][:200]}"
         ids = [
-            cards.store.add(
-                "otherfault", hop.name, f"{hop.name}, {amount}. Its own cause: {text}", hop.path or None
-            ).id,
+            cards.store.add("otherfault", hop.name, f"{hop.name}, {amount}. Cause: {text}", hop.path or None).id,
             cards.ids["ledger", hop.name],
         ]
         if change:
             ids.append(cards.ids["change", change["id"]])
+        if said is not None:
+            ids.append(cards.ids["error", said])
         found.append(
             {
                 "component": hop.name,
                 "change_id": change["id"] if change else None,
-                "text": f"{hop.name} has a second, separate fault, {amount}. Cause: {text}",
+                "text": f"{hop.name} has a second, separate fault, {amount}. Cause: {text}"
+                if change or kind
+                else f"{hop.name} also {amount}. It may follow from the first fault or have a cause of its own. "
+                f"Cause: {text}",
                 "evidence": ids,
+                "kind": kind,
             }
         )
     return found[:3]
+
+
+def errors_of_others(cards):
+    """Steps with a separate fault. Their errors say nothing about the first one."""
+    first = cards.ledger.first
+    return {o["component"] for o in cards.others} - {first.name if first else None, cards.fault["component"]}
 
 
 def _volume_fault(cards, hop):

@@ -8,6 +8,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
+from .extractors.cards import errors_of_others
 from .extractors.changes import REVERSIBLE
 from .extractors.common import hunks, plain, show
 from .extractors.counts import DEAD_LETTER, code_about
@@ -75,6 +76,7 @@ class Remediation(BaseModel):
 
 def draft(cards, triage, diagnosis, confidence, config, ask=None):
     """`ask(files, summary)` may return a model's suggested edit, or None. Code decides if it becomes a diff."""
+    _fix_others(cards)
     if triage["status"] == "false_alarm" and not diagnosis.root_cause and not confidence["abstain"]:
         return _false_alarm(cards, triage, diagnosis)
     if confidence["abstain"] or not diagnosis.root_cause:
@@ -102,10 +104,8 @@ def draft(cards, triage, diagnosis, confidence, config, ask=None):
         if confidence["level"] == "Low"
         else []
     )
-    if cards.others:
-        names = ", ".join(
-            o["component"] + (f" (change {o['change_id']})" if o["change_id"] else "") for o in cards.others
-        )
+    if apart := [o for o in cards.others if o["change_id"] or o["kind"]]:
+        names = ", ".join(o["component"] + (f" (change {o['change_id']})" if o["change_id"] else "") for o in apart)
         notes = [f"This fix covers the first fault only. A separate fault needs its own fix: {names}."]
     else:
         notes = []
@@ -161,7 +161,38 @@ def _values(cards, cause, change):
     }
 
 
+OWN_FIX = {
+    "source": "Keep the check in {}, store the bad records with a reason, and ask that source to send them again.",
+    "expired": "Renew what expired for {}, store it in the secret manager, and set a reminder before the next date.",
+    "service": "Contact the owner of the service that {} calls. Keep the failed records and send them when it answers.",
+    "full": "Free space on the disk that {} writes to, and add an alert before it fills up again.",
+    "clock": "Set the clock that {} relies on, and correct the times that it already wrote.",
+    "left behind": "Confirm that no run is active, remove what the earlier run left behind, and run {} again.",
+}
+
+
+def _fix_others(cards):
+    """A draft for each separate fault: the exact reverse of its change, or the step that its own error calls for."""
+    for other in cards.others:
+        kind, step = other.get("kind"), other["component"]
+        change = next((c for c in cards.changes if c["id"] == other["change_id"]), None)
+        found = next((f for f in cards.bundle.files if change and f.path == change["diff_path"]), None)
+        diff = reverse_diff(found.lines) if found and change["type"].lower() in REVERSIBLE else None
+        path = re.search(r"(?m)^\+\+\+ (?:b/)?(\S+)", diff) if diff else None
+        if path and any(t["check"] == "valid" and not t["passed"] for t in _try(cards, diff, path[1])):
+            diff = None
+        other["proposed_diff"] = _cut(diff) if diff else None
+        other["fix"] = (
+            f"Revert change {change['id']} in {step}, then roll it forward again once the problem is corrected."
+            if change
+            else OWN_FIX[kind].format(step)
+            if kind
+            else f"No fix is proposed for {step}, because its cause is not established."
+        )
+
+
 def _choose(book, cards, change, cause, values):
+    apart = errors_of_others(cards)
     first = cards.ledger.first
     states = (
         {
@@ -174,7 +205,11 @@ def _choose(book, cards, change, cause, values):
     )
     observed = {"volume"} if not first and any(h.volume.get("unusual") for h in cards.ledger.hops) else set()
     text = " ".join(
-        [change["summary"] if change else "", cause.mechanism, *(e["sample"] for e in cards.errors if e["new"])]
+        [
+            change["summary"] if change else "",
+            cause.mechanism,
+            *(e["sample"] for e in cards.errors if e["new"] and e["component"] not in apart),
+        ]
     )
     for fix in [*book.fixes, *playbooks()["unclassified"].fixes]:
         needed = {name for t in (fix.summary, *fix.risks) for _, name, _, _ in Formatter().parse(t) if name}

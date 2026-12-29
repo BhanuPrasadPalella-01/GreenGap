@@ -8,6 +8,8 @@ import pytest
 from greengap.bundle.loader import load
 from greengap.config import settings
 from greengap.extractors.cards import build_cards
+from greengap.extractors.errors import _level
+from greengap.run import run_incident
 from greengap.triage import triage
 
 SET = Path(__file__).parent.parent / "heldout4"
@@ -82,3 +84,51 @@ def test_a_metric_inside_its_range_links_nothing(look):
 
     cards, _ = look("BR-3N7F", edit)
     assert not next(c for c in cards.changes if c["id"] == "INF-1187")["link"]
+
+
+def second(cards):
+    return [(f["component"], f["change_id"], f["kind"]) for f in cards.others]
+
+
+def test_a_second_fault_is_explained_by_its_own_error_or_change(look):
+    assert second(look("BR-P8S6")[0]) == [("airline_weight_push", None, "expired")]
+    assert second(look("BR-H2J9")[0]) == [("depot_board_publish", "CHG-3390", None)]
+
+
+def test_a_second_fault_without_a_telling_error_stays_open(look):
+    def edit(folder):
+        file = folder / "logs/airline_weight_push.log"
+        file.write_text("".join(x for x in file.read_text().splitlines(True) if "expired" not in x))
+
+    cards, _ = look("BR-P8S6", edit)
+    assert (
+        second(cards) == [("airline_weight_push", None, None)]
+        and "may follow from the first fault" in cards.others[0]["text"]
+    )
+
+
+def test_each_fault_gets_its_own_fix(tmp_path):
+    def solve(name):
+        return run_incident(SET / name, tmp_path, "none")
+
+    package = solve("BR-P8S6")
+    other = package["diagnosis"]["other_faults"][0]
+    assert "k31e8" in package["remediation"]["stop_the_leak"]["change_summary"]
+    assert other["fix"].startswith("Renew what expired") and other["proposed_diff"] is None
+    other = solve("BR-H2J9")["diagnosis"]["other_faults"][0]
+    assert "+                  memory: 2Gi" in other["proposed_diff"]
+
+
+@pytest.mark.parametrize(
+    "line, level",
+    [
+        ("01-21 14:08:48.000 E board container terminated", "ERROR"),
+        ("01-21 14:08:48.000 I board rendering 40 stops", None),
+        ("2026/08/05 12:17:16 sftp try 1: connection timed out after 60s", "ERROR"),
+        ("2026/08/05 12:17:16 publish finished, exit code 0", None),
+        ("2026/08/05 12:17:16 publish stopped, exit code 137", "ERROR"),
+        ("2026/08/05 12:17:16 taking exit 12 to depot", None),
+    ],
+)
+def test_lines_that_say_a_job_stopped(line, level):
+    assert _level(line) == level

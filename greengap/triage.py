@@ -5,6 +5,7 @@ import re
 from datetime import timedelta
 
 from .playbook import playbooks
+from .extractors.cards import errors_of_others
 from .extractors.common import mentions, parse_ts, plain, show
 from .extractors.outside import foreign_service
 
@@ -278,8 +279,13 @@ def classify(cards, config, cause=None):
         elif c["verdict"] == "unknown" and c["fit"]["timing"] == "yes":
             texts.append((2 if c["fit"]["location"] == "yes" else 1, c["summary"]))
     first = cards.ledger.first
+    apart = errors_of_others(cards)
     for e in cards.errors:
-        if e["new"] and (e["level"] == "ERROR" or (first and e["component"] == first.name)):
+        if (
+            e["new"]
+            and e["component"] not in apart
+            and (e["level"] == "ERROR" or (first and e["component"] == first.name))
+        ):
             texts.append((4, e["sample"]))  # says what broke, where a change only says what was touched
     texts.append((1, str(cards.bundle.signal.get("message", ""))))
     if cards.outside:

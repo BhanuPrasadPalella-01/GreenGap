@@ -10,6 +10,7 @@ EXPLAIN = {
     "left behind": "{} waits for something that an earlier run left behind",
     "expired": "Something that {} needs to sign in or connect has expired",
     "full": "A disk that {} writes to is full",
+    "service": "A service that {} depends on is failing or not answering",
     "clock": "A clock that {} relies on is wrong",
 }
 # names are bounded and start at a word edge, so that a crafted line cannot stall a run
@@ -146,6 +147,17 @@ def foreign_service(cards, config):
         "text": f"A service that {fault} depends on is failing: {m['metric']} of {m['component']} reached {m['peak']}, "
         f"and the step reports {e['sample'][:200]}",
     }
+
+
+def own_error(cards, step, config):
+    """(kind, index of the error) for a new error of this step that explains itself, else (None, its first new error)."""
+    mine = [(i, e) for i, e in enumerate(cards.errors) if e["new"] and e["level"] == "ERROR" and e["component"] == step]
+    kinds = {**config["triage"]["self_explaining"], "service": config["triage"]["service_failure"]}
+    for kind, pattern in kinds.items():
+        for i, e in mine:
+            if re.search(pattern, e["sample"], re.I):
+                return kind, i
+    return None, mine[0][0] if mine else None
 
 
 def find_outside(cards, config):

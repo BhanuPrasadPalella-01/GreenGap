@@ -97,6 +97,8 @@ class OtherFault(Strict):
     change_id: str | None
     text: str
     evidence: list[str]
+    fix: str = ""  # NOT APPLIED, like every other draft
+    proposed_diff: str | None = None
 
 
 class Diagnosis(Strict):

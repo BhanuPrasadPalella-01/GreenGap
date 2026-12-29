@@ -548,6 +548,23 @@
           },
           "title": "Evidence",
           "type": "array"
+        },
+        "fix": {
+          "default": "",
+          "title": "Fix",
+          "type": "string"
+        },
+        "proposed_diff": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Proposed Diff"
         }
       },
       "required": [

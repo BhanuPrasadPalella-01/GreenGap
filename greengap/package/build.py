@@ -62,7 +62,7 @@ def build(cards, verdict, outcome, run, usage, hash_after):
                 for k, v in diagnosis.model_dump(by_alias=True).items()
                 if k in ("root_cause", "symptoms", "causal_chain")
             },
-            "other_faults": cards.others,
+            "other_faults": [{k: v for k, v in o.items() if k != "kind"} for o in cards.others],
             "confidence": confidence["level"],
             "confidence_rule_trace": confidence["rule_trace"],
             "independent_sources": confidence["sources"],

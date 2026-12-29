@@ -117,6 +117,8 @@
 <p>Type: {{ stop.type }}. Repository: {{ stop.repo or "not known" }}. File: {{ stop.file or "not known" }}.</p>
 <p>{{ stop.diff_note }}</p>
 {% if stop.proposed_diff %}<pre>{{ stop.proposed_diff }}</pre>{% endif %}
+{% for o in d.other_faults if o.fix is defined and o.fix %}<h3>Fix for the separate fault in {{ o.component }}: {{ p.remediation.status }}</h3>
+<p>{{ o.fix }}</p>{% if o.proposed_diff %}<pre>{{ o.proposed_diff }}</pre>{% endif %}{% endfor %}
 {% if stop.tried_on_copy %}<p><b>Tried on a copy of the file</b></p><ul>{% for x in stop.tried_on_copy %}<li>{{ "Passed" if x.passed else "Not passed" }}: {{ x.detail }}</li>{% endfor %}</ul>{% endif %}
 <p>Affected components: {{ stop.impacted_components|join(", ") or "none" }}</p>
 <div class="grid"><div><h3>Risks</h3>{{ items(stop.risks) }}</div><div><h3>Validation</h3>{{ items(stop.validation) }}</div></div>

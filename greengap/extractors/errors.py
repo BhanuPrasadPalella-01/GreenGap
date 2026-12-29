@@ -15,6 +15,12 @@ TROUBLE = re.compile(
     r"|(?i:(?<![0-9a-z_] )\b(?:error|failed|failure|denied|refused|timed out|timeout|unavailable|exceeded"
     r"|unauthorized|forbidden)\b(?!\s*[=:]\s*(?:0|false|none)\b))"
 )
+# what a scheduler, a shell or a client says when it stops, often without a level
+STOPPED = re.compile(
+    r"(?i)\bOOMKilled\b|\bgiving up\b|\bconnection (?:timed out|refused|reset)\b"
+    r"|\bexit(?:ed with)?[ _]?(?:code|status)\s?[=: ]\s?[1-9]\d{0,2}\b"
+)
+LETTER = re.compile(r"^\[?[\d\-/:.,TZ+ ]{8,40}\]?\s+([EFWIDN])\s")  # 01-21 14:08:48.000 E name message
 NEGATED = re.compile(r"(?i)\b(?:no|0|zero|without)\s+(?:\w+\s+)?(?:errors?|failed|failures?|exceptions?|timeouts?)\b")
 HTTP = re.compile(r"(?i)\b(?:status(?:[_ ]?code)?|http(?:/\d(?:\.\d)?)?|code|response)\W{0,3}[45]\d\d\b")
 NOISE = re.compile(r"^\s*(?:Traceback \(most recent|File \"|at [\w.$]+\()")
@@ -85,6 +91,8 @@ def _level(line):
         return None
     m = LEVEL.search(line)
     level = (m[1] or m[2] or m[3]).upper() if m else ""
+    if not m and (letter := LETTER.match(line)):
+        level = {"E": "ERROR", "F": "FATAL", "W": "WARN"}.get(letter[1], "INFO")
     if level in ("ERROR", "FATAL", "CRITICAL", "SEVERE", "ERR", "CRIT", "EMERG"):
         return "ERROR"
     if level.startswith("WARN"):
@@ -93,7 +101,7 @@ def _level(line):
         return "ERROR"
     if level in ("INFO", "DEBUG", "NOTICE", "TRACE") or NEGATED.search(line):
         return None
-    return "ERROR" if TROUBLE.search(line) else None
+    return "ERROR" if TROUBLE.search(line) or STOPPED.search(line) else None
 
 
 def describe(c):
