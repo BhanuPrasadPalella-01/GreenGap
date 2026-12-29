@@ -17,5 +17,6 @@ out/*
 !out/heldout2/
 !out/heldout2_no_model/
 !out/heldout3_no_model/
+!out/heldout4/
 !out/first_live/
 !out/interrupted/

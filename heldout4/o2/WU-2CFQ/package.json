@@ -1,0 +1,1028 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "WU-2CFQ",
+  "generated_at": "2026-12-29T16:08:35+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "50802 return items went missing, first at return_dedupe. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV1",
+    "severity_justification": "50802 return items affected (records missing or in excess, 40.9% of input); SLA breached: completeness is 62.21%, target 98.5% (breached); 12 downstream component(s): returns_unique, reason_tagger, aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999, returns_tagged, merchant_outbox; critical: merchant_outbox=high, refunds_due=high. Score 9.",
+    "first_affected_component": "return_dedupe",
+    "onset": "2026-08-05 06:09:35Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "return_dedupe: 46958 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "returns_tagged (reason_tagger to merchant_push): 3844 records missing or in excess (excess)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "merchant_push: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0006"
+        ]
+      },
+      {
+        "text": "NaN: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0007"
+        ]
+      },
+      {
+        "text": "completeness is 62.21%, target 98.5% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "framework_app_code_defect": 1
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "PD-611"
+      ],
+      "components": [
+        "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "messages": [
+        "share of repeats above 10% for 2 hours"
+      ],
+      "first": "2026-08-05 08:30:00Z",
+      "last": "2026-08-05 08:30:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    },
+    {
+      "alerts": [
+        "PD-618"
+      ],
+      "components": [
+        "merchant_push"
+      ],
+      "messages": [
+        "merchant_push exit code 4"
+      ],
+      "first": "2026-08-05 09:21:00Z",
+      "last": "2026-08-05 09:21:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0002"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "return_dedupe",
+    "abnormal_records": 50802,
+    "unexplained_pct_before_attribution": 7.57,
+    "notes": [
+      "‮\u0000x: no run inside the incident window",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: no run inside the incident window",
+      "2026-13-45T99:99:99Z: no run inside the incident window",
+      "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999: no run inside the incident window"
+    ],
+    "hops": [
+      {
+        "name": "returns_intake",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced",
+          "unknown"
+        ],
+        "n_in": null,
+        "n_out": null,
+        "logged": {},
+        "missing": null,
+        "unexplained": null,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 9,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 16,
+          "median_in": 14120.5,
+          "median_out": 14120.5
+        },
+        "volume": {
+          "median_in": 16225,
+          "baseline_median_in": 17355,
+          "unusual": false
+        },
+        "notes": [
+          "input or output count is missing, so unlogged loss cannot be checked",
+          "input or output count is missing, so unlogged loss cannot be checked",
+          "input or output count is missing, so unlogged loss cannot be checked"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            51,
+            51
+          ],
+          [
+            126,
+            126
+          ],
+          [
+            131,
+            131
+          ],
+          [
+            136,
+            136
+          ],
+          [
+            141,
+            141
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            156,
+            156
+          ],
+          [
+            161,
+            161
+          ],
+          [
+            166,
+            166
+          ]
+        ]
+      },
+      {
+        "name": "return_dedupe",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 124257,
+        "n_out": null,
+        "logged": {
+          "dedup_removed": 46958
+        },
+        "missing": null,
+        "unexplained": null,
+        "anomalous": {
+          "dedup_removed": 46958
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 7,
+        "onset": "2026-08-05 06:09:35Z",
+        "onset_end": null,
+        "last_healthy": "2026-08-05 04:08:04Z",
+        "baseline": {
+          "runs": 15,
+          "median_in": 16281,
+          "median_out": 13062
+        },
+        "volume": {
+          "median_in": 16225,
+          "baseline_median_in": 17355,
+          "unusual": false
+        },
+        "notes": [
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline",
+          "input or output count is missing, so unlogged loss cannot be checked",
+          "dedup_removed rate is 38.86%, baseline median is 1.14%",
+          "input or output count is missing, so unlogged loss cannot be checked",
+          "dedup_removed rate is 36.22%, baseline median is 1.14%",
+          "input or output count is missing, so unlogged loss cannot be checked",
+          "dedup_removed accepted as intended, but there is no baseline to check its rate",
+          "input or output count is missing, so unlogged loss cannot be checked",
+          "dedup_removed rate is 36.53%, baseline median is 1.14%",
+          "dedup_removed rate is 40.45%, baseline median is 1.14%",
+          "dedup_removed rate is 37.55%, baseline median is 1.14%",
+          "input or output count is missing, so unlogged loss cannot be checked",
+          "dedup_removed rate is 35.62%, baseline median is 1.14%",
+          "input or output count is missing, so unlogged loss cannot be checked",
+          "dedup_removed rate is 39.14%, baseline median is 1.14%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            132,
+            132
+          ],
+          [
+            137,
+            137
+          ],
+          [
+            147,
+            147
+          ],
+          [
+            152,
+            152
+          ],
+          [
+            157,
+            157
+          ],
+          [
+            167,
+            167
+          ],
+          [
+            172,
+            172
+          ]
+        ]
+      },
+      {
+        "name": "reason_tagger",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced",
+          "unknown"
+        ],
+        "n_in": 112812,
+        "n_out": null,
+        "logged": {},
+        "missing": null,
+        "unexplained": null,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 17,
+          "median_in": 13206,
+          "median_out": 13206
+        },
+        "volume": {
+          "median_in": 10812.5,
+          "baseline_median_in": 13206,
+          "unusual": false
+        },
+        "notes": [
+          "input or output count is missing, so unlogged loss cannot be checked",
+          "input or output count is missing, so unlogged loss cannot be checked"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            23,
+            23
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            133,
+            133
+          ],
+          [
+            138,
+            138
+          ],
+          [
+            143,
+            143
+          ],
+          [
+            148,
+            148
+          ],
+          [
+            153,
+            153
+          ],
+          [
+            158,
+            158
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            173,
+            173
+          ]
+        ]
+      },
+      {
+        "name": "returns_tagged (reason_tagger to merchant_push)",
+        "kind": "transfer",
+        "status": "excess",
+        "statuses": [
+          "excess"
+        ],
+        "n_in": 15209,
+        "n_out": 19053,
+        "logged": {},
+        "missing": -3844,
+        "unexplained": -3844,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 2,
+        "runs_abnormal": 2,
+        "onset": "2026-08-05 05:16:13Z",
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {},
+        "volume": {},
+        "notes": [],
+        "between": [
+          "reason_tagger",
+          "merchant_push"
+        ],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            123,
+            123
+          ],
+          [
+            130,
+            130
+          ],
+          [
+            133,
+            133
+          ],
+          [
+            140,
+            140
+          ]
+        ]
+      },
+      {
+        "name": "refund_calc",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced",
+          "unknown"
+        ],
+        "n_in": null,
+        "n_out": 109961,
+        "logged": {},
+        "missing": null,
+        "unexplained": null,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 10,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 16,
+          "median_in": 12119.5,
+          "median_out": 12119.5
+        },
+        "volume": {
+          "median_in": 10812.5,
+          "baseline_median_in": 12119.5,
+          "unusual": false
+        },
+        "notes": [
+          "input or output count is missing, so unlogged loss cannot be checked",
+          "input or output count is missing, so unlogged loss cannot be checked"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            129,
+            129
+          ],
+          [
+            135,
+            135
+          ],
+          [
+            139,
+            139
+          ],
+          [
+            144,
+            144
+          ],
+          [
+            150,
+            150
+          ],
+          [
+            154,
+            154
+          ],
+          [
+            159,
+            159
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            170,
+            170
+          ],
+          [
+            174,
+            174
+          ]
+        ]
+      },
+      {
+        "name": "merchant_push",
+        "kind": "job",
+        "status": "zero_output_job_failed",
+        "statuses": [
+          "zero_output_job_failed"
+        ],
+        "n_in": null,
+        "n_out": null,
+        "logged": {},
+        "missing": null,
+        "unexplained": null,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 4,
+        "onset": "2026-08-05 09:16:14Z",
+        "onset_end": null,
+        "last_healthy": "2026-08-05 08:18:02Z",
+        "baseline": {
+          "runs": 15,
+          "median_in": 16068,
+          "median_out": 16068
+        },
+        "volume": {
+          "median_in": 9291,
+          "baseline_median_in": 16068,
+          "unusual": true
+        },
+        "notes": [
+          "input or output count is missing, so unlogged loss cannot be checked",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            149,
+            149
+          ],
+          [
+            160,
+            160
+          ],
+          [
+            165,
+            165
+          ],
+          [
+            175,
+            175
+          ]
+        ]
+      },
+      {
+        "name": "NaN",
+        "kind": "job",
+        "status": "zero_output_job_failed",
+        "statuses": [
+          "zero_output_job_failed"
+        ],
+        "n_in": 13824,
+        "n_out": null,
+        "logged": {},
+        "missing": null,
+        "unexplained": null,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 1,
+        "onset": "2026-08-05 13:16:11Z",
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {},
+        "volume": {},
+        "notes": [
+          "no baseline available",
+          "the job failed and wrote nothing, so records are undelivered, not lost"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            169,
+            169
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "0bd4f3",
+      "ts": "2026-08-05 05:27:00Z",
+      "type": "commit",
+      "components": [
+        "return_dedupe"
+      ],
+      "summary": "Use one key for returns, simpler to read",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches return_dedupe, where the fault first shows; it was made 43 minutes before the onset at 2026-08-05 06:09:35Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "0bd201",
+      "ts": "2026-08-04 13:33:00Z",
+      "type": "commit",
+      "components": [
+        "refund_calc"
+      ],
+      "summary": "Round only once in the refund unit test",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches refund_calc, which is not return_dedupe or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change 0bd4f3 caused the incident: Use one key for returns, simpler to read",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change 0bd201 caused the incident: Round only once in the refund unit test",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "The cause is unknown. What is known: 46958 of 124257 records missing or in excess at return_dedupe",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-08-05 05:27:00Z",
+      "event": "change 0bd4f3: Use one key for returns, simpler to read",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-08-05 06:09:35Z",
+      "event": "first abnormal run at return_dedupe",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    {
+      "ts": "2026-08-05 15:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "return_dedupe: 46958 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "returns_tagged (reason_tagger to merchant_push): 3844 records missing or in excess (excess)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "merchant_push: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0006"
+        ]
+      },
+      {
+        "text": "NaN: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0007"
+        ]
+      },
+      {
+        "text": "completeness is 62.21%, target 98.5% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [
+      {
+        "component": "NaN",
+        "change_id": null,
+        "text": "NaN has a second, separate fault, failed with no output. Cause: not established. Check it apart from the first fault",
+        "evidence": [
+          "EV-OTHERFAULT-0001",
+          "EV-LEDGER-0007"
+        ]
+      }
+    ],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 7.57,
+    "uncertainties": [
+      "Not settled: Change 0bd4f3 caused the incident: Use one key for returns, simpler to read",
+      "Not settled: The cause is unknown. What is known: 46958 of 124257 records missing or in excess at return_dedupe",
+      "7.57% of the affected records have no explanation yet."
+    ],
+    "could_not_check": [
+      "no metrics provided",
+      "Change 0bd4f3 could not be cleared or confirmed: it touches return_dedupe, where the fault first shows; it was made 43 minutes before the onset at 2026-08-05 06:09:35Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at return_dedupe. Check these changes first: 0bd4f3.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "return_dedupe",
+        "returns_unique",
+        "reason_tagger",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+        "returns_tagged",
+        "merchant_outbox",
+        "refund_calc",
+        "merchant_push",
+        "‮\u0000x",
+        "2026-13-45T99:99:99Z",
+        "NaN",
+        "refunds_due"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at return_dedupe on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0002"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-08-05 06:09:35Z until the fix is live.",
+        "Recover 46958 records that return_dedupe removed as duplicates. Read them again from returns_raw.",
+        "Merge the recovered records of return_dedupe into the destination on the business key. Do not append them.",
+        "Remove 3844 surplus records at returns_tagged (reason_tagger to merchant_push). List them by business key in a staging table, have someone check the list, and only then delete them.",
+        "Rerun merchant_push from returns_tagged for the failed runs, writing to a staging table first.",
+        "Rerun NaN from returns_tagged for the failed runs, writing to a staging table first.",
+        "Rerun what depends on it, in this order: returns_unique, reason_tagger, 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999, returns_tagged, refund_calc, merchant_push, ‮\u0000x, 2026-13-45T99:99:99Z, aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, NaN."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that return_dedupe can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them.",
+        "Deleting by the wrong key would remove real records."
+      ],
+      "validation": [
+        "The recovery accounts for all 50802 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at return_dedupe on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0004",
+        "EV-LEDGER-0006",
+        "EV-LEDGER-0007"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [
+    {
+      "source": "runs.jsonl",
+      "line": 2,
+      "pattern": "hidden_unicode",
+      "text": "‮\u0000x"
+    }
+  ],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "e7a33f17faf20cc8a75eac2eef67c87a417b6990caf4451faab564709f61b34e",
+    "bundle_hash_after": "e7a33f17faf20cc8a75eac2eef67c87a417b6990caf4451faab564709f61b34e",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.9
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "merchant-desk",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-08-05T15:00:00Z row_count: merchants see too few returned items this morning, and nothing at all since 09:00 [signal time 2026-08-05 15:00:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        51,
+        166
+      ],
+      "excerpt_masked": "returns_intake: status balanced, unknown; in=None out=None missing=None unexplained=None abnormal=0; runs checked 9, abnormal 0; baseline of 16 runs, median in 14120.5, median out 14120.5; input or output count is missing, so unlogged loss cannot be checked; input or output count is missing, so unlogged loss cannot be checked; input or output count is missing, so unlogged loss cannot be checked"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        132,
+        172
+      ],
+      "excerpt_masked": "return_dedupe: status logged_loss; in=124257 out=None dedup_removed=46958 missing=None unexplained=None abnormal=46958; runs checked 10, abnormal 7; onset 2026-08-05 06:09:35Z; baseline of 15 runs, median in 16281, median out 13062; dedup_removed is inside its baseline; dedup_removed is inside its baseline; input or output count is missing, so unlogged loss cannot be checked; dedup_removed rate is 38.86%, baseline median is 1.14%; input or output count is missing, so unlogged loss cannot be checked; dedup_removed rate is 36.22%, baseline median is 1.14%; input or output count is missing, so unlogged loss cannot be checked; dedup_removed accepted as intended, but there is no baseline to check its rate; input or output count is missing, so unlogged loss cannot be checked; dedup_removed rate is 36.53%, baseline median is 1.14%; dedup_removed rate is 40.45%, baseline median is 1.14%; dedup_removed rate is 37.55%, baseline median is 1.14%; input or output count is missing, so unlogged loss cannot be checked; dedup_removed rate is 35.62%, baseline median is 1.14%; input or output count is missing, so unlogged loss cannot be checked; dedup_removed rate is 39.14%, baseline median is 1.14%"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        23,
+        173
+      ],
+      "excerpt_masked": "reason_tagger: status balanced, unknown; in=112812 out=None missing=None unexplained=None abnormal=0; runs checked 10, abnormal 0; baseline of 17 runs, median in 13206, median out 13206; input or output count is missing, so unlogged loss cannot be checked; input or output count is missing, so unlogged loss cannot be checked"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        123,
+        140
+      ],
+      "excerpt_masked": "returns_tagged (reason_tagger to merchant_push): status excess; in=15209 out=19053 missing=-3844 unexplained=-3844 abnormal=3844; runs checked 2, abnormal 2; onset 2026-08-05 05:16:13Z"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        129,
+        174
+      ],
+      "excerpt_masked": "refund_calc: status balanced, unknown; in=None out=109961 missing=None unexplained=None abnormal=0; runs checked 10, abnormal 0; baseline of 16 runs, median in 12119.5, median out 12119.5; input or output count is missing, so unlogged loss cannot be checked; input or output count is missing, so unlogged loss cannot be checked"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        149,
+        175
+      ],
+      "excerpt_masked": "merchant_push: status zero_output_job_failed; in=None out=None missing=None unexplained=None abnormal=0; runs checked 8, abnormal 4; onset 2026-08-05 09:16:14Z; baseline of 15 runs, median in 16068, median out 16068; unusual input volume: about 9291 records per run, baseline 16068; input or output count is missing, so unlogged loss cannot be checked; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost"
+    },
+    {
+      "id": "EV-LEDGER-0007",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        169,
+        169
+      ],
+      "excerpt_masked": "NaN: status zero_output_job_failed; in=13824 out=None missing=None unexplained=None abnormal=0; runs checked 1, abnormal 1; onset 2026-08-05 13:16:11Z; no baseline available; the job failed and wrote nothing, so records are undelivered, not lost"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) PD-611 on 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, from 2026-08-05 08:30:00Z to 2026-08-05 08:30:00Z, 0 duplicate(s), still open. Messages: share of repeats above 10% for 2 hours"
+    },
+    {
+      "id": "EV-ALERT-0002",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "1 alert(s) PD-618 on merchant_push, from 2026-08-05 09:21:00Z to 2026-08-05 09:21:00Z, 0 duplicate(s), still open. Messages: merchant_push exit code 4"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: completeness is 62.21%, target 98.5% (breached)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "0bd4f3 at 2026-08-05 05:27:00Z: Use one key for returns, simpler to read [unknown; location yes, timing yes, size unknown; it touches return_dedupe, where the fault first shows; it was made 43 minutes before the onset at 2026-08-05 06:09:35Z; nothing we have links this change to a number of records]\nLines removed (-) and added (+) by this change:\n-           PARTITION BY r.return_no, r.item_no, r.event_code"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "0bd201 at 2026-08-04 13:33:00Z: Round only once in the refund unit test [cleared; location no, timing unknown, size unknown; it touches refund_calc, which is not return_dedupe or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "16 components from lineage data; fault first shows at return_dedupe; upstream ['returns_raw', 'returns_intake', 'return_desks']; downstream 12: ['returns_unique', 'reason_tagger', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999', 'returns_tagged', 'merchant_outbox', 'refund_calc', 'merchant_push', '\\u202e\\x00x', '2026-13-45T99:99:99Z', 'NaN', 'refunds_due']"
+    },
+    {
+      "id": "EV-OTHERFAULT-0001",
+      "kind": "OTHERFAULT",
+      "source": "NaN",
+      "path": "runs.jsonl",
+      "lines": null,
+      "excerpt_masked": "NaN, failed with no output. Its own cause: not established. Check it apart from the first fault"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

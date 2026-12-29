@@ -1,0 +1,8 @@
+2026-10-19T05:13:13Z INFO returns_intake: load_date=2026-10-19 source rows 11093
+2026-10-19T05:14:32Z INFO returns_intake: target rows 11093
+2026-10-20T05:21:35Z INFO returns_intake: load_date=2026-10-20 source rows 8835
+2026-10-20T05:23:05Z INFO returns_intake: target rows 8835
+2026-10-21T05:15:18Z INFO returns_intake: load_date=2026-10-21 source rows 8878
+2026-10-21T05:16:21Z INFO returns_intake: target rows 8878
+2026-10-22T05:10:58Z INFO returns_intake: load_date=2026-10-22 source rows 8795
+2026-10-22T05:12:21Z INFO returns_intake: target rows 8795

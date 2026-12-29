@@ -1,0 +1,3 @@
+{"id": "k2f07", "ts": "2026-08-03T13:10:00Z", "type": "commit", "author": "Emil Haas", "component": "latest_weight", "files": ["sql/latest_weight.sql"], "summary": "Add a comment about ties"}
+{"id": "k31e8", "ts": "2026-08-05T07:35:00Z", "type": "config", "author": "Petra Lang", "component": "weight_guard", "files": ["guard/limits.toml"], "summary": "Write the limits in kg with one decimal", "diff_path": "repo_snapshot/changes/k31e8.diff"}
+{"id": "k320c", "ts": "2026-08-05T10:50:00Z", "type": "commit", "author": "Emil Haas", "component": "load_plan_feed", "files": ["feed/columns.txt"], "summary": "Column order as the dock tablets want it"}

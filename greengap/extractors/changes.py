@@ -75,6 +75,7 @@ def fit_changes(bundle, graph, ledger, errors, fault, window, config, metrics=()
                 "explained_records": explained,
                 "explains_unlogged": explained if not logged else 0,
                 "link": _measured_link(measured, fit)
+                or _own_metric_link(bundle, change, places, metrics, graph, fit)
                 or _setting_link(bundle, change, errors, fault, fit, config)
                 or _link(bundle, change, places, ledger, fault, fit, config, resource),
                 "text": texts[i],
@@ -168,6 +169,23 @@ def _measured(text, others, component, graph, metrics, config):
         ),
         None,
     )
+
+
+def _own_metric_link(bundle, change, places, metrics, graph, fit):
+    """A number that this change edited, such as maxReplicas, and the metric of the same name and place that then left
+    its range. It is only read from edited lines that hold a number."""
+    if fit["location"] != "yes" or fit["timing"] == "no":
+        return None
+    edited = [x for x in change_lines(bundle, change.get("diff_path")) if re.search(r"\d", x) and not COMMENT.match(x)]
+    for m in metrics:
+        if m["status"] == "outside" and graph.find(m["component"]) in places:
+            for name in re.findall(r"[a-z]{6,}", m["metric"].lower()):
+                if name not in ("latency", "records", "seconds", "count") and any(name in x.lower() for x in edited):
+                    return (
+                        f"it edits a number of {name}, and the metric {m['metric']} of {m['component']} left its usual "
+                        f"range; the amount is not proven"
+                    )
+    return None
 
 
 def _measured_link(metric, fit):

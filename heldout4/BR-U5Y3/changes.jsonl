@@ -1,0 +1,5 @@
+{"id": "t113", "ts": "2026-07-01T09:40:00Z", "type": "deploy", "author": "Henrik Aas", "component": "container_eta", "files": [], "summary": "Release train 113"}
+{"id": "88d1", "ts": "2026-07-08T09:40:00Z", "type": "deploy", "author": "Henrik Aas", "component": "leg_merger", "files": [], "summary": "Release train 114: stream library 5.1 to 6.0"}
+{"id": "88d2", "ts": "2026-07-08T09:40:00Z", "type": "deploy", "author": "Mona Raad", "component": "leg_merger", "files": [], "summary": "Release train 114: new merge key settings"}
+{"id": "88d3", "ts": "2026-07-08T09:40:00Z", "type": "deploy", "author": "Ivar Lund", "component": "leg_merger", "files": [], "summary": "Release train 114: rewritten leg matcher"}
+{"id": "88f0", "ts": "2026-07-08T16:35:00Z", "type": "deploy", "author": "Henrik Aas", "component": "leg_merger", "files": [], "summary": "Release train 114 rolled back as a whole"}

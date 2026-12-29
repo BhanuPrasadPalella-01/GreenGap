@@ -1,0 +1,1 @@
+{"id": "VG-208", "ts": "2026-04-27T08:10:00Z", "source": "volume-guard", "name": "volume below forecast", "severity": "medium", "component": "counter_sales_sync", "message": "74% to 80% below forecast for 4 hours, forecast model: same hour of past weeks", "status": "open"}

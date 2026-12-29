@@ -1,0 +1,11 @@
+--- a/helm/values-prod.yaml
++++ b/helm/values-prod.yaml
+@@ -4,7 +4,7 @@
+   memory: 4Gi
+   autoscaling:
+     minReplicas: 2
+-    maxReplicas: 14
++    maxReplicas: 2
+ stopDetector:
+   image: stop-detector:3.9
+   cpu: "1"

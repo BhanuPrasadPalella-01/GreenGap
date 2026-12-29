@@ -1,0 +1,22 @@
+{
+  "incident_id": "BR-V6H1",
+  "signal": {
+    "type": "latency",
+    "source": "slo-board",
+    "message": "Clearance status is 10 to 30 minutes late for import parcels",
+    "ts": "2026-09-15T10:30:00Z"
+  },
+  "window": {
+    "start": "2026-09-15T07:15:00Z",
+    "end": "2026-09-15T10:30:00Z"
+  },
+  "business": {
+    "unit": "customs_messages",
+    "sla": {
+      "p95_latency_minutes": 5
+    },
+    "criticality": {
+      "clearance_state_bt": "high"
+    }
+  }
+}

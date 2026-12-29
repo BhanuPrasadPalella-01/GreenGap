@@ -1,0 +1,8 @@
+2026-10-19T05:49:21Z INFO refund_matcher: load_date=2026-10-19 source rows 11002
+2026-10-19T05:50:16Z INFO refund_matcher: target rows 9733
+2026-10-20T06:00:35Z INFO refund_matcher: load_date=2026-10-20 source rows 8779
+2026-10-20T06:01:57Z INFO refund_matcher: target rows 7881
+2026-10-21T05:57:07Z INFO refund_matcher: load_date=2026-10-21 source rows 8811
+2026-10-21T05:58:13Z INFO refund_matcher: target rows 7967
+2026-10-22T05:43:08Z INFO refund_matcher: load_date=2026-10-22 source rows 3339
+2026-10-22T05:43:48Z INFO refund_matcher: target rows 2978

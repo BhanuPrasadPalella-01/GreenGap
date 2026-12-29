@@ -24,7 +24,8 @@
 | Second held-out set | 12 | 63 | 55 | 324,215 | 29,724 | 52.5 |
 | Second held-out set without a model | 12 | 0 | 0 | 0 | 0 | 0.1 |
 | Third held-out set without a model | 18 | 0 | 0 | 0 | 0 | 0.1 |
-| **Total** | 187 | 556 | 664 | 2,697,275 | 242,848 | 420.5 |
+| Fourth held-out set, rules first and model for open changes | 18 | 2 | 0 | 1,106 | 192 | 0.3 |
+| **Total** | 205 | 558 | 664 | 2,698,381 | 243,040 | 420.8 |
 
 Copies are counted once. The replayed packages in `out/updated/` used no new tokens. Test runs during development were not kept, so they are missing from this table. So is a fourth interrupted run, which was cut off before it wrote its usage. Minutes are the running time of the agent. They leave out the breaks between incidents and any time the machine was asleep.
 

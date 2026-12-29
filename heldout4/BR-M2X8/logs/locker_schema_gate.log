@@ -1,0 +1,60 @@
+{"time": "2026-05-12T08:03:02Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 3130}
+{"time": "2026-05-12T08:03:36Z", "lvl": "info", "svc": "locker_schema_gate", "event": "rejects", "count": 10, "top_reason": "opened_at missing"}
+{"time": "2026-05-12T08:04:10Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 3120}
+{"time": "2026-05-12T08:18:04Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 3244}
+{"time": "2026-05-12T08:18:37Z", "lvl": "info", "svc": "locker_schema_gate", "event": "rejects", "count": 9, "top_reason": "opened_at missing"}
+{"time": "2026-05-12T08:19:10Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 3235}
+{"time": "2026-05-12T08:32:02Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 3276}
+{"time": "2026-05-12T08:32:43Z", "lvl": "info", "svc": "locker_schema_gate", "event": "rejects", "count": 9, "top_reason": "opened_at missing"}
+{"time": "2026-05-12T08:33:24Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 3267}
+{"time": "2026-05-12T08:48:08Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 3398}
+{"time": "2026-05-12T08:48:44Z", "lvl": "info", "svc": "locker_schema_gate", "event": "rejects", "count": 10, "top_reason": "opened_at missing"}
+{"time": "2026-05-12T08:49:20Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 3388}
+{"time": "2026-05-12T09:02:55Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 3435}
+{"time": "2026-05-12T09:03:45Z", "lvl": "info", "svc": "locker_schema_gate", "event": "rejects", "count": 11, "top_reason": "opened_at missing"}
+{"time": "2026-05-12T09:04:35Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 3424}
+{"time": "2026-05-12T09:17:06Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 3479}
+{"time": "2026-05-12T09:18:00Z", "lvl": "info", "svc": "locker_schema_gate", "event": "rejects", "count": 9, "top_reason": "opened_at missing"}
+{"time": "2026-05-12T09:18:54Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 3470}
+{"time": "2026-05-12T09:32:04Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 3645}
+{"time": "2026-05-12T09:32:48Z", "lvl": "info", "svc": "locker_schema_gate", "event": "rejects", "count": 9, "top_reason": "opened_at missing"}
+{"time": "2026-05-12T09:33:32Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 3636}
+{"time": "2026-05-12T09:47:20Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 3665}
+{"time": "2026-05-12T09:48:01Z", "lvl": "info", "svc": "locker_schema_gate", "event": "rejects", "count": 12, "top_reason": "opened_at missing"}
+{"time": "2026-05-12T09:48:42Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 3653}
+{"time": "2026-05-12T10:02:31Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 3761}
+{"time": "2026-05-12T10:03:19Z", "lvl": "warn", "svc": "locker_schema_gate", "event": "rejects", "count": 882, "top_reason": "compartment: expected string, got object", "sample": {"locker": "BRN-299", "schema": "4.0", "compartment": {"bank": "C", "number": 29}}}
+{"time": "2026-05-12T10:04:06Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 2879}
+{"time": "2026-05-12T10:17:34Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 3880}
+{"time": "2026-05-12T10:18:22Z", "lvl": "warn", "svc": "locker_schema_gate", "event": "rejects", "count": 1273, "top_reason": "compartment: expected string, got object", "sample": {"locker": "BRN-464", "schema": "4.0", "compartment": {"bank": "C", "number": 24}}}
+{"time": "2026-05-12T10:19:09Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 2607}
+{"time": "2026-05-12T10:32:10Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 3982}
+{"time": "2026-05-12T10:32:32Z", "lvl": "warn", "svc": "locker_schema_gate", "event": "rejects", "count": 1635, "top_reason": "compartment: expected string, got object", "sample": {"locker": "BRN-385", "schema": "4.0", "compartment": {"bank": "C", "number": 23}}}
+{"time": "2026-05-12T10:32:55Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 2347}
+{"time": "2026-05-12T10:47:13Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 4043}
+{"time": "2026-05-12T10:47:42Z", "lvl": "warn", "svc": "locker_schema_gate", "event": "rejects", "count": 2004, "top_reason": "compartment: expected string, got object", "sample": {"locker": "BRN-175", "schema": "4.0", "compartment": {"bank": "C", "number": 15}}}
+{"time": "2026-05-12T10:48:10Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 2039}
+{"time": "2026-05-12T11:02:33Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 4104}
+{"time": "2026-05-12T11:03:10Z", "lvl": "warn", "svc": "locker_schema_gate", "event": "rejects", "count": 2507, "top_reason": "compartment: expected string, got object", "sample": {"locker": "BRN-432", "schema": "4.0", "compartment": {"bank": "C", "number": 12}}}
+{"time": "2026-05-12T11:03:48Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 1597}
+{"time": "2026-05-12T11:17:04Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 4124}
+{"time": "2026-05-12T11:17:56Z", "lvl": "warn", "svc": "locker_schema_gate", "event": "rejects", "count": 2864, "top_reason": "compartment: expected string, got object", "sample": {"locker": "BRN-330", "schema": "4.0", "compartment": {"bank": "C", "number": 32}}}
+{"time": "2026-05-12T11:18:48Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 1260}
+{"time": "2026-05-12T11:31:42Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 4236}
+{"time": "2026-05-12T11:32:16Z", "lvl": "warn", "svc": "locker_schema_gate", "event": "rejects", "count": 2990, "top_reason": "compartment: expected string, got object", "sample": {"locker": "BRN-469", "schema": "4.0", "compartment": {"bank": "C", "number": 12}}}
+{"time": "2026-05-12T11:32:50Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 1246}
+{"time": "2026-05-12T11:47:46Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 4293}
+{"time": "2026-05-12T11:48:20Z", "lvl": "warn", "svc": "locker_schema_gate", "event": "rejects", "count": 2966, "top_reason": "compartment: expected string, got object", "sample": {"locker": "BRN-235", "schema": "4.0", "compartment": {"bank": "C", "number": 21}}}
+{"time": "2026-05-12T11:48:54Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 1327}
+{"time": "2026-05-12T12:02:25Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 4244}
+{"time": "2026-05-12T12:03:13Z", "lvl": "warn", "svc": "locker_schema_gate", "event": "rejects", "count": 3094, "top_reason": "compartment: expected string, got object", "sample": {"locker": "BRN-307", "schema": "4.0", "compartment": {"bank": "C", "number": 20}}}
+{"time": "2026-05-12T12:04:01Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 1150}
+{"time": "2026-05-12T12:17:30Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 4268}
+{"time": "2026-05-12T12:18:06Z", "lvl": "warn", "svc": "locker_schema_gate", "event": "rejects", "count": 3118, "top_reason": "compartment: expected string, got object", "sample": {"locker": "BRN-465", "schema": "4.0", "compartment": {"bank": "C", "number": 17}}}
+{"time": "2026-05-12T12:18:42Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 1150}
+{"time": "2026-05-12T12:32:29Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 4445}
+{"time": "2026-05-12T12:32:50Z", "lvl": "warn", "svc": "locker_schema_gate", "event": "rejects", "count": 3245, "top_reason": "compartment: expected string, got object", "sample": {"locker": "BRN-260", "schema": "4.0", "compartment": {"bank": "C", "number": 1}}}
+{"time": "2026-05-12T12:33:12Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 1200}
+{"time": "2026-05-12T12:47:55Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_open", "rows": 4482}
+{"time": "2026-05-12T12:48:25Z", "lvl": "warn", "svc": "locker_schema_gate", "event": "rejects", "count": 3175, "top_reason": "compartment: expected string, got object", "sample": {"locker": "BRN-403", "schema": "4.0", "compartment": {"bank": "C", "number": 3}}}
+{"time": "2026-05-12T12:48:55Z", "lvl": "info", "svc": "locker_schema_gate", "event": "batch_close", "rows_out": 1307}

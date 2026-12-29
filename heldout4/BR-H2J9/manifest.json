@@ -1,0 +1,23 @@
+{
+  "incident_id": "BR-H2J9",
+  "signal": {
+    "type": "complaint",
+    "source": "depot-chat",
+    "message": "Depots miss about a quarter of their tours, and since the afternoon the boards do not refresh at all",
+    "ts": "2026-01-21T18:30:00Z"
+  },
+  "window": {
+    "start": "2026-01-21T10:00:00Z",
+    "end": "2026-01-21T18:30:00Z"
+  },
+  "business": {
+    "unit": "tours",
+    "sla": {
+      "completeness_pct": 99.0,
+      "freshness_minutes": 75
+    },
+    "criticality": {
+      "depot_boards": "high"
+    }
+  }
+}

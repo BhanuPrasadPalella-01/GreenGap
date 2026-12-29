@@ -1,0 +1,3 @@
+{"id": "4e71c55", "ts": "2026-01-19T11:00:00Z", "type": "commit", "author": "Andrzej Wrona", "component": "stop_sequencer", "files": ["seq/README.md"], "summary": "Explain the sequence numbers"}
+{"id": "4e8d07b", "ts": "2026-01-21T09:28:00Z", "type": "commit", "author": "Clara Nunes", "component": "tour_filter", "files": ["sql/tour_filter.sql"], "summary": "Drop a needless function call in the state filter", "diff_path": "repo_snapshot/changes/4e8d07b.diff"}
+{"id": "CHG-3390", "ts": "2026-01-21T13:20:00Z", "type": "infra", "author": "Piet Vos", "component": "depot_board_publish", "files": ["k8s/depot-board-publish.yaml"], "summary": "Right-size batch pods", "diff_path": "repo_snapshot/changes/CHG-3390.diff"}

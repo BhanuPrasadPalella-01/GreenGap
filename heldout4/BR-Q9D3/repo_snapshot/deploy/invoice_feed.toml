@@ -1,0 +1,4 @@
+[invoice_feed]
+source = "charges_final"
+chunk_rows = 2500
+retry = 2

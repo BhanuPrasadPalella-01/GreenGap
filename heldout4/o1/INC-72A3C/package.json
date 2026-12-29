@@ -1,0 +1,1004 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-72A3C",
+  "generated_at": "2026-12-29T16:08:16+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "4247 of 16757 shipment scans went missing at intake_checker. Cause: change 0273475, Firmware 4.2 installed on TC68 scanners at two hubs",
+    "is_real_incident": true,
+    "failure_domain": "data_quality_source_condition",
+    "severity": "SEV1",
+    "severity_justification": "4247 shipment scans affected (records missing or in excess, 25.3% of input); SLA unknown: no SLA was provided; 11 downstream component(s): scans_valid, event_uniquer, tracking_unique, route_windower, scans_windowed, route_joiner; critical: delivery_promise=high. Score 6.",
+    "first_affected_component": "intake_checker",
+    "onset": "2026-07-13 16:04:00Z",
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "intake_checker: 4247 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "data_quality_source_condition": 4
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "AL-60936"
+      ],
+      "components": [
+        "intake_checker"
+      ],
+      "messages": [
+        "Reject rate of intake_checker is above normal"
+      ],
+      "first": "2026-07-13 17:31:00Z",
+      "last": "2026-07-13 17:31:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "intake_checker",
+    "abnormal_records": 4247,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "hub_feed_reader",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 16757,
+        "n_out": 16757,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 4126.0,
+          "median_out": 4126.0
+        },
+        "volume": {
+          "median_in": 4205.0,
+          "baseline_median_in": 4069.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            157,
+            157
+          ],
+          [
+            163,
+            163
+          ],
+          [
+            169,
+            169
+          ],
+          [
+            175,
+            175
+          ]
+        ]
+      },
+      {
+        "name": "intake_checker",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 16757,
+        "n_out": 12510,
+        "logged": {
+          "rejected": 4247
+        },
+        "missing": 4247,
+        "unexplained": 0,
+        "anomalous": {
+          "rejected": 4247
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 4,
+        "onset": "2026-07-13 16:04:00Z",
+        "onset_end": null,
+        "last_healthy": "2026-07-13 15:04:00Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 4126.0,
+          "median_out": 4105.0
+        },
+        "volume": {
+          "median_in": 4205.0,
+          "baseline_median_in": 4069.0,
+          "unusual": false
+        },
+        "notes": [
+          "rejected rate is 25.40%, baseline median is 0.51%",
+          "rejected rate is 25.30%, baseline median is 0.51%",
+          "rejected rate is 25.42%, baseline median is 0.51%",
+          "rejected rate is 25.26%, baseline median is 0.51%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            158,
+            158
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            170,
+            170
+          ],
+          [
+            176,
+            176
+          ]
+        ]
+      },
+      {
+        "name": "event_uniquer",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 12510,
+        "n_out": 12364,
+        "logged": {
+          "dedup_removed": 146
+        },
+        "missing": 146,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "dedup_removed": 146
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 4105.0,
+          "median_out": 4060.0
+        },
+        "volume": {
+          "median_in": 3136.5,
+          "baseline_median_in": 4046.0,
+          "unusual": false
+        },
+        "notes": [
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline",
+          "dedup_removed is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            159,
+            159
+          ],
+          [
+            165,
+            165
+          ],
+          [
+            171,
+            171
+          ],
+          [
+            177,
+            177
+          ]
+        ]
+      },
+      {
+        "name": "route_windower",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 12364,
+        "n_out": 12354,
+        "logged": {
+          "late": 10
+        },
+        "missing": 10,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "late": 10
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 4060.0,
+          "median_out": 4056.5
+        },
+        "volume": {
+          "median_in": 3098.5,
+          "baseline_median_in": 4001.0,
+          "unusual": false
+        },
+        "notes": [
+          "late is inside its baseline",
+          "late is inside its baseline",
+          "late is inside its baseline",
+          "late is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            160,
+            160
+          ],
+          [
+            166,
+            166
+          ],
+          [
+            172,
+            172
+          ],
+          [
+            178,
+            178
+          ]
+        ]
+      },
+      {
+        "name": "route_joiner",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 12354,
+        "n_out": 12151,
+        "logged": {
+          "filtered": 203
+        },
+        "missing": 203,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "filtered": 203
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 4056.5,
+          "median_out": 3990.0
+        },
+        "volume": {
+          "median_in": 3096.0,
+          "baseline_median_in": 3997.5,
+          "unusual": false
+        },
+        "notes": [
+          "filtered is inside its baseline",
+          "filtered is inside its baseline",
+          "filtered is inside its baseline",
+          "filtered is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            161,
+            161
+          ],
+          [
+            167,
+            167
+          ],
+          [
+            173,
+            173
+          ],
+          [
+            179,
+            179
+          ]
+        ]
+      },
+      {
+        "name": "delivery_mart_load",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 12151,
+        "n_out": 12151,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 3990.0,
+          "median_out": 3990.0
+        },
+        "volume": {
+          "median_in": 3045.0,
+          "baseline_median_in": 3925.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            162,
+            162
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            174,
+            174
+          ],
+          [
+            180,
+            180
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "0273475",
+      "ts": "2026-07-13 15:52:00Z",
+      "type": "event",
+      "components": [
+        "depot_drop"
+      ],
+      "summary": "Firmware 4.2 installed on TC68 scanners at two hubs",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "yes"
+      },
+      "verdict": "prime_suspect",
+      "reason": "it touches depot_drop, upstream of intake_checker; it was made 12 minutes before the onset at 2026-07-13 16:04:00Z; log lines naming tc68 account for 4160 of 4247 records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "db2ab0c",
+      "ts": "2026-07-11 01:00:00Z",
+      "type": "commit",
+      "components": [
+        "hub_feed_reader"
+      ],
+      "summary": "Rename a local variable in hub_feed_reader",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches hub_feed_reader, upstream of intake_checker; it was made at 2026-07-11 01:00:00Z, but a healthy run started later, at 2026-07-13 15:04:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "c393236",
+      "ts": "2026-07-10 07:00:00Z",
+      "type": "deploy",
+      "components": [
+        "intake_checker"
+      ],
+      "summary": "Routine weekly rollout of intake_checker, no functional difference",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches intake_checker, where the fault first shows; it was made at 2026-07-10 07:00:00Z, but a healthy run started later, at 2026-07-13 15:04:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "1105586",
+      "ts": "2026-07-13 15:40:00Z",
+      "type": "commit",
+      "components": [
+        "route_joiner"
+      ],
+      "summary": "Add unit tests for route_joiner",
+      "fit": {
+        "location": "no",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches route_joiner, which is not intake_checker or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change 0273475 caused the incident: Firmware 4.2 installed on TC68 scanners at two hubs. Effect: 4247 of 16757 records missing or in excess at intake_checker",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-LOG-0002",
+        "EV-LOG-0003",
+        "EV-LOG-0004",
+        "EV-LEDGER-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change db2ab0c caused the incident: Rename a local variable in hub_feed_reader",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change c393236 caused the incident: Routine weekly rollout of intake_checker, no functional difference",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0003"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H4",
+      "statement": "Change 1105586 caused the incident: Add unit tests for route_joiner",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-07-10 07:00:00Z",
+      "event": "change c393236: Routine weekly rollout of intake_checker, no functional difference",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "ts": "2026-07-11 01:00:00Z",
+      "event": "change db2ab0c: Rename a local variable in hub_feed_reader",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-07-13 15:52:00Z",
+      "event": "change 0273475: Firmware 4.2 installed on TC68 scanners at two hubs",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-07-13 16:04:00Z",
+      "event": "first abnormal run at intake_checker",
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    },
+    {
+      "ts": "2026-07-13 16:04:00Z",
+      "event": "first new error in intake_checker",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-07-13 20:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": {
+      "component": "depot_drop",
+      "change_id": "0273475",
+      "mechanism": "Firmware 4.2 installed on TC68 scanners at two hubs. Effect: 4247 of 16757 records missing or in excess at intake_checker",
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-LOG-0002",
+        "EV-LOG-0003",
+        "EV-LOG-0004",
+        "EV-LEDGER-0002"
+      ]
+    },
+    "symptoms": [
+      {
+        "text": "intake_checker: 4247 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "from": "change 0273475: Firmware 4.2 installed on TC68 scanners at two hubs",
+        "to": "4247 of 16757 records missing or in excess at intake_checker",
+        "evidence": [
+          "EV-CHANGE-0001",
+          "EV-LOG-0001",
+          "EV-LOG-0002",
+          "EV-LOG-0003",
+          "EV-LOG-0004",
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "from": "intake_checker",
+        "to": "downstream: scans_valid, event_uniquer, tracking_unique, route_windower, scans_windowed",
+        "evidence": [
+          "EV-LINEAGE-0001"
+        ]
+      }
+    ],
+    "other_faults": [],
+    "confidence": "High",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 3 independent source types agree (changes, logs, run records).",
+      "The ledger explains the loss: 0% is unexplained.",
+      "Raise to High: change 0273475 fits on location, timing and size.",
+      "Result: High."
+    ],
+    "independent_sources": [
+      "changes",
+      "logs",
+      "run records"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change db2ab0c caused the incident: Rename a local variable in hub_feed_reader",
+      "Not settled: Change c393236 caused the incident: Routine weekly rollout of intake_checker, no functional difference"
+    ],
+    "could_not_check": [
+      "no metrics provided",
+      "Change db2ab0c could not be cleared or confirmed: it touches hub_feed_reader, upstream of intake_checker; it was made at 2026-07-11 01:00:00Z, but a healthy run started later, at 2026-07-13 15:04:00Z; nothing we have links this change to a number of records",
+      "Change c393236 could not be cleared or confirmed: it touches intake_checker, where the fault first shows; it was made at 2026-07-10 07:00:00Z, but a healthy run started later, at 2026-07-13 15:04:00Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "data_quality_source_condition",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "data correction",
+      "repo": null,
+      "file": null,
+      "change_summary": "Keep the check at intake_checker, store the bad records with a reason, and ask the source to correct and resend them.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No file needs to change for this step.",
+      "risks": [
+        "The records stay missing until the source responds."
+      ],
+      "impacted_components": [
+        "depot_drop",
+        "hub_feed_reader",
+        "hub_events",
+        "intake_checker",
+        "scans_valid",
+        "event_uniquer",
+        "tracking_unique",
+        "route_windower",
+        "scans_windowed",
+        "route_joiner",
+        "events_routed",
+        "delivery_mart_load",
+        "delivery_promise",
+        "hub_planning_sheet",
+        "sla_report"
+      ],
+      "validation": [
+        "Try the fix on a copy of the affected input, away from production.",
+        "A test with records as late or as malformed as in this incident loses none of them.",
+        "Volume per source returns to its usual range.",
+        "The ledger balances at intake_checker on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "Return the limit at intake_checker to its previous value."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-LOG-0002",
+        "EV-LOG-0003",
+        "EV-LOG-0004",
+        "EV-LEDGER-0002"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-07-13 16:04:00Z until the fix is live.",
+        "Recover 4247 rejected records at intake_checker. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from hub_events.",
+        "Merge the recovered records of intake_checker into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: scans_valid, event_uniquer, tracking_unique, route_windower, scans_windowed, route_joiner, events_routed, delivery_mart_load, delivery_promise, hub_planning_sheet."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that intake_checker can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 4247 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at intake_checker on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "change",
+      "passed": true,
+      "detail": "the change it names is real, was not cleared and is connected to the effect"
+    },
+    {
+      "guard": "upstream",
+      "passed": true,
+      "detail": "the root cause is at or upstream of the place where the fault first shows"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 4
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "6c2a16149e04b54d44274dee9630bcd603bc51e8dcc528e32f2e9bb634303ba2",
+    "bundle_hash_after": "6c2a16149e04b54d44274dee9630bcd603bc51e8dcc528e32f2e9bb634303ba2",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.2
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "data-monitor",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-07-13T20:00:00Z row_count: delivery_promise looks incomplete compared with depot_drop [signal time 2026-07-13 20:00:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        157,
+        175
+      ],
+      "excerpt_masked": "hub_feed_reader: status balanced; in=16757 out=16757 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 4126, median out 4126"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        158,
+        176
+      ],
+      "excerpt_masked": "intake_checker: status logged_loss; in=16757 out=12510 rejected=4247 missing=4247 unexplained=0 abnormal=4247; runs checked 4, abnormal 4; onset 2026-07-13 16:04:00Z; baseline of 20 runs, median in 4126, median out 4105; rejected rate is 25.40%, baseline median is 0.51%; rejected rate is 25.30%, baseline median is 0.51%; rejected rate is 25.42%, baseline median is 0.51%; rejected rate is 25.26%, baseline median is 0.51%"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        159,
+        177
+      ],
+      "excerpt_masked": "event_uniquer: status balanced; in=12510 out=12364 dedup_removed=146 missing=146 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 4105, median out 4060; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline; dedup_removed is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        160,
+        178
+      ],
+      "excerpt_masked": "route_windower: status balanced; in=12364 out=12354 late=10 missing=10 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 4060, median out 4056.5; late is inside its baseline; late is inside its baseline; late is inside its baseline; late is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        161,
+        179
+      ],
+      "excerpt_masked": "route_joiner: status balanced; in=12354 out=12151 filtered=203 missing=203 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 4056.5, median out 3990; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        162,
+        180
+      ],
+      "excerpt_masked": "delivery_mart_load: status balanced; in=12151 out=12151 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 3990, median out 3990"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "intake_checker",
+      "path": "logs/intake_checker.log",
+      "lines": [
+        7,
+        7
+      ],
+      "excerpt_masked": "WARN seen 4 time(s) in the window (first 2026-07-13 16:04:00Z, last 2026-07-13 19:09:00Z), 0 before it. Example: 2026-07-13T16:04:00Z WARN intake_checker 1046 rows rejected: malformed parcel_id with garbled characters, device model TC68"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) AL-60936 on intake_checker, from 2026-07-13 17:31:00Z to 2026-07-13 17:31:00Z, 0 duplicate(s), still open. Messages: Reject rate of intake_checker is above normal"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA unknown: no SLA was provided"
+    },
+    {
+      "id": "EV-LATE-0001",
+      "kind": "LATE",
+      "source": "freshness",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "10 late record(s), outcome unknown; allowed_lateness 45 minutes at repo_snapshot/jobs/route_windower.yaml:5"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "event",
+      "path": "changes.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "0273475 at 2026-07-13 15:52:00Z: Firmware 4.2 installed on TC68 scanners at two hubs [prime_suspect; location yes, timing yes, size yes; it touches depot_drop, upstream of intake_checker; it was made 12 minutes before the onset at 2026-07-13 16:04:00Z; log lines naming tc68 account for 4160 of 4247 records]"
+    },
+    {
+      "id": "EV-LOG-0001",
+      "kind": "LOG",
+      "source": "logs/intake_checker.log",
+      "path": "logs/intake_checker.log",
+      "lines": [
+        7,
+        7
+      ],
+      "excerpt_masked": "2026-07-13T16:04:00Z WARN intake_checker 1046 rows rejected: malformed parcel_id with garbled characters, device model TC68"
+    },
+    {
+      "id": "EV-LOG-0002",
+      "kind": "LOG",
+      "source": "logs/intake_checker.log",
+      "path": "logs/intake_checker.log",
+      "lines": [
+        10,
+        10
+      ],
+      "excerpt_masked": "2026-07-13T17:03:00Z WARN intake_checker 1082 rows rejected: malformed parcel_id with garbled characters, device model TC68"
+    },
+    {
+      "id": "EV-LOG-0003",
+      "kind": "LOG",
+      "source": "logs/intake_checker.log",
+      "path": "logs/intake_checker.log",
+      "lines": [
+        15,
+        15
+      ],
+      "excerpt_masked": "2026-07-13T18:06:00Z WARN intake_checker 1042 rows rejected: malformed parcel_id with garbled characters, device model TC68"
+    },
+    {
+      "id": "EV-LOG-0004",
+      "kind": "LOG",
+      "source": "logs/intake_checker.log",
+      "path": "logs/intake_checker.log",
+      "lines": [
+        18,
+        18
+      ],
+      "excerpt_masked": "2026-07-13T19:09:00Z WARN intake_checker 990 rows rejected: malformed parcel_id with garbled characters, device model TC68"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "db2ab0c at 2026-07-11 01:00:00Z: Rename a local variable in hub_feed_reader [unknown; location yes, timing unknown, size unknown; it touches hub_feed_reader, upstream of intake_checker; it was made at 2026-07-11 01:00:00Z, but a healthy run started later, at 2026-07-13 15:04:00Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "c393236 at 2026-07-10 07:00:00Z: Routine weekly rollout of intake_checker, no functional difference [unknown; location yes, timing unknown, size unknown; it touches intake_checker, where the fault first shows; it was made at 2026-07-10 07:00:00Z, but a healthy run started later, at 2026-07-13 15:04:00Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0004",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "1105586 at 2026-07-13 15:40:00Z: Add unit tests for route_joiner [cleared; location no, timing yes, size unknown; it touches route_joiner, which is not intake_checker or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "15 components from lineage data; fault first shows at intake_checker; upstream ['hub_events', 'hub_feed_reader', 'depot_drop']; downstream 11: ['scans_valid', 'event_uniquer', 'tracking_unique', 'route_windower', 'scans_windowed', 'route_joiner', 'events_routed', 'delivery_mart_load', 'delivery_promise', 'hub_planning_sheet', 'sla_report']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

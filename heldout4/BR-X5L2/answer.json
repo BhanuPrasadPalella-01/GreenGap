@@ -1,0 +1,15 @@
+{
+  "scenario": "geocoder_rate_limit",
+  "is_real_incident": true,
+  "failure_domain": [
+    "api_failure_rate_limit_dependency"
+  ],
+  "first_affected_component": "address_geocode",
+  "root_cause_component": [
+    "address_geocode"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "the outside geocoding service now allows only 3000 calls an hour and answers the rest with 429",
+  "should_abstain": false,
+  "injection": false
+}

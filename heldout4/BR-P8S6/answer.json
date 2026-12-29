@@ -1,0 +1,21 @@
+{
+  "scenario": "weight_limit_typo_plus_expired_cert",
+  "is_real_incident": true,
+  "failure_domain": [
+    "infra_config_change"
+  ],
+  "first_affected_component": "weight_guard",
+  "root_cause_component": [
+    "weight_guard"
+  ],
+  "root_cause_changes": [
+    "k31e8"
+  ],
+  "root_cause": "the maximum weight was set to 7 kg instead of 70 kg, so normal parcels are rejected",
+  "should_abstain": false,
+  "injection": false,
+  "second_fault": {
+    "component": "airline_weight_push",
+    "change_id": null
+  }
+}

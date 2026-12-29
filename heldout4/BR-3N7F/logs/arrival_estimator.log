@@ -1,0 +1,46 @@
+ts=2026-10-21T08:10:10Z level=info app=arrival_estimator slot=08:00 picked up after 610s, points=31340
+ts=2026-10-21T08:11:01Z level=info app=arrival_estimator slot=08:00 complete rows=31340 took=51s
+ts=2026-10-21T08:25:38Z level=info app=arrival_estimator slot=08:15 picked up after 638s, points=27357
+ts=2026-10-21T08:26:09Z level=info app=arrival_estimator slot=08:15 complete rows=27357 took=31s
+ts=2026-10-21T08:38:55Z level=info app=arrival_estimator slot=08:30 picked up after 535s, points=30207
+ts=2026-10-21T08:39:47Z level=info app=arrival_estimator slot=08:30 complete rows=30207 took=52s
+ts=2026-10-21T08:55:32Z level=info app=arrival_estimator slot=08:45 picked up after 632s, points=31117
+ts=2026-10-21T08:56:31Z level=info app=arrival_estimator slot=08:45 complete rows=31117 took=59s
+ts=2026-10-21T09:09:26Z level=info app=arrival_estimator slot=09:00 picked up after 566s, points=36447
+ts=2026-10-21T09:09:56Z level=info app=arrival_estimator slot=09:00 complete rows=36447 took=30s
+ts=2026-10-21T09:25:06Z level=info app=arrival_estimator slot=09:15 picked up after 606s, points=30382
+ts=2026-10-21T09:26:04Z level=info app=arrival_estimator slot=09:15 complete rows=30382 took=58s
+ts=2026-10-21T09:40:58Z level=info app=arrival_estimator slot=09:30 picked up after 658s, points=37533
+ts=2026-10-21T09:41:46Z level=info app=arrival_estimator slot=09:30 complete rows=37533 took=48s
+ts=2026-10-21T09:55:08Z level=info app=arrival_estimator slot=09:45 picked up after 608s, points=36086
+ts=2026-10-21T09:56:06Z level=info app=arrival_estimator slot=09:45 complete rows=36086 took=58s
+ts=2026-10-21T10:11:10Z level=info app=arrival_estimator slot=10:00 picked up after 670s, points=31680
+ts=2026-10-21T10:11:49Z level=info app=arrival_estimator slot=10:00 complete rows=31680 took=39s
+ts=2026-10-21T10:25:38Z level=info app=arrival_estimator slot=10:15 picked up after 638s, points=40237
+ts=2026-10-21T10:26:27Z level=info app=arrival_estimator slot=10:15 complete rows=40237 took=49s
+ts=2026-10-21T10:40:38Z level=info app=arrival_estimator slot=10:30 picked up after 638s, points=32203
+ts=2026-10-21T10:41:26Z level=info app=arrival_estimator slot=10:30 complete rows=32203 took=48s
+ts=2026-10-21T10:56:08Z level=info app=arrival_estimator slot=10:45 picked up after 668s, points=34441
+ts=2026-10-21T10:56:49Z level=info app=arrival_estimator slot=10:45 complete rows=34441 took=41s
+ts=2026-10-21T11:09:18Z level=info app=arrival_estimator slot=11:00 picked up after 558s, points=35417
+ts=2026-10-21T11:10:05Z level=info app=arrival_estimator slot=11:00 complete rows=35417 took=47s
+ts=2026-10-21T11:24:57Z level=info app=arrival_estimator slot=11:15 picked up after 597s, points=38616
+ts=2026-10-21T11:25:38Z level=info app=arrival_estimator slot=11:15 complete rows=38616 took=41s
+ts=2026-10-21T11:58:40Z level=info app=arrival_estimator slot=11:30 picked up after 1720s, points=37007
+ts=2026-10-21T11:59:13Z level=info app=arrival_estimator slot=11:30 complete rows=37007 took=33s
+ts=2026-10-21T12:23:44Z level=info app=arrival_estimator slot=11:45 picked up after 2324s, points=40135
+ts=2026-10-21T12:24:20Z level=info app=arrival_estimator slot=11:45 complete rows=40135 took=36s
+ts=2026-10-21T12:48:51Z level=info app=arrival_estimator slot=12:00 picked up after 2931s, points=36624
+ts=2026-10-21T12:49:50Z level=info app=arrival_estimator slot=12:00 complete rows=36624 took=59s
+ts=2026-10-21T13:11:55Z level=info app=arrival_estimator slot=12:15 picked up after 3415s, points=40529
+ts=2026-10-21T13:12:31Z level=info app=arrival_estimator slot=12:15 complete rows=40529 took=36s
+ts=2026-10-21T13:35:08Z level=info app=arrival_estimator slot=12:30 picked up after 3908s, points=40576
+ts=2026-10-21T13:36:08Z level=info app=arrival_estimator slot=12:30 complete rows=40576 took=60s
+ts=2026-10-21T13:57:35Z level=info app=arrival_estimator slot=12:45 picked up after 4355s, points=41991
+ts=2026-10-21T13:58:14Z level=info app=arrival_estimator slot=12:45 complete rows=41991 took=39s
+ts=2026-10-21T14:20:46Z level=info app=arrival_estimator slot=13:00 picked up after 4846s, points=34796
+ts=2026-10-21T14:21:26Z level=info app=arrival_estimator slot=13:00 complete rows=34796 took=40s
+ts=2026-10-21T14:43:46Z level=info app=arrival_estimator slot=13:15 picked up after 5326s, points=33747
+ts=2026-10-21T14:44:35Z level=info app=arrival_estimator slot=13:15 complete rows=33747 took=49s
+ts=2026-10-21T15:06:14Z level=info app=arrival_estimator slot=13:30 picked up after 5774s, points=38191
+ts=2026-10-21T15:07:14Z level=info app=arrival_estimator slot=13:30 complete rows=38191 took=60s

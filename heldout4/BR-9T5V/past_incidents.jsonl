@@ -1,0 +1,2 @@
+{"id": "VG-131", "date": "2025-04-26", "component": "counter_sales_sync", "summary": "Volume 77% below forecast on King's Day, most parcel shops were closed", "resolution": "No fault, volume was normal the next day"}
+{"id": "VG-177", "date": "2025-11-14", "component": "dropoff_validate", "summary": "Rejects after a bad postcode list", "resolution": "Restored the list"}

@@ -1,0 +1,437 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "BR-2G8K",
+  "generated_at": "2026-12-29T16:06:56+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the rules settled it without the model",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "False alarm: every step with counts balances.",
+    "is_real_incident": false,
+    "failure_domain": "none",
+    "severity": "none",
+    "severity_justification": "no impact was found",
+    "first_affected_component": null,
+    "onset": null,
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [],
+    "false_alarm_signs": [
+      {
+        "text": "every step with counts balances",
+        "evidence": [
+          "EV-LEDGER-0001",
+          "EV-LEDGER-0002",
+          "EV-LEDGER-0003"
+        ]
+      }
+    ],
+    "notes": [],
+    "domain_scores": {}
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "balanced",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "stocktake_reader",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 41167,
+        "n_out": 41167,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 14,
+          "median_in": 41266.5,
+          "median_out": 41266.5
+        },
+        "volume": {
+          "median_in": 41167,
+          "baseline_median_in": 41266.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            43,
+            43
+          ]
+        ]
+      },
+      {
+        "name": "cage_balance",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 41167,
+        "n_out": 40733,
+        "logged": {
+          "dedup_removed": 434
+        },
+        "missing": 434,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "dedup_removed": 434
+        },
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 14,
+          "median_in": 41266.5,
+          "median_out": 40911.5
+        },
+        "volume": {
+          "median_in": 41167,
+          "baseline_median_in": 41266.5,
+          "unusual": false
+        },
+        "notes": [
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            44,
+            44
+          ]
+        ]
+      },
+      {
+        "name": "cage_mart_writer",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 40733,
+        "n_out": 40733,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 14,
+          "median_in": 40911.5,
+          "median_out": 40911.5
+        },
+        "volume": {
+          "median_in": 40733,
+          "baseline_median_in": 40911.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            45,
+            45
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "aa10",
+      "ts": "2026-04-01 10:00:00Z",
+      "type": "commit",
+      "components": [
+        "cage_balance"
+      ],
+      "summary": "Notes on lost cages",
+      "fit": {
+        "location": "unknown",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "the location of the fault is not known; it was made 141.5 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "This is a false alarm: every step with counts balances",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-04-07 07:30:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": null,
+    "symptoms": [],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Limit Low: only 1 independent source type supports it (run records).",
+      "Limit Medium: the ledger shows no record loss to measure against, and fewer than three source types agree.",
+      "Result: Low."
+    ],
+    "independent_sources": [
+      "run records"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [],
+    "could_not_check": [
+      "no alerts provided",
+      "Change aa10 could not be cleared or confirmed: the location of the fault is not known; it was made 141.5 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "none",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "waiting",
+      "repo": null,
+      "file": null,
+      "change_summary": "Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No file needs to change for this step.",
+      "risks": [
+        "If the triage is wrong, a real problem stays open. Check the signs it lists before you close the alert."
+      ],
+      "impacted_components": [],
+      "validation": [
+        "The next runs stay within their usual range."
+      ],
+      "rollback": [
+        "Reopen the alert. Nothing was changed, so nothing needs to be undone."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": false,
+      "plan": [
+        "Nothing to recover. The evidence shows no unintended loss of records."
+      ],
+      "risks": [
+        "None, because no data changes."
+      ],
+      "validation": [
+        "The source and destination counts still match."
+      ],
+      "rollback": [
+        "None needed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 1
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "7c1db920a97bf1eba39a0071f436424df62e69704756aabcae37549b045d5f1b",
+    "bundle_hash_after": "7c1db920a97bf1eba39a0071f436424df62e69704756aabcae37549b045d5f1b",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.0
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "warehouse-check",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-04-07T07:30:00Z row_count: cage_mart does not match the cage balance for 6 April [signal time 2026-04-07 07:30:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        43,
+        43
+      ],
+      "excerpt_masked": "stocktake_reader: status balanced; in=41167 out=41167 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 14 runs, median in 41266.5, median out 41266.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        44,
+        44
+      ],
+      "excerpt_masked": "cage_balance: status balanced; in=41167 out=40733 dedup_removed=434 missing=434 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 14 runs, median in 41266.5, median out 40911.5; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        45,
+        45
+      ],
+      "excerpt_masked": "cage_mart_writer: status balanced; in=40733 out=40733 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 14 runs, median in 40911.5, median out 40911.5"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "cage_mart",
+      "path": "metrics.csv",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "cage_mart row_count: latest value 28920 over 2 point(s), no baseline available"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: completeness is 100.00%, target 99% (met)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "aa10 at 2026-04-01 10:00:00Z: Notes on lost cages [unknown; location unknown, timing unknown, size unknown; the location of the fault is not known; it was made 141.5 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "8 components from lineage data; fault first shows at unknown; upstream none; downstream 0: none"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

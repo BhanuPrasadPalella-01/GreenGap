@@ -1,0 +1,44 @@
+{
+  "edges": [
+    [
+      "tour_plan",
+      "roster_loader"
+    ],
+    [
+      "driver_roster",
+      "roster_loader"
+    ],
+    [
+      "roster_loader",
+      "tours_raw"
+    ],
+    [
+      "tours_raw",
+      "tour_filter"
+    ],
+    [
+      "tour_filter",
+      "tours_active"
+    ],
+    [
+      "tours_active",
+      "stop_sequencer"
+    ],
+    [
+      "stop_sequencer",
+      "tour_stops"
+    ],
+    [
+      "tour_stops",
+      "depot_board_publish"
+    ],
+    [
+      "depot_board_publish",
+      "depot_boards"
+    ],
+    [
+      "depot_boards",
+      "depot_screens"
+    ]
+  ]
+}

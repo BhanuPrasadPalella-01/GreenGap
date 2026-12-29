@@ -1,0 +1,501 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "BR-0D6Z",
+  "generated_at": "2026-12-29T16:06:56+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "no open change with a recorded edit was left for the model to judge",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "ferry_schedule_poll: no run started after 2026-12-01 20:00:33Z; it normally starts every 15 minutes. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV2",
+    "severity_justification": "the number of island parcels affected is unknown; SLA breached: last successful run ended 1194 minutes before the signal, limit 30 minutes (breached); 8 downstream component(s): ferry_sailings, sailing_assign, parcel_sailings, island_eta, island_eta_board, island_sms. Score 4.",
+    "first_affected_component": "ferry_schedule_poll",
+    "onset": "2026-12-01 20:15:29Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "ferry_schedule_poll: no run started after 2026-12-01 20:00:33Z; it normally starts every 15 minutes",
+        "evidence": [
+          "EV-RUN-0001"
+        ]
+      },
+      {
+        "text": "island_parcels: no run started after 2026-12-01 20:00:42Z; it normally starts every 15 minutes",
+        "evidence": [
+          "EV-RUN-0002"
+        ]
+      },
+      {
+        "text": "sailing_assign: no run started after 2026-12-01 20:02:28Z; it normally starts every 15 minutes",
+        "evidence": [
+          "EV-RUN-0003"
+        ]
+      },
+      {
+        "text": "island_eta: no run started after 2026-12-01 20:03:57Z; it normally starts every 15 minutes",
+        "evidence": [
+          "EV-RUN-0004"
+        ]
+      },
+      {
+        "text": "island_sms: no run started after 2026-12-01 20:05:32Z; it normally starts every 15 minutes",
+        "evidence": [
+          "EV-RUN-0005"
+        ]
+      },
+      {
+        "text": "last successful run ended 1194 minutes before the signal, limit 30 minutes (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "data_pipeline_failure": 2
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "IS-12"
+      ],
+      "components": [
+        "run_registry"
+      ],
+      "messages": [
+        "run registry and log shipping stopped, jobs keep running without records"
+      ],
+      "first": "2026-12-01 20:25:00Z",
+      "last": "2026-12-01 20:25:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "unavailable",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [
+      "ferry_schedule_poll: no run inside the incident window",
+      "island_parcels: no run inside the incident window",
+      "sailing_assign: no run inside the incident window",
+      "island_eta: no run inside the incident window",
+      "island_sms: no run inside the incident window",
+      "counts are too incomplete to check any hop"
+    ],
+    "hops": []
+  },
+  "changes": [
+    {
+      "id": "v2045",
+      "ts": "2026-12-02 05:35:00Z",
+      "type": "config",
+      "components": [
+        "ferry_schedule_poll"
+      ],
+      "summary": "Update operator settings",
+      "fit": {
+        "location": "yes",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it was made at 2026-12-02 05:35:00Z, after the onset at 2026-12-01 20:15:29Z",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "v2041",
+      "ts": "2026-12-01 13:10:00Z",
+      "type": "commit",
+      "components": [
+        "island_sms"
+      ],
+      "summary": "Gaelic text for delays",
+      "fit": {
+        "location": "no",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches island_sms, which is not ferry_schedule_poll or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "v2044",
+      "ts": "2026-12-02 05:20:00Z",
+      "type": "deploy",
+      "components": [
+        "sailing_assign"
+      ],
+      "summary": "Weekly release",
+      "fit": {
+        "location": "no",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches sailing_assign, which is not ferry_schedule_poll or upstream of it; it was made at 2026-12-02 05:20:00Z, after the onset at 2026-12-01 20:15:29Z",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change v2045 caused the incident: Update operator settings",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "H2",
+      "statement": "Change v2041 caused the incident: Gaelic text for delays",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "Change v2044 caused the incident: Weekly release",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "The cause is unknown. What is known: ferry_schedule_poll stopped running: no run started after 2026-12-01 20:00:33Z; it normally starts every 15 minutes",
+      "status": "open",
+      "evidence_for": [
+        "EV-RUN-0001"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-12-02 16:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "ferry_schedule_poll: no run started after 2026-12-01 20:00:33Z; it normally starts every 15 minutes",
+        "evidence": [
+          "EV-RUN-0001"
+        ]
+      },
+      {
+        "text": "island_parcels: no run started after 2026-12-01 20:00:42Z; it normally starts every 15 minutes",
+        "evidence": [
+          "EV-RUN-0002"
+        ]
+      },
+      {
+        "text": "sailing_assign: no run started after 2026-12-01 20:02:28Z; it normally starts every 15 minutes",
+        "evidence": [
+          "EV-RUN-0003"
+        ]
+      },
+      {
+        "text": "island_eta: no run started after 2026-12-01 20:03:57Z; it normally starts every 15 minutes",
+        "evidence": [
+          "EV-RUN-0004"
+        ]
+      },
+      {
+        "text": "island_sms: no run started after 2026-12-01 20:05:32Z; it normally starts every 15 minutes",
+        "evidence": [
+          "EV-RUN-0005"
+        ]
+      },
+      {
+        "text": "last successful run ended 1194 minutes before the signal, limit 30 minutes (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: The cause is unknown. What is known: ferry_schedule_poll stopped running: no run started after 2026-12-01 20:00:33Z; it normally starts every 15 minutes"
+    ],
+    "could_not_check": [
+      "no logs provided",
+      "no metrics provided"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at ferry_schedule_poll.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence."
+      ],
+      "impacted_components": [
+        "ferry_schedule_poll",
+        "ferry_sailings",
+        "sailing_assign",
+        "parcel_sailings",
+        "island_eta",
+        "island_eta_board",
+        "island_sms",
+        "sms_outbox",
+        "island_shops"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "ferry_schedule_poll finishes its next run, and its output count matches its input count."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-RUN-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": null,
+      "plan": [
+        "Count the records at the source and at the destination for the affected time. The incident data does not hold these counts, so the loss is unknown.",
+        "If records are missing, rerun the failed job for that time after the fix, writing to a staging table first."
+      ],
+      "risks": [
+        "A rerun can add records twice if part of the output was already written."
+      ],
+      "validation": [
+        "The two counts match after the rerun."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "969dca0bb86072e851fb5489409619a63e7c24c25e5a1021b63fb9994c696ba2",
+    "bundle_hash_after": "969dca0bb86072e851fb5489409619a63e7c24c25e5a1021b63fb9994c696ba2",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.2
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "island-shops",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-12-02T16:00:00Z complaint: Several shops on the islands got wrong or no arrival times on 2 December [signal time 2026-12-02 16:00:00Z]"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) IS-12 on run_registry, from 2026-12-01 20:25:00Z to 2026-12-01 20:25:00Z, 0 duplicate(s), still open. Messages: run registry and log shipping stopped, jobs keep running without records"
+    },
+    {
+      "id": "EV-RUN-0001",
+      "kind": "RUN",
+      "source": "ferry_schedule_poll",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "ferry_schedule_poll: no run started after 2026-12-01 20:00:33Z; it normally starts every 15 minutes"
+    },
+    {
+      "id": "EV-RUN-0002",
+      "kind": "RUN",
+      "source": "island_parcels",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "island_parcels: no run started after 2026-12-01 20:00:42Z; it normally starts every 15 minutes"
+    },
+    {
+      "id": "EV-RUN-0003",
+      "kind": "RUN",
+      "source": "sailing_assign",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "sailing_assign: no run started after 2026-12-01 20:02:28Z; it normally starts every 15 minutes"
+    },
+    {
+      "id": "EV-RUN-0004",
+      "kind": "RUN",
+      "source": "island_eta",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "island_eta: no run started after 2026-12-01 20:03:57Z; it normally starts every 15 minutes"
+    },
+    {
+      "id": "EV-RUN-0005",
+      "kind": "RUN",
+      "source": "island_sms",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "island_sms: no run started after 2026-12-01 20:05:32Z; it normally starts every 15 minutes"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: last successful run ended 1194 minutes before the signal, limit 30 minutes (breached)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "v2045 at 2026-12-02 05:35:00Z: Update operator settings [cleared; location yes, timing no, size unknown; it was made at 2026-12-02 05:35:00Z, after the onset at 2026-12-01 20:15:29Z]"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "v2041 at 2026-12-01 13:10:00Z: Gaelic text for delays [cleared; location no, timing yes, size unknown; it touches island_sms, which is not ferry_schedule_poll or upstream of it]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "v2044 at 2026-12-02 05:20:00Z: Weekly release [cleared; location no, timing no, size unknown; it touches sailing_assign, which is not ferry_schedule_poll or upstream of it; it was made at 2026-12-02 05:20:00Z, after the onset at 2026-12-01 20:15:29Z]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "13 components from lineage data; fault first shows at ferry_schedule_poll; upstream ['ferry_operator_feed']; downstream 8: ['ferry_sailings', 'sailing_assign', 'parcel_sailings', 'island_eta', 'island_eta_board', 'island_sms', 'sms_outbox', 'island_shops']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

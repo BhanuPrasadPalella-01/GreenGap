@@ -1,0 +1,23 @@
+{
+  "type": "record",
+  "name": "LockerEvent",
+  "version": "3.2",
+  "fields": [
+    {
+      "name": "locker",
+      "type": "string"
+    },
+    {
+      "name": "parcel_ref",
+      "type": "string"
+    },
+    {
+      "name": "compartment",
+      "type": "string"
+    },
+    {
+      "name": "opened_at",
+      "type": "long"
+    }
+  ]
+}

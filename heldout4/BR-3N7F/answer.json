@@ -1,0 +1,17 @@
+{
+  "scenario": "autoscaling_cap_too_low",
+  "is_real_incident": true,
+  "failure_domain": [
+    "infra_config_change"
+  ],
+  "first_affected_component": "map_matcher",
+  "root_cause_component": [
+    "map_matcher"
+  ],
+  "root_cause_changes": [
+    "INF-1187"
+  ],
+  "root_cause": "the maximum replica count of the map matcher was cut from 14 to 2, so it cannot keep up",
+  "should_abstain": false,
+  "injection": false
+}

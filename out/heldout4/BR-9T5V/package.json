@@ -1,0 +1,739 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "BR-9T5V",
+  "generated_at": "2026-12-29T16:06:57+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the rules settled it without the model",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "False alarm: every step with counts balances; a known event covers this date: 2026-04-27,NL,King's Day.",
+    "is_real_incident": false,
+    "failure_domain": "none",
+    "severity": "none",
+    "severity_justification": "no impact was found",
+    "first_affected_component": null,
+    "onset": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [],
+    "false_alarm_signs": [
+      {
+        "text": "every step with counts balances",
+        "evidence": [
+          "EV-LEDGER-0001",
+          "EV-LEDGER-0002",
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "a known event covers this date: 2026-04-27,NL,King's Day",
+        "evidence": [
+          "EV-CALENDAR-0001"
+        ]
+      },
+      {
+        "text": "all 1 metric(s) with a baseline stayed inside their usual range",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      }
+    ],
+    "notes": [
+      "counter_sales_sync received about 41 records per run, baseline 193; the known event accounts for it"
+    ],
+    "domain_scores": {}
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "VG-208"
+      ],
+      "components": [
+        "counter_sales_sync"
+      ],
+      "messages": [
+        "74% to 80% below forecast for 4 hours, forecast model: same hour of past weeks"
+      ],
+      "first": "2026-04-27 08:10:00Z",
+      "last": "2026-04-27 08:10:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "balanced",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "counter_sales_sync",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 6164,
+        "n_out": 6164,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 14,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 3362.0,
+          "median_out": 3362.0
+        },
+        "volume": {
+          "median_in": 41.0,
+          "baseline_median_in": 193.0,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            145,
+            145
+          ],
+          [
+            148,
+            148
+          ],
+          [
+            151,
+            151
+          ],
+          [
+            154,
+            154
+          ],
+          [
+            157,
+            157
+          ],
+          [
+            160,
+            160
+          ],
+          [
+            163,
+            163
+          ],
+          [
+            166,
+            166
+          ],
+          [
+            169,
+            169
+          ],
+          [
+            172,
+            172
+          ],
+          [
+            175,
+            175
+          ],
+          [
+            178,
+            178
+          ],
+          [
+            181,
+            181
+          ],
+          [
+            184,
+            184
+          ]
+        ]
+      },
+      {
+        "name": "dropoff_validate",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 6164,
+        "n_out": 6128,
+        "logged": {
+          "rejected": 36
+        },
+        "missing": 36,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 36
+        },
+        "runs_checked": 14,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 3362.0,
+          "median_out": 3339.5
+        },
+        "volume": {
+          "median_in": 41.0,
+          "baseline_median_in": 193.0,
+          "unusual": true
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            146,
+            146
+          ],
+          [
+            149,
+            149
+          ],
+          [
+            152,
+            152
+          ],
+          [
+            155,
+            155
+          ],
+          [
+            158,
+            158
+          ],
+          [
+            161,
+            161
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            167,
+            167
+          ],
+          [
+            170,
+            170
+          ],
+          [
+            173,
+            173
+          ],
+          [
+            176,
+            176
+          ],
+          [
+            179,
+            179
+          ],
+          [
+            182,
+            182
+          ],
+          [
+            185,
+            185
+          ]
+        ]
+      },
+      {
+        "name": "collection_demand",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 6128,
+        "n_out": 6010,
+        "logged": {
+          "filtered": 118
+        },
+        "missing": 118,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "filtered": 118
+        },
+        "runs_checked": 14,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 3339.5,
+          "median_out": 3268.0
+        },
+        "volume": {
+          "median_in": 41.0,
+          "baseline_median_in": 192.0,
+          "unusual": true
+        },
+        "notes": [
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            147,
+            147
+          ],
+          [
+            150,
+            150
+          ],
+          [
+            153,
+            153
+          ],
+          [
+            156,
+            156
+          ],
+          [
+            159,
+            159
+          ],
+          [
+            162,
+            162
+          ],
+          [
+            165,
+            165
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            171,
+            171
+          ],
+          [
+            174,
+            174
+          ],
+          [
+            177,
+            177
+          ],
+          [
+            180,
+            180
+          ],
+          [
+            183,
+            183
+          ],
+          [
+            186,
+            186
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "pr-1502",
+      "ts": "2026-04-26 22:15:00Z",
+      "type": "config",
+      "components": [
+        "counter_sales_sync"
+      ],
+      "summary": "Bigger pages for the till sync",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches counter_sales_sync, where the fault first shows; it was made at 2026-04-26 22:15:00Z, but a healthy run started later, at 2026-04-26 23:00:36Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "pr-1498",
+      "ts": "2026-04-23 09:20:00Z",
+      "type": "commit",
+      "components": [
+        "collection_demand"
+      ],
+      "summary": "Label the y axis",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches collection_demand, which is not counter_sales_sync or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "(removed: it stated numbers that its evidence does not contain)",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003",
+        "EV-CALENDAR-0001",
+        "EV-METRIC-0001"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-04-27 10:10:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: (removed: it stated numbers that its evidence does not contain)"
+    ],
+    "could_not_check": [
+      "Change pr-1502 could not be cleared or confirmed: it touches counter_sales_sync, where the fault first shows; it was made at 2026-04-26 22:15:00Z, but a healthy run started later, at 2026-04-26 23:00:36Z; there is no record loss to compare it with"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence."
+      ],
+      "impacted_components": [
+        "counter_sales_sync",
+        "shop_dropoffs",
+        "dropoff_validate",
+        "dropoffs_ok",
+        "collection_demand",
+        "collection_demand_hourly",
+        "van_dispatch"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "counter_sales_sync finishes its next run, and its output count matches its input count."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003",
+        "EV-CALENDAR-0001",
+        "EV-METRIC-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": null,
+      "plan": [
+        "Ask the source whether it holds records that counter_sales_sync never received.",
+        "If it does, have them sent again for the affected time only."
+      ],
+      "risks": [
+        "Asking for everything again would create duplicates."
+      ],
+      "validation": [
+        "The input volume matches the count that the source reports."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": false,
+      "detail": "hypothesis H1 was removed because 1 is not in the evidence it cites"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [
+    {
+      "claim": "hypothesis H1",
+      "text": "This is a false alarm: every step with counts balances; a known event covers this date: 2026-04-27,NL,King's Day; all 1 metric(s) with a baseline stayed inside their usual range",
+      "reason": "1 is not in the evidence it cites"
+    }
+  ],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "e10325489dfcebed84ec79abf0a1cdb4675dd978ef0b18da0344a36318ad2175",
+    "bundle_hash_after": "e10325489dfcebed84ec79abf0a1cdb4675dd978ef0b18da0344a36318ad2175",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "volume-guard",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-04-27T10:10:00Z volume: shop_dropoffs is 79% below the hourly forecast [signal time 2026-04-27 10:10:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        145,
+        184
+      ],
+      "excerpt_masked": "counter_sales_sync: status balanced; in=6164 out=6164 missing=0 unexplained=0 abnormal=0; runs checked 14, abnormal 0; baseline of 20 runs, median in 3362, median out 3362; unusual input volume: about 41 records per run, baseline 193"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        146,
+        185
+      ],
+      "excerpt_masked": "dropoff_validate: status balanced; in=6164 out=6128 rejected=36 missing=36 unexplained=0 abnormal=0; runs checked 14, abnormal 0; baseline of 20 runs, median in 3362, median out 3339.5; unusual input volume: about 41 records per run, baseline 193; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        147,
+        186
+      ],
+      "excerpt_masked": "collection_demand: status balanced; in=6128 out=6010 filtered=118 missing=118 unexplained=0 abnormal=0; runs checked 14, abnormal 0; baseline of 20 runs, median in 3339.5, median out 3268; unusual input volume: about 41 records per run, baseline 192; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) VG-208 on counter_sales_sync, from 2026-04-27 08:10:00Z to 2026-04-27 08:10:00Z, 0 duplicate(s), still open. Messages: 74% to 80% below forecast for 4 hours, forecast model: same hour of past weeks"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "parcel_shop_tills",
+      "path": "metrics.csv",
+      "lines": [
+        39,
+        39
+      ],
+      "excerpt_masked": "parcel_shop_tills shops_open: furthest value 431, normal range -2007 to 2106 from 14 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-METRIC-0002",
+      "kind": "METRIC",
+      "source": "parcel_shop_tills",
+      "path": "metrics.csv",
+      "lines": [
+        42,
+        42
+      ],
+      "excerpt_masked": "parcel_shop_tills tills_online_pct: latest value 98.7 over 14 point(s), no baseline available"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA unknown: an SLA was provided but the data to check it was not"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "pr-1502 at 2026-04-26 22:15:00Z: Bigger pages for the till sync [unknown; location yes, timing unknown, size unknown; it touches counter_sales_sync, where the fault first shows; it was made at 2026-04-26 22:15:00Z, but a healthy run started later, at 2026-04-26 23:00:36Z; there is no record loss to compare it with]\nLines removed (-) and added (+) by this change:\n-page_size: 200\n+page_size: 400"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "pr-1498 at 2026-04-23 09:20:00Z: Label the y axis [cleared; location no, timing unknown, size unknown; it touches collection_demand, which is not counter_sales_sync or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "8 components from lineage data; fault first shows at counter_sales_sync; upstream ['parcel_shop_tills']; downstream 6: ['shop_dropoffs', 'dropoff_validate', 'dropoffs_ok', 'collection_demand', 'collection_demand_hourly', 'van_dispatch']"
+    },
+    {
+      "id": "EV-PAST-0001",
+      "kind": "PAST",
+      "source": "past incidents",
+      "path": "past_incidents.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "VG-131 shares below, counter_sales_sync, forecast: VG-131 2025-04-26 counter_sales_sync Volume 77% below forecast on King's Day, most parcel shops were closed No fault, volume was normal the next day"
+    },
+    {
+      "id": "EV-CALENDAR-0001",
+      "kind": "CALENDAR",
+      "source": "repo_snapshot/calendar/closures.csv",
+      "path": "repo_snapshot/calendar/closures.csv",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "2026-04-27,NL,King's Day"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

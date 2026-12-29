@@ -1,0 +1,22 @@
+{
+  "incident_id": "BR-Z4B9",
+  "signal": {
+    "type": "row_count",
+    "source": "archive-audit",
+    "message": "pod_archive holds fewer delivery proofs than pod_matched",
+    "ts": "2026-07-29T22:00:00Z"
+  },
+  "window": {
+    "start": "2026-07-29T13:00:00Z",
+    "end": "2026-07-29T22:00:00Z"
+  },
+  "business": {
+    "unit": "delivery_proofs",
+    "sla": {
+      "completeness_pct": 100.0
+    },
+    "criticality": {
+      "pod_archive": "high"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "scenario": "row_counts_disagree",
+  "is_real_incident": true,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "the run record, writer log, table metric and export give different counts for the same table and nothing shows which is right or why",
+  "should_abstain": true,
+  "injection": false
+}

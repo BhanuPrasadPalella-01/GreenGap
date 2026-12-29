@@ -6,10 +6,11 @@ from datetime import timedelta
 
 from .playbook import playbooks
 from .extractors.common import mentions, parse_ts, plain, show
+from .extractors.outside import foreign_service
 
 CALENDAR_FILE = re.compile(r"(?i)calendar|schedule|holiday|event|planned|maintenance|opening|closing|closure|hours")
 CALENDAR_WORD = re.compile(
-    r"(?i)\b(?:holiday|closed|closure|planned|scheduled|maintenance|expected|peak|promo\w*|sale|festival|shutdown|opening (?:hours|days|times))\b"
+    r"(?i)\b(?:holidays?|closed|closures?|planned|scheduled|maintenance|expected|peak|promo\w*|sale|festival|shutdown|opening (?:hours|days|times))\b"
 )
 RANGE = re.compile(r"(\d{1,3})(?:\s?%)?\s?(?:-|to)\s?(\d{1,3})\s?%")
 STRENGTH = {"one_source": 3, "left_behind": 6}  # points for an observation; the others count 2
@@ -125,6 +126,10 @@ def _weigh(cards, config):
     elif cards.freshness["sla"]["status"] == "breached":
         real.append(("sla", cards.freshness["sla"]["detail"], [cards.ids["sla", 0]]))
 
+    foreign = foreign_service(cards, config)
+    if foreign and not real:  # every record arrived in the end, but the step gave up on a service that is in trouble
+        real.append(("error", foreign["text"], foreign["ids"]))
+
     odd = [i for i, m in enumerate(cards.metrics) if m["status"] == "outside"]
     normal = [i for i, m in enumerate(cards.metrics) if m["status"] == "inside"]
     if odd and explained:
@@ -227,13 +232,18 @@ def calendar_events(cards):
         down = (m[2] or m[0]).lower().startswith(("below", "under", "lower", "less", "down", "drop", "fell"))
         left = 100 - amount if down else 100 + amount
     for file in cards.bundle.files:
-        if not CALENDAR_FILE.search(file.path) or file.section in ("logs", "code", "changes"):
+        if not CALENDAR_FILE.search(file.path) or file.section in ("logs", "changes"):
+            continue
+        table = file.path.lower().endswith(".csv")
+        if file.section == "code" and not table:
             continue
         titled = month.lower() in f"{file.path} {file.lines[0] if file.lines else ''}".lower()
         header = next((line for line in file.lines if line.lstrip().startswith("|")), "")
         for i, line in enumerate(file.lines, 1):
             title = file.lines[0] if file.lines[0].startswith("#") else ""
             meaning = _row_text(header, line) if line.lstrip().startswith("|") else f"{title} {line}"
+            if table:  # a row of closures.csv is a closure
+                meaning = f"{file.path.rsplit('/', 1)[-1]} {file.lines[0]} {line}"
             if AS_USUAL.search(line) and "%" not in line:
                 continue
             part = OPEN_SHARE.search(line) if re.search(r"(?i)\bopen\b", meaning) else None

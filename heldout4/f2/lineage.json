@@ -1,0 +1,44 @@
+{
+  "edges": [
+    [
+      "shop_labels",
+      "intake_labels"
+    ],
+    [
+      "intake_labels",
+      "labels_new"
+    ],
+    [
+      "labels_new",
+      "geocode_addresses"
+    ],
+    [
+      "geocode_addresses",
+      "labels_geocoded"
+    ],
+    [
+      "labels_geocoded",
+      "assign_round"
+    ],
+    [
+      "assign_round",
+      "rounds_open"
+    ],
+    [
+      "rounds_open",
+      "driver_app_push"
+    ],
+    [
+      "driver_app_push",
+      "app_rounds"
+    ],
+    [
+      "geocoder.mapleaf.example",
+      "geocode_addresses"
+    ],
+    [
+      "app_rounds",
+      "driver_app"
+    ]
+  ]
+}

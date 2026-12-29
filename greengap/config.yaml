@@ -87,6 +87,7 @@ triage:
     left behind: '\b(?:lock\w*\b[^\n]{0,80}\b(?:held|timed? ?out|stale)|(?:held by|is held|stale lock|already (?:locked|running))|lock\w*timeout\w*|checkpoint\w*\b[^\n]{0,40}\b(?:corrupt\w*|missing|not found))'
     expired: '\b(?:certificate|cert|credential\w*|token|key|secret|password|licen[cs]e|subscription)\b[^\n]{0,60}\bexpired\b|\bexpired\b[^\n]{0,40}\b(?:certificate|cert|credential\w*|token|key|secret|password|licen[cs]e|subscription)\b'
     clock: '\bclock\b[^\n]{0,60}\b(?:skew\w*|drift\w*|ahead|behind|off|wrong)\b|\b(?:ahead of|behind)\b[^\n]{0,30}\bclock\b|\bclock (?:skew|drift)\b|\bntp\b[^\n]{0,40}\b(?:fail\w*|unsync\w*|lost)\b'
+    full: '\b(?:no space left|disk (?:is )?full|disk quota exceeded|volume is full|device is full)\b'
   service_failure: '\b(?:429|too many requests|rate[ -]?limit\w*|quota ?exceeded|50[0-4]|service unavailable|unavailable|backend ?error|internal (?:server )?error|bad gateway|gateway timeout|timed? ?out|outage)\b'
   announced_margin: 0.15     # how closely an approved amount must match the extra records
   planned_share_margin: 5    # points between the share that a plan names and the share that was removed

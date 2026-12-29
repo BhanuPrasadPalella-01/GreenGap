@@ -1,0 +1,11 @@
+mapMatcher:
+  image: map-matcher:7.3
+  cpu: "2"
+  memory: 4Gi
+  autoscaling:
+    minReplicas: 2
+    maxReplicas: 2
+stopDetector:
+  image: stop-detector:3.9
+  cpu: "1"
+  memory: 2Gi

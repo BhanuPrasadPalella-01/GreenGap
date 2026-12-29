@@ -1,0 +1,22 @@
+{
+  "incident_id": "BR-E7N1",
+  "signal": {
+    "type": "complaint",
+    "source": "merchant-care",
+    "message": "Merchant Bloemenhuis Vera: \"700 of our 1,912 parcels are missing from the report of 17 June\"",
+    "ts": "2026-06-18T08:05:00Z"
+  },
+  "window": {
+    "start": "2026-06-17T19:00:00Z",
+    "end": "2026-06-18T08:05:00Z"
+  },
+  "business": {
+    "unit": "labels",
+    "sla": {
+      "completeness_pct": 99.0
+    },
+    "criticality": {
+      "merchant_mailbox": "medium"
+    }
+  }
+}

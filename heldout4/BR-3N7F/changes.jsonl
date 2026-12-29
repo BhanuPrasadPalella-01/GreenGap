@@ -1,0 +1,3 @@
+{"id": "9b3", "ts": "2026-10-19T09:00:00Z", "type": "commit", "author": "Aoife Brennan", "component": "driver_score", "files": ["score/weights.json"], "summary": "Harsh braking counts a bit less"}
+{"id": "9c8", "ts": "2026-10-20T15:10:00Z", "type": "deploy", "author": "Cormac Daly", "component": "stop_detector", "files": ["helm/values-prod.yaml"], "summary": "Release stop-detector 3.9"}
+{"id": "INF-1187", "ts": "2026-10-21T11:18:00Z", "type": "infra", "author": "Niamh Kearney", "component": "map_matcher", "files": ["helm/values-prod.yaml"], "summary": "October cost round: new autoscaling limits", "diff_path": "repo_snapshot/changes/INF-1187.diff"}

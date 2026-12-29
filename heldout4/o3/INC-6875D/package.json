@@ -1,0 +1,907 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-6875D",
+  "generated_at": "2026-12-29T16:08:33+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "7830 shipment scans went missing, first at event_uniquer. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV1",
+    "severity_justification": "7830 shipment scans affected (records missing or in excess, 23.7% of input); SLA breached: completeness is 76.29%, target 99% (breached); 9 downstream component(s): parcels_unique, sort_by_event_time, events_hourly, address_enricher, scans_enriched, promise_writer; critical: status_board=high. Score 8.",
+    "first_affected_component": "event_uniquer",
+    "onset": "2026-08-08 05:06:00Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "event_uniquer: 466 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "sort_by_event_time: 7364 records missing or in excess (unlogged_leak, logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "completeness is 76.29%, target 99% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {}
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "event_uniquer",
+    "abnormal_records": 7830,
+    "unexplained_pct_before_attribution": 93.72,
+    "notes": [],
+    "hops": [
+      {
+        "name": "tracking_intake",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 33170,
+        "n_out": 33170,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 8286.5,
+          "median_out": 8286.5
+        },
+        "volume": {
+          "median_in": 8342.0,
+          "baseline_median_in": 8459.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            157,
+            157
+          ],
+          [
+            163,
+            163
+          ],
+          [
+            169,
+            169
+          ],
+          [
+            175,
+            175
+          ]
+        ]
+      },
+      {
+        "name": "scan_validator",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 33170,
+        "n_out": 33025,
+        "logged": {
+          "rejected": 145
+        },
+        "missing": 145,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 145
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 8286.5,
+          "median_out": 8249.0
+        },
+        "volume": {
+          "median_in": 8342.0,
+          "baseline_median_in": 8459.0,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is inside its baseline",
+          "rejected is inside its baseline",
+          "rejected is inside its baseline",
+          "rejected is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            158,
+            158
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            170,
+            170
+          ],
+          [
+            176,
+            176
+          ]
+        ]
+      },
+      {
+        "name": "event_uniquer",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 33025,
+        "n_out": 32559,
+        "logged": {
+          "dedup_removed": 466
+        },
+        "missing": 466,
+        "unexplained": 0,
+        "anomalous": {
+          "dedup_removed": 466
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 4,
+        "onset": "2026-08-08 05:06:00Z",
+        "onset_end": null,
+        "last_healthy": "2026-08-08 04:06:00Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 8249.0,
+          "median_out": 8144.0
+        },
+        "volume": {
+          "median_in": 8305.0,
+          "baseline_median_in": 8424.5,
+          "unusual": false
+        },
+        "notes": [
+          "dedup_removed is at its usual rate, but the code and config we have for this job do not declare it",
+          "dedup_removed is at its usual rate, but the code and config we have for this job do not declare it",
+          "dedup_removed is at its usual rate, but the code and config we have for this job do not declare it",
+          "dedup_removed is at its usual rate, but the code and config we have for this job do not declare it"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            159,
+            159
+          ],
+          [
+            165,
+            165
+          ],
+          [
+            171,
+            171
+          ],
+          [
+            177,
+            177
+          ]
+        ]
+      },
+      {
+        "name": "sort_by_event_time",
+        "kind": "job",
+        "status": "unlogged_leak",
+        "statuses": [
+          "unlogged_leak",
+          "logged_loss"
+        ],
+        "n_in": 32559,
+        "n_out": 25195,
+        "logged": {
+          "late": 26
+        },
+        "missing": 7364,
+        "unexplained": 7338,
+        "anomalous": {
+          "late": 26
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 4,
+        "onset": "2026-08-08 05:08:00Z",
+        "onset_end": null,
+        "last_healthy": "2026-08-08 04:08:00Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 8144.0,
+          "median_out": 8137.5
+        },
+        "volume": {
+          "median_in": 8187.0,
+          "baseline_median_in": 8315.0,
+          "unusual": false
+        },
+        "notes": [
+          "late is at its usual rate, but the code and config we have for this job do not declare it",
+          "late is at its usual rate, but the code and config we have for this job do not declare it",
+          "late is at its usual rate, but the code and config we have for this job do not declare it",
+          "late is at its usual rate, but the code and config we have for this job do not declare it"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            160,
+            160
+          ],
+          [
+            166,
+            166
+          ],
+          [
+            172,
+            172
+          ],
+          [
+            178,
+            178
+          ]
+        ]
+      },
+      {
+        "name": "address_enricher",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 25195,
+        "n_out": 24580,
+        "logged": {
+          "filtered": 615
+        },
+        "missing": 615,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "filtered": 615
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 8137.5,
+          "median_out": 7957.5
+        },
+        "volume": {
+          "median_in": 6335.5,
+          "baseline_median_in": 8308.5,
+          "unusual": false
+        },
+        "notes": [
+          "filtered is inside its baseline",
+          "filtered is inside its baseline",
+          "filtered is inside its baseline",
+          "filtered is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            161,
+            161
+          ],
+          [
+            167,
+            167
+          ],
+          [
+            173,
+            173
+          ],
+          [
+            179,
+            179
+          ]
+        ]
+      },
+      {
+        "name": "promise_writer",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 24580,
+        "n_out": 24580,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 7957.5,
+          "median_out": 7957.5
+        },
+        "volume": {
+          "median_in": 6180.5,
+          "baseline_median_in": 8109.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            162,
+            162
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            174,
+            174
+          ],
+          [
+            180,
+            180
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "68e3b6f",
+      "ts": "2026-08-06 13:00:00Z",
+      "type": "config",
+      "components": [
+        "event_uniquer"
+      ],
+      "summary": "New dashboard colours for event_uniquer",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches event_uniquer, where the fault first shows; it was made at 2026-08-06 13:00:00Z, but a healthy run started later, at 2026-08-08 04:06:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "c88004d",
+      "ts": "2026-08-08 04:39:00Z",
+      "type": "deploy",
+      "components": [
+        "sort_by_event_time"
+      ],
+      "summary": "Hosts of sort_by_event_time moved to the Mumbai region with local clocks",
+      "fit": {
+        "location": "no",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches sort_by_event_time, which is not event_uniquer or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "4f42374",
+      "ts": "2026-08-08 04:39:00Z",
+      "type": "config",
+      "components": [
+        "promise_writer"
+      ],
+      "summary": "Raise log retention of promise_writer to 30 days",
+      "fit": {
+        "location": "no",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches promise_writer, which is not event_uniquer or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "6dc1bf9",
+      "ts": "2026-08-05 06:00:00Z",
+      "type": "config",
+      "components": [
+        "address_enricher"
+      ],
+      "summary": "Raise log retention of address_enricher to 30 days",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches address_enricher, which is not event_uniquer or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change 68e3b6f caused the incident: New dashboard colours for event_uniquer",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change c88004d caused the incident: Hosts of sort_by_event_time moved to the Mumbai region with local clocks",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "Change 4f42374 caused the incident: Raise log retention of promise_writer to 30 days",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "Change 6dc1bf9 caused the incident: Raise log retention of address_enricher to 30 days",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0004"
+      ]
+    },
+    {
+      "id": "H5",
+      "statement": "The cause is unknown. What is known: 466 of 33025 records missing or in excess at event_uniquer",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0003"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-08-06 13:00:00Z",
+      "event": "change 68e3b6f: New dashboard colours for event_uniquer",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-08-08 05:05:00Z",
+      "event": "first new error in sort_by_event_time",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-08-08 05:06:00Z",
+      "event": "first abnormal run at event_uniquer",
+      "evidence": [
+        "EV-LEDGER-0003"
+      ]
+    },
+    {
+      "ts": "2026-08-08 09:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "event_uniquer: 466 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "sort_by_event_time: 7364 records missing or in excess (unlogged_leak, logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "completeness is 76.29%, target 99% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [
+      {
+        "component": "sort_by_event_time",
+        "change_id": "c88004d",
+        "text": "sort_by_event_time has a second, separate fault, 7364 records affected. Cause: change c88004d: Hosts of sort_by_event_time moved to the Mumbai region with local clocks (it touches sort_by_event_time, where the fault first shows; it was made 29 minutes before the onset at 2026-08-08 05:08:00Z; nothing we have links this change to a number of records; it edits \"Hosts of sort_by_event_time moved to the\", and the new error is about clocks; the amount is not proven)",
+        "evidence": [
+          "EV-OTHERFAULT-0001",
+          "EV-LEDGER-0004",
+          "EV-CHANGE-0002"
+        ]
+      }
+    ],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 93.72,
+    "uncertainties": [
+      "Not settled: Change 68e3b6f caused the incident: New dashboard colours for event_uniquer",
+      "Not settled: The cause is unknown. What is known: 466 of 33025 records missing or in excess at event_uniquer",
+      "93.72% of the affected records have no explanation yet."
+    ],
+    "could_not_check": [
+      "no alerts provided",
+      "no metrics provided",
+      "Change 68e3b6f could not be cleared or confirmed: it touches event_uniquer, where the fault first shows; it was made at 2026-08-06 13:00:00Z, but a healthy run started later, at 2026-08-08 04:06:00Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at event_uniquer.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "event_uniquer",
+        "parcels_unique",
+        "sort_by_event_time",
+        "events_hourly",
+        "address_enricher",
+        "scans_enriched",
+        "promise_writer",
+        "status_board",
+        "hub_planning_sheet",
+        "customer_tracking_page"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at event_uniquer on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0003",
+        "EV-CHANGE-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-08-08 05:06:00Z until the fix is live.",
+        "Recover 466 records that event_uniquer removed as duplicates. Read them again from parcels_ok.",
+        "Merge the recovered records of event_uniquer into the destination on the business key. Do not append them.",
+        "Recover 26 late records at sort_by_event_time. The data does not show whether they were stored. Look for a side output first, and otherwise read them again from parcels_unique.",
+        "Recover 7338 records that disappeared at sort_by_event_time without a log entry. Read the affected time again from parcels_unique into a staging table, and compare keys to find them.",
+        "Merge the recovered records of sort_by_event_time into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: parcels_unique, sort_by_event_time, events_hourly, address_enricher, scans_enriched, promise_writer, status_board, hub_planning_sheet, customer_tracking_page."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that event_uniquer can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 7830 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at event_uniquer on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0003",
+        "EV-LEDGER-0004"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 3
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "e86ab2b616257d84731a6e3a83bd7906d989598c37784183766748c3fd8825e2",
+    "bundle_hash_after": "e86ab2b616257d84731a6e3a83bd7906d989598c37784183766748c3fd8825e2",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.2
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "data-monitor",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-08-08T09:00:00Z row_count: status_board looks incomplete compared with scanner_topic [signal time 2026-08-08 09:00:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        157,
+        175
+      ],
+      "excerpt_masked": "tracking_intake: status balanced; in=33170 out=33170 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8286.5, median out 8286.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        158,
+        176
+      ],
+      "excerpt_masked": "scan_validator: status balanced; in=33170 out=33025 rejected=145 missing=145 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8286.5, median out 8249; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        159,
+        177
+      ],
+      "excerpt_masked": "event_uniquer: status logged_loss; in=33025 out=32559 dedup_removed=466 missing=466 unexplained=0 abnormal=466; runs checked 4, abnormal 4; onset 2026-08-08 05:06:00Z; baseline of 20 runs, median in 8249, median out 8144; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it; dedup_removed is at its usual rate, but the code and config we have for this job do not declare it"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        160,
+        178
+      ],
+      "excerpt_masked": "sort_by_event_time: status unlogged_leak, logged_loss; in=32559 out=25195 late=26 missing=7364 unexplained=7338 abnormal=7364; runs checked 4, abnormal 4; onset 2026-08-08 05:08:00Z; baseline of 20 runs, median in 8144, median out 8137.5; late is at its usual rate, but the code and config we have for this job do not declare it; late is at its usual rate, but the code and config we have for this job do not declare it; late is at its usual rate, but the code and config we have for this job do not declare it; late is at its usual rate, but the code and config we have for this job do not declare it"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        161,
+        179
+      ],
+      "excerpt_masked": "address_enricher: status balanced; in=25195 out=24580 filtered=615 missing=615 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 8137.5, median out 7957.5; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        162,
+        180
+      ],
+      "excerpt_masked": "promise_writer: status balanced; in=24580 out=24580 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 7957.5, median out 7957.5"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "sort_by_event_time",
+      "path": "logs/sort_by_event_time.log",
+      "lines": [
+        7,
+        7
+      ],
+      "excerpt_masked": "WARN seen 4 time(s) in the window (first 2026-08-08 05:05:00Z, last 2026-08-08 08:07:00Z), 0 before it. Example: [2026-08-08 05:05:00,795] WARN [sort_by_event_time] events are ahead of the host clock by 330 minutes and were ignored"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: completeness is 76.29%, target 99% (breached)"
+    },
+    {
+      "id": "EV-LATE-0001",
+      "kind": "LATE",
+      "source": "freshness",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "26 late record(s), outcome unknown; no lateness setting found"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "68e3b6f at 2026-08-06 13:00:00Z: New dashboard colours for event_uniquer [unknown; location yes, timing unknown, size unknown; it touches event_uniquer, where the fault first shows; it was made at 2026-08-06 13:00:00Z, but a healthy run started later, at 2026-08-08 04:06:00Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "c88004d at 2026-08-08 04:39:00Z: Hosts of sort_by_event_time moved to the Mumbai region with local clocks [cleared; location no, timing yes, size unknown; it touches sort_by_event_time, which is not event_uniquer or upstream of it]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "4f42374 at 2026-08-08 04:39:00Z: Raise log retention of promise_writer to 30 days [cleared; location no, timing yes, size unknown; it touches promise_writer, which is not event_uniquer or upstream of it]"
+    },
+    {
+      "id": "EV-CHANGE-0004",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "6dc1bf9 at 2026-08-05 06:00:00Z: Raise log retention of address_enricher to 30 days [cleared; location no, timing unknown, size unknown; it touches address_enricher, which is not event_uniquer or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "15 components from lineage data; fault first shows at event_uniquer; upstream ['parcels_ok', 'scan_validator', 'tracking_landing', 'tracking_intake', 'scanner_topic']; downstream 9: ['parcels_unique', 'sort_by_event_time', 'events_hourly', 'address_enricher', 'scans_enriched', 'promise_writer', 'status_board', 'hub_planning_sheet', 'customer_tracking_page']"
+    },
+    {
+      "id": "EV-OTHERFAULT-0001",
+      "kind": "OTHERFAULT",
+      "source": "sort_by_event_time",
+      "path": "runs.jsonl",
+      "lines": null,
+      "excerpt_masked": "sort_by_event_time, 7364 records affected. Its own cause: change c88004d: Hosts of sort_by_event_time moved to the Mumbai region with local clocks (it touches sort_by_event_time, where the fault first shows; it was made 29 minutes before the onset at 2026-08-08 05:08:00Z; nothing we have links this change to a number of records; it edits \"Hosts of sort_by_event_time moved to the\", and the new error is about clocks; the amount is not proven)"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

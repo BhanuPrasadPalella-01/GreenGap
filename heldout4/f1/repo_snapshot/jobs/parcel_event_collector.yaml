@@ -1,0 +1,5 @@
+job: parcel_event_collector
+source: handheld_feed
+target: scans_raw
+batch_size: 500
+retries: 3

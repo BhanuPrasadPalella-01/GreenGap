@@ -1,0 +1,22 @@
+1788422439 INFO sorter_export start
+1788422547 INFO sorter_export committed 19146 rows for hour_utc=2026-09-03T07:00
+1788426031 INFO sorter_export start
+1788426087 INFO sorter_export committed 18108 rows for hour_utc=2026-09-03T08:00
+1788429658 INFO sorter_export start
+1788429742 INFO sorter_export committed 17940 rows for hour_utc=2026-09-03T09:00
+1788433237 INFO sorter_export start
+1788433298 INFO sorter_export committed 17868 rows for hour_utc=2026-09-03T10:00
+1788436827 INFO sorter_export start
+1788436916 INFO sorter_export committed 19237 rows for hour_utc=2026-09-03T11:00
+1788440454 INFO sorter_export start
+1788440542 INFO sorter_export committed 20450 rows for hour_utc=2026-09-03T12:00
+1788444025 INFO sorter_export start
+1788444094 INFO sorter_export committed 22933 rows for hour_utc=2026-09-03T13:00
+1788447643 INFO sorter_export start
+1788447698 INFO sorter_export committed 25020 rows for hour_utc=2026-09-03T14:00
+1788451248 INFO sorter_export start
+1788451328 INFO sorter_export committed 26994 rows for hour_utc=2026-09-03T15:00
+1788454830 INFO sorter_export start
+1788454905 INFO sorter_export committed 30005 rows for hour_utc=2026-09-03T16:00
+1788458455 INFO sorter_export start
+1788458564 INFO sorter_export committed 31864 rows for hour_utc=2026-09-03T17:00

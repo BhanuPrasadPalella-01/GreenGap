@@ -1,0 +1,8 @@
+2026-10-19T05:29:09Z INFO returns_ledger_load: load_date=2026-10-19 source rows 11093
+2026-10-19T05:30:58Z INFO returns_ledger_load: target rows 11002
+2026-10-20T05:42:59Z INFO returns_ledger_load: load_date=2026-10-20 source rows 8835
+2026-10-20T05:44:31Z INFO returns_ledger_load: target rows 8779
+2026-10-21T05:39:18Z INFO returns_ledger_load: load_date=2026-10-21 source rows 8878
+2026-10-21T05:40:53Z INFO returns_ledger_load: target rows 8811
+2026-10-22T05:30:08Z INFO returns_ledger_load: load_date=2026-10-22 source rows 8795
+2026-10-22T05:31:29Z INFO returns_ledger_load: target rows 8740

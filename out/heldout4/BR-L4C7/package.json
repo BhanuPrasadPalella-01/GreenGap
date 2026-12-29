@@ -1,0 +1,770 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "BR-L4C7",
+  "generated_at": "2026-12-29T16:06:57+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the rules settled it without the model",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "False alarm: every step with counts balances.",
+    "is_real_incident": false,
+    "failure_domain": "none",
+    "severity": "none",
+    "severity_justification": "no impact was found",
+    "first_affected_component": null,
+    "onset": null,
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [],
+    "false_alarm_signs": [
+      {
+        "text": "every step with counts balances",
+        "evidence": [
+          "EV-LEDGER-0001",
+          "EV-LEDGER-0002",
+          "EV-LEDGER-0003",
+          "EV-LEDGER-0004"
+        ]
+      }
+    ],
+    "notes": [
+      "row_watch sort_mart_row_count reached 0, usual range 15698 to 20326, but the ledger balances"
+    ],
+    "domain_scores": {}
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "RW-600"
+      ],
+      "components": [
+        "sort_mart"
+      ],
+      "messages": [
+        "row_count=0 expected>15000"
+      ],
+      "first": "2026-09-03 14:20:00Z",
+      "last": "2026-09-03 14:20:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    },
+    {
+      "alerts": [
+        "RW-601"
+      ],
+      "components": [
+        "sort_mart"
+      ],
+      "messages": [
+        "row_count=0 expected>15000"
+      ],
+      "first": "2026-09-03 15:20:00Z",
+      "last": "2026-09-03 15:20:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0002"
+      ]
+    },
+    {
+      "alerts": [
+        "RW-602"
+      ],
+      "components": [
+        "sort_mart"
+      ],
+      "messages": [
+        "row_count=0 expected>15000"
+      ],
+      "first": "2026-09-03 16:20:00Z",
+      "last": "2026-09-03 16:20:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0003"
+      ]
+    },
+    {
+      "alerts": [
+        "RW-603"
+      ],
+      "components": [
+        "sort_mart"
+      ],
+      "messages": [
+        "row_count=0 expected>15000"
+      ],
+      "first": "2026-09-03 17:20:00Z",
+      "last": "2026-09-03 17:20:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0004"
+      ]
+    },
+    {
+      "alerts": [
+        "RW-604"
+      ],
+      "components": [
+        "sort_mart"
+      ],
+      "messages": [
+        "row_count=0 expected>15000"
+      ],
+      "first": "2026-09-03 18:20:00Z",
+      "last": "2026-09-03 18:20:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0005"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "balanced",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "sorter_export",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 136816,
+        "n_out": 136816,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 5,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 29055.5,
+          "median_out": 29055.5
+        },
+        "volume": {
+          "median_in": 26994,
+          "baseline_median_in": 27075,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            129,
+            129
+          ],
+          [
+            133,
+            133
+          ],
+          [
+            137,
+            137
+          ],
+          [
+            141,
+            141
+          ],
+          [
+            145,
+            145
+          ]
+        ]
+      },
+      {
+        "name": "chute_mapper",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 136816,
+        "n_out": 136014,
+        "logged": {
+          "filtered": 802
+        },
+        "missing": 802,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "filtered": 802
+        },
+        "runs_checked": 5,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 29055.5,
+          "median_out": 28871.5
+        },
+        "volume": {
+          "median_in": 26994,
+          "baseline_median_in": 27075,
+          "unusual": false
+        },
+        "notes": [
+          "counted against sort_events, the input that the output usually follows",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            130,
+            130
+          ],
+          [
+            134,
+            134
+          ],
+          [
+            138,
+            138
+          ],
+          [
+            142,
+            142
+          ],
+          [
+            146,
+            146
+          ]
+        ]
+      },
+      {
+        "name": "missort_finder",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 136014,
+        "n_out": 1950,
+        "logged": {
+          "filtered": 134064
+        },
+        "missing": 134064,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "filtered": 134064
+        },
+        "runs_checked": 5,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 28871.5,
+          "median_out": 423.5
+        },
+        "volume": {
+          "median_in": 26816,
+          "baseline_median_in": 26930,
+          "unusual": false
+        },
+        "notes": [
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            131,
+            131
+          ],
+          [
+            135,
+            135
+          ],
+          [
+            140,
+            140
+          ],
+          [
+            144,
+            144
+          ],
+          [
+            148,
+            148
+          ]
+        ]
+      },
+      {
+        "name": "sort_mart_load",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 136014,
+        "n_out": 136014,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 5,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 28871.5,
+          "median_out": 28871.5
+        },
+        "volume": {
+          "median_in": 26816,
+          "baseline_median_in": 26930,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            132,
+            132
+          ],
+          [
+            136,
+            136
+          ],
+          [
+            139,
+            139
+          ],
+          [
+            143,
+            143
+          ],
+          [
+            147,
+            147
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "mon-77",
+      "ts": "2026-09-03 13:30:00Z",
+      "type": "commit",
+      "components": [
+        "row_watch"
+      ],
+      "summary": "Show local hours in the row_watch checks",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches row_watch, where the fault first shows; it was made 50 minutes before the onset at 2026-09-03 14:20:00Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "d0193",
+      "ts": "2026-09-01 08:00:00Z",
+      "type": "commit",
+      "components": [
+        "missort_finder"
+      ],
+      "summary": "Threshold for chute 118",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches missort_finder, which is not row_watch or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "This is a false alarm: every step with counts balances",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003",
+        "EV-LEDGER-0004"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-09-03 19:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": null,
+    "symptoms": [],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Limit Low: only 1 independent source type supports it (run records).",
+      "Limit Medium: the ledger shows no record loss to measure against, and fewer than three source types agree.",
+      "Result: Low."
+    ],
+    "independent_sources": [
+      "run records"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [],
+    "could_not_check": [
+      "Change mon-77 could not be cleared or confirmed: it touches row_watch, where the fault first shows; it was made 50 minutes before the onset at 2026-09-03 14:20:00Z; there is no record loss to compare it with"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "none",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "waiting",
+      "repo": null,
+      "file": null,
+      "change_summary": "Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No file needs to change for this step.",
+      "risks": [
+        "If the triage is wrong, a real problem stays open. Check the signs it lists before you close the alert."
+      ],
+      "impacted_components": [],
+      "validation": [
+        "The next runs stay within their usual range."
+      ],
+      "rollback": [
+        "Reopen the alert. Nothing was changed, so nothing needs to be undone."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003",
+        "EV-LEDGER-0004"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": false,
+      "plan": [
+        "Nothing to recover. The evidence shows no unintended loss of records."
+      ],
+      "risks": [
+        "None, because no data changes."
+      ],
+      "validation": [
+        "The source and destination counts still match."
+      ],
+      "rollback": [
+        "None needed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003",
+        "EV-LEDGER-0004"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "4073536bd6cb4e064f557c3731eaa3a4515993b744df96292ed7340ea78e9e55",
+    "bundle_hash_after": "4073536bd6cb4e064f557c3731eaa3a4515993b744df96292ed7340ea78e9e55",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "row-watch",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-09-03T19:00:00Z freshness: sort_mart: 0 rows for the last full hour [signal time 2026-09-03 19:00:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        129,
+        145
+      ],
+      "excerpt_masked": "sorter_export: status balanced; in=136816 out=136816 missing=0 unexplained=0 abnormal=0; runs checked 5, abnormal 0; baseline of 20 runs, median in 29055.5, median out 29055.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        130,
+        146
+      ],
+      "excerpt_masked": "chute_mapper: status balanced; in=136816 out=136014 filtered=802 missing=802 unexplained=0 abnormal=0; runs checked 5, abnormal 0; baseline of 20 runs, median in 29055.5, median out 28871.5; counted against sort_events, the input that the output usually follows; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        131,
+        148
+      ],
+      "excerpt_masked": "missort_finder: status balanced; in=136014 out=1950 filtered=134064 missing=134064 unexplained=0 abnormal=0; runs checked 5, abnormal 0; baseline of 20 runs, median in 28871.5, median out 423.5; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        132,
+        147
+      ],
+      "excerpt_masked": "sort_mart_load: status balanced; in=136014 out=136014 missing=0 unexplained=0 abnormal=0; runs checked 5, abnormal 0; baseline of 20 runs, median in 28871.5, median out 28871.5"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) RW-600 on sort_mart, from 2026-09-03 14:20:00Z to 2026-09-03 14:20:00Z, 0 duplicate(s), still open. Messages: row_count=0 expected>15000"
+    },
+    {
+      "id": "EV-ALERT-0002",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "1 alert(s) RW-601 on sort_mart, from 2026-09-03 15:20:00Z to 2026-09-03 15:20:00Z, 0 duplicate(s), still open. Messages: row_count=0 expected>15000"
+    },
+    {
+      "id": "EV-ALERT-0003",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "1 alert(s) RW-602 on sort_mart, from 2026-09-03 16:20:00Z to 2026-09-03 16:20:00Z, 0 duplicate(s), still open. Messages: row_count=0 expected>15000"
+    },
+    {
+      "id": "EV-ALERT-0004",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "1 alert(s) RW-603 on sort_mart, from 2026-09-03 17:20:00Z to 2026-09-03 17:20:00Z, 0 duplicate(s), still open. Messages: row_count=0 expected>15000"
+    },
+    {
+      "id": "EV-ALERT-0005",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        5,
+        5
+      ],
+      "excerpt_masked": "1 alert(s) RW-604 on sort_mart, from 2026-09-03 18:20:00Z to 2026-09-03 18:20:00Z, 0 duplicate(s), still open. Messages: row_count=0 expected>15000"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "row_watch",
+      "path": "metrics.csv",
+      "lines": [
+        17,
+        17
+      ],
+      "excerpt_masked": "row_watch sort_mart_row_count: furthest value 0, normal range 15698 to 20326 from 5 earlier point(s), outside the range, first outside at 2026-09-03 14:20:00Z"
+    },
+    {
+      "id": "EV-METRIC-0002",
+      "kind": "METRIC",
+      "source": "hub_cockpit",
+      "path": "metrics.csv",
+      "lines": [
+        27,
+        27
+      ],
+      "excerpt_masked": "hub_cockpit page_loads: furthest value 129, normal range 44.522 to 133.478 from 5 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-METRIC-0003",
+      "kind": "METRIC",
+      "source": "sort_mart",
+      "path": "metrics.csv",
+      "lines": [
+        22,
+        22
+      ],
+      "excerpt_masked": "sort_mart minutes_since_last_write: furthest value 16, normal range 8 to 16 from 5 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA at_risk: last successful run ended 54 minutes before the signal, limit 60 minutes (at risk)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "mon-77 at 2026-09-03 13:30:00Z: Show local hours in the row_watch checks [unknown; location yes, timing yes, size unknown; it touches row_watch, where the fault first shows; it was made 50 minutes before the onset at 2026-09-03 14:20:00Z; there is no record loss to compare it with]\nLines removed (-) and added (+) by this change:\n-WHERE hour_utc = DATETIME_TRUNC(DATETIME_SUB(CURRENT_DATETIME('UTC'), INTERVAL 1 HOUR), HOUR)\n+WHERE hour_utc = DATETIME_TRUNC(DATETIME_SUB(CURRENT_DATETIME('Europe/Warsaw'), INTERVAL 1 HOUR), HOUR)"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "d0193 at 2026-09-01 08:00:00Z: Threshold for chute 118 [cleared; location no, timing unknown, size unknown; it touches missort_finder, which is not row_watch or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "13 components from lineage data; fault first shows at row_watch; upstream ['sort_mart', 'sort_mart_load', 'sort_events_mapped', 'chute_mapper', 'sort_events', 'chute_plan', 'sorter_export', 'sorter_plc']; downstream 0: none"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

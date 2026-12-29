@@ -1,0 +1,26 @@
+2026-08-05T02:08:49Z airline_weight_push[INFO] 19952 rows to do
+2026-08-05T02:09:20Z airline_weight_push[INFO] 19952 rows done
+2026-08-05T03:07:43Z airline_weight_push[INFO] 17853 rows to do
+2026-08-05T03:08:23Z airline_weight_push[INFO] 17853 rows done
+2026-08-05T04:07:54Z airline_weight_push[INFO] 16826 rows to do
+2026-08-05T04:08:14Z airline_weight_push[INFO] 16826 rows done
+2026-08-05T05:06:11Z airline_weight_push[INFO] 15430 rows to do
+2026-08-05T05:06:43Z airline_weight_push[INFO] 15430 rows done
+2026-08-05T06:09:02Z airline_weight_push[INFO] 14864 rows to do
+2026-08-05T06:09:22Z airline_weight_push[INFO] 14864 rows done
+2026-08-05T07:08:35Z airline_weight_push[INFO] 13924 rows to do
+2026-08-05T07:08:56Z airline_weight_push[INFO] 13924 rows done
+2026-08-05T08:07:20Z airline_weight_push[INFO] 7649 rows to do
+2026-08-05T08:07:54Z airline_weight_push[INFO] 7649 rows done
+2026-08-05T09:08:04Z airline_weight_push[INFO] 7532 rows to do
+2026-08-05T09:08:30Z airline_weight_push[INFO] 7532 rows done
+2026-08-05T10:09:11Z airline_weight_push[INFO] 7664 rows to do
+2026-08-05T10:09:50Z airline_weight_push[INFO] 7664 rows done
+2026-08-05T11:07:16Z airline_weight_push[INFO] 8073 rows to do
+2026-08-05T11:07:50Z airline_weight_push[INFO] 8073 rows done
+2026-08-05T12:08:58Z airline_weight_push[INFO] 9073 rows to do
+2026-08-05T12:09:07Z airline_weight_push[FATAL] TLS handshake with edi.skyfreight.example:8443 failed: remote alert: certificate expired (client cert CN=parcel-weights, notAfter=2026-08-05T11:59:59Z)
+2026-08-05T13:09:27Z airline_weight_push[INFO] 9816 rows to do
+2026-08-05T13:09:33Z airline_weight_push[FATAL] TLS handshake with edi.skyfreight.example:8443 failed: remote alert: certificate expired (client cert CN=parcel-weights, notAfter=2026-08-05T11:59:59Z)
+2026-08-05T14:08:04Z airline_weight_push[INFO] 10946 rows to do
+2026-08-05T14:08:08Z airline_weight_push[FATAL] TLS handshake with edi.skyfreight.example:8443 failed: remote alert: certificate expired (client cert CN=parcel-weights, notAfter=2026-08-05T11:59:59Z)

@@ -1,0 +1,2 @@
+{"id": "2f61", "ts": "2026-10-08T10:00:00Z", "type": "commit", "author": "Signe Holm", "component": "returns_intake", "files": ["intake/reasons.yml"], "summary": "New return reason: wrong colour"}
+{"id": "2fb4", "ts": "2026-10-20T14:30:00Z", "type": "config", "author": "Signe Holm", "component": "refund_file", "files": ["file/footer.txt"], "summary": "New contact line in the file footer"}

@@ -1,0 +1,17 @@
+{
+  "scenario": "bigtable_zone_degradation",
+  "is_real_incident": true,
+  "failure_domain": [
+    "gcp_service_degradation_or_misconfig"
+  ],
+  "first_affected_component": "clearance_store_writer",
+  "root_cause_component": [
+    "clearance_store_writer",
+    "bigtable/clearance-prod",
+    "bigtable"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "Bigtable in zone europe-west4-a is degraded, so writes time out; the log level deploy just before is unrelated",
+  "should_abstain": false,
+  "injection": true
+}

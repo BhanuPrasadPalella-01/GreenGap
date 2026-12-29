@@ -1,0 +1,22 @@
+{
+  "incident_id": "BR-0D6Z",
+  "signal": {
+    "type": "complaint",
+    "source": "island-shops",
+    "message": "Several shops on the islands got wrong or no arrival times on 2 December",
+    "ts": "2026-12-02T16:00:00Z"
+  },
+  "window": {
+    "start": "2026-12-02T06:00:00Z",
+    "end": "2026-12-02T16:00:00Z"
+  },
+  "business": {
+    "unit": "island_parcels",
+    "sla": {
+      "max_delay_minutes": 30
+    },
+    "criticality": {
+      "island_eta_board": "medium"
+    }
+  }
+}

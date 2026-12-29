@@ -1,0 +1,8 @@
+--- a/k8s/depot-board-publish.yaml
++++ b/k8s/depot-board-publish.yaml
+@@ -13,4 +13,4 @@
+               image: depot-boards:2.4
+               resources:
+                 limits:
+-                  memory: 2Gi
++                  memory: 256Mi

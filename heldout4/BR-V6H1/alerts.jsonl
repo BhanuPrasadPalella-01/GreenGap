@@ -1,0 +1,1 @@
+{"id": "SLO-90", "ts": "2026-09-15T07:48:00Z", "source": "slo-board", "name": "error budget burn", "severity": "high", "component": "clearance_store_writer", "message": "p95 delay 14 min, target 5 min", "status": "open"}

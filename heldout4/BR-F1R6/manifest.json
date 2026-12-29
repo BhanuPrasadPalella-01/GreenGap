@@ -1,0 +1,22 @@
+{
+  "incident_id": "BR-F1R6",
+  "signal": {
+    "type": "row_count",
+    "source": "depot-kpi",
+    "message": "depot_hourly total is about 17% under the handheld upload count",
+    "ts": "2026-11-10T13:20:00Z"
+  },
+  "window": {
+    "start": "2026-11-10T05:00:00Z",
+    "end": "2026-11-10T13:00:00Z"
+  },
+  "business": {
+    "unit": "handheld_scans",
+    "sla": {
+      "completeness_pct": 99.0
+    },
+    "criticality": {
+      "depot_hourly": "medium"
+    }
+  }
+}

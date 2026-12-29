@@ -1,0 +1,1 @@
+{"id": "PG-771", "ts": "2026-05-12T10:50:00Z", "source": "grafana", "name": "message volume low", "severity": "medium", "component": "pickup_notifier", "message": "pickup_messages is under half of the usual level", "status": "open"}

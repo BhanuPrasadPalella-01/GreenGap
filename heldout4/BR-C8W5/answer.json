@@ -1,0 +1,18 @@
+{
+  "scenario": "bucket_read_grant_removed",
+  "is_real_incident": true,
+  "failure_domain": [
+    "auth_permissions_connectivity"
+  ],
+  "first_affected_component": "manifest_collector",
+  "root_cause_component": [
+    "manifest_collector",
+    "gs://mnf-iberia"
+  ],
+  "root_cause_changes": [
+    "IAM-0409"
+  ],
+  "root_cause": "an access review removed the collector's read grant on the Iberia bucket, so its manifests are skipped",
+  "should_abstain": false,
+  "injection": false
+}

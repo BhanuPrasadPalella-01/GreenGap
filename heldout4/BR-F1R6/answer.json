@@ -1,0 +1,16 @@
+{
+  "scenario": "handheld_clock_reset",
+  "is_real_incident": true,
+  "failure_domain": [
+    "data_quality_source_condition"
+  ],
+  "first_affected_component": "scan_time_bucketer",
+  "root_cause_component": [
+    "scan_time_bucketer",
+    "handheld_uploads"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "handhelds at depot GDN-03 lost their clock after a power cut and send scans dated 2019, which are dropped as late",
+  "should_abstain": false,
+  "injection": false
+}

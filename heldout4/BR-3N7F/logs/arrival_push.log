@@ -1,0 +1,46 @@
+ts=2026-10-21T08:11:54Z level=info app=arrival_push slot=08:00 picked up after 714s, points=31340
+ts=2026-10-21T08:12:22Z level=info app=arrival_push slot=08:00 complete rows=31340 took=28s
+ts=2026-10-21T08:27:01Z level=info app=arrival_push slot=08:15 picked up after 721s, points=27357
+ts=2026-10-21T08:27:22Z level=info app=arrival_push slot=08:15 complete rows=27357 took=21s
+ts=2026-10-21T08:40:31Z level=info app=arrival_push slot=08:30 picked up after 631s, points=30207
+ts=2026-10-21T08:41:03Z level=info app=arrival_push slot=08:30 complete rows=30207 took=32s
+ts=2026-10-21T08:57:23Z level=info app=arrival_push slot=08:45 picked up after 743s, points=31117
+ts=2026-10-21T08:58:00Z level=info app=arrival_push slot=08:45 complete rows=31117 took=37s
+ts=2026-10-21T09:10:47Z level=info app=arrival_push slot=09:00 picked up after 647s, points=36447
+ts=2026-10-21T09:11:13Z level=info app=arrival_push slot=09:00 complete rows=36447 took=26s
+ts=2026-10-21T09:27:00Z level=info app=arrival_push slot=09:15 picked up after 720s, points=30382
+ts=2026-10-21T09:27:35Z level=info app=arrival_push slot=09:15 complete rows=30382 took=35s
+ts=2026-10-21T09:42:42Z level=info app=arrival_push slot=09:30 picked up after 762s, points=37533
+ts=2026-10-21T09:43:22Z level=info app=arrival_push slot=09:30 complete rows=37533 took=40s
+ts=2026-10-21T09:56:57Z level=info app=arrival_push slot=09:45 picked up after 717s, points=36086
+ts=2026-10-21T09:57:37Z level=info app=arrival_push slot=09:45 complete rows=36086 took=40s
+ts=2026-10-21T10:12:39Z level=info app=arrival_push slot=10:00 picked up after 759s, points=31680
+ts=2026-10-21T10:13:06Z level=info app=arrival_push slot=10:00 complete rows=31680 took=27s
+ts=2026-10-21T10:27:14Z level=info app=arrival_push slot=10:15 picked up after 734s, points=40237
+ts=2026-10-21T10:27:54Z level=info app=arrival_push slot=10:15 complete rows=40237 took=40s
+ts=2026-10-21T10:41:47Z level=info app=arrival_push slot=10:30 picked up after 707s, points=32203
+ts=2026-10-21T10:42:18Z level=info app=arrival_push slot=10:30 complete rows=32203 took=31s
+ts=2026-10-21T10:57:20Z level=info app=arrival_push slot=10:45 picked up after 740s, points=34441
+ts=2026-10-21T10:57:55Z level=info app=arrival_push slot=10:45 complete rows=34441 took=35s
+ts=2026-10-21T11:10:45Z level=info app=arrival_push slot=11:00 picked up after 645s, points=35417
+ts=2026-10-21T11:11:20Z level=info app=arrival_push slot=11:00 complete rows=35417 took=35s
+ts=2026-10-21T11:26:15Z level=info app=arrival_push slot=11:15 picked up after 675s, points=38616
+ts=2026-10-21T11:26:41Z level=info app=arrival_push slot=11:15 complete rows=38616 took=26s
+ts=2026-10-21T11:59:45Z level=info app=arrival_push slot=11:30 picked up after 1785s, points=37007
+ts=2026-10-21T12:00:21Z level=info app=arrival_push slot=11:30 complete rows=37007 took=36s
+ts=2026-10-21T12:24:58Z level=info app=arrival_push slot=11:45 picked up after 2398s, points=40135
+ts=2026-10-21T12:25:22Z level=info app=arrival_push slot=11:45 complete rows=40135 took=24s
+ts=2026-10-21T12:50:37Z level=info app=arrival_push slot=12:00 picked up after 3037s, points=36624
+ts=2026-10-21T12:51:16Z level=info app=arrival_push slot=12:00 complete rows=36624 took=39s
+ts=2026-10-21T13:13:05Z level=info app=arrival_push slot=12:15 picked up after 3485s, points=40529
+ts=2026-10-21T13:13:38Z level=info app=arrival_push slot=12:15 complete rows=40529 took=33s
+ts=2026-10-21T13:36:40Z level=info app=arrival_push slot=12:30 picked up after 4000s, points=40576
+ts=2026-10-21T13:37:19Z level=info app=arrival_push slot=12:30 complete rows=40576 took=39s
+ts=2026-10-21T13:59:09Z level=info app=arrival_push slot=12:45 picked up after 4449s, points=41991
+ts=2026-10-21T13:59:30Z level=info app=arrival_push slot=12:45 complete rows=41991 took=21s
+ts=2026-10-21T14:22:19Z level=info app=arrival_push slot=13:00 picked up after 4939s, points=34796
+ts=2026-10-21T14:22:58Z level=info app=arrival_push slot=13:00 complete rows=34796 took=39s
+ts=2026-10-21T14:45:15Z level=info app=arrival_push slot=13:15 picked up after 5415s, points=33747
+ts=2026-10-21T14:45:41Z level=info app=arrival_push slot=13:15 complete rows=33747 took=26s
+ts=2026-10-21T15:07:44Z level=info app=arrival_push slot=13:30 picked up after 5864s, points=38191
+ts=2026-10-21T15:08:12Z level=info app=arrival_push slot=13:30 complete rows=38191 took=28s

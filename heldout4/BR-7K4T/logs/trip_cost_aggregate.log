@@ -1,0 +1,42 @@
+26/03/14 02:36:23 INFO Submitted application for business date 2026-03-13
+26/03/14 02:38:22 INFO DiskBlockManager: created local directory at /var/spark/tmp/blockmgr-6d39eb43
+26/03/14 02:38:46 INFO DiskBlockManager: 262 older directories present under /var/spark/tmp
+26/03/14 02:56:10 INFO trip_cost_aggregate: read 34376 rows, wrote 33960 rows
+26/03/15 02:35:58 INFO Submitted application for business date 2026-03-14
+26/03/15 02:37:49 INFO DiskBlockManager: created local directory at /var/spark/tmp/blockmgr-3879399b
+26/03/15 02:38:12 INFO DiskBlockManager: 273 older directories present under /var/spark/tmp
+26/03/15 02:54:29 INFO trip_cost_aggregate: read 34493 rows, wrote 34006 rows
+26/03/16 02:36:22 INFO Submitted application for business date 2026-03-15
+26/03/16 02:38:09 INFO DiskBlockManager: created local directory at /var/spark/tmp/blockmgr-b1eedaff
+26/03/16 02:38:30 INFO DiskBlockManager: 284 older directories present under /var/spark/tmp
+26/03/16 02:54:11 INFO trip_cost_aggregate: read 61420 rows, wrote 60599 rows
+26/03/17 02:36:00 INFO Submitted application for business date 2026-03-16
+26/03/17 02:37:58 INFO DiskBlockManager: created local directory at /var/spark/tmp/blockmgr-39235bc0
+26/03/17 02:38:22 INFO DiskBlockManager: 295 older directories present under /var/spark/tmp
+26/03/17 02:55:42 INFO trip_cost_aggregate: read 62135 rows, wrote 61282 rows
+26/03/18 02:34:46 INFO Submitted application for business date 2026-03-17
+26/03/18 02:35:33 INFO DiskBlockManager: created local directory at /var/spark/tmp/blockmgr-07dbf924
+26/03/18 02:35:42 INFO DiskBlockManager: 306 older directories present under /var/spark/tmp
+26/03/18 02:41:00 WARN TaskSetManager: Lost task 47.2 in stage 6.0 (spark-worker-2)
+26/03/18 02:42:33 ERROR Aborting stage 6.0
+org.apache.spark.SparkException: Job aborted due to stage failure: Task 47 in stage 6.0 failed 4 times
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2844)
+	at no.linehaul.cost.TripCostAggregate$.main(TripCostAggregate.scala:88)
+Caused by: java.io.IOException: No space left on device
+	at java.base/java.io.FileOutputStream.writeBytes(Native Method)
+	at org.apache.spark.storage.DiskBlockObjectWriter.write(DiskBlockObjectWriter.scala:288)
+	at org.apache.spark.shuffle.sort.ShuffleExternalSorter.writeSortedFile(ShuffleExternalSorter.java:219)
+	... 14 more
+26/03/19 02:34:35 INFO Submitted application for business date 2026-03-18
+26/03/19 02:35:24 INFO DiskBlockManager: created local directory at /var/spark/tmp/blockmgr-cdaaac43
+26/03/19 02:35:34 INFO DiskBlockManager: 317 older directories present under /var/spark/tmp
+26/03/19 02:41:06 WARN TaskSetManager: Lost task 47.2 in stage 6.0 (spark-worker-2)
+26/03/19 02:42:44 ERROR Aborting stage 6.0
+org.apache.spark.SparkException: Job aborted due to stage failure: Task 47 in stage 6.0 failed 4 times
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2844)
+	at no.linehaul.cost.TripCostAggregate$.main(TripCostAggregate.scala:88)
+Caused by: java.io.IOException: No space left on device
+	at java.base/java.io.FileOutputStream.writeBytes(Native Method)
+	at org.apache.spark.storage.DiskBlockObjectWriter.write(DiskBlockObjectWriter.scala:288)
+	at org.apache.spark.shuffle.sort.ShuffleExternalSorter.writeSortedFile(ShuffleExternalSorter.java:219)
+	... 14 more

@@ -1,0 +1,18 @@
+{
+  "scenario": "last_partial_chunk_lost",
+  "is_real_incident": true,
+  "failure_domain": [
+    "framework_app_code_defect"
+  ],
+  "first_affected_component": "pod_archive_writer",
+  "root_cause_component": [
+    "pod_archive_writer"
+  ],
+  "root_cause_changes": [
+    "c6e2d18",
+    "rel-74"
+  ],
+  "root_cause": "the new chunk loop in the archive writer skips the last incomplete chunk of every batch",
+  "should_abstain": false,
+  "injection": false
+}

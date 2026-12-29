@@ -7,7 +7,7 @@ directions did not read the edit. An answer counts only if exactly one change fi
 import json
 
 from ..extractors.changes import COMMENT, change_lines, suspects
-from ..extractors.common import hunks
+from ..extractors.common import hunks, mentions
 from ..security.injection import scan
 
 EFFECTS = ("fewer records", "extra records", "rejected records", "job fails", "job is slow", "wrong values", "nothing")
@@ -55,7 +55,7 @@ def candidates(cards, limit):
     """Open changes at the right place and time that hold a real edit without planted instructions."""
     found = []
     for change in cards.changes:
-        lines = [x for x in change_lines(cards.bundle, change["diff_path"]) if x.strip() and not COMMENT.match(x)]
+        lines = [x for x in change_lines(cards.bundle, edit_of(change, cards)) if x.strip() and not COMMENT.match(x)]
         if (
             change["verdict"] != "cleared"
             and change["fit"]["location"] == change["fit"]["timing"] == "yes"
@@ -64,6 +64,14 @@ def candidates(cards, limit):
         ):
             found.append(change)
     return found[:limit]
+
+
+def edit_of(change, cards):
+    """The path of the diff. A release without one carries the edit of the only commit with a diff that it names."""
+    if change["diff_path"]:
+        return change["diff_path"]
+    named = [c["diff_path"] for c in cards.changes if c["diff_path"] and mentions(change["summary"], c["id"])]
+    return named[0] if len(named) == 1 else None
 
 
 def shown(bundle, path, backwards=False):
@@ -100,7 +108,7 @@ def judge(ask, cards, config):
                 **known,
                 "component": ", ".join(change["components"]) or "an unnamed component",
                 "change": f"{change['type']}: {summary}",
-                "diff": shown(cards.bundle, change["diff_path"], backwards),
+                "diff": shown(cards.bundle, edit_of(change, cards), backwards),
             }
         )
         try:

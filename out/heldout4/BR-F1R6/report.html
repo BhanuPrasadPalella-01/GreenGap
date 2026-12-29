@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BR-F1R6: incident package</title>
+<style>:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
+@media (max-width: 860px) { details { overflow-x: auto; } .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
+</head>
+<body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
+<main>
+<section id="top">
+<div class="facts">
+<b>BR-F1R6</b>
+<span class="status real">&#9650; Real incident</span>
+<span>Severity <b>SEV1</b></span>
+<span>Failure domain <b>data quality source condition</b></span>
+<span>First affected <b>scan_time_bucketer</b></span>
+<span>Confidence <b>Medium</b> <a href="#confidence">why</a></span>
+</div>
+<h1 class="clamp2">28403 of 163635 handheld scans went missing at scan_time_bucketer. Cause: scan_time_bucketer, The trouble is limited to one source, and no change here names it: 28190 of 28403 late records at scan_time_bucketer belong to one source, GDN-03</h1>
+<div class="grid">
+<div class="card">
+<h2><i class="num">1</i> Records through scan_time_bucketer, 8 affected run(s)</h2>
+<div class="fall">
+<span class="clamp1">In</span><span class="track" title="In: 163,635"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">163,635</span><span class="soft clamp1"></span>
+<span class="clamp1">late</span><span class="track" title="late: -28,403"><i class="bad" style="left:82.64%;width:17.36%"></i></span><span class="n">-28,403</span><span class="soft clamp1">abnormal</span>
+<span class="clamp1">unexplained</span><span class="track" title="unexplained: 0"></span><span class="n">0</span><span class="soft clamp1"></span>
+<span class="clamp1">Out</span><span class="track" title="Out: 135,232"><i class="total" style="left:0.00%;width:82.64%"></i></span><span class="n">135,232</span><span class="soft clamp1"></span>
+</div>
+<p class="hops clamp1"><span class="soft">handheld_sync &#10003;</span> → <span class="soft">scan_field_check &#10003;</span> → <b>scan_time_bucketer &#10007;</b> → <span class="soft">depot_throughput &#10003;</span> <a href="#ledger">All counts</a></p>
+</div>
+<div class="card">
+<h2><i class="num">2</i> Recent changes</h2>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>bb20714</b>: Raise parallelism before the November peak</span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>ba9f3c0: Shorter depot labels</s></span>
+</div>
+<p><a href="#changes">Reasons</a></p></div>
+<div class="card">
+<h2><i class="num">3</i> Impact</h2>
+<p class="clamp3">28403 handheld scans affected (records missing or in excess, 17.4% of input); SLA breached: completeness is 82.64%, target 99% (breached); 4 downstream component(s): scans_by_hour, depot_throughput, depot_hourly, operations_wallboard. Score 7.</p>
+<p class="clamp1"><b>Still open:</b> Not settled: Change bb20714 caused the incident: Raise parallelism before the November peak</p><p><a href="#open">4 open point(s)</a></p></div>
+<div class="card">
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (configuration)</h2>
+<p class="clamp2">Send late records at scan_time_bucketer to a side output so that they are never dropped, and review the allowed lateness for this source.</p>
+<p class="clamp1"><b>Recovery:</b> Recover 28403 late records at scan_time_bucketer. The data does not show whether they were stored. Look for a side output first, and otherwise read them again from scans_ok.</p>
+<p><a href="#fix">Risks, validation and rollback</a></p>
+</div>
+</div>
+<div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
+<div class="row">
+<input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
+<input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
+<input class="pick" type="radio" name="pick" id="c2"><label class="button" for="c2">Investigate more</label>
+<span class="soft">Pick one to see the command that records it, or run <code>greengap serve</code> to decide on the page.</span>
+<pre class="command k0">greengap decide BR-F1R6 APPROVE --by &#39;YOUR NAME&#39; --package c6228d45a43f --out out/heldout4</pre>
+<pre class="command k1">greengap decide BR-F1R6 REJECT --by &#39;YOUR NAME&#39; --package c6228d45a43f --out out/heldout4</pre>
+<pre class="command k2">greengap decide BR-F1R6 REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package c6228d45a43f --out out/heldout4</pre>
+</div>
+</div>
+</section>
+
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
+<h3>Stop the leak: NOT APPLIED</h3>
+<p>Send late records at scan_time_bucketer to a side output so that they are never dropped, and review the allowed lateness for this source.</p>
+<p>Type: configuration. Repository: not known. File: not known.</p>
+<p>No diff: the incident data does not hold the file that must change.</p>
+<p>Affected components: scan_time_bucketer, scans_by_hour, depot_throughput, depot_hourly, operations_wallboard</p>
+<div class="grid"><div><h3>Risks</h3><ul><li>Someone must process the side output, or the records are lost there instead.</li></ul></div><div><h3>Validation</h3><ul><li>Try the fix on a copy of the affected input, away from production.</li><li>A test with records as late or as malformed as in this incident loses none of them.</li><li>Volume per source returns to its usual range.</li><li>The ledger balances at scan_time_bucketer on the next run, with less than 0.5% of its input unexplained.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Return the limit at scan_time_bucketer to its previous value.</li></ul>
+<p>Evidence: <a href="#EV-SOURCE-0001">EV-SOURCE-0001</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></p>
+<h3>Recover the data: NOT APPLIED</h3>
+<ol><li>Wait until the fix is live and confirmed. The affected time runs from 2026-11-10 05:04:53Z until the fix is live.</li><li>Recover 28403 late records at scan_time_bucketer. The data does not show whether they were stored. Look for a side output first, and otherwise read them again from scans_ok.</li><li>Merge the recovered records of scan_time_bucketer into the destination on the business key. Do not append them.</li><li>Rerun what depends on it, in this order: scans_by_hour, depot_throughput, depot_hourly, operations_wallboard.</li></ol>
+<div class="grid"><div><h3>Risks</h3><ul><li>Nothing in the incident data shows that scan_time_bucketer can be rerun safely, so a rerun could add records twice.</li><li>Reports built from the affected time will change. Tell the people who use them.</li></ul></div><div><h3>Validation</h3><ul><li>The recovery accounts for all 28403 affected records found so far, plus any from runs after this analysis.</li><li>The ledger balances at scan_time_bucketer on the next run, with less than 0.5% of its input unexplained.</li><li>No business key appears twice in the destination for the affected time.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Keep a copy of the affected destination data before the first write.</li><li>If the counts do not match, restore that copy and delete the staging data.</li></ul>
+<p>Evidence: <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></p>
+</details>
+
+<details id="confidence" open><summary>Confidence: Medium <span class="about">Why it is this sure</span></summary>
+<p>Fixed rules set this level. The model does not rate itself.</p>
+<ol><li>Start at Low.</li><li>Raise to Medium: 2 independent source types agree (logs, run records).</li><li>The ledger explains the loss: 0% is unexplained.</li><li>Limit Medium: nothing shows that a change is large enough to explain the loss.</li><li>Result: Medium.</li></ol>
+</details>
+
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
+<h3>Open points</h3><ul><li>Not settled: Change bb20714 caused the incident: Raise parallelism before the November peak</li></ul><h3>Could not check</h3><ul><li>no alerts provided</li><li>no metrics provided</li><li>Change bb20714 could not be cleared or confirmed: it touches scan_time_bucketer, where the fault first shows; it was made 30 minutes before the onset at 2026-11-10 05:04:53Z; nothing we have links this change to a number of records</li></ul></details>
+
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
+<table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
+<tr><td>H1</td><td>open</td><td>Change bb20714 caused the incident: Raise parallelism before the November peak</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td><td></td></tr>
+<tr><td>H2</td><td>rejected</td><td>Change ba9f3c0 caused the incident: Shorter depot labels</td><td></td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td>H3</td><td>confirmed</td><td>The trouble is limited to one source, and no change here names it: 28190 of 28403 late records at scan_time_bucketer belong to one source, GDN-03</td><td><a href="#EV-SOURCE-0001">EV-SOURCE-0001</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></td><td></td></tr>
+</table>
+</details>
+
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
+<p><b>Root cause</b> in scan_time_bucketer: The trouble is limited to one source, and no change here names it: 28190 of 28403 late records at scan_time_bucketer belong to one source, GDN-03 <a href="#EV-SOURCE-0001">EV-SOURCE-0001</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></p><ol><li>the source → 28403 of 163635 records missing or in excess at scan_time_bucketer <a href="#EV-SOURCE-0001">EV-SOURCE-0001</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></li></ol>
+<h3>Symptoms</h3>
+<ul><li>scan_time_bucketer: 28403 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></li><li>completeness is 82.64%, target 99% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
+</details>
+
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
+<table><tr><td>2026-11-10 05:04:53Z</td><td>first abnormal run at scan_time_bucketer</td><td><a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></td></tr>
+<tr><td>2026-11-10 05:05:35Z</td><td>first new error in scan_time_bucketer</td><td><a href="#EV-ERROR-0001">EV-ERROR-0001</a></td></tr>
+<tr><td>2026-11-10 05:05:37Z</td><td>first new error in scan_time_bucketer</td><td><a href="#EV-ERROR-0002">EV-ERROR-0002</a></td></tr>
+<tr><td>2026-11-10 13:20:00Z</td><td>signal raised</td><td><a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></td></tr>
+</table>
+</details>
+
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
+<table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>bb20714</b> (config, 2026-11-10 04:35:00Z)<br>Raise parallelism before the November peak</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches scan_time_bucketer, where the fault first shows; it was made 30 minutes before the onset at 2026-11-10 05:04:53Z; nothing we have links this change to a number of records</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td><b>ba9f3c0</b> (commit, 2026-11-05 08:45:00Z)<br>Shorter depot labels</td><td>cleared</td><td>no</td><td>unknown</td><td>unknown</td><td>it touches depot_throughput, which is not scan_time_bucketer or upstream of it</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+</table>
+</details>
+
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
+<p>divergent. </p>
+<table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
+<tr><td>handheld_sync</td><td>balanced</td><td>164,462</td><td>164,462</td><td></td><td>0</td><td></td></tr>
+<tr><td>scan_field_check</td><td>balanced</td><td>164,462</td><td>163,635</td><td>rejected 827</td><td>0</td><td>rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared</td></tr>
+<tr><td>scan_time_bucketer</td><td>logged loss</td><td>163,635</td><td>135,232</td><td>late 28,403</td><td>0</td><td>late rate is 17.79%, baseline median is 0.20%; late rate is 16.62%, baseline median is 0.20%; late rate is 17.98%, baseline median is 0.20%; late rate is 17.18%, baseline median is 0.20%; late rate is 18.06%, baseline median is 0.20%; late rate is 16.57%, baseline median is 0.20%; late rate is 17.16%, baseline median is 0.20%; late rate is 17.51%, baseline median is 0.20%</td></tr>
+<tr><td>depot_throughput</td><td>balanced</td><td>135,232</td><td>135,232</td><td></td><td>0</td><td></td></tr>
+</table>
+</details>
+
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
+<h3>Signs of a real incident</h3><ul><li>scan_time_bucketer: 28403 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a></li><li>completeness is 82.64%, target 99% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
+<h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
+<h3>Alert groups</h3><ul><li>No alerts were provided.</li></ul>
+</details>
+
+
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
+<div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">depot-kpi</span><pre>2026-11-10T13:20:00Z row_count: depot_hourly total is about 17% under the handheld upload count [signal time 2026-11-10 13:20:00Z]</pre></div>
+<div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 133 to 161</span><pre>handheld_sync: status balanced; in=164462 out=164462 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 13803, median out 13803</pre></div>
+<div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 134 to 162</span><pre>scan_field_check: status balanced; in=164462 out=163635 rejected=827 missing=827 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 13803, median out 13740; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared</pre></div>
+<div class="evidence" id="EV-LEDGER-0003"><b>EV-LEDGER-0003</b> <span class="soft">runs.jsonl, line 135 to 163</span><pre>scan_time_bucketer: status logged_loss; in=163635 out=135232 late=28403 missing=28403 unexplained=0 abnormal=28403; runs checked 8, abnormal 8; onset 2026-11-10 05:04:53Z; baseline of 20 runs, median in 13740, median out 13713.5; late rate is 17.79%, baseline median is 0.20%; late rate is 16.62%, baseline median is 0.20%; late rate is 17.98%, baseline median is 0.20%; late rate is 17.18%, baseline median is 0.20%; late rate is 18.06%, baseline median is 0.20%; late rate is 16.57%, baseline median is 0.20%; late rate is 17.16%, baseline median is 0.20%; late rate is 17.51%, baseline median is 0.20%</pre></div>
+<div class="evidence" id="EV-LEDGER-0004"><b>EV-LEDGER-0004</b> <span class="soft">runs.jsonl, line 136 to 164</span><pre>depot_throughput: status balanced; in=135232 out=135232 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 13713.5, median out 13713.5</pre></div>
+<div class="evidence" id="EV-ERROR-0001"><b>EV-ERROR-0001</b> <span class="soft">logs/scan_time_bucketer.log, line 35</span><pre>WARN seen 9 time(s) in the window (first 2026-11-10 05:05:35Z, last 2026-11-10 13:05:17Z), 0 before it. Example: 2026-11-10 05:05:35,000 WARN  [main] c.p.b.LateSink - 3241 scans outside max-delay; by depot: GDN-03=3211, others=30</pre></div>
+<div class="evidence" id="EV-ERROR-0002"><b>EV-ERROR-0002</b> <span class="soft">logs/scan_time_bucketer.log, line 36</span><pre>WARN seen 9 time(s) in the window (first 2026-11-10 05:05:37Z, last 2026-11-10 13:05:18Z), 0 before it. Example: 2026-11-10 05:05:37,000 WARN  [main] c.p.b.LateSink - example depot=GDN-03 device=HH-3053 event_time=2019-01-01T03:22:07Z received=2026-11-10T04:59:00Z</pre></div>
+<div class="evidence" id="EV-SOURCE-0001"><b>EV-SOURCE-0001</b> <span class="soft">logs/scan_time_bucketer.log, line 35</span><pre>28190 of 28403 late records at scan_time_bucketer belong to one source, GDN-03</pre></div>
+<div class="evidence" id="EV-SLA-0001"><b>EV-SLA-0001</b> <span class="soft">sla</span><pre>SLA breached: completeness is 82.64%, target 99% (breached)</pre></div>
+<div class="evidence" id="EV-LATE-0001"><b>EV-LATE-0001</b> <span class="soft">freshness</span><pre>28403 late record(s), outcome unknown; no lateness setting found</pre></div>
+<div class="evidence" id="EV-CHANGE-0001"><b>EV-CHANGE-0001</b> <span class="soft">changes.jsonl, line 2</span><pre>bb20714 at 2026-11-10 04:35:00Z: Raise parallelism before the November peak [unknown; location yes, timing yes, size unknown; it touches scan_time_bucketer, where the fault first shows; it was made 30 minutes before the onset at 2026-11-10 05:04:53Z; nothing we have links this change to a number of records]
+Lines removed (-) and added (+) by this change:
+-bucket.parallelism=4
++bucket.parallelism=6</pre></div>
+<div class="evidence" id="EV-CHANGE-0002"><b>EV-CHANGE-0002</b> <span class="soft">changes.jsonl, line 1</span><pre>ba9f3c0 at 2026-11-05 08:45:00Z: Shorter depot labels [cleared; location no, timing unknown, size unknown; it touches depot_throughput, which is not scan_time_bucketer or upstream of it]</pre></div>
+<div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>10 components from lineage data; fault first shows at scan_time_bucketer; upstream [&#39;scans_ok&#39;, &#39;scan_field_check&#39;, &#39;handheld_scans&#39;, &#39;handheld_sync&#39;, &#39;handheld_uploads&#39;]; downstream 4: [&#39;scans_by_hour&#39;, &#39;depot_throughput&#39;, &#39;depot_hourly&#39;, &#39;operations_wallboard&#39;]</pre></div>
+</details>
+
+<details id="trace"><summary>Trace: 11 steps <span class="about">Each step GreenGap took</span></summary>
+<table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;BR-F1R6&#34;, &#34;bundle_hash&#34;: &#34;2ca4153be6c7a2c190b8cf9625a5b3d546a619ac3bc7193624ffc4999a6c8a0a&#34;, &#34;content_hash&#34;: &#34;a9f33e31da70f2a1d60082ff053009dc1f61bc699fcce4d7ccfd149674dcf042&#34;, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;version&#34;: &#34;0.2.0&#34;, &#34;quick&#34;: true}</code></td></tr>
+<tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;scan_time_bucketer: 28403 records missing or in excess (logged_loss)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0003&#34;]}, {&#34;text&#34;: &#34;completeness is 82.64%, target 99% (breached)&#34;, &#34;evidence&#34;: [&#34;EV-SLA-0001&#34;]}], &#34;false_alarm_signs&#34;: [], &#34;notes&#34;: [], &#34;first_affected_component&#34;: &#34;scan_time_bucketer&#34;, &#34;onset&#34;: &#34;2026-11-10 05:04:53Z&#34;, &#34;domain&#34;: &#34;data_quality_source_co [cut]</code></td></tr>
+<tr><td>3</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the rules settled it without the model&#34;}</code></td></tr>
+<tr><td>4</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;statement&#34;: &#34;Change bb20714 caused the incident: Raise parallelism before the November peak&#34;}</code></td></tr>
+<tr><td>5</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;statement&#34;: &#34;Change ba9f3c0 caused the incident: Shorter depot labels&#34;}</code></td></tr>
+<tr><td>6</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0002&#34;]}</code></td></tr>
+<tr><td>7</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;statement&#34;: &#34;The trouble is limited to one source, and no change here names it: 28190 of 28403 late records at scan_time_bucketer belong to one source, GDN-03&#34;}</code></td></tr>
+<tr><td>8</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;status&#34;: &#34;confirmed&#34;, &#34;evidence_for&#34;: [&#34;EV-SOURCE-0001&#34;, &#34;EV-LEDGER-0003&#34;], &#34;evidence_against&#34;: []}</code></td></tr>
+<tr><td>9</td><td>diagnosis</td><td><code>{&#34;decided_by&#34;: &#34;rules&#34;, &#34;confidence&#34;: &#34;Medium&#34;, &#34;abstain&#34;: false, &#34;rule_trace&#34;: [&#34;Start at Low.&#34;, &#34;Raise to Medium: 2 independent source types agree (logs, run records).&#34;, &#34;The ledger explains the loss: 0% is unexplained.&#34;, &#34;Limit Medium: nothing shows that a change is large enough to explain the loss.&#34;, &#34;Result: Medium.&#34;], &#34;guards&#34;: [{&#34;guard&#34;: &#34;coverage&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;every type of  [cut]</code></td></tr>
+<tr><td>10</td><td>remediation</td><td><code>{&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;playbook&#34;: &#34;data_quality_source_condition&#34;, &#34;caution&#34;: null, &#34;recommended_decision&#34;: &#34;APPROVE&#34;, &#34;stop_the_leak&#34;: {&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;type&#34;: &#34;configuration&#34;, &#34;repo&#34;: null, &#34;file&#34;: null, &#34;change_summary&#34;: &#34;Send late records at scan_time_bucketer to a side output so that they are never dropped, and review the allowed lateness for this source.&#34;, &#34;proposed_diff&#34;: null, [cut]</code></td></tr>
+<tr><td>11</td><td>run end</td><td><code>{&#34;usage&#34;: {&#34;llm_calls&#34;: 0, &#34;tool_calls&#34;: 0, &#34;tokens_in&#34;: 0, &#34;tokens_out&#34;: 0, &#34;agent_seconds&#34;: 0.0, &#34;wall_clock_s&#34;: 0.1}, &#34;bundle_hash&#34;: &#34;2ca4153be6c7a2c190b8cf9625a5b3d546a619ac3bc7193624ffc4999a6c8a0a&#34;, &#34;unchanged&#34;: true}</code></td></tr>
+</table>
+<p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
+</details>
+
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
+<p>Decided by fixed rules, because the rules settled it without the model. Mode: live. Provider: ollama.</p>
+<p>0 model calls, 0 tool calls, 0 tokens in, 0 tokens out, 0.1 seconds.</p>
+<p>Incident files unchanged. Hash before: <code>2ca4153be6c7a2c190b8cf9625a5b3d546a619ac3bc7193624ffc4999a6c8a0a</code>. After: <code>2ca4153be6c7a2c190b8cf9625a5b3d546a619ac3bc7193624ffc4999a6c8a0a</code>.</p>
+<p>Blocked actions: 0.</p>
+<h3>Checks on the diagnosis</h3>
+<ul><li>coverage: passed, every type of evidence was read</li><li>grounding: passed, the conclusion cites real evidence, and its numbers appear there</li><li>consistency: passed, the verdict, the hypotheses and the root cause agree</li><li>change: passed, it does not rest on a change that was cleared or that nothing connects to the effect</li><li>upstream: passed, the root cause is at or upstream of the place where the fault first shows</li><li>suspect: passed, no strong suspect was ignored or left undecided</li></ul>
+<p>Masked values: name 2.</p>
+<p>GreenGap 0.2.0, 2026-12-29T16:06:57+00:00. Package <code>c6228d45a43f911f168771ba9d8481fd6b018c22fbeb310f6435dcb3d7cb2405</code>. <a href="package.json">package.json</a></p>
+</details>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "incident_id": "BR-M2X8",
+  "signal": {
+    "type": "complaint",
+    "source": "support-desk",
+    "message": "Shoppers say they get no pickup code for parcels already in the locker",
+    "ts": "2026-05-12T13:05:00Z"
+  },
+  "window": {
+    "start": "2026-05-12T10:00:00Z",
+    "end": "2026-05-12T13:00:00Z"
+  },
+  "business": {
+    "unit": "locker_events",
+    "sla": {
+      "max_delay_minutes": 20
+    },
+    "criticality": {
+      "pickup_messages": "high",
+      "locker_occupancy": "low"
+    }
+  }
+}

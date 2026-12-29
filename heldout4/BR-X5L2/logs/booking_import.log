@@ -1,0 +1,48 @@
+[INFO] 02.02.2026 14:00:42 booking_import - begin
+[INFO] 02.02.2026 14:02:19 booking_import - finished rows_in=7500 rows_out=7500
+[INFO] 02.02.2026 15:00:50 booking_import - begin
+[INFO] 02.02.2026 15:01:30 booking_import - finished rows_in=7059 rows_out=7059
+[INFO] 02.02.2026 16:00:31 booking_import - begin
+[INFO] 02.02.2026 16:02:06 booking_import - finished rows_in=6658 rows_out=6658
+[INFO] 02.02.2026 17:00:21 booking_import - begin
+[INFO] 02.02.2026 17:01:20 booking_import - finished rows_in=6272 rows_out=6272
+[INFO] 02.02.2026 18:00:20 booking_import - begin
+[INFO] 02.02.2026 18:01:13 booking_import - finished rows_in=5517 rows_out=5517
+[INFO] 02.02.2026 19:00:35 booking_import - begin
+[INFO] 02.02.2026 19:01:56 booking_import - finished rows_in=5007 rows_out=5007
+[INFO] 02.02.2026 20:00:52 booking_import - begin
+[INFO] 02.02.2026 20:01:48 booking_import - finished rows_in=4522 rows_out=4522
+[INFO] 02.02.2026 21:00:50 booking_import - begin
+[INFO] 02.02.2026 21:01:45 booking_import - finished rows_in=4042 rows_out=4042
+[INFO] 02.02.2026 22:00:37 booking_import - begin
+[INFO] 02.02.2026 22:01:22 booking_import - finished rows_in=3719 rows_out=3719
+[INFO] 02.02.2026 23:00:32 booking_import - begin
+[INFO] 02.02.2026 23:01:47 booking_import - finished rows_in=3560 rows_out=3560
+[INFO] 03.02.2026 00:00:32 booking_import - begin
+[INFO] 03.02.2026 00:02:09 booking_import - finished rows_in=3531 rows_out=3531
+[INFO] 03.02.2026 01:00:29 booking_import - begin
+[INFO] 03.02.2026 01:01:55 booking_import - finished rows_in=3585 rows_out=3585
+[INFO] 03.02.2026 02:00:47 booking_import - begin
+[INFO] 03.02.2026 02:02:32 booking_import - finished rows_in=3706 rows_out=3706
+[INFO] 03.02.2026 03:00:44 booking_import - begin
+[INFO] 03.02.2026 03:02:06 booking_import - finished rows_in=4129 rows_out=4129
+[INFO] 03.02.2026 04:00:31 booking_import - begin
+[INFO] 03.02.2026 04:01:45 booking_import - finished rows_in=4610 rows_out=4610
+[INFO] 03.02.2026 05:00:31 booking_import - begin
+[INFO] 03.02.2026 05:02:05 booking_import - finished rows_in=5110 rows_out=5110
+[INFO] 03.02.2026 06:00:41 booking_import - begin
+[INFO] 03.02.2026 06:02:31 booking_import - finished rows_in=5590 rows_out=5590
+[INFO] 03.02.2026 07:00:32 booking_import - begin
+[INFO] 03.02.2026 07:01:51 booking_import - finished rows_in=6040 rows_out=6040
+[INFO] 03.02.2026 08:00:21 booking_import - begin
+[INFO] 03.02.2026 08:02:05 booking_import - finished rows_in=6541 rows_out=6541
+[INFO] 03.02.2026 09:00:39 booking_import - begin
+[INFO] 03.02.2026 09:01:46 booking_import - finished rows_in=7238 rows_out=7238
+[INFO] 03.02.2026 10:00:23 booking_import - begin
+[INFO] 03.02.2026 10:01:13 booking_import - finished rows_in=7422 rows_out=7422
+[INFO] 03.02.2026 11:00:43 booking_import - begin
+[INFO] 03.02.2026 11:02:05 booking_import - finished rows_in=7503 rows_out=7503
+[INFO] 03.02.2026 12:00:37 booking_import - begin
+[INFO] 03.02.2026 12:02:21 booking_import - finished rows_in=7599 rows_out=7599
+[INFO] 03.02.2026 13:01:00 booking_import - begin
+[INFO] 03.02.2026 13:02:09 booking_import - finished rows_in=7594 rows_out=7594

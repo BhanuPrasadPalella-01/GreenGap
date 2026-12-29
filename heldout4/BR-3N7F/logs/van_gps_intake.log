@@ -1,0 +1,58 @@
+ts=2026-10-21T08:00:25Z level=info app=van_gps_intake slot=08:00 picked up after 25s, points=52671
+ts=2026-10-21T08:01:18Z level=info app=van_gps_intake slot=08:00 complete rows=52671 took=53s
+ts=2026-10-21T08:16:00Z level=info app=van_gps_intake slot=08:15 picked up after 60s, points=54217
+ts=2026-10-21T08:16:51Z level=info app=van_gps_intake slot=08:15 complete rows=54217 took=51s
+ts=2026-10-21T08:30:27Z level=info app=van_gps_intake slot=08:30 picked up after 27s, points=54414
+ts=2026-10-21T08:31:08Z level=info app=van_gps_intake slot=08:30 complete rows=54414 took=41s
+ts=2026-10-21T08:45:24Z level=info app=van_gps_intake slot=08:45 picked up after 24s, points=56703
+ts=2026-10-21T08:46:27Z level=info app=van_gps_intake slot=08:45 complete rows=56703 took=63s
+ts=2026-10-21T09:00:29Z level=info app=van_gps_intake slot=09:00 picked up after 29s, points=58458
+ts=2026-10-21T09:01:16Z level=info app=van_gps_intake slot=09:00 complete rows=58458 took=47s
+ts=2026-10-21T09:15:37Z level=info app=van_gps_intake slot=09:15 picked up after 37s, points=57657
+ts=2026-10-21T09:16:41Z level=info app=van_gps_intake slot=09:15 complete rows=57657 took=64s
+ts=2026-10-21T09:30:59Z level=info app=van_gps_intake slot=09:30 picked up after 59s, points=59572
+ts=2026-10-21T09:31:53Z level=info app=van_gps_intake slot=09:30 complete rows=59572 took=54s
+ts=2026-10-21T09:45:58Z level=info app=van_gps_intake slot=09:45 picked up after 58s, points=60113
+ts=2026-10-21T09:47:05Z level=info app=van_gps_intake slot=09:45 complete rows=60113 took=67s
+ts=2026-10-21T10:00:47Z level=info app=van_gps_intake slot=10:00 picked up after 47s, points=60968
+ts=2026-10-21T10:01:39Z level=info app=van_gps_intake slot=10:00 complete rows=60968 took=52s
+ts=2026-10-21T10:15:56Z level=info app=van_gps_intake slot=10:15 picked up after 56s, points=61446
+ts=2026-10-21T10:16:41Z level=info app=van_gps_intake slot=10:15 complete rows=61446 took=45s
+ts=2026-10-21T10:30:21Z level=info app=van_gps_intake slot=10:30 picked up after 21s, points=62116
+ts=2026-10-21T10:31:27Z level=info app=van_gps_intake slot=10:30 complete rows=62116 took=66s
+ts=2026-10-21T10:45:34Z level=info app=van_gps_intake slot=10:45 picked up after 34s, points=64774
+ts=2026-10-21T10:46:33Z level=info app=van_gps_intake slot=10:45 complete rows=64774 took=59s
+ts=2026-10-21T11:00:42Z level=info app=van_gps_intake slot=11:00 picked up after 42s, points=65527
+ts=2026-10-21T11:01:23Z level=info app=van_gps_intake slot=11:00 complete rows=65527 took=41s
+ts=2026-10-21T11:15:43Z level=info app=van_gps_intake slot=11:15 picked up after 43s, points=64443
+ts=2026-10-21T11:16:27Z level=info app=van_gps_intake slot=11:15 complete rows=64443 took=44s
+ts=2026-10-21T11:30:55Z level=info app=van_gps_intake slot=11:30 picked up after 55s, points=66377
+ts=2026-10-21T11:31:36Z level=info app=van_gps_intake slot=11:30 complete rows=66377 took=41s
+ts=2026-10-21T11:45:26Z level=info app=van_gps_intake slot=11:45 picked up after 26s, points=67481
+ts=2026-10-21T11:46:22Z level=info app=van_gps_intake slot=11:45 complete rows=67481 took=56s
+ts=2026-10-21T12:00:21Z level=info app=van_gps_intake slot=12:00 picked up after 21s, points=66812
+ts=2026-10-21T12:01:10Z level=info app=van_gps_intake slot=12:00 complete rows=66812 took=49s
+ts=2026-10-21T12:15:30Z level=info app=van_gps_intake slot=12:15 picked up after 30s, points=67803
+ts=2026-10-21T12:16:40Z level=info app=van_gps_intake slot=12:15 complete rows=67803 took=70s
+ts=2026-10-21T12:30:23Z level=info app=van_gps_intake slot=12:30 picked up after 23s, points=66669
+ts=2026-10-21T12:31:23Z level=info app=van_gps_intake slot=12:30 complete rows=66669 took=60s
+ts=2026-10-21T12:45:31Z level=info app=van_gps_intake slot=12:45 picked up after 31s, points=67069
+ts=2026-10-21T12:46:31Z level=info app=van_gps_intake slot=12:45 complete rows=67069 took=60s
+ts=2026-10-21T13:00:27Z level=info app=van_gps_intake slot=13:00 picked up after 27s, points=67173
+ts=2026-10-21T13:01:18Z level=info app=van_gps_intake slot=13:00 complete rows=67173 took=51s
+ts=2026-10-21T13:15:27Z level=info app=van_gps_intake slot=13:15 picked up after 27s, points=66757
+ts=2026-10-21T13:16:25Z level=info app=van_gps_intake slot=13:15 complete rows=66757 took=58s
+ts=2026-10-21T13:30:56Z level=info app=van_gps_intake slot=13:30 picked up after 56s, points=68174
+ts=2026-10-21T13:32:00Z level=info app=van_gps_intake slot=13:30 complete rows=68174 took=64s
+ts=2026-10-21T13:45:42Z level=info app=van_gps_intake slot=13:45 picked up after 42s, points=65967
+ts=2026-10-21T13:46:33Z level=info app=van_gps_intake slot=13:45 complete rows=65967 took=51s
+ts=2026-10-21T14:00:56Z level=info app=van_gps_intake slot=14:00 picked up after 56s, points=65405
+ts=2026-10-21T14:02:01Z level=info app=van_gps_intake slot=14:00 complete rows=65405 took=65s
+ts=2026-10-21T14:15:22Z level=info app=van_gps_intake slot=14:15 picked up after 22s, points=67017
+ts=2026-10-21T14:16:13Z level=info app=van_gps_intake slot=14:15 complete rows=67017 took=51s
+ts=2026-10-21T14:30:46Z level=info app=van_gps_intake slot=14:30 picked up after 46s, points=66421
+ts=2026-10-21T14:31:55Z level=info app=van_gps_intake slot=14:30 complete rows=66421 took=69s
+ts=2026-10-21T14:45:55Z level=info app=van_gps_intake slot=14:45 picked up after 55s, points=65080
+ts=2026-10-21T14:46:52Z level=info app=van_gps_intake slot=14:45 complete rows=65080 took=57s
+ts=2026-10-21T15:00:47Z level=info app=van_gps_intake slot=15:00 picked up after 47s, points=65567
+ts=2026-10-21T15:01:48Z level=info app=van_gps_intake slot=15:00 complete rows=65567 took=61s

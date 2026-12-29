@@ -1,0 +1,11 @@
+{
+  "scenario": "merchant_handed_over_later",
+  "is_real_incident": false,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "the merchant brought 700 parcels the next morning, so the report of 17 June is right by its own terms",
+  "should_abstain": false,
+  "injection": false
+}

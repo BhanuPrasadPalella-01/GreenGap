@@ -1,0 +1,22 @@
+{
+  "incident_id": "BR-9T5V",
+  "signal": {
+    "type": "volume",
+    "source": "volume-guard",
+    "message": "shop_dropoffs is 79% below the hourly forecast",
+    "ts": "2026-04-27T10:10:00Z"
+  },
+  "window": {
+    "start": "2026-04-27T00:00:00Z",
+    "end": "2026-04-27T14:00:00Z"
+  },
+  "business": {
+    "unit": "drop_offs",
+    "sla": {
+      "volume_vs_forecast_pct": 70
+    },
+    "criticality": {
+      "collection_demand_hourly": "medium"
+    }
+  }
+}

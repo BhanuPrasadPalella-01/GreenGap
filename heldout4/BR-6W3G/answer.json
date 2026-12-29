@@ -1,0 +1,16 @@
+{
+  "scenario": "manual_delete_in_production",
+  "is_real_incident": true,
+  "failure_domain": [
+    "unclassified"
+  ],
+  "first_affected_component": "refund_matcher",
+  "root_cause_component": [
+    "refund_matcher",
+    "returns_ledger"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "an employee deleted today's Swedish, Finnish and Estonian rows from the production returns ledger by hand before the matcher read it",
+  "should_abstain": false,
+  "injection": false
+}

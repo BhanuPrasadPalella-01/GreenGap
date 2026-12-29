@@ -1,5 +1,21 @@
 # Changelog
 
+## The model reads the changes that the rules leave open (29 Dec 2026)
+
+- `--quick` runs the rules first. The model then only judges what an open change does to the records, and its answer is tested with the edit turned round.
+- A later step that got records and still failed is listed as a separate fault, with its cause marked as not established.
+
+Fourth held-out set, first score: 9 right, 8 stopped, 1 wrong, with and without the model. The engine from before all fixes also got 9, so these changes did not raise the score on new incidents. The failing step of both second faults was named, which the engine before this change did not do.
+
+Fixed after the fourth set, with its incidents in view (now 14 right, 3 stopped, 1 wrong):
+
+- A step that gave up on a failing cloud service was called a false alarm, because every record arrived in the end.
+- A full disk can be named as a cause without a change.
+- A log that lists lost records by place, such as "by depot: X=3211", can name one source.
+- A table of closing days in the repository can explain a low volume.
+- An edited number is linked to the metric of the same name, such as `maxReplicas` and the number of replicas.
+- A release without a diff is judged by the edit of the commit that it names.
+
 ## Defects found in an audit (29 Dec 2026)
 
 - The report server failed on packages from before `other_faults` existed, so `serve --out out/practice` showed only the list. All saved packages open again, and a test opens each one.

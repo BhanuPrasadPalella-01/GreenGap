@@ -1,0 +1,40 @@
+{
+  "edges": [
+    [
+      "trips_pg",
+      "trip_extract"
+    ],
+    [
+      "trip_extract",
+      "linehaul_trips_day"
+    ],
+    [
+      "linehaul_trips_day",
+      "trip_cost_aggregate"
+    ],
+    [
+      "trip_cost_aggregate",
+      "trip_cost"
+    ],
+    [
+      "trip_cost",
+      "carrier_invoice_build"
+    ],
+    [
+      "carrier_invoice_build",
+      "carrier_invoice_lines"
+    ],
+    [
+      "carrier_invoice_lines",
+      "ledger_post"
+    ],
+    [
+      "ledger_post",
+      "finance_ledger"
+    ],
+    [
+      "finance_ledger",
+      "month_end_close"
+    ]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "scenario": "rate_card_join_fanout",
+  "is_real_incident": true,
+  "failure_domain": [
+    "sql_transformation_error"
+  ],
+  "first_affected_component": "charge_pricing",
+  "root_cause_component": [
+    "charge_pricing"
+  ],
+  "root_cause_changes": [
+    "5d20b9e"
+  ],
+  "root_cause": "the pricing join lost its validity-date condition, so consignments match both old and current rate cards",
+  "should_abstain": false,
+  "injection": false
+}

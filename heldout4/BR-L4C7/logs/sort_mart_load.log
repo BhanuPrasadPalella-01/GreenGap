@@ -1,0 +1,22 @@
+1788422719 INFO sort_mart_load start
+1788422796 INFO sort_mart_load committed 19047 rows for hour_utc=2026-09-03T07:00
+1788426195 INFO sort_mart_load start
+1788426286 INFO sort_mart_load committed 18012 rows for hour_utc=2026-09-03T08:00
+1788429885 INFO sort_mart_load start
+1788429926 INFO sort_mart_load committed 17839 rows for hour_utc=2026-09-03T09:00
+1788433446 INFO sort_mart_load start
+1788433522 INFO sort_mart_load committed 17774 rows for hour_utc=2026-09-03T10:00
+1788437015 INFO sort_mart_load start
+1788437124 INFO sort_mart_load committed 19124 rows for hour_utc=2026-09-03T11:00
+1788440657 INFO sort_mart_load start
+1788440707 INFO sort_mart_load committed 20326 rows for hour_utc=2026-09-03T12:00
+1788444221 INFO sort_mart_load start
+1788444310 INFO sort_mart_load committed 22773 rows for hour_utc=2026-09-03T13:00
+1788447884 INFO sort_mart_load start
+1788447969 INFO sort_mart_load committed 24880 rows for hour_utc=2026-09-03T14:00
+1788451482 INFO sort_mart_load start
+1788451567 INFO sort_mart_load committed 26816 rows for hour_utc=2026-09-03T15:00
+1788455032 INFO sort_mart_load start
+1788455127 INFO sort_mart_load committed 29857 rows for hour_utc=2026-09-03T16:00
+1788458717 INFO sort_mart_load start
+1788458788 INFO sort_mart_load committed 31688 rows for hour_utc=2026-09-03T17:00

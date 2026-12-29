@@ -1,0 +1,16 @@
+{
+  "scenario": "worker_disk_full",
+  "is_real_incident": true,
+  "failure_domain": [
+    "data_pipeline_failure"
+  ],
+  "first_affected_component": "trip_cost_aggregate",
+  "root_cause_component": [
+    "trip_cost_aggregate",
+    "spark-worker-2"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "the Spark aggregate job crashes because old shuffle folders have filled the local disk of worker 2",
+  "should_abstain": false,
+  "injection": false
+}

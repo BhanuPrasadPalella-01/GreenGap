@@ -73,7 +73,13 @@ ollama pull qwen2.5:7b
 ./run.sh incidents/INC-934A3
 ```
 
-One incident takes about 2.5 minutes on an Apple M4 with 16 GB. To see the reports from our own runs with this model, without installing it:
+One incident takes about 2.5 minutes on an Apple M4 with 16 GB. With `--quick`, the rules decide first and the model only reads the changes that they leave open, which takes seconds:
+
+```bash
+./run.sh incidents --quick
+```
+
+To see the reports from our own runs with this model, without installing it:
 
 ```bash
 ./run.sh serve --out out/practice

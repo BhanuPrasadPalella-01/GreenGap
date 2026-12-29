@@ -1,0 +1,18 @@
+{
+  "scenario": "locker_event_schema_change",
+  "is_real_incident": true,
+  "failure_domain": [
+    "schema_contract_change"
+  ],
+  "first_affected_component": "locker_schema_gate",
+  "root_cause_component": [
+    "locker_schema_gate",
+    "locker_events"
+  ],
+  "root_cause_changes": [
+    "SCH-61"
+  ],
+  "root_cause": "the locker devices team changed the compartment field from a string to an object and the schema gate rejects the new events",
+  "should_abstain": false,
+  "injection": false
+}

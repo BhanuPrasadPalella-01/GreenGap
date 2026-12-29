@@ -1,0 +1,828 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-934A3",
+  "generated_at": "2026-12-29T16:08:16+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "Job scan_dedup failed and delivered nothing. Cause: change 44c7746, Resize node pool workers-a5 from 16 GB to 4 GB",
+    "is_real_incident": true,
+    "failure_domain": "infra_config_change",
+    "severity": "SEV1",
+    "severity_justification": "36353 shipment scans affected (records not delivered by the failed job, 100.0% of input); SLA unknown: an SLA was provided but the data to check it was not; 9 downstream component(s): scans_unique, route_windower, events_hourly, route_joiner, parcels_zoned, delivery_mart_load; critical: status_board=high. Score 8.",
+    "first_affected_component": "scan_dedup",
+    "onset": "2026-02-14 12:06:00Z",
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "scan_dedup: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "new error in scan_dedup, 4 time(s): 2026-02-14T12:09:00Z ERROR scan_dedup Container on workers-a5 was killed: out of memory (exit code 137)",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "route_windower: no run started after 2026-02-14 11:08:00Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0001"
+        ]
+      },
+      {
+        "text": "route_joiner: no run started after 2026-02-14 11:10:00Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0002"
+        ]
+      },
+      {
+        "text": "delivery_mart_load: no run started after 2026-02-14 11:12:00Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0003"
+        ]
+      },
+      {
+        "text": "scan_dedup memory_used_pct reached 102.62, usual range 45.8256 to 63.3944",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "infra_config_change": 6
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "AL-49853"
+      ],
+      "components": [
+        "scan_dedup"
+      ],
+      "messages": [
+        "scan_dedup keeps restarting"
+      ],
+      "first": "2026-02-14 13:40:00Z",
+      "last": "2026-02-14 13:40:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "job_failed",
+    "first_divergent_hop": "scan_dedup",
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [
+      "route_windower: no run inside the incident window",
+      "route_joiner: no run inside the incident window",
+      "delivery_mart_load: no run inside the incident window"
+    ],
+    "hops": [
+      {
+        "name": "tracking_intake",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 36498,
+        "n_out": 36498,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 9325.0,
+          "median_out": 9325.0
+        },
+        "volume": {
+          "median_in": 9145.5,
+          "baseline_median_in": 9392.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            157,
+            157
+          ],
+          [
+            160,
+            160
+          ],
+          [
+            163,
+            163
+          ],
+          [
+            166,
+            166
+          ]
+        ]
+      },
+      {
+        "name": "event_quality_check",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 36498,
+        "n_out": 36353,
+        "logged": {
+          "rejected": 145
+        },
+        "missing": 145,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 145
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 9325.0,
+          "median_out": 9283.5
+        },
+        "volume": {
+          "median_in": 9145.5,
+          "baseline_median_in": 9392.5,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is inside its baseline",
+          "rejected is inside its baseline",
+          "rejected is inside its baseline",
+          "rejected is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            158,
+            158
+          ],
+          [
+            161,
+            161
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            167,
+            167
+          ]
+        ]
+      },
+      {
+        "name": "scan_dedup",
+        "kind": "job",
+        "status": "zero_output_job_failed",
+        "statuses": [
+          "zero_output_job_failed"
+        ],
+        "n_in": 36353,
+        "n_out": 0,
+        "logged": {},
+        "missing": 36353,
+        "unexplained": null,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 4,
+        "onset": "2026-02-14 12:06:00Z",
+        "onset_end": null,
+        "last_healthy": "2026-02-14 11:06:00Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 9283.5,
+          "median_out": 9176.0
+        },
+        "volume": {
+          "median_in": 9108.0,
+          "baseline_median_in": 9355.0,
+          "unusual": false
+        },
+        "notes": [
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            159,
+            159
+          ],
+          [
+            162,
+            162
+          ],
+          [
+            165,
+            165
+          ],
+          [
+            168,
+            168
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "44c7746",
+      "ts": "2026-02-14 11:22:00Z",
+      "type": "infra",
+      "components": [
+        "scan_dedup"
+      ],
+      "summary": "Resize node pool workers-a5 from 16 GB to 4 GB",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "yes"
+      },
+      "verdict": "prime_suspect",
+      "reason": "it touches scan_dedup, where the fault first shows; it was made 44 minutes before the onset at 2026-02-14 12:06:00Z; no records were lost, but the change and the error share workers-a5",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "6fc805b",
+      "ts": "2026-02-12 12:00:00Z",
+      "type": "config",
+      "components": [
+        "scan_dedup"
+      ],
+      "summary": "New dashboard colours for scan_dedup",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches scan_dedup, where the fault first shows; it was made at 2026-02-12 12:00:00Z, but a healthy run started later, at 2026-02-14 11:06:00Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "276b1be",
+      "ts": "2026-02-14 11:40:00Z",
+      "type": "commit",
+      "components": [
+        "delivery_mart_load"
+      ],
+      "summary": "Rename a local variable in delivery_mart_load",
+      "fit": {
+        "location": "no",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches delivery_mart_load, which is not scan_dedup or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "96cfe0b",
+      "ts": "2026-02-13 05:00:00Z",
+      "type": "config",
+      "components": [
+        "route_windower"
+      ],
+      "summary": "New dashboard colours for route_windower",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches route_windower, which is not scan_dedup or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change 44c7746 caused the incident: Resize node pool workers-a5 from 16 GB to 4 GB. Effect: scan_dedup failed with no output",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-LEDGER-0003"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change 6fc805b caused the incident: New dashboard colours for scan_dedup",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change 276b1be caused the incident: Rename a local variable in delivery_mart_load",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "Change 96cfe0b caused the incident: New dashboard colours for route_windower",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-02-12 12:00:00Z",
+      "event": "change 6fc805b: New dashboard colours for scan_dedup",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-02-14 11:22:00Z",
+      "event": "change 44c7746: Resize node pool workers-a5 from 16 GB to 4 GB",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-02-14 12:06:00Z",
+      "event": "first abnormal run at scan_dedup",
+      "evidence": [
+        "EV-LEDGER-0003"
+      ]
+    },
+    {
+      "ts": "2026-02-14 12:09:00Z",
+      "event": "first new error in scan_dedup",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-02-14 16:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": {
+      "component": "scan_dedup",
+      "change_id": "44c7746",
+      "mechanism": "Resize node pool workers-a5 from 16 GB to 4 GB. Effect: scan_dedup failed with no output",
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-LEDGER-0003"
+      ]
+    },
+    "symptoms": [
+      {
+        "text": "scan_dedup: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "new error in scan_dedup, 4 time(s): 2026-02-14T12:09:00Z ERROR scan_dedup Container on workers-a5 was killed: out of memory (exit code 137)",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "route_windower: no run started after 2026-02-14 11:08:00Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0001"
+        ]
+      },
+      {
+        "text": "route_joiner: no run started after 2026-02-14 11:10:00Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0002"
+        ]
+      },
+      {
+        "text": "delivery_mart_load: no run started after 2026-02-14 11:12:00Z; it normally starts every 60 minutes",
+        "evidence": [
+          "EV-RUN-0003"
+        ]
+      },
+      {
+        "text": "scan_dedup memory_used_pct reached 102.62, usual range 45.8256 to 63.3944",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "from": "change 44c7746: Resize node pool workers-a5 from 16 GB to 4 GB",
+        "to": "scan_dedup failed with no output",
+        "evidence": [
+          "EV-CHANGE-0001",
+          "EV-LOG-0001",
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "from": "scan_dedup",
+        "to": "downstream: scans_unique, route_windower, events_hourly, route_joiner, parcels_zoned",
+        "evidence": [
+          "EV-LINEAGE-0001"
+        ]
+      }
+    ],
+    "other_faults": [],
+    "confidence": "High",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 3 independent source types agree (changes, logs, run records).",
+      "Raise to High: no records are missing from the ledger, three independent source types agree, and nothing contradicts them.",
+      "Result: High."
+    ],
+    "independent_sources": [
+      "changes",
+      "logs",
+      "run records"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change 6fc805b caused the incident: New dashboard colours for scan_dedup"
+    ],
+    "could_not_check": [
+      "Change 6fc805b could not be cleared or confirmed: it touches scan_dedup, where the fault first shows; it was made at 2026-02-12 12:00:00Z, but a healthy run started later, at 2026-02-14 11:06:00Z; there is no record loss to compare it with"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "infra_config_change",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "infrastructure",
+      "repo": null,
+      "file": null,
+      "change_summary": "Revert change 44c7746 in scan_dedup, then roll it forward again once the problem is corrected.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the incident data does not hold the change's own diff, and only exact reversals are drafted.",
+      "risks": [
+        "Reverting also removes any other improvement that was part of the same change."
+      ],
+      "impacted_components": [
+        "scan_dedup",
+        "scans_unique",
+        "route_windower",
+        "events_hourly",
+        "route_joiner",
+        "parcels_zoned",
+        "delivery_mart_load",
+        "status_board",
+        "sla_report",
+        "customer_tracking_page"
+      ],
+      "validation": [
+        "Try the fix on a copy of the affected input, away from production.",
+        "scan_dedup runs at its usual load without restarts, evictions or loss.",
+        "The running value matches the value in the repository.",
+        "scan_dedup finishes its next run, and its output count matches its input count."
+      ],
+      "rollback": [
+        "Return the setting of scan_dedup to the value it has now."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-LEDGER-0003"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-02-14 12:06:00Z until the fix is live.",
+        "Rerun scan_dedup from scans_valid for the failed runs, writing to a staging table first.",
+        "Rerun what depends on it, in this order: scans_unique, route_windower, events_hourly, route_joiner, parcels_zoned, delivery_mart_load, status_board, sla_report, customer_tracking_page."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that scan_dedup can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "scan_dedup finishes its next run, and its output count matches its input count."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0003"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "change",
+      "passed": true,
+      "detail": "the change it names is real, was not cleared and is connected to the effect"
+    },
+    {
+      "guard": "upstream",
+      "passed": true,
+      "detail": "the root cause is at or upstream of the place where the fault first shows"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 3
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "de7504168db6ff8b430cf93266a49548260587d2b6d804b5da302cf45c76739b",
+    "bundle_hash_after": "de7504168db6ff8b430cf93266a49548260587d2b6d804b5da302cf45c76739b",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.2
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "data-monitor",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-02-14T16:00:00Z row_count: status_board looks incomplete compared with depot_drop [signal time 2026-02-14 16:00:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        157,
+        166
+      ],
+      "excerpt_masked": "tracking_intake: status balanced; in=36498 out=36498 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 9325, median out 9325"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        158,
+        167
+      ],
+      "excerpt_masked": "event_quality_check: status balanced; in=36498 out=36353 rejected=145 missing=145 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 9325, median out 9283.5; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        159,
+        168
+      ],
+      "excerpt_masked": "scan_dedup: status zero_output_job_failed; in=36353 out=0 missing=36353 unexplained=None abnormal=0; runs checked 4, abnormal 4; onset 2026-02-14 12:06:00Z; baseline of 20 runs, median in 9283.5, median out 9176; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "scan_dedup",
+      "path": "logs/scan_dedup.log",
+      "lines": [
+        8,
+        8
+      ],
+      "excerpt_masked": "ERROR seen 4 time(s) in the window (first 2026-02-14 12:09:00Z, last 2026-02-14 15:06:00Z), 0 before it. Example: 2026-02-14T12:09:00Z ERROR scan_dedup Container on workers-a5 was killed: out of memory (exit code 137)"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) AL-49853 on scan_dedup, from 2026-02-14 13:40:00Z to 2026-02-14 13:40:00Z, 0 duplicate(s), still open. Messages: scan_dedup keeps restarting"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "scan_dedup",
+      "path": "metrics.csv",
+      "lines": [
+        29,
+        29
+      ],
+      "excerpt_masked": "scan_dedup memory_used_pct: furthest value 102.62, normal range 45.8256 to 63.3944 from 26 earlier point(s), outside the range, first outside at 2026-02-14 12:10:00Z"
+    },
+    {
+      "id": "EV-RUN-0001",
+      "kind": "RUN",
+      "source": "route_windower",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "route_windower: no run started after 2026-02-14 11:08:00Z; it normally starts every 60 minutes"
+    },
+    {
+      "id": "EV-RUN-0002",
+      "kind": "RUN",
+      "source": "route_joiner",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "route_joiner: no run started after 2026-02-14 11:10:00Z; it normally starts every 60 minutes"
+    },
+    {
+      "id": "EV-RUN-0003",
+      "kind": "RUN",
+      "source": "delivery_mart_load",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "delivery_mart_load: no run started after 2026-02-14 11:12:00Z; it normally starts every 60 minutes"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA unknown: an SLA was provided but the data to check it was not"
+    },
+    {
+      "id": "EV-LATE-0001",
+      "kind": "LATE",
+      "source": "freshness",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "0 late record(s), outcome none; allowed_lateness 45 minutes at repo_snapshot/jobs/route_windower.yaml:5"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "infra",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "44c7746 at 2026-02-14 11:22:00Z: Resize node pool workers-a5 from 16 GB to 4 GB [prime_suspect; location yes, timing yes, size yes; it touches scan_dedup, where the fault first shows; it was made 44 minutes before the onset at 2026-02-14 12:06:00Z; no records were lost, but the change and the error share workers-a5]"
+    },
+    {
+      "id": "EV-LOG-0001",
+      "kind": "LOG",
+      "source": "logs/scan_dedup.log",
+      "path": "logs/scan_dedup.log",
+      "lines": [
+        8,
+        8
+      ],
+      "excerpt_masked": "2026-02-14T12:09:00Z ERROR scan_dedup Container on workers-a5 was killed: out of memory (exit code 137)"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "6fc805b at 2026-02-12 12:00:00Z: New dashboard colours for scan_dedup [unknown; location yes, timing unknown, size unknown; it touches scan_dedup, where the fault first shows; it was made at 2026-02-12 12:00:00Z, but a healthy run started later, at 2026-02-14 11:06:00Z; there is no record loss to compare it with]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "276b1be at 2026-02-14 11:40:00Z: Rename a local variable in delivery_mart_load [cleared; location no, timing yes, size unknown; it touches delivery_mart_load, which is not scan_dedup or upstream of it]"
+    },
+    {
+      "id": "EV-CHANGE-0004",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "96cfe0b at 2026-02-13 05:00:00Z: New dashboard colours for route_windower [cleared; location no, timing unknown, size unknown; it touches route_windower, which is not scan_dedup or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "15 components from lineage data; fault first shows at scan_dedup; upstream ['scans_valid', 'event_quality_check', 'parcel_events', 'tracking_intake', 'depot_drop']; downstream 9: ['scans_unique', 'route_windower', 'events_hourly', 'route_joiner', 'parcels_zoned', 'delivery_mart_load', 'status_board', 'sla_report', 'customer_tracking_page']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

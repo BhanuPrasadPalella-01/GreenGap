@@ -1,0 +1,21 @@
+{
+  "scenario": "null_state_filter_plus_memory_limit",
+  "is_real_incident": true,
+  "failure_domain": [
+    "sql_transformation_error"
+  ],
+  "first_affected_component": "tour_filter",
+  "root_cause_component": [
+    "tour_filter"
+  ],
+  "root_cause_changes": [
+    "4e8d07b"
+  ],
+  "root_cause": "the filter no longer handles an empty tour_state, so tours without a state are dropped",
+  "should_abstain": false,
+  "injection": false,
+  "second_fault": {
+    "component": "depot_board_publish",
+    "change_id": "CHG-3390"
+  }
+}

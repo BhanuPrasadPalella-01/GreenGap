@@ -1,0 +1,9 @@
+--- a/writer/writer.yaml
++++ b/writer/writer.yaml
+@@ -1,5 +1,5 @@
+ name: clearance_store_writer
+ image: writer:1.18.2
+ table: clearance_state
+-log_level: info
++log_level: warn
+ deadline_ms: 20000

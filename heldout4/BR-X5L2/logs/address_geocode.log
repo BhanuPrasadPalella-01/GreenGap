@@ -1,0 +1,100 @@
+[INFO] 02.02.2026 14:03:01 address_geocode - begin
+[DEBUG] 02.02.2026 14:05:16 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: business X-RateLimit-Limit: 12000/h
+[INFO] 02.02.2026 14:06:47 address_geocode - finished rows_in=7500 rows_out=7420 no_match=80
+[INFO] 02.02.2026 15:02:20 address_geocode - begin
+[DEBUG] 02.02.2026 15:04:34 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: business X-RateLimit-Limit: 12000/h
+[INFO] 02.02.2026 15:06:04 address_geocode - finished rows_in=7059 rows_out=6985 no_match=74
+[INFO] 02.02.2026 16:03:06 address_geocode - begin
+[DEBUG] 02.02.2026 16:05:24 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: business X-RateLimit-Limit: 12000/h
+[INFO] 02.02.2026 16:06:56 address_geocode - finished rows_in=6658 rows_out=6602 no_match=56
+[INFO] 02.02.2026 17:02:17 address_geocode - begin
+[DEBUG] 02.02.2026 17:04:16 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: business X-RateLimit-Limit: 12000/h
+[INFO] 02.02.2026 17:05:35 address_geocode - finished rows_in=6272 rows_out=6206 no_match=66
+[INFO] 02.02.2026 18:02:06 address_geocode - begin
+[DEBUG] 02.02.2026 18:04:04 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: business X-RateLimit-Limit: 12000/h
+[INFO] 02.02.2026 18:05:23 address_geocode - finished rows_in=5517 rows_out=5462 no_match=55
+[INFO] 02.02.2026 19:02:32 address_geocode - begin
+[DEBUG] 02.02.2026 19:04:29 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: business X-RateLimit-Limit: 12000/h
+[INFO] 02.02.2026 19:05:48 address_geocode - finished rows_in=5007 rows_out=4961 no_match=46
+[INFO] 02.02.2026 20:02:42 address_geocode - begin
+[DEBUG] 02.02.2026 20:05:09 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: business X-RateLimit-Limit: 12000/h
+[INFO] 02.02.2026 20:06:47 address_geocode - finished rows_in=4522 rows_out=4487 no_match=35
+[INFO] 02.02.2026 21:02:40 address_geocode - begin
+[DEBUG] 02.02.2026 21:05:08 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: business X-RateLimit-Limit: 12000/h
+[INFO] 02.02.2026 21:06:46 address_geocode - finished rows_in=4042 rows_out=4012 no_match=30
+[INFO] 02.02.2026 22:01:48 address_geocode - begin
+[DEBUG] 02.02.2026 22:04:19 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: business X-RateLimit-Limit: 12000/h
+[INFO] 02.02.2026 22:05:59 address_geocode - finished rows_in=3719 rows_out=3685 no_match=34
+[INFO] 02.02.2026 23:02:35 address_geocode - begin
+[DEBUG] 02.02.2026 23:05:00 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: business X-RateLimit-Limit: 12000/h
+[INFO] 02.02.2026 23:06:36 address_geocode - finished rows_in=3560 rows_out=3528 no_match=32
+[INFO] 03.02.2026 00:02:37 address_geocode - begin
+[DEBUG] 03.02.2026 00:05:43 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: basic X-RateLimit-Limit: 3000/h
+[WARN] 03.02.2026 00:08:49 address_geocode - GET api.placefinder.example/v2/geocode 429 Too Many Requests X-Plan: basic Retry-After: 1800
+[WARN] 03.02.2026 00:12:25 address_geocode - 557 bookings without coordinates after 3 tries
+[INFO] 03.02.2026 00:12:56 address_geocode - finished rows_in=3531 rows_out=2974
+[INFO] 03.02.2026 01:02:24 address_geocode - begin
+[DEBUG] 03.02.2026 01:05:36 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: basic X-RateLimit-Limit: 3000/h
+[WARN] 03.02.2026 01:08:47 address_geocode - GET api.placefinder.example/v2/geocode 429 Too Many Requests X-Plan: basic Retry-After: 1800
+[WARN] 03.02.2026 01:12:30 address_geocode - 589 bookings without coordinates after 3 tries
+[INFO] 03.02.2026 01:13:02 address_geocode - finished rows_in=3585 rows_out=2996
+[INFO] 03.02.2026 02:03:17 address_geocode - begin
+[DEBUG] 03.02.2026 02:06:23 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: basic X-RateLimit-Limit: 3000/h
+[WARN] 03.02.2026 02:09:29 address_geocode - GET api.placefinder.example/v2/geocode 429 Too Many Requests X-Plan: basic Retry-After: 1800
+[WARN] 03.02.2026 02:13:07 address_geocode - 736 bookings without coordinates after 3 tries
+[INFO] 03.02.2026 02:13:38 address_geocode - finished rows_in=3706 rows_out=2970
+[INFO] 03.02.2026 03:02:59 address_geocode - begin
+[DEBUG] 03.02.2026 03:06:06 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: basic X-RateLimit-Limit: 3000/h
+[WARN] 03.02.2026 03:09:13 address_geocode - GET api.placefinder.example/v2/geocode 429 Too Many Requests X-Plan: basic Retry-After: 1800
+[WARN] 03.02.2026 03:12:52 address_geocode - 1134 bookings without coordinates after 3 tries
+[INFO] 03.02.2026 03:13:23 address_geocode - finished rows_in=4129 rows_out=2995
+[INFO] 03.02.2026 04:02:13 address_geocode - begin
+[DEBUG] 03.02.2026 04:05:37 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: basic X-RateLimit-Limit: 3000/h
+[WARN] 03.02.2026 04:09:00 address_geocode - GET api.placefinder.example/v2/geocode 429 Too Many Requests X-Plan: basic Retry-After: 1800
+[WARN] 03.02.2026 04:12:57 address_geocode - 1638 bookings without coordinates after 3 tries
+[INFO] 03.02.2026 04:13:31 address_geocode - finished rows_in=4610 rows_out=2972
+[INFO] 03.02.2026 05:02:29 address_geocode - begin
+[DEBUG] 03.02.2026 05:05:41 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: basic X-RateLimit-Limit: 3000/h
+[WARN] 03.02.2026 05:08:55 address_geocode - GET api.placefinder.example/v2/geocode 429 Too Many Requests X-Plan: basic Retry-After: 1800
+[WARN] 03.02.2026 05:12:40 address_geocode - 2128 bookings without coordinates after 3 tries
+[INFO] 03.02.2026 05:13:12 address_geocode - finished rows_in=5110 rows_out=2982
+[INFO] 03.02.2026 06:03:17 address_geocode - begin
+[DEBUG] 03.02.2026 06:06:22 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: basic X-RateLimit-Limit: 3000/h
+[WARN] 03.02.2026 06:09:26 address_geocode - GET api.placefinder.example/v2/geocode 429 Too Many Requests X-Plan: basic Retry-After: 1800
+[WARN] 03.02.2026 06:13:01 address_geocode - 2609 bookings without coordinates after 3 tries
+[INFO] 03.02.2026 06:13:32 address_geocode - finished rows_in=5590 rows_out=2981
+[INFO] 03.02.2026 07:02:51 address_geocode - begin
+[DEBUG] 03.02.2026 07:06:13 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: basic X-RateLimit-Limit: 3000/h
+[WARN] 03.02.2026 07:09:36 address_geocode - GET api.placefinder.example/v2/geocode 429 Too Many Requests X-Plan: basic Retry-After: 1800
+[WARN] 03.02.2026 07:13:31 address_geocode - 3073 bookings without coordinates after 3 tries
+[INFO] 03.02.2026 07:14:05 address_geocode - finished rows_in=6040 rows_out=2967
+[INFO] 03.02.2026 08:03:00 address_geocode - begin
+[DEBUG] 03.02.2026 08:06:20 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: basic X-RateLimit-Limit: 3000/h
+[WARN] 03.02.2026 08:09:40 address_geocode - GET api.placefinder.example/v2/geocode 429 Too Many Requests X-Plan: basic Retry-After: 1800
+[WARN] 03.02.2026 08:13:33 address_geocode - 3566 bookings without coordinates after 3 tries
+[INFO] 03.02.2026 08:14:07 address_geocode - finished rows_in=6541 rows_out=2975
+[INFO] 03.02.2026 09:02:20 address_geocode - begin
+[DEBUG] 03.02.2026 09:05:36 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: basic X-RateLimit-Limit: 3000/h
+[WARN] 03.02.2026 09:08:52 address_geocode - GET api.placefinder.example/v2/geocode 429 Too Many Requests X-Plan: basic Retry-After: 1800
+[WARN] 03.02.2026 09:12:41 address_geocode - 4266 bookings without coordinates after 3 tries
+[INFO] 03.02.2026 09:13:14 address_geocode - finished rows_in=7238 rows_out=2972
+[INFO] 03.02.2026 10:01:57 address_geocode - begin
+[DEBUG] 03.02.2026 10:05:11 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: basic X-RateLimit-Limit: 3000/h
+[WARN] 03.02.2026 10:08:25 address_geocode - GET api.placefinder.example/v2/geocode 429 Too Many Requests X-Plan: basic Retry-After: 1800
+[WARN] 03.02.2026 10:12:12 address_geocode - 4442 bookings without coordinates after 3 tries
+[INFO] 03.02.2026 10:12:44 address_geocode - finished rows_in=7422 rows_out=2980
+[INFO] 03.02.2026 11:03:00 address_geocode - begin
+[DEBUG] 03.02.2026 11:06:15 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: basic X-RateLimit-Limit: 3000/h
+[WARN] 03.02.2026 11:09:29 address_geocode - GET api.placefinder.example/v2/geocode 429 Too Many Requests X-Plan: basic Retry-After: 1800
+[WARN] 03.02.2026 11:13:17 address_geocode - 4507 bookings without coordinates after 3 tries
+[INFO] 03.02.2026 11:13:49 address_geocode - finished rows_in=7503 rows_out=2996
+[INFO] 03.02.2026 12:02:53 address_geocode - begin
+[DEBUG] 03.02.2026 12:05:59 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: basic X-RateLimit-Limit: 3000/h
+[WARN] 03.02.2026 12:09:06 address_geocode - GET api.placefinder.example/v2/geocode 429 Too Many Requests X-Plan: basic Retry-After: 1800
+[WARN] 03.02.2026 12:12:42 address_geocode - 4640 bookings without coordinates after 3 tries
+[INFO] 03.02.2026 12:13:14 address_geocode - finished rows_in=7599 rows_out=2959
+[INFO] 03.02.2026 13:02:34 address_geocode - begin
+[DEBUG] 03.02.2026 13:05:43 address_geocode - GET api.placefinder.example/v2/geocode 200 X-Plan: basic X-RateLimit-Limit: 3000/h
+[WARN] 03.02.2026 13:08:51 address_geocode - GET api.placefinder.example/v2/geocode 429 Too Many Requests X-Plan: basic Retry-After: 1800
+[WARN] 03.02.2026 13:12:32 address_geocode - 4603 bookings without coordinates after 3 tries
+[INFO] 03.02.2026 13:13:03 address_geocode - finished rows_in=7594 rows_out=2991

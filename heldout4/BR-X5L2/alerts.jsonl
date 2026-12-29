@@ -1,0 +1,1 @@
+{"id": "RP-15", "ts": "2026-02-03T08:20:00Z", "source": "monitor", "name": "row drop", "severity": "high", "component": "route_seed", "message": "route_candidates 44% below the same hour yesterday", "status": "open"}

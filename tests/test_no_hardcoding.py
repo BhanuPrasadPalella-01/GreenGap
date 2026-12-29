@@ -19,7 +19,9 @@ SOURCES = [
     if p.is_file() and p.suffix in (".py", ".yaml", ".yml", ".md", ".j2", ".json", ".css")
 ]
 KEYS = sorted(
-    p for folder in ("incidents", "heldout", "heldout2", "heldout3") for p in (ROOT / folder).glob("*/answer.json")
+    p
+    for folder in ("incidents", "heldout", "heldout2", "heldout3", "heldout4")
+    for p in (ROOT / folder).glob("*/answer.json")
 )
 
 
@@ -55,7 +57,9 @@ def test_source_never_names_an_incident(key):
     found = [
         s
         for s in secret
-        if s and s.lower() not in ("bigquery",) and re.search(rf"(?<![\w\-]){re.escape(s.lower())}(?![\w\-])", code)
+        if s
+        and s.lower() not in ("bigquery", "bigtable")
+        and re.search(rf"(?<![\w\-]){re.escape(s.lower())}(?![\w\-])", code)
     ]
     assert not found
 

@@ -1,0 +1,44 @@
+{
+  "edges": [
+    [
+      "returns_portal_export",
+      "returns_intake"
+    ],
+    [
+      "returns_intake",
+      "returns_new"
+    ],
+    [
+      "returns_new",
+      "returns_ledger_load"
+    ],
+    [
+      "returns_ledger_load",
+      "returns_ledger"
+    ],
+    [
+      "returns_ledger",
+      "refund_matcher"
+    ],
+    [
+      "refund_matcher",
+      "refund_candidates"
+    ],
+    [
+      "refund_candidates",
+      "refund_file"
+    ],
+    [
+      "refund_file",
+      "bank_refund_file"
+    ],
+    [
+      "returns_ledger",
+      "returns_workbench"
+    ],
+    [
+      "bank_refund_file",
+      "bank_transfer"
+    ]
+  ]
+}

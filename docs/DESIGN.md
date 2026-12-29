@@ -65,6 +65,12 @@ Claims that cite unknown evidence, or numbers that are not in the evidence they 
 
 A rejected answer goes back to the model with the reason. After three rejections the rule-based diagnosis is used, and it must pass the same checks. The package states who decided.
 
+## Rules first, then the model
+
+With `--quick`, the rules diagnose first. If they leave a real incident open, `judge.py` asks the model one narrow question about each open change at the right place and time that has a recorded edit: what does this edit do to the records? Code compares the predicted effect with the measured one. Then it asks again with the edit turned round and without its description. A model that expects the same damage from both directions did not read the edit, so its answer is dropped. A change is named only if exactly one passes, it goes through the same checks, and confidence stays at Medium or lower.
+
+We tested this on 40 incidents with the true cause removed. Without the second question the model blamed an innocent change in 2 of them, and with it in none. After the last fixes the count was 0 of 47, but the model was asked in only 3 of those. The second question also costs right answers: on set 3 the model found 4 changes without it and 2 with it.
+
 ## Confidence
 
 The model's own rating is never read. Fixed rules set the level:
@@ -82,7 +88,7 @@ Each of the nine failure classes is one YAML file with signals, a checklist, fix
 
 A proposed edit is the exact reversal of the recorded change or a corrected lateness limit. In a review by hand, six of seven edits written by the model were useless or harmful, so `fix.model_edits` is off. `sandbox.py` tries each diff on a copy of the file in memory: it must fit in exactly one place, and a Python, JSON, YAML or TOML file must still parse. No code is run.
 
-If another step loses records for a reason of its own, the package names that second fault with its evidence, and says that it needs its own fix.
+If another step loses records for a reason of its own, the package names that second fault with its evidence, and says that it needs its own fix. A later step that got records and still failed is also listed, with its cause marked as not established.
 
 Every fix and recovery plan is marked NOT APPLIED. The run ends when the package is written, and a person approves, rejects or asks for more investigation.
 
@@ -114,15 +120,16 @@ The generator writes 30 scenarios: all nine classes, false alarms, planted instr
 - Three incidents run three times each gave the same conclusion every time.
 - On 300 more generated incidents, the rules got 290 right, stopped on 10 and got none wrong.
 
-The engine was improved between the first and final scores, on incidents by the same author. These are results on known problems. Separate Claude helpers that were not shown the engine wrote three held-out sets. These are the first runs:
+The engine was improved between the first and final scores, on incidents by the same author. These are results on known problems. Separate Claude helpers that were not shown the engine wrote four held-out sets. These are the first runs:
 
 | Held-out | Right | Stopped | Wrong |
 |---|---|---|---|
 | Set 1 (12), live model / rules | 3 / 3 | 6 / 8 | 3 / 1 |
 | Set 2 (12), live model / rules | 6 / 5 | 4 / 6 | 2 / 1 |
 | Set 3 (18), rules | 5 | 9 | 4 |
+| Set 4 (18), rules / rules first with `--quick` | 9 / 9 | 8 / 8 | 1 / 1 |
 
-General fixes followed each set, but the engine from before all fixes also got 5 right on set 2 and on set 3. More rules did not help with new incidents.
+General fixes followed each set, but the engine from before all fixes also got 5 right on set 2 and on set 3, and 9 on set 4. More rules did not help with new incidents.
 
 ## Known limits
 

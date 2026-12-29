@@ -1,0 +1,32 @@
+{
+  "edges": [
+    [
+      "cage_count_app",
+      "stocktake_reader"
+    ],
+    [
+      "stocktake_reader",
+      "cage_counts"
+    ],
+    [
+      "cage_counts",
+      "cage_balance"
+    ],
+    [
+      "cage_balance",
+      "cage_balance_day"
+    ],
+    [
+      "cage_balance_day",
+      "cage_mart_writer"
+    ],
+    [
+      "cage_mart_writer",
+      "cage_mart"
+    ],
+    [
+      "cage_mart",
+      "asset_team"
+    ]
+  ]
+}

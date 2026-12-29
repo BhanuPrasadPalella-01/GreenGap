@@ -1,0 +1,530 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-42CB2",
+  "generated_at": "2026-12-29T16:08:21+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "New error in address_enricher, 4 time(s): [2026-07-08 09:05:00,045] ERROR [address_enricher] AddressHub API answered 429 Too Many Requests, rows without coordinates are rejected. Cause: change f0cba2d, Fetch coordinates live from AddressHub and drop the cache",
+    "is_real_incident": true,
+    "failure_domain": "api_failure_rate_limit_dependency",
+    "severity": "SEV2",
+    "severity_justification": "the number of shipment scans affected is unknown; SLA unknown: no SLA was provided; 5 downstream component(s): events_routed, delivery_mart_load, delivery_mart, hub_planning_sheet, sla_report; critical: delivery_mart=high. Score 3.",
+    "first_affected_component": "address_enricher",
+    "onset": "2026-07-08 09:05:00Z",
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "new error in address_enricher, 4 time(s): [2026-07-08 09:05:00,045] ERROR [address_enricher] AddressHub API answered 429 Too Many Requests, rows without coordinates are rejected",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "address_enricher api_calls_per_min reached 2667.09, usual range 33.6228 to 46.4472",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "api_failure_rate_limit_dependency": 4,
+      "sql_transformation_error": 3,
+      "framework_app_code_defect": 2,
+      "infra_config_change": 1
+    }
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "unavailable",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [
+      "no record counts in run records or logs"
+    ],
+    "hops": []
+  },
+  "changes": [
+    {
+      "id": "f0cba2d",
+      "ts": "2026-07-08 08:42:00Z",
+      "type": "commit",
+      "components": [
+        "address_enricher"
+      ],
+      "summary": "Fetch coordinates live from AddressHub and drop the cache",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "yes"
+      },
+      "verdict": "prime_suspect",
+      "reason": "it touches address_enricher, where the fault first shows; it was made 23 minutes before the onset at 2026-07-08 09:05:00Z; no records were lost, but the change and the error share addresshub, coordinates",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "8edb53a",
+      "ts": "2026-07-08 08:21:00Z",
+      "type": "config",
+      "components": [
+        "scan_ingest"
+      ],
+      "summary": "Raise log retention of scan_ingest to 30 days",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches scan_ingest, upstream of address_enricher; it was made 44 minutes before the onset at 2026-07-08 09:05:00Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "b325bef",
+      "ts": "2026-07-05 08:00:00Z",
+      "type": "config",
+      "components": [
+        "intake_checker"
+      ],
+      "summary": "New dashboard colours for intake_checker",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches intake_checker, upstream of address_enricher; it was made 73.1 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "ea8c221",
+      "ts": "2026-07-04 23:00:00Z",
+      "type": "config",
+      "components": [
+        "parcel_compactor"
+      ],
+      "summary": "New dashboard colours for parcel_compactor",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches parcel_compactor, upstream of address_enricher; it was made 82.1 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change f0cba2d caused the incident: Fetch coordinates live from AddressHub and drop the cache. Effect: new error in address_enricher: [2026-07-08 09:05:00,045] ERROR [address_enricher] AddressHub API answered 429 Too Many Requests, rows without coordinates are rejected",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-ERROR-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change 8edb53a caused the incident: Raise log retention of scan_ingest to 30 days",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change b325bef caused the incident: New dashboard colours for intake_checker",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0003"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H4",
+      "statement": "Change ea8c221 caused the incident: New dashboard colours for parcel_compactor",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0004"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-07-04 23:00:00Z",
+      "event": "change ea8c221: New dashboard colours for parcel_compactor",
+      "evidence": [
+        "EV-CHANGE-0004"
+      ]
+    },
+    {
+      "ts": "2026-07-05 08:00:00Z",
+      "event": "change b325bef: New dashboard colours for intake_checker",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "ts": "2026-07-08 08:21:00Z",
+      "event": "change 8edb53a: Raise log retention of scan_ingest to 30 days",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-07-08 08:42:00Z",
+      "event": "change f0cba2d: Fetch coordinates live from AddressHub and drop the cache",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-07-08 09:05:00Z",
+      "event": "first new error in address_enricher",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-07-08 13:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": {
+      "component": "address_enricher",
+      "change_id": "f0cba2d",
+      "mechanism": "Fetch coordinates live from AddressHub and drop the cache. Effect: new error in address_enricher: [2026-07-08 09:05:00,045] ERROR [address_enricher] AddressHub API answered 429 Too Many Requests, rows without coordinates are rejected",
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-ERROR-0001"
+      ]
+    },
+    "symptoms": [
+      {
+        "text": "new error in address_enricher, 4 time(s): [2026-07-08 09:05:00,045] ERROR [address_enricher] AddressHub API answered 429 Too Many Requests, rows without coordinates are rejected",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "text": "address_enricher api_calls_per_min reached 2667.09, usual range 33.6228 to 46.4472",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "from": "change f0cba2d: Fetch coordinates live from AddressHub and drop the cache",
+        "to": "new error in address_enricher: [2026-07-08 09:05:00,045] ERROR [address_enricher] AddressHub API answered 429 Too Many Requests, rows without coordinates are rejected",
+        "evidence": [
+          "EV-CHANGE-0001",
+          "EV-LOG-0001",
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "from": "address_enricher",
+        "to": "downstream: events_routed, delivery_mart_load, delivery_mart, hub_planning_sheet, sla_report",
+        "evidence": [
+          "EV-LINEAGE-0001"
+        ]
+      }
+    ],
+    "other_faults": [],
+    "confidence": "Medium",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 2 independent source types agree (changes, logs).",
+      "Limit Medium: there are not enough record counts to build a ledger.",
+      "Result: Medium."
+    ],
+    "independent_sources": [
+      "changes",
+      "logs"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change 8edb53a caused the incident: Raise log retention of scan_ingest to 30 days",
+      "Not settled: Change b325bef caused the incident: New dashboard colours for intake_checker",
+      "Not settled: Change ea8c221 caused the incident: New dashboard colours for parcel_compactor"
+    ],
+    "could_not_check": [
+      "runs.jsonl: binary file was not read",
+      "no alerts provided",
+      "no runs provided",
+      "Change 8edb53a could not be cleared or confirmed: it touches scan_ingest, upstream of address_enricher; it was made 44 minutes before the onset at 2026-07-08 09:05:00Z; there is no record loss to compare it with",
+      "Change b325bef could not be cleared or confirmed: it touches intake_checker, upstream of address_enricher; it was made 73.1 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with",
+      "Change ea8c221 could not be cleared or confirmed: it touches parcel_compactor, upstream of address_enricher; it was made 82.1 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "api_failure_rate_limit_dependency",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "configuration",
+      "repo": null,
+      "file": "jobs/address_enricher.sql",
+      "change_summary": "Lower the request rate of address_enricher below the limit, respect the wait time that the service returns, and combine requests where the service allows it.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the incident data does not hold the change's own diff, and only exact reversals are drafted.",
+      "risks": [
+        "A lower rate makes the job slower. Check that it still finishes in time."
+      ],
+      "impacted_components": [
+        "address_enricher",
+        "events_routed",
+        "delivery_mart_load",
+        "delivery_mart",
+        "hub_planning_sheet",
+        "sla_report"
+      ],
+      "validation": [
+        "Try the fix on a copy of the affected input, away from production.",
+        "The share of failed requests returns to its usual level.",
+        "Every stored request has been repeated successfully.",
+        "address_enricher finishes its next run, and its output count matches its input count."
+      ],
+      "rollback": [
+        "Return the client settings of address_enricher to their previous values."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-ERROR-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": null,
+      "plan": [
+        "Count the records at the source and at the destination for the affected time. The incident data does not hold these counts, so the loss is unknown.",
+        "If records are missing, rerun the failed job for that time after the fix, writing to a staging table first."
+      ],
+      "risks": [
+        "A rerun can add records twice if part of the output was already written."
+      ],
+      "validation": [
+        "The two counts match after the rerun."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "change",
+      "passed": true,
+      "detail": "the change it names is real, was not cleared and is connected to the effect"
+    },
+    {
+      "guard": "upstream",
+      "passed": true,
+      "detail": "the position of the component could not be checked against the ledger"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 4
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "c257b8c5751ec213f7e2f43f58bed2c033472b138a13985e3ae28e9e5848b81d",
+    "bundle_hash_after": "c257b8c5751ec213f7e2f43f58bed2c033472b138a13985e3ae28e9e5848b81d",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.0
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "data-monitor",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-07-08T13:00:00Z row_count: delivery_mart looks incomplete compared with scanner_topic [signal time 2026-07-08 13:00:00Z]"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "address_enricher",
+      "path": "logs/address_enricher.log",
+      "lines": [
+        7,
+        7
+      ],
+      "excerpt_masked": "ERROR seen 4 time(s) in the window (first 2026-07-08 09:05:00Z, last 2026-07-08 12:04:00Z), 0 before it. Example: [2026-07-08 09:05:00,045] ERROR [address_enricher] AddressHub API answered 429 Too Many Requests, rows without coordinates are rejected"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "address_enricher",
+      "path": "metrics.csv",
+      "lines": [
+        28,
+        28
+      ],
+      "excerpt_masked": "address_enricher api_calls_per_min: furthest value 2667.09, normal range 33.6228 to 46.4472 from 26 earlier point(s), outside the range, first outside at 2026-07-08 09:10:00Z"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA unknown: no SLA was provided"
+    },
+    {
+      "id": "EV-LATE-0001",
+      "kind": "LATE",
+      "source": "freshness",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "0 late record(s), outcome none; allowed_lateness 45 minutes at repo_snapshot/jobs/sort_by_event_time.yaml:5"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "f0cba2d at 2026-07-08 08:42:00Z: Fetch coordinates live from AddressHub and drop the cache [prime_suspect; location yes, timing yes, size yes; it touches address_enricher, where the fault first shows; it was made 23 minutes before the onset at 2026-07-08 09:05:00Z; no records were lost, but the change and the error share addresshub, coordinates]"
+    },
+    {
+      "id": "EV-LOG-0001",
+      "kind": "LOG",
+      "source": "logs/address_enricher.log",
+      "path": "logs/address_enricher.log",
+      "lines": [
+        7,
+        7
+      ],
+      "excerpt_masked": "[2026-07-08 09:05:00,045] ERROR [address_enricher] AddressHub API answered 429 Too Many Requests, rows without coordinates are rejected"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "8edb53a at 2026-07-08 08:21:00Z: Raise log retention of scan_ingest to 30 days [unknown; location yes, timing yes, size unknown; it touches scan_ingest, upstream of address_enricher; it was made 44 minutes before the onset at 2026-07-08 09:05:00Z; there is no record loss to compare it with]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "b325bef at 2026-07-05 08:00:00Z: New dashboard colours for intake_checker [unknown; location yes, timing unknown, size unknown; it touches intake_checker, upstream of address_enricher; it was made 73.1 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with]"
+    },
+    {
+      "id": "EV-CHANGE-0004",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "ea8c221 at 2026-07-04 23:00:00Z: New dashboard colours for parcel_compactor [unknown; location yes, timing unknown, size unknown; it touches parcel_compactor, upstream of address_enricher; it was made 82.1 hours before the onset, longer than the 24-hour limit; there is no record loss to compare it with]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "15 components from lineage data; fault first shows at address_enricher; upstream ['scans_windowed', 'sort_by_event_time', 'scans_unique', 'parcel_compactor', 'scans_valid', 'intake_checker', 'parcel_events', 'scan_ingest', 'scanner_topic']; downstream 5: ['events_routed', 'delivery_mart_load', 'delivery_mart', 'hub_planning_sheet', 'sla_report']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

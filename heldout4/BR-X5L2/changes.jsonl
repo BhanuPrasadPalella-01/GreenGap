@@ -1,0 +1,2 @@
+{"id": "r1180", "ts": "2026-01-28T10:00:00Z", "type": "commit", "author": "Tereza Malik", "component": "zone_assign", "files": ["zones/2026.geojson"], "summary": "New zone borders for Linz"}
+{"id": "r1184", "ts": "2026-02-02T16:35:00Z", "type": "commit", "author": "Lukas Eder", "component": "booking_import", "files": ["importer/log.py"], "summary": "Log the web shop name"}

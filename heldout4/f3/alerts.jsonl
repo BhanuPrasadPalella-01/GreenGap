@@ -1,0 +1,1 @@
+{"id": "AL-60936", "ts": "2026-07-13T17:31:00Z", "source": "monitor", "name": "reject rate", "severity": "high", "component": "intake_checker", "message": "Reject rate of intake_checker is above normal", "status": "open"}

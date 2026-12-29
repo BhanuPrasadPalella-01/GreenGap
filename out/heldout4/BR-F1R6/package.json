@@ -1,0 +1,783 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "BR-F1R6",
+  "generated_at": "2026-12-29T16:06:57+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the rules settled it without the model",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "28403 of 163635 handheld scans went missing at scan_time_bucketer. Cause: scan_time_bucketer, The trouble is limited to one source, and no change here names it: 28190 of 28403 late records at scan_time_bucketer belong to one source, GDN-03",
+    "is_real_incident": true,
+    "failure_domain": "data_quality_source_condition",
+    "severity": "SEV1",
+    "severity_justification": "28403 handheld scans affected (records missing or in excess, 17.4% of input); SLA breached: completeness is 82.64%, target 99% (breached); 4 downstream component(s): scans_by_hour, depot_throughput, depot_hourly, operations_wallboard. Score 7.",
+    "first_affected_component": "scan_time_bucketer",
+    "onset": "2026-11-10 05:04:53Z",
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "scan_time_bucketer: 28403 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "completeness is 82.64%, target 99% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "data_quality_source_condition": 6,
+      "infra_config_change": 1
+    }
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "scan_time_bucketer",
+    "abnormal_records": 28403,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "handheld_sync",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 164462,
+        "n_out": 164462,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 13803.0,
+          "median_out": 13803.0
+        },
+        "volume": {
+          "median_in": 20864.5,
+          "baseline_median_in": 21240.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            133,
+            133
+          ],
+          [
+            137,
+            137
+          ],
+          [
+            141,
+            141
+          ],
+          [
+            145,
+            145
+          ],
+          [
+            149,
+            149
+          ],
+          [
+            153,
+            153
+          ],
+          [
+            157,
+            157
+          ],
+          [
+            161,
+            161
+          ]
+        ]
+      },
+      {
+        "name": "scan_field_check",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 164462,
+        "n_out": 163635,
+        "logged": {
+          "rejected": 827
+        },
+        "missing": 827,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 827
+        },
+        "runs_checked": 8,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 13803.0,
+          "median_out": 13740.0
+        },
+        "volume": {
+          "median_in": 20864.5,
+          "baseline_median_in": 21240.0,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            134,
+            134
+          ],
+          [
+            138,
+            138
+          ],
+          [
+            142,
+            142
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            150,
+            150
+          ],
+          [
+            154,
+            154
+          ],
+          [
+            158,
+            158
+          ],
+          [
+            162,
+            162
+          ]
+        ]
+      },
+      {
+        "name": "scan_time_bucketer",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 163635,
+        "n_out": 135232,
+        "logged": {
+          "late": 28403
+        },
+        "missing": 28403,
+        "unexplained": 0,
+        "anomalous": {
+          "late": 28403
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 8,
+        "onset": "2026-11-10 05:04:53Z",
+        "onset_end": null,
+        "last_healthy": "2026-11-10 04:03:24Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 13740.0,
+          "median_out": 13713.5
+        },
+        "volume": {
+          "median_in": 20765.5,
+          "baseline_median_in": 21131.5,
+          "unusual": false
+        },
+        "notes": [
+          "late rate is 17.79%, baseline median is 0.20%",
+          "late rate is 16.62%, baseline median is 0.20%",
+          "late rate is 17.98%, baseline median is 0.20%",
+          "late rate is 17.18%, baseline median is 0.20%",
+          "late rate is 18.06%, baseline median is 0.20%",
+          "late rate is 16.57%, baseline median is 0.20%",
+          "late rate is 17.16%, baseline median is 0.20%",
+          "late rate is 17.51%, baseline median is 0.20%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            135,
+            135
+          ],
+          [
+            139,
+            139
+          ],
+          [
+            143,
+            143
+          ],
+          [
+            147,
+            147
+          ],
+          [
+            151,
+            151
+          ],
+          [
+            155,
+            155
+          ],
+          [
+            159,
+            159
+          ],
+          [
+            163,
+            163
+          ]
+        ]
+      },
+      {
+        "name": "depot_throughput",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 135232,
+        "n_out": 135232,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 13713.5,
+          "median_out": 13713.5
+        },
+        "volume": {
+          "median_in": 17117.0,
+          "baseline_median_in": 21093.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            136,
+            136
+          ],
+          [
+            140,
+            140
+          ],
+          [
+            144,
+            144
+          ],
+          [
+            148,
+            148
+          ],
+          [
+            152,
+            152
+          ],
+          [
+            156,
+            156
+          ],
+          [
+            160,
+            160
+          ],
+          [
+            164,
+            164
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "bb20714",
+      "ts": "2026-11-10 04:35:00Z",
+      "type": "config",
+      "components": [
+        "scan_time_bucketer"
+      ],
+      "summary": "Raise parallelism before the November peak",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches scan_time_bucketer, where the fault first shows; it was made 30 minutes before the onset at 2026-11-10 05:04:53Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "ba9f3c0",
+      "ts": "2026-11-05 08:45:00Z",
+      "type": "commit",
+      "components": [
+        "depot_throughput"
+      ],
+      "summary": "Shorter depot labels",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches depot_throughput, which is not scan_time_bucketer or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change bb20714 caused the incident: Raise parallelism before the November peak",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change ba9f3c0 caused the incident: Shorter depot labels",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "The trouble is limited to one source, and no change here names it: 28190 of 28403 late records at scan_time_bucketer belong to one source, GDN-03",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-SOURCE-0001",
+        "EV-LEDGER-0003"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-11-10 05:04:53Z",
+      "event": "first abnormal run at scan_time_bucketer",
+      "evidence": [
+        "EV-LEDGER-0003"
+      ]
+    },
+    {
+      "ts": "2026-11-10 05:05:35Z",
+      "event": "first new error in scan_time_bucketer",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-11-10 05:05:37Z",
+      "event": "first new error in scan_time_bucketer",
+      "evidence": [
+        "EV-ERROR-0002"
+      ]
+    },
+    {
+      "ts": "2026-11-10 13:20:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": {
+      "component": "scan_time_bucketer",
+      "change_id": null,
+      "mechanism": "The trouble is limited to one source, and no change here names it: 28190 of 28403 late records at scan_time_bucketer belong to one source, GDN-03",
+      "evidence": [
+        "EV-SOURCE-0001",
+        "EV-LEDGER-0003"
+      ]
+    },
+    "symptoms": [
+      {
+        "text": "scan_time_bucketer: 28403 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "completeness is 82.64%, target 99% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "from": "the source",
+        "to": "28403 of 163635 records missing or in excess at scan_time_bucketer",
+        "evidence": [
+          "EV-SOURCE-0001",
+          "EV-LEDGER-0003"
+        ]
+      }
+    ],
+    "other_faults": [],
+    "confidence": "Medium",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 2 independent source types agree (logs, run records).",
+      "The ledger explains the loss: 0% is unexplained.",
+      "Limit Medium: nothing shows that a change is large enough to explain the loss.",
+      "Result: Medium."
+    ],
+    "independent_sources": [
+      "logs",
+      "run records"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change bb20714 caused the incident: Raise parallelism before the November peak"
+    ],
+    "could_not_check": [
+      "no alerts provided",
+      "no metrics provided",
+      "Change bb20714 could not be cleared or confirmed: it touches scan_time_bucketer, where the fault first shows; it was made 30 minutes before the onset at 2026-11-10 05:04:53Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "data_quality_source_condition",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "configuration",
+      "repo": null,
+      "file": null,
+      "change_summary": "Send late records at scan_time_bucketer to a side output so that they are never dropped, and review the allowed lateness for this source.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the incident data does not hold the file that must change.",
+      "risks": [
+        "Someone must process the side output, or the records are lost there instead."
+      ],
+      "impacted_components": [
+        "scan_time_bucketer",
+        "scans_by_hour",
+        "depot_throughput",
+        "depot_hourly",
+        "operations_wallboard"
+      ],
+      "validation": [
+        "Try the fix on a copy of the affected input, away from production.",
+        "A test with records as late or as malformed as in this incident loses none of them.",
+        "Volume per source returns to its usual range.",
+        "The ledger balances at scan_time_bucketer on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "Return the limit at scan_time_bucketer to its previous value."
+      ],
+      "evidence": [
+        "EV-SOURCE-0001",
+        "EV-LEDGER-0003"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-11-10 05:04:53Z until the fix is live.",
+        "Recover 28403 late records at scan_time_bucketer. The data does not show whether they were stored. Look for a side output first, and otherwise read them again from scans_ok.",
+        "Merge the recovered records of scan_time_bucketer into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: scans_by_hour, depot_throughput, depot_hourly, operations_wallboard."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that scan_time_bucketer can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 28403 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at scan_time_bucketer on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0003"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "change",
+      "passed": true,
+      "detail": "it does not rest on a change that was cleared or that nothing connects to the effect"
+    },
+    {
+      "guard": "upstream",
+      "passed": true,
+      "detail": "the root cause is at or upstream of the place where the fault first shows"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "2ca4153be6c7a2c190b8cf9625a5b3d546a619ac3bc7193624ffc4999a6c8a0a",
+    "bundle_hash_after": "2ca4153be6c7a2c190b8cf9625a5b3d546a619ac3bc7193624ffc4999a6c8a0a",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "depot-kpi",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-11-10T13:20:00Z row_count: depot_hourly total is about 17% under the handheld upload count [signal time 2026-11-10 13:20:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        133,
+        161
+      ],
+      "excerpt_masked": "handheld_sync: status balanced; in=164462 out=164462 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 13803, median out 13803"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        134,
+        162
+      ],
+      "excerpt_masked": "scan_field_check: status balanced; in=164462 out=163635 rejected=827 missing=827 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 13803, median out 13740; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        135,
+        163
+      ],
+      "excerpt_masked": "scan_time_bucketer: status logged_loss; in=163635 out=135232 late=28403 missing=28403 unexplained=0 abnormal=28403; runs checked 8, abnormal 8; onset 2026-11-10 05:04:53Z; baseline of 20 runs, median in 13740, median out 13713.5; late rate is 17.79%, baseline median is 0.20%; late rate is 16.62%, baseline median is 0.20%; late rate is 17.98%, baseline median is 0.20%; late rate is 17.18%, baseline median is 0.20%; late rate is 18.06%, baseline median is 0.20%; late rate is 16.57%, baseline median is 0.20%; late rate is 17.16%, baseline median is 0.20%; late rate is 17.51%, baseline median is 0.20%"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        136,
+        164
+      ],
+      "excerpt_masked": "depot_throughput: status balanced; in=135232 out=135232 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 20 runs, median in 13713.5, median out 13713.5"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "scan_time_bucketer",
+      "path": "logs/scan_time_bucketer.log",
+      "lines": [
+        35,
+        35
+      ],
+      "excerpt_masked": "WARN seen 9 time(s) in the window (first 2026-11-10 05:05:35Z, last 2026-11-10 13:05:17Z), 0 before it. Example: 2026-11-10 05:05:35,000 WARN  [main] c.p.b.LateSink - 3241 scans outside max-delay; by depot: GDN-03=3211, others=30"
+    },
+    {
+      "id": "EV-ERROR-0002",
+      "kind": "ERROR",
+      "source": "scan_time_bucketer",
+      "path": "logs/scan_time_bucketer.log",
+      "lines": [
+        36,
+        36
+      ],
+      "excerpt_masked": "WARN seen 9 time(s) in the window (first 2026-11-10 05:05:37Z, last 2026-11-10 13:05:18Z), 0 before it. Example: 2026-11-10 05:05:37,000 WARN  [main] c.p.b.LateSink - example depot=GDN-03 device=HH-3053 event_time=2019-01-01T03:22:07Z received=2026-11-10T04:59:00Z"
+    },
+    {
+      "id": "EV-SOURCE-0001",
+      "kind": "SOURCE",
+      "source": "GDN-03",
+      "path": "logs/scan_time_bucketer.log",
+      "lines": [
+        35,
+        35
+      ],
+      "excerpt_masked": "28190 of 28403 late records at scan_time_bucketer belong to one source, GDN-03"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: completeness is 82.64%, target 99% (breached)"
+    },
+    {
+      "id": "EV-LATE-0001",
+      "kind": "LATE",
+      "source": "freshness",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "28403 late record(s), outcome unknown; no lateness setting found"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "bb20714 at 2026-11-10 04:35:00Z: Raise parallelism before the November peak [unknown; location yes, timing yes, size unknown; it touches scan_time_bucketer, where the fault first shows; it was made 30 minutes before the onset at 2026-11-10 05:04:53Z; nothing we have links this change to a number of records]\nLines removed (-) and added (+) by this change:\n-bucket.parallelism=4\n+bucket.parallelism=6"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "ba9f3c0 at 2026-11-05 08:45:00Z: Shorter depot labels [cleared; location no, timing unknown, size unknown; it touches depot_throughput, which is not scan_time_bucketer or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "10 components from lineage data; fault first shows at scan_time_bucketer; upstream ['scans_ok', 'scan_field_check', 'handheld_scans', 'handheld_sync', 'handheld_uploads']; downstream 4: ['scans_by_hour', 'depot_throughput', 'depot_hourly', 'operations_wallboard']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

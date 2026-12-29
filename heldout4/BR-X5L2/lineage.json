@@ -1,0 +1,40 @@
+{
+  "edges": [
+    [
+      "web_bookings",
+      "booking_import"
+    ],
+    [
+      "booking_import",
+      "bookings"
+    ],
+    [
+      "bookings",
+      "address_geocode"
+    ],
+    [
+      "address_geocode",
+      "bookings_geo"
+    ],
+    [
+      "bookings_geo",
+      "zone_assign"
+    ],
+    [
+      "zone_assign",
+      "bookings_zoned"
+    ],
+    [
+      "bookings_zoned",
+      "route_seed"
+    ],
+    [
+      "route_seed",
+      "route_candidates"
+    ],
+    [
+      "route_candidates",
+      "route_optimizer"
+    ]
+  ]
+}

@@ -1,0 +1,2 @@
+{"id": "pr-1498", "ts": "2026-04-23T09:20:00Z", "type": "commit", "author": "Daan Mulder", "component": "collection_demand", "files": ["demand/plot.R"], "summary": "Label the y axis"}
+{"id": "pr-1502", "ts": "2026-04-26T22:15:00Z", "type": "config", "author": "Sanne Visser", "component": "counter_sales_sync", "files": ["sync/tills.yaml"], "summary": "Bigger pages for the till sync", "diff_path": "repo_snapshot/changes/pr-1502.diff"}

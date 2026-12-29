@@ -1,0 +1,12 @@
+--- a/terraform/buckets_iam.tf
++++ b/terraform/buckets_iam.tf
+@@ -9,9 +9,3 @@
+   role   = "roles/storage.objectViewer"
+   member = "serviceAccount:manifest-collector@parcel-inbound.iam.example"
+ }
+-
+-resource "google_storage_bucket_iam_member" "iberia_reader" {
+-  bucket = "mnf-iberia"
+-  role   = "roles/storage.objectViewer"
+-  member = "serviceAccount:manifest-collector@parcel-inbound.iam.example"
+-}

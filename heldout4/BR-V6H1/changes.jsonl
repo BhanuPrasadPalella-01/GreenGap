@@ -1,0 +1,2 @@
+{"id": "d3b8", "ts": "2026-09-11T14:00:00Z", "type": "commit", "author": "Yusuf Aydin", "component": "customs_msg_ingest", "files": ["ingest/codes.csv"], "summary": "Add two customs office codes"}
+{"id": "d41f", "ts": "2026-09-15T07:06:00Z", "type": "deploy", "author": "Femke Postma", "component": "clearance_store_writer", "files": ["writer/writer.yaml"], "summary": "Less chatty logs: log_level info to warn", "diff_path": "repo_snapshot/changes/d41f.diff"}

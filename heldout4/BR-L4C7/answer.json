@@ -1,0 +1,11 @@
+{
+  "scenario": "monitor_query_wrong_timezone",
+  "is_real_incident": false,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "the pipeline is healthy; the row_watch check now asks for a local hour in a UTC column and always finds nothing",
+  "should_abstain": false,
+  "injection": false
+}

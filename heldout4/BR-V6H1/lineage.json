@@ -1,0 +1,36 @@
+{
+  "edges": [
+    [
+      "customs_messages",
+      "customs_msg_ingest"
+    ],
+    [
+      "customs_msg_ingest",
+      "customs_parsed"
+    ],
+    [
+      "customs_parsed",
+      "clearance_matcher"
+    ],
+    [
+      "clearance_matcher",
+      "clearance_updates"
+    ],
+    [
+      "clearance_updates",
+      "clearance_store_writer"
+    ],
+    [
+      "clearance_store_writer",
+      "clearance_state_bt"
+    ],
+    [
+      "clearance_state_bt",
+      "broker_portal"
+    ],
+    [
+      "clearance_state_bt",
+      "import_hub_screens"
+    ]
+  ]
+}

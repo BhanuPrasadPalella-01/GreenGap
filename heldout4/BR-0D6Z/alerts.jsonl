@@ -1,0 +1,1 @@
+{"id": "IS-12", "ts": "2026-12-01T20:25:00Z", "source": "platform", "name": "metadata store down", "severity": "medium", "component": "run_registry", "message": "run registry and log shipping stopped, jobs keep running without records", "status": "open"}

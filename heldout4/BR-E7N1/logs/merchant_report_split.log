@@ -1,0 +1,7 @@
+[2026-06-14 19:23:53] reports.INFO: merchant_report_split day=2026-06-14 in=59230 out=59230
+[2026-06-15 19:25:31] reports.INFO: merchant_report_split merchant=40718 day=2026-06-15 parcels=1204
+[2026-06-15 19:26:08] reports.INFO: merchant_report_split day=2026-06-15 in=148785 out=148785
+[2026-06-16 19:16:41] reports.INFO: merchant_report_split merchant=40718 day=2026-06-16 parcels=1251
+[2026-06-16 19:17:14] reports.INFO: merchant_report_split day=2026-06-16 in=148694 out=148694
+[2026-06-17 19:19:27] reports.INFO: merchant_report_split merchant=40718 day=2026-06-17 parcels=1212
+[2026-06-17 19:20:14] reports.INFO: merchant_report_split day=2026-06-17 in=146962 out=146962

@@ -1,0 +1,3 @@
+{"id": "e90b7", "ts": "2026-05-08T08:30:00Z", "type": "commit", "author": "Hana Brod", "component": "pickup_notifier", "files": ["notifier/texts_cs.json"], "summary": "Correct a Czech message text"}
+{"id": "SCH-61", "ts": "2026-05-12T09:48:00Z", "type": "schema", "author": "Pavel Dusek (locker devices)", "component": "locker_events", "files": [], "summary": "locker_events 4.0 rollout by region, starts 10:00: compartment is now an object {bank, number} instead of a string"}
+{"id": "e91d2", "ts": "2026-05-12T11:30:00Z", "type": "commit", "author": "Hana Brod", "component": "locker_occupancy_rollup", "files": ["rollup/README.md"], "summary": "Describe the city report"}

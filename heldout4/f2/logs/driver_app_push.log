@@ -1,0 +1,42 @@
+{"time": "2026-08-04T07:06:22.801Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T07:06:35.753Z", "level": "info", "job": "driver_app_push", "msg": "2414 stops pushed"}
+{"time": "2026-08-04T07:21:21.923Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T07:21:41.349Z", "level": "info", "job": "driver_app_push", "msg": "2447 stops pushed"}
+{"time": "2026-08-04T07:36:24.173Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T07:36:47.283Z", "level": "info", "job": "driver_app_push", "msg": "2530 stops pushed"}
+{"time": "2026-08-04T07:51:21.280Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T07:51:44.025Z", "level": "info", "job": "driver_app_push", "msg": "2598 stops pushed"}
+{"time": "2026-08-04T08:06:24.802Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T08:06:44.949Z", "level": "info", "job": "driver_app_push", "msg": "2730 stops pushed"}
+{"time": "2026-08-04T08:21:23.813Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T08:21:39.790Z", "level": "info", "job": "driver_app_push", "msg": "2700 stops pushed"}
+{"time": "2026-08-04T08:36:24.815Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T08:36:38.607Z", "level": "info", "job": "driver_app_push", "msg": "2711 stops pushed"}
+{"time": "2026-08-04T08:51:22.836Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T08:51:40.310Z", "level": "info", "job": "driver_app_push", "msg": "2926 stops pushed"}
+{"time": "2026-08-04T09:06:23.121Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T09:06:37.542Z", "level": "info", "job": "driver_app_push", "msg": "2945 stops pushed"}
+{"time": "2026-08-04T09:21:24.309Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T09:21:43.261Z", "level": "info", "job": "driver_app_push", "msg": "3012 stops pushed"}
+{"time": "2026-08-04T09:36:20.964Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T09:36:35.995Z", "level": "info", "job": "driver_app_push", "msg": "3022 stops pushed"}
+{"time": "2026-08-04T09:51:20.417Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T09:51:45.830Z", "level": "info", "job": "driver_app_push", "msg": "3008 stops pushed"}
+{"time": "2026-08-04T10:06:24.208Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T10:06:47.584Z", "level": "info", "job": "driver_app_push", "msg": "1667 stops pushed"}
+{"time": "2026-08-04T10:21:24.221Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T10:21:39.650Z", "level": "info", "job": "driver_app_push", "msg": "1713 stops pushed"}
+{"time": "2026-08-04T10:36:24.012Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T10:36:45.068Z", "level": "info", "job": "driver_app_push", "msg": "1690 stops pushed"}
+{"time": "2026-08-04T10:51:21.525Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T10:51:41.307Z", "level": "info", "job": "driver_app_push", "msg": "1785 stops pushed"}
+{"time": "2026-08-04T11:06:20.494Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T11:06:45.102Z", "level": "info", "job": "driver_app_push", "msg": "1796 stops pushed"}
+{"time": "2026-08-04T11:21:24.091Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T11:21:41.200Z", "level": "info", "job": "driver_app_push", "msg": "1718 stops pushed"}
+{"time": "2026-08-04T11:36:21.206Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T11:36:46.742Z", "level": "info", "job": "driver_app_push", "msg": "1725 stops pushed"}
+{"time": "2026-08-04T11:51:23.130Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T11:51:41.833Z", "level": "info", "job": "driver_app_push", "msg": "1705 stops pushed"}
+{"time": "2026-08-04T12:06:20.252Z", "level": "info", "job": "driver_app_push", "msg": "push start"}
+{"time": "2026-08-04T12:06:36.117Z", "level": "info", "job": "driver_app_push", "msg": "1795 stops pushed"}

@@ -1,0 +1,14 @@
+--- a/archive/writer.go
++++ b/archive/writer.go
+@@ -4,9 +4,8 @@
+ 
+ // WriteAll stores the proofs in chunks.
+ func (w *Writer) WriteAll(rows []Proof) error {
+-	for i := 0; i < len(rows); i += chunk {
+-		end := min(i+chunk, len(rows))
+-		if err := w.put(rows[i:end]); err != nil {
++	for i := 0; i+chunk <= len(rows); i += chunk {
++		if err := w.put(rows[i:i+chunk]); err != nil {
+ 			return err
+ 		}
+ 	}

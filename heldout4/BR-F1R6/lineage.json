@@ -1,0 +1,40 @@
+{
+  "edges": [
+    [
+      "handheld_uploads",
+      "handheld_sync"
+    ],
+    [
+      "handheld_sync",
+      "handheld_scans"
+    ],
+    [
+      "handheld_scans",
+      "scan_field_check"
+    ],
+    [
+      "scan_field_check",
+      "scans_ok"
+    ],
+    [
+      "scans_ok",
+      "scan_time_bucketer"
+    ],
+    [
+      "scan_time_bucketer",
+      "scans_by_hour"
+    ],
+    [
+      "scans_by_hour",
+      "depot_throughput"
+    ],
+    [
+      "depot_throughput",
+      "depot_hourly"
+    ],
+    [
+      "depot_hourly",
+      "operations_wallboard"
+    ]
+  ]
+}

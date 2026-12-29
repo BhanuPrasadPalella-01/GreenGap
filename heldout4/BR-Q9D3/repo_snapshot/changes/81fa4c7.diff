@@ -1,0 +1,8 @@
+--- a/deploy/invoice_feed.toml
++++ b/deploy/invoice_feed.toml
+@@ -1,4 +1,4 @@
+ [invoice_feed]
+ source = "charges_final"
+-chunk_rows = 1000
++chunk_rows = 2500
+ retry = 2

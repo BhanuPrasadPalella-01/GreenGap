@@ -1,0 +1,2 @@
+{"id": "m-310", "ts": "2026-06-09T10:40:00Z", "type": "commit", "author": "Wout Claes", "component": "report_mailer", "files": ["mail/subject_nl.txt"], "summary": "Subject line with the merchant name"}
+{"id": "m-317", "ts": "2026-06-16T09:15:00Z", "type": "commit", "author": "Wout Claes", "component": "merchant_report_split", "files": ["split/split_test.php"], "summary": "Test for merchants without parcels"}

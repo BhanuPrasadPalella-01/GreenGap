@@ -1,0 +1,1393 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "BR-3N7F",
+  "generated_at": "2026-12-29T16:06:56+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the rules settled it without the model",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "263844 gps points went missing, first at stop_detector. Cause: change INF-1187, October cost round: new autoscaling limits",
+    "is_real_incident": true,
+    "failure_domain": "infra_config_change",
+    "severity": "SEV1",
+    "severity_justification": "263844 gps points affected (records missing or in excess, 44.0% of input); SLA met: last successful run ended 7 minutes before the signal, limit 15 minutes (met); 11 downstream component(s): van_stops_raw, stop_to_parcel, driver_score, parcel_stops, driver_scores, arrival_estimator; critical: app_notifications=high. Score 7.",
+    "first_affected_component": "stop_detector",
+    "onset": "2026-10-21 11:55:45Z",
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "gps_points (van_gps_intake to map_matcher): 1233 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "map_matcher: 4652 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "gps_on_road (map_matcher to stop_detector): 1892 records missing or in excess (excess)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "stop_detector: 256067 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "text": "map_matcher: no run started after 2026-10-21 14:40:30Z; it normally starts every 15 minutes",
+        "evidence": [
+          "EV-RUN-0001"
+        ]
+      },
+      {
+        "text": "map_matcher replicas reached 2, usual range 8 to 12",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      },
+      {
+        "text": "map_matcher cpu_pct reached 100, usual range 32.348 to 91.652",
+        "evidence": [
+          "EV-METRIC-0002"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [
+      "map_matcher: a run took 23.5 minutes; the baseline median is 3.9 minutes"
+    ],
+    "domain_scores": {
+      "infra_config_change": 3
+    }
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "stop_detector",
+    "abnormal_records": 263844,
+    "unexplained_pct_before_attribution": 1.18,
+    "notes": [],
+    "hops": [
+      {
+        "name": "van_gps_intake",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 999772,
+        "n_out": 999772,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 15,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 57180.0,
+          "median_out": 57180.0
+        },
+        "volume": {
+          "median_in": 66757,
+          "baseline_median_in": 57180.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            351,
+            351
+          ],
+          [
+            353,
+            353
+          ],
+          [
+            360,
+            360
+          ],
+          [
+            361,
+            361
+          ],
+          [
+            368,
+            368
+          ],
+          [
+            371,
+            371
+          ],
+          [
+            376,
+            376
+          ],
+          [
+            383,
+            383
+          ],
+          [
+            384,
+            384
+          ],
+          [
+            391,
+            391
+          ],
+          [
+            398,
+            398
+          ],
+          [
+            399,
+            399
+          ],
+          [
+            406,
+            406
+          ],
+          [
+            413,
+            413
+          ],
+          [
+            414,
+            414
+          ]
+        ]
+      },
+      {
+        "name": "gps_points (van_gps_intake to map_matcher)",
+        "kind": "transfer",
+        "status": "unlogged_leak",
+        "statuses": [
+          "unlogged_leak"
+        ],
+        "n_in": 469224,
+        "n_out": 470457,
+        "logged": {},
+        "missing": -1233,
+        "unexplained": -1233,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 7,
+        "runs_abnormal": 7,
+        "onset": "2026-10-21 12:20:16Z",
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {},
+        "volume": {},
+        "notes": [],
+        "between": [
+          "van_gps_intake",
+          "map_matcher"
+        ],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            361,
+            361
+          ],
+          [
+            362,
+            362
+          ],
+          [
+            368,
+            368
+          ],
+          [
+            369,
+            369
+          ],
+          [
+            376,
+            376
+          ],
+          [
+            378,
+            378
+          ],
+          [
+            384,
+            384
+          ],
+          [
+            386,
+            386
+          ],
+          [
+            391,
+            391
+          ],
+          [
+            392,
+            392
+          ],
+          [
+            399,
+            399
+          ],
+          [
+            401,
+            401
+          ],
+          [
+            406,
+            406
+          ],
+          [
+            407,
+            407
+          ]
+        ]
+      },
+      {
+        "name": "map_matcher",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 604315,
+        "n_out": 599663,
+        "logged": {
+          "rejected": 4652
+        },
+        "missing": 4652,
+        "unexplained": 0,
+        "anomalous": {
+          "rejected": 4652
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 9,
+        "runs_abnormal": 9,
+        "onset": "2026-10-21 11:32:28Z",
+        "onset_end": null,
+        "last_healthy": "2026-10-21 11:16:54Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 57180.0,
+          "median_out": 56706.5
+        },
+        "volume": {
+          "median_in": 67069,
+          "baseline_median_in": 57180.0,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it",
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it",
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it",
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it",
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it",
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it",
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it",
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it",
+          "rejected is at its usual rate, but the code and config we have for this job do not declare it"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            352,
+            352
+          ],
+          [
+            355,
+            355
+          ],
+          [
+            362,
+            362
+          ],
+          [
+            369,
+            369
+          ],
+          [
+            378,
+            378
+          ],
+          [
+            386,
+            386
+          ],
+          [
+            392,
+            392
+          ],
+          [
+            401,
+            401
+          ],
+          [
+            407,
+            407
+          ]
+        ]
+      },
+      {
+        "name": "gps_on_road (map_matcher to stop_detector)",
+        "kind": "transfer",
+        "status": "excess",
+        "statuses": [
+          "excess"
+        ],
+        "n_in": 267889,
+        "n_out": 265997,
+        "logged": {},
+        "missing": 1892,
+        "unexplained": 1892,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 4,
+        "onset": "2026-10-21 12:20:21Z",
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {},
+        "volume": {},
+        "notes": [],
+        "between": [
+          "map_matcher",
+          "stop_detector"
+        ],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            362,
+            362
+          ],
+          [
+            363,
+            363
+          ],
+          [
+            369,
+            369
+          ],
+          [
+            370,
+            370
+          ],
+          [
+            392,
+            392
+          ],
+          [
+            393,
+            393
+          ],
+          [
+            407,
+            407
+          ],
+          [
+            408,
+            408
+          ]
+        ]
+      },
+      {
+        "name": "stop_detector",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 599663,
+        "n_out": 343596,
+        "logged": {
+          "filtered": 256067
+        },
+        "missing": 256067,
+        "unexplained": 0,
+        "anomalous": {
+          "filtered": 256067
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 9,
+        "runs_abnormal": 9,
+        "onset": "2026-10-21 11:55:45Z",
+        "onset_end": null,
+        "last_healthy": "2026-10-21 11:21:19Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 56706.5,
+          "median_out": 31510.0
+        },
+        "volume": {
+          "median_in": 66638,
+          "baseline_median_in": 56706.5,
+          "unusual": false
+        },
+        "notes": [
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it",
+          "filtered is at its usual rate, but the code and config we have for this job do not declare it"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            354,
+            354
+          ],
+          [
+            363,
+            363
+          ],
+          [
+            370,
+            370
+          ],
+          [
+            377,
+            377
+          ],
+          [
+            385,
+            385
+          ],
+          [
+            393,
+            393
+          ],
+          [
+            400,
+            400
+          ],
+          [
+            408,
+            408
+          ],
+          [
+            415,
+            415
+          ]
+        ]
+      },
+      {
+        "name": "stop_to_parcel",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 343596,
+        "n_out": 343596,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 9,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 31510.0,
+          "median_out": 31510.0
+        },
+        "volume": {
+          "median_in": 38191,
+          "baseline_median_in": 31510.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            356,
+            356
+          ],
+          [
+            364,
+            364
+          ],
+          [
+            373,
+            373
+          ],
+          [
+            380,
+            380
+          ],
+          [
+            387,
+            387
+          ],
+          [
+            394,
+            394
+          ],
+          [
+            403,
+            403
+          ],
+          [
+            409,
+            409
+          ],
+          [
+            417,
+            417
+          ]
+        ]
+      },
+      {
+        "name": "driver_score",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 343596,
+        "n_out": 343596,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 9,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 31510.0,
+          "median_out": 31510.0
+        },
+        "volume": {
+          "median_in": 38191,
+          "baseline_median_in": 31510.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            357,
+            357
+          ],
+          [
+            365,
+            365
+          ],
+          [
+            372,
+            372
+          ],
+          [
+            379,
+            379
+          ],
+          [
+            388,
+            388
+          ],
+          [
+            395,
+            395
+          ],
+          [
+            402,
+            402
+          ],
+          [
+            410,
+            410
+          ],
+          [
+            416,
+            416
+          ]
+        ]
+      },
+      {
+        "name": "arrival_estimator",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 343596,
+        "n_out": 343596,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 9,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 31510.0,
+          "median_out": 31510.0
+        },
+        "volume": {
+          "median_in": 38191,
+          "baseline_median_in": 31510.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            358,
+            358
+          ],
+          [
+            366,
+            366
+          ],
+          [
+            374,
+            374
+          ],
+          [
+            381,
+            381
+          ],
+          [
+            389,
+            389
+          ],
+          [
+            396,
+            396
+          ],
+          [
+            404,
+            404
+          ],
+          [
+            411,
+            411
+          ],
+          [
+            418,
+            418
+          ]
+        ]
+      },
+      {
+        "name": "arrival_push",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 343596,
+        "n_out": 343596,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 9,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 31510.0,
+          "median_out": 31510.0
+        },
+        "volume": {
+          "median_in": 38191,
+          "baseline_median_in": 31510.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            359,
+            359
+          ],
+          [
+            367,
+            367
+          ],
+          [
+            375,
+            375
+          ],
+          [
+            382,
+            382
+          ],
+          [
+            390,
+            390
+          ],
+          [
+            397,
+            397
+          ],
+          [
+            405,
+            405
+          ],
+          [
+            412,
+            412
+          ],
+          [
+            419,
+            419
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "INF-1187",
+      "ts": "2026-10-21 11:18:00Z",
+      "type": "infra",
+      "components": [
+        "map_matcher"
+      ],
+      "summary": "October cost round: new autoscaling limits",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches map_matcher, upstream of stop_detector; it was made at 2026-10-21 11:18:00Z, but a healthy run started later, at 2026-10-21 11:21:19Z; nothing we have links this change to a number of records; it edits a number of replicas, and the metric replicas of map_matcher left its usual range; the amount is not proven",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "9c8",
+      "ts": "2026-10-20 15:10:00Z",
+      "type": "deploy",
+      "components": [
+        "stop_detector"
+      ],
+      "summary": "Release stop-detector 3.9",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches stop_detector, where the fault first shows; it was made at 2026-10-20 15:10:00Z, but a healthy run started later, at 2026-10-21 11:21:19Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "9b3",
+      "ts": "2026-10-19 09:00:00Z",
+      "type": "commit",
+      "components": [
+        "driver_score"
+      ],
+      "summary": "Harsh braking counts a bit less",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches driver_score, which is not stop_detector or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change INF-1187 caused the incident: October cost round: new autoscaling limits. Effect: 256067 of 599663 records missing or in excess at stop_detector",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0005"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change 9c8 caused the incident: Release stop-detector 3.9",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change 9b3 caused the incident: Harsh braking counts a bit less",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-10-20 15:10:00Z",
+      "event": "change 9c8: Release stop-detector 3.9",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-10-21 11:18:00Z",
+      "event": "change INF-1187: October cost round: new autoscaling limits",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-10-21 11:55:45Z",
+      "event": "first abnormal run at stop_detector",
+      "evidence": [
+        "EV-LEDGER-0005"
+      ]
+    },
+    {
+      "ts": "2026-10-21 15:15:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": {
+      "component": "map_matcher",
+      "change_id": "INF-1187",
+      "mechanism": "October cost round: new autoscaling limits. Effect: 256067 of 599663 records missing or in excess at stop_detector",
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0005"
+      ]
+    },
+    "symptoms": [
+      {
+        "text": "gps_points (van_gps_intake to map_matcher): 1233 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0002"
+        ]
+      },
+      {
+        "text": "map_matcher: 4652 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "gps_on_road (map_matcher to stop_detector): 1892 records missing or in excess (excess)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "stop_detector: 256067 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "text": "map_matcher: no run started after 2026-10-21 14:40:30Z; it normally starts every 15 minutes",
+        "evidence": [
+          "EV-RUN-0001"
+        ]
+      },
+      {
+        "text": "map_matcher replicas reached 2, usual range 8 to 12",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      },
+      {
+        "text": "map_matcher cpu_pct reached 100, usual range 32.348 to 91.652",
+        "evidence": [
+          "EV-METRIC-0002"
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "from": "change INF-1187: October cost round: new autoscaling limits",
+        "to": "256067 of 599663 records missing or in excess at stop_detector",
+        "evidence": [
+          "EV-CHANGE-0001",
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "from": "stop_detector",
+        "to": "downstream: van_stops_raw, stop_to_parcel, driver_score, parcel_stops, driver_scores",
+        "evidence": [
+          "EV-LINEAGE-0001"
+        ]
+      }
+    ],
+    "other_faults": [],
+    "confidence": "Medium",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 2 independent source types agree (changes, run records).",
+      "The ledger explains the loss: 1.18% is unexplained.",
+      "Limit Medium: nothing shows that a change is large enough to explain the loss.",
+      "Result: Medium."
+    ],
+    "independent_sources": [
+      "changes",
+      "run records"
+    ],
+    "unexplained_pct": 1.18,
+    "uncertainties": [
+      "Not settled: Change 9c8 caused the incident: Release stop-detector 3.9"
+    ],
+    "could_not_check": [
+      "no alerts provided",
+      "Change INF-1187 could not be cleared or confirmed: it touches map_matcher, upstream of stop_detector; it was made at 2026-10-21 11:18:00Z, but a healthy run started later, at 2026-10-21 11:21:19Z; nothing we have links this change to a number of records; it edits a number of replicas, and the metric replicas of map_matcher left its usual range; the amount is not proven",
+      "Change 9c8 could not be cleared or confirmed: it touches stop_detector, where the fault first shows; it was made at 2026-10-20 15:10:00Z, but a healthy run started later, at 2026-10-21 11:21:19Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "infra_config_change",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "infrastructure",
+      "repo": null,
+      "file": "helm/values-prod.yaml",
+      "change_summary": "Revert change INF-1187 in map_matcher, then roll it forward again once the problem is corrected.",
+      "proposed_diff": "--- a/helm/values-prod.yaml\n+++ b/helm/values-prod.yaml\n@@ -4,7 +4,7 @@\n   memory: 4Gi\n   autoscaling:\n     minReplicas: 2\n-    maxReplicas: 2\n+    maxReplicas: 14\n stopDetector:\n   image: stop-detector:3.9\n   cpu: \"1\"\n",
+      "tried_on_copy": [
+        {
+          "check": "applies",
+          "passed": true,
+          "detail": "The diff fits the current helm/values-prod.yaml in exactly one place."
+        },
+        {
+          "check": "valid",
+          "passed": true,
+          "detail": "The file can be read after the change."
+        }
+      ],
+      "diff_note": "This is the exact reverse of the recorded change. It was not run.",
+      "risks": [
+        "Reverting also removes any other improvement that was part of the same change."
+      ],
+      "impacted_components": [
+        "map_matcher",
+        "gps_on_road",
+        "stop_detector",
+        "van_stops_raw",
+        "stop_to_parcel",
+        "driver_score",
+        "parcel_stops",
+        "driver_scores",
+        "arrival_estimator",
+        "fleet_office",
+        "arrival_times",
+        "arrival_push",
+        "app_notifications",
+        "customer_app"
+      ],
+      "validation": [
+        "Try the fix on a copy of the affected input, away from production.",
+        "map_matcher runs at its usual load without restarts, evictions or loss.",
+        "The running value matches the value in the repository.",
+        "The ledger balances at stop_detector on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "Return the setting of map_matcher to the value it has now."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0005",
+        "EV-CODE-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-10-21 11:55:45Z until the fix is live.",
+        "Remove 1233 surplus records at gps_points (van_gps_intake to map_matcher). List them by business key in a staging table, have someone check the list, and only then delete them.",
+        "Recover 4652 rejected records at map_matcher. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from gps_points.",
+        "Merge the recovered records of map_matcher into the destination on the business key. Do not append them.",
+        "Recover 1892 records that disappeared at gps_on_road (map_matcher to stop_detector) without a log entry. Read the affected time again from gps_on_road into a staging table, and compare keys to find them.",
+        "Merge the recovered records of gps_on_road (map_matcher to stop_detector) into the destination on the business key. Do not append them.",
+        "Recover 256067 records that stop_detector removed as filtered. Read them again from gps_on_road.",
+        "Merge the recovered records of stop_detector into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: van_stops_raw, stop_to_parcel, driver_score, parcel_stops, driver_scores, arrival_estimator, fleet_office, arrival_times, arrival_push, app_notifications."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that stop_detector can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them.",
+        "Deleting by the wrong key would remove real records."
+      ],
+      "validation": [
+        "The recovery accounts for all 263844 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at stop_detector on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003",
+        "EV-LEDGER-0004",
+        "EV-LEDGER-0005"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "change",
+      "passed": true,
+      "detail": "the change it names is real, was not cleared and is connected to the effect"
+    },
+    {
+      "guard": "upstream",
+      "passed": true,
+      "detail": "the root cause is at or upstream of the place where the fault first shows"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 3
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "b9465bdb1765f1ad99766bc9a4814a2da31feb0fe631b0c0a52cda55f2e67988",
+    "bundle_hash_after": "b9465bdb1765f1ad99766bc9a4814a2da31feb0fe631b0c0a52cda55f2e67988",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.3
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "app-telemetry",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-10-21T15:15:00Z latency: Arrival notifications reach customers after the van has left [signal time 2026-10-21 15:15:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        351,
+        414
+      ],
+      "excerpt_masked": "van_gps_intake: status balanced; in=999772 out=999772 missing=0 unexplained=0 abnormal=0; runs checked 15, abnormal 0; baseline of 20 runs, median in 57180, median out 57180"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        361,
+        407
+      ],
+      "excerpt_masked": "gps_points (van_gps_intake to map_matcher): status unlogged_leak; in=469224 out=470457 missing=-1233 unexplained=-1233 abnormal=1233; runs checked 7, abnormal 7; onset 2026-10-21 12:20:16Z"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        352,
+        407
+      ],
+      "excerpt_masked": "map_matcher: status logged_loss; in=604315 out=599663 rejected=4652 missing=4652 unexplained=0 abnormal=4652; runs checked 9, abnormal 9; onset 2026-10-21 11:32:28Z; baseline of 20 runs, median in 57180, median out 56706.5; rejected is at its usual rate, but the code and config we have for this job do not declare it; rejected is at its usual rate, but the code and config we have for this job do not declare it; rejected is at its usual rate, but the code and config we have for this job do not declare it; rejected is at its usual rate, but the code and config we have for this job do not declare it; rejected is at its usual rate, but the code and config we have for this job do not declare it; rejected is at its usual rate, but the code and config we have for this job do not declare it; rejected is at its usual rate, but the code and config we have for this job do not declare it; rejected is at its usual rate, but the code and config we have for this job do not declare it; rejected is at its usual rate, but the code and config we have for this job do not declare it"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        362,
+        408
+      ],
+      "excerpt_masked": "gps_on_road (map_matcher to stop_detector): status excess; in=267889 out=265997 missing=1892 unexplained=1892 abnormal=1892; runs checked 4, abnormal 4; onset 2026-10-21 12:20:21Z"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        354,
+        415
+      ],
+      "excerpt_masked": "stop_detector: status logged_loss; in=599663 out=343596 filtered=256067 missing=256067 unexplained=0 abnormal=256067; runs checked 9, abnormal 9; onset 2026-10-21 11:55:45Z; baseline of 20 runs, median in 56706.5, median out 31510; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it; filtered is at its usual rate, but the code and config we have for this job do not declare it"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        356,
+        417
+      ],
+      "excerpt_masked": "stop_to_parcel: status balanced; in=343596 out=343596 missing=0 unexplained=0 abnormal=0; runs checked 9, abnormal 0; baseline of 20 runs, median in 31510, median out 31510"
+    },
+    {
+      "id": "EV-LEDGER-0007",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        357,
+        416
+      ],
+      "excerpt_masked": "driver_score: status balanced; in=343596 out=343596 missing=0 unexplained=0 abnormal=0; runs checked 9, abnormal 0; baseline of 20 runs, median in 31510, median out 31510"
+    },
+    {
+      "id": "EV-LEDGER-0008",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        358,
+        418
+      ],
+      "excerpt_masked": "arrival_estimator: status balanced; in=343596 out=343596 missing=0 unexplained=0 abnormal=0; runs checked 9, abnormal 0; baseline of 20 runs, median in 31510, median out 31510"
+    },
+    {
+      "id": "EV-LEDGER-0009",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        359,
+        419
+      ],
+      "excerpt_masked": "arrival_push: status balanced; in=343596 out=343596 missing=0 unexplained=0 abnormal=0; runs checked 9, abnormal 0; baseline of 20 runs, median in 31510, median out 31510"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "map_matcher",
+      "path": "metrics.csv",
+      "lines": [
+        32,
+        32
+      ],
+      "excerpt_masked": "map_matcher replicas: furthest value 2, normal range 8 to 12 from 10 earlier point(s), outside the range, first outside at 2026-10-21 11:30:00Z"
+    },
+    {
+      "id": "EV-METRIC-0002",
+      "kind": "METRIC",
+      "source": "map_matcher",
+      "path": "metrics.csv",
+      "lines": [
+        42,
+        42
+      ],
+      "excerpt_masked": "map_matcher cpu_pct: furthest value 100, normal range 32.348 to 91.652 from 10 earlier point(s), outside the range, first outside at 2026-10-21 11:30:00Z"
+    },
+    {
+      "id": "EV-METRIC-0003",
+      "kind": "METRIC",
+      "source": "stop_detector",
+      "path": "metrics.csv",
+      "lines": [
+        34,
+        34
+      ],
+      "excerpt_masked": "stop_detector cpu_pct: furthest value 47, normal range 23.674 to 53.326 from 10 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-RUN-0001",
+      "kind": "RUN",
+      "source": "map_matcher",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "map_matcher: no run started after 2026-10-21 14:40:30Z; it normally starts every 15 minutes"
+    },
+    {
+      "id": "EV-RUN-0002",
+      "kind": "RUN",
+      "source": "map_matcher",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "map_matcher: a run took 23.5 minutes; the baseline median is 3.9 minutes"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: last successful run ended 7 minutes before the signal, limit 15 minutes (met)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "infra",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "INF-1187 at 2026-10-21 11:18:00Z: October cost round: new autoscaling limits [unknown; location yes, timing unknown, size unknown; it touches map_matcher, upstream of stop_detector; it was made at 2026-10-21 11:18:00Z, but a healthy run started later, at 2026-10-21 11:21:19Z; nothing we have links this change to a number of records; it edits a number of replicas, and the metric replicas of map_matcher left its usual range; the amount is not proven]\nLines removed (-) and added (+) by this change:\n-    maxReplicas: 14\n+    maxReplicas: 2"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "9c8 at 2026-10-20 15:10:00Z: Release stop-detector 3.9 [unknown; location yes, timing unknown, size unknown; it touches stop_detector, where the fault first shows; it was made at 2026-10-20 15:10:00Z, but a healthy run started later, at 2026-10-21 11:21:19Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "9b3 at 2026-10-19 09:00:00Z: Harsh braking counts a bit less [cleared; location no, timing unknown, size unknown; it touches driver_score, which is not stop_detector or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "17 components from lineage data; fault first shows at stop_detector; upstream ['gps_on_road', 'map_matcher', 'gps_points', 'van_gps_intake', 'van_gps_topic']; downstream 11: ['van_stops_raw', 'stop_to_parcel', 'driver_score', 'parcel_stops', 'driver_scores', 'arrival_estimator', 'fleet_office', 'arrival_times', 'arrival_push', 'app_notifications', 'customer_app']"
+    },
+    {
+      "id": "EV-CODE-0001",
+      "kind": "CODE",
+      "source": "repo_snapshot/changes/INF-1187.diff",
+      "path": "repo_snapshot/changes/INF-1187.diff",
+      "lines": [
+        1,
+        12
+      ],
+      "excerpt_masked": "--- a/helm/values-prod.yaml\n+++ b/helm/values-prod.yaml\n@@ -4,7 +4,7 @@\n   memory: 4Gi\n   autoscaling:\n     minReplicas: 2\n-    maxReplicas: 14\n+    maxReplicas: 2\n stopDetector:\n   image: stop-detector:3.9\n   cpu: \"1\"\n"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

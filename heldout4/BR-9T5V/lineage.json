@@ -1,0 +1,32 @@
+{
+  "edges": [
+    [
+      "parcel_shop_tills",
+      "counter_sales_sync"
+    ],
+    [
+      "counter_sales_sync",
+      "shop_dropoffs"
+    ],
+    [
+      "shop_dropoffs",
+      "dropoff_validate"
+    ],
+    [
+      "dropoff_validate",
+      "dropoffs_ok"
+    ],
+    [
+      "dropoffs_ok",
+      "collection_demand"
+    ],
+    [
+      "collection_demand",
+      "collection_demand_hourly"
+    ],
+    [
+      "collection_demand_hourly",
+      "van_dispatch"
+    ]
+  ]
+}

@@ -1,0 +1,1042 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "INC-2B1B9",
+  "generated_at": "2026-12-29T16:08:20+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "5070 of 27669 shipment scans went missing at hourly_grouper. Cause: change 8e6a03b, Hub HYD link down for planned work, devices hold scans until it is back",
+    "is_real_incident": true,
+    "failure_domain": "data_quality_source_condition",
+    "severity": "SEV1",
+    "severity_justification": "5070 shipment scans affected (records missing or in excess, 18.3% of input); SLA breached: completeness is 81.68%, target 98% (breached); 7 downstream component(s): tracking_windowed, customer_lookup, tracking_full, eta_publisher, status_board, sla_report; critical: status_board=high. Score 8.",
+    "first_affected_component": "hourly_grouper",
+    "onset": "2026-09-22 08:08:00Z",
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "hourly_grouper: 5070 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "completeness is 81.68%, target 98% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "data_quality_source_condition": 4
+    }
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "hourly_grouper",
+    "abnormal_records": 5070,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "parcel_event_collector",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 28252,
+        "n_out": 28252,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 6999.0,
+          "median_out": 6999.0
+        },
+        "volume": {
+          "median_in": 7121.5,
+          "baseline_median_in": 6947.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            157,
+            157
+          ],
+          [
+            163,
+            163
+          ],
+          [
+            169,
+            169
+          ],
+          [
+            175,
+            175
+          ]
+        ]
+      },
+      {
+        "name": "event_quality_check",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 28252,
+        "n_out": 28097,
+        "logged": {
+          "rejected": 155
+        },
+        "missing": 155,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 155
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 6999.0,
+          "median_out": 6959.5
+        },
+        "volume": {
+          "median_in": 7121.5,
+          "baseline_median_in": 6947.5,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is inside its baseline",
+          "rejected is inside its baseline",
+          "rejected is inside its baseline",
+          "rejected is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            158,
+            158
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            170,
+            170
+          ],
+          [
+            176,
+            176
+          ]
+        ]
+      },
+      {
+        "name": "repeat_remover",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 28097,
+        "n_out": 27669,
+        "logged": {
+          "dedup_removed": 428
+        },
+        "missing": 428,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "dedup_removed": 428
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 6959.5,
+          "median_out": 6839.0
+        },
+        "volume": {
+          "median_in": 7081.5,
+          "baseline_median_in": 6909.0,
+          "unusual": false
+        },
+        "notes": [
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            159,
+            159
+          ],
+          [
+            165,
+            165
+          ],
+          [
+            171,
+            171
+          ],
+          [
+            177,
+            177
+          ]
+        ]
+      },
+      {
+        "name": "hourly_grouper",
+        "kind": "job",
+        "status": "logged_loss",
+        "statuses": [
+          "logged_loss"
+        ],
+        "n_in": 27669,
+        "n_out": 22599,
+        "logged": {
+          "late": 5070
+        },
+        "missing": 5070,
+        "unexplained": 0,
+        "anomalous": {
+          "late": 5070
+        },
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 4,
+        "onset": "2026-09-22 08:08:00Z",
+        "onset_end": null,
+        "last_healthy": "2026-09-22 07:08:00Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 6839.0,
+          "median_out": 6834.0
+        },
+        "volume": {
+          "median_in": 6971.0,
+          "baseline_median_in": 6812.0,
+          "unusual": false
+        },
+        "notes": [
+          "late rate is 18.32%, baseline median is 0.07%",
+          "late rate is 18.34%, baseline median is 0.07%",
+          "late rate is 18.32%, baseline median is 0.07%",
+          "late rate is 18.31%, baseline median is 0.07%"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            160,
+            160
+          ],
+          [
+            166,
+            166
+          ],
+          [
+            172,
+            172
+          ],
+          [
+            178,
+            178
+          ]
+        ]
+      },
+      {
+        "name": "customer_lookup",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 22599,
+        "n_out": 22122,
+        "logged": {
+          "filtered": 477
+        },
+        "missing": 477,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "filtered": 477
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 6834.0,
+          "median_out": 6684.5
+        },
+        "volume": {
+          "median_in": 5693.5,
+          "baseline_median_in": 6807.0,
+          "unusual": false
+        },
+        "notes": [
+          "filtered is inside its baseline",
+          "filtered is inside its baseline",
+          "filtered is inside its baseline",
+          "filtered is inside its baseline"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            161,
+            161
+          ],
+          [
+            167,
+            167
+          ],
+          [
+            173,
+            173
+          ],
+          [
+            179,
+            179
+          ]
+        ]
+      },
+      {
+        "name": "eta_publisher",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 22122,
+        "n_out": 22122,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 6684.5,
+          "median_out": 6684.5
+        },
+        "volume": {
+          "median_in": 5579.5,
+          "baseline_median_in": 6672.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            162,
+            162
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            174,
+            174
+          ],
+          [
+            180,
+            180
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "8e6a03b",
+      "ts": "2026-09-22 06:53:00Z",
+      "type": "event",
+      "components": [
+        "depot_drop"
+      ],
+      "summary": "Hub HYD link down for planned work, devices hold scans until it is back",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "yes"
+      },
+      "verdict": "unknown",
+      "reason": "it touches depot_drop, upstream of hourly_grouper; it was made at 2026-09-22 06:53:00Z, but a healthy run started later, at 2026-09-22 07:08:00Z; 4 of 4 log lines about late records in hourly_grouper name hyd, and the run records count 5070 of 5070",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "d374bc9",
+      "ts": "2026-09-19 11:00:00Z",
+      "type": "config",
+      "components": [
+        "hourly_grouper"
+      ],
+      "summary": "Raise log retention of hourly_grouper to 30 days",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches hourly_grouper, where the fault first shows; it was made at 2026-09-19 11:00:00Z, but a healthy run started later, at 2026-09-22 07:08:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "f79c92e",
+      "ts": "2026-09-19 10:00:00Z",
+      "type": "config",
+      "components": [
+        "parcel_event_collector"
+      ],
+      "summary": "New dashboard colours for parcel_event_collector",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches parcel_event_collector, upstream of hourly_grouper; it was made at 2026-09-19 10:00:00Z, but a healthy run started later, at 2026-09-22 07:08:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "f1cac14",
+      "ts": "2026-09-22 07:17:00Z",
+      "type": "config",
+      "components": [
+        "eta_publisher"
+      ],
+      "summary": "Bigger page size for eta_publisher",
+      "fit": {
+        "location": "no",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches eta_publisher, which is not hourly_grouper or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change 8e6a03b caused the incident: Hub HYD link down for planned work, devices hold scans until it is back. Effect: 5070 of 27669 records missing or in excess at hourly_grouper",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-LOG-0002",
+        "EV-LOG-0003",
+        "EV-LOG-0004",
+        "EV-LEDGER-0004"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change d374bc9 caused the incident: Raise log retention of hourly_grouper to 30 days",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change f79c92e caused the incident: New dashboard colours for parcel_event_collector",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0003"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H4",
+      "statement": "Change f1cac14 caused the incident: Bigger page size for eta_publisher",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-09-19 10:00:00Z",
+      "event": "change f79c92e: New dashboard colours for parcel_event_collector",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "ts": "2026-09-19 11:00:00Z",
+      "event": "change d374bc9: Raise log retention of hourly_grouper to 30 days",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-09-22 06:53:00Z",
+      "event": "change 8e6a03b: Hub HYD link down for planned work, devices hold scans until it is back",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-09-22 08:06:00Z",
+      "event": "first new error in hourly_grouper",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-09-22 08:08:00Z",
+      "event": "first abnormal run at hourly_grouper",
+      "evidence": [
+        "EV-LEDGER-0004"
+      ]
+    },
+    {
+      "ts": "2026-09-22 09:04:00Z",
+      "event": "first new error in hourly_grouper",
+      "evidence": [
+        "EV-ERROR-0002"
+      ]
+    },
+    {
+      "ts": "2026-09-22 10:04:00Z",
+      "event": "first new error in hourly_grouper",
+      "evidence": [
+        "EV-ERROR-0003"
+      ]
+    },
+    {
+      "ts": "2026-09-22 11:09:00Z",
+      "event": "first new error in hourly_grouper",
+      "evidence": [
+        "EV-ERROR-0004"
+      ]
+    },
+    {
+      "ts": "2026-09-22 12:00:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": {
+      "component": "depot_drop",
+      "change_id": "8e6a03b",
+      "mechanism": "Hub HYD link down for planned work, devices hold scans until it is back. Effect: 5070 of 27669 records missing or in excess at hourly_grouper",
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-LOG-0002",
+        "EV-LOG-0003",
+        "EV-LOG-0004",
+        "EV-LEDGER-0004"
+      ]
+    },
+    "symptoms": [
+      {
+        "text": "hourly_grouper: 5070 records missing or in excess (logged_loss)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "completeness is 81.68%, target 98% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "from": "change 8e6a03b: Hub HYD link down for planned work, devices hold scans until it is back",
+        "to": "5070 of 27669 records missing or in excess at hourly_grouper",
+        "evidence": [
+          "EV-CHANGE-0001",
+          "EV-LOG-0001",
+          "EV-LOG-0002",
+          "EV-LOG-0003",
+          "EV-LOG-0004",
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "from": "hourly_grouper",
+        "to": "downstream: tracking_windowed, customer_lookup, tracking_full, eta_publisher, status_board",
+        "evidence": [
+          "EV-LINEAGE-0001"
+        ]
+      }
+    ],
+    "other_faults": [],
+    "confidence": "Medium",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 3 independent source types agree (changes, logs, run records).",
+      "The ledger explains the loss: 0% is unexplained.",
+      "Limit Medium: for change 8e6a03b, timing could not be established.",
+      "Result: Medium."
+    ],
+    "independent_sources": [
+      "changes",
+      "logs",
+      "run records"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change d374bc9 caused the incident: Raise log retention of hourly_grouper to 30 days",
+      "Not settled: Change f79c92e caused the incident: New dashboard colours for parcel_event_collector"
+    ],
+    "could_not_check": [
+      "no alerts provided",
+      "no metrics provided",
+      "Change 8e6a03b could not be cleared or confirmed: it touches depot_drop, upstream of hourly_grouper; it was made at 2026-09-22 06:53:00Z, but a healthy run started later, at 2026-09-22 07:08:00Z; 4 of 4 log lines about late records in hourly_grouper name hyd, and the run records count 5070 of 5070",
+      "Change d374bc9 could not be cleared or confirmed: it touches hourly_grouper, where the fault first shows; it was made at 2026-09-19 11:00:00Z, but a healthy run started later, at 2026-09-22 07:08:00Z; nothing we have links this change to a number of records",
+      "Change f79c92e could not be cleared or confirmed: it touches parcel_event_collector, upstream of hourly_grouper; it was made at 2026-09-19 10:00:00Z, but a healthy run started later, at 2026-09-22 07:08:00Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "data_quality_source_condition",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "configuration",
+      "repo": null,
+      "file": null,
+      "change_summary": "Send late records at hourly_grouper to a side output so that they are never dropped, and review the allowed lateness for this source.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the incident data does not hold the change's own diff, and only exact reversals are drafted.",
+      "risks": [
+        "Someone must process the side output, or the records are lost there instead."
+      ],
+      "impacted_components": [
+        "depot_drop",
+        "parcel_event_collector",
+        "scans_raw",
+        "event_quality_check",
+        "tracking_checked",
+        "repeat_remover",
+        "parcels_unique",
+        "hourly_grouper",
+        "tracking_windowed",
+        "customer_lookup",
+        "tracking_full",
+        "eta_publisher",
+        "status_board",
+        "sla_report",
+        "customer_tracking_page"
+      ],
+      "validation": [
+        "Try the fix on a copy of the affected input, away from production.",
+        "A test with records as late or as malformed as in this incident loses none of them.",
+        "Volume per source returns to its usual range.",
+        "The ledger balances at hourly_grouper on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "Return the limit at hourly_grouper to its previous value."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-LOG-0002",
+        "EV-LOG-0003",
+        "EV-LOG-0004",
+        "EV-LEDGER-0004"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-09-22 08:08:00Z until the fix is live.",
+        "Recover 5070 late records at hourly_grouper. They were dropped and not stored, so read them again from parcels_unique.",
+        "Merge the recovered records of hourly_grouper into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: tracking_windowed, customer_lookup, tracking_full, eta_publisher, status_board, sla_report, customer_tracking_page."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that hourly_grouper can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 5070 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at hourly_grouper on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0004"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "change",
+      "passed": true,
+      "detail": "the change it names is real, was not cleared and is connected to the effect"
+    },
+    {
+      "guard": "upstream",
+      "passed": true,
+      "detail": "the root cause is at or upstream of the place where the fault first shows"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 3
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "69639e47ec5b38b3d61e67c39ed0e96966cd86414b86842667eaf7bfc425c5e8",
+    "bundle_hash_after": "69639e47ec5b38b3d61e67c39ed0e96966cd86414b86842667eaf7bfc425c5e8",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.2
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "data-monitor",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-09-22T12:00:00Z row_count: status_board looks incomplete compared with depot_drop [signal time 2026-09-22 12:00:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        157,
+        175
+      ],
+      "excerpt_masked": "parcel_event_collector: status balanced; in=28252 out=28252 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 6999, median out 6999"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        158,
+        176
+      ],
+      "excerpt_masked": "event_quality_check: status balanced; in=28252 out=28097 rejected=155 missing=155 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 6999, median out 6959.5; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline; rejected is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        159,
+        177
+      ],
+      "excerpt_masked": "repeat_remover: status balanced; in=28097 out=27669 dedup_removed=428 missing=428 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 6959.5, median out 6839; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        160,
+        178
+      ],
+      "excerpt_masked": "hourly_grouper: status logged_loss; in=27669 out=22599 late=5070 missing=5070 unexplained=0 abnormal=5070; runs checked 4, abnormal 4; onset 2026-09-22 08:08:00Z; baseline of 20 runs, median in 6839, median out 6834; late rate is 18.32%, baseline median is 0.07%; late rate is 18.34%, baseline median is 0.07%; late rate is 18.32%, baseline median is 0.07%; late rate is 18.31%, baseline median is 0.07%"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        161,
+        179
+      ],
+      "excerpt_masked": "customer_lookup: status balanced; in=22599 out=22122 filtered=477 missing=477 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 6834, median out 6684.5; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline; filtered is inside its baseline"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        162,
+        180
+      ],
+      "excerpt_masked": "eta_publisher: status balanced; in=22122 out=22122 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 6684.5, median out 6684.5"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "hourly_grouper",
+      "path": "logs/hourly_grouper.log",
+      "lines": [
+        7,
+        7
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-09-22 08:06:00Z, last 2026-09-22 08:06:00Z), 0 before it. Example: [2026-09-22 08:06:00,511] WARN [hourly_grouper] discarded late events from hub HYD, delay up to 72m, allowed_lateness=45m"
+    },
+    {
+      "id": "EV-ERROR-0002",
+      "kind": "ERROR",
+      "source": "hourly_grouper",
+      "path": "logs/hourly_grouper.log",
+      "lines": [
+        10,
+        10
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-09-22 09:04:00Z, last 2026-09-22 09:04:00Z), 0 before it. Example: [2026-09-22 09:04:00,134] WARN [hourly_grouper] discarded late events from hub HYD, delay up to 88m, allowed_lateness=45m"
+    },
+    {
+      "id": "EV-ERROR-0003",
+      "kind": "ERROR",
+      "source": "hourly_grouper",
+      "path": "logs/hourly_grouper.log",
+      "lines": [
+        13,
+        13
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-09-22 10:04:00Z, last 2026-09-22 10:04:00Z), 0 before it. Example: [2026-09-22 10:04:00,047] WARN [hourly_grouper] discarded late events from hub HYD, delay up to 81m, allowed_lateness=45m"
+    },
+    {
+      "id": "EV-ERROR-0004",
+      "kind": "ERROR",
+      "source": "hourly_grouper",
+      "path": "logs/hourly_grouper.log",
+      "lines": [
+        17,
+        17
+      ],
+      "excerpt_masked": "WARN seen 1 time(s) in the window (first 2026-09-22 11:09:00Z, last 2026-09-22 11:09:00Z), 0 before it. Example: [2026-09-22 11:09:00,091] WARN [hourly_grouper] discarded late events from hub HYD, delay up to 84m, allowed_lateness=45m"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: completeness is 81.68%, target 98% (breached)"
+    },
+    {
+      "id": "EV-LATE-0001",
+      "kind": "LATE",
+      "source": "freshness",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "5070 late record(s), outcome dropped; allowed_lateness 45 minutes at logs/hourly_grouper.log:7, allowed_lateness 45 minutes at logs/hourly_grouper.log:10, allowed_lateness 45 minutes at logs/hourly_grouper.log:13, allowed_lateness 45 minutes at logs/hourly_grouper.log:17, allowed_lateness 45 minutes at repo_snapshot/jobs/hourly_grouper.yaml:5"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "event",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "8e6a03b at 2026-09-22 06:53:00Z: Hub HYD link down for planned work, devices hold scans until it is back [unknown; location yes, timing unknown, size yes; it touches depot_drop, upstream of hourly_grouper; it was made at 2026-09-22 06:53:00Z, but a healthy run started later, at 2026-09-22 07:08:00Z; 4 of 4 log lines about late records in hourly_grouper name hyd, and the run records count 5070 of 5070]"
+    },
+    {
+      "id": "EV-LOG-0001",
+      "kind": "LOG",
+      "source": "logs/hourly_grouper.log",
+      "path": "logs/hourly_grouper.log",
+      "lines": [
+        7,
+        7
+      ],
+      "excerpt_masked": "[2026-09-22 08:06:00,511] WARN [hourly_grouper] discarded late events from hub HYD, delay up to 72m, allowed_lateness=45m"
+    },
+    {
+      "id": "EV-LOG-0002",
+      "kind": "LOG",
+      "source": "logs/hourly_grouper.log",
+      "path": "logs/hourly_grouper.log",
+      "lines": [
+        10,
+        10
+      ],
+      "excerpt_masked": "[2026-09-22 09:04:00,134] WARN [hourly_grouper] discarded late events from hub HYD, delay up to 88m, allowed_lateness=45m"
+    },
+    {
+      "id": "EV-LOG-0003",
+      "kind": "LOG",
+      "source": "logs/hourly_grouper.log",
+      "path": "logs/hourly_grouper.log",
+      "lines": [
+        13,
+        13
+      ],
+      "excerpt_masked": "[2026-09-22 10:04:00,047] WARN [hourly_grouper] discarded late events from hub HYD, delay up to 81m, allowed_lateness=45m"
+    },
+    {
+      "id": "EV-LOG-0004",
+      "kind": "LOG",
+      "source": "logs/hourly_grouper.log",
+      "path": "logs/hourly_grouper.log",
+      "lines": [
+        17,
+        17
+      ],
+      "excerpt_masked": "[2026-09-22 11:09:00,091] WARN [hourly_grouper] discarded late events from hub HYD, delay up to 84m, allowed_lateness=45m"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "d374bc9 at 2026-09-19 11:00:00Z: Raise log retention of hourly_grouper to 30 days [unknown; location yes, timing unknown, size unknown; it touches hourly_grouper, where the fault first shows; it was made at 2026-09-19 11:00:00Z, but a healthy run started later, at 2026-09-22 07:08:00Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "f79c92e at 2026-09-19 10:00:00Z: New dashboard colours for parcel_event_collector [unknown; location yes, timing unknown, size unknown; it touches parcel_event_collector, upstream of hourly_grouper; it was made at 2026-09-19 10:00:00Z, but a healthy run started later, at 2026-09-22 07:08:00Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0004",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "f1cac14 at 2026-09-22 07:17:00Z: Bigger page size for eta_publisher [cleared; location no, timing yes, size unknown; it touches eta_publisher, which is not hourly_grouper or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "15 components from lineage data; fault first shows at hourly_grouper; upstream ['parcels_unique', 'repeat_remover', 'tracking_checked', 'event_quality_check', 'scans_raw', 'parcel_event_collector', 'depot_drop']; downstream 7: ['tracking_windowed', 'customer_lookup', 'tracking_full', 'eta_publisher', 'status_board', 'sla_report', 'customer_tracking_page']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

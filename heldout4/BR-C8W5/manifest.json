@@ -1,0 +1,22 @@
+{
+  "incident_id": "BR-C8W5",
+  "signal": {
+    "type": "row_count",
+    "source": "forecast-check",
+    "message": "hub_inbound_forecast shows no inbound parcels for Zaragoza, Porto and Sevilla",
+    "ts": "2026-04-09T14:40:00Z"
+  },
+  "window": {
+    "start": "2026-04-09T09:00:00Z",
+    "end": "2026-04-09T14:40:00Z"
+  },
+  "business": {
+    "unit": "manifest_items",
+    "sla": {
+      "completeness_pct": 97.0
+    },
+    "criticality": {
+      "hub_inbound_forecast": "medium"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "incident_id": "BR-3N7F",
+  "signal": {
+    "type": "latency",
+    "source": "app-telemetry",
+    "message": "Arrival notifications reach customers after the van has left",
+    "ts": "2026-10-21T15:15:00Z"
+  },
+  "window": {
+    "start": "2026-10-21T11:30:00Z",
+    "end": "2026-10-21T15:15:00Z"
+  },
+  "business": {
+    "unit": "gps_points",
+    "sla": {
+      "max_delay_minutes": 15
+    },
+    "criticality": {
+      "app_notifications": "high",
+      "driver_scores": "low"
+    }
+  }
+}

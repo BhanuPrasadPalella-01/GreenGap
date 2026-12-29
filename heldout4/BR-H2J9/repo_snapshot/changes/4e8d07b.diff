@@ -1,0 +1,8 @@
+--- a/sql/tour_filter.sql
++++ b/sql/tour_filter.sql
+@@ -3,4 +3,4 @@
+ INSERT INTO tours_active
+ SELECT tour_no, driver_no, depot, planned_start
+ FROM tours_raw
+-WHERE COALESCE(tour_state, 'NEW') <> 'CANCELLED'
++WHERE tour_state <> 'CANCELLED'

@@ -1,0 +1,884 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "BR-C8W5",
+  "generated_at": "2026-12-29T16:06:57+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "judge": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the rules settled it without the model",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "manifest_collector received about 8595.5 records per run, baseline 13184.5. Cause: change IAM-0409, Access review Q2: remove grants that nobody claimed",
+    "is_real_incident": true,
+    "failure_domain": "auth_permissions_connectivity",
+    "severity": "SEV2",
+    "severity_justification": "4589 manifest items affected (records per run away from the usual volume, 34.8% of input); SLA met: completeness is 100.00%, target 97% (met); 11 downstream component(s): manifest_collector, manifests_landed, manifest_unpack, manifest_items, hub_code_resolver, items_with_hub. Score 5.",
+    "first_affected_component": "gs://mnf-iberia",
+    "onset": "2026-04-09 09:01:02Z",
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "manifest_collector received about 8595.5 records per run, baseline 13184.5",
+        "evidence": [
+          "EV-LEDGER-0001"
+        ]
+      },
+      {
+        "text": "new error in gs://mnf-iberia, 6 time(s): W, [2026-04-09T09:01:02 #126] manifest_collector: gs://mnf-iberia: list objects failed, HTTP 403 storage.objects.list denied for manifest-collector; skipping th",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [
+      {
+        "text": "every step with counts balances",
+        "evidence": [
+          "EV-LEDGER-0001",
+          "EV-LEDGER-0002",
+          "EV-LEDGER-0003",
+          "EV-LEDGER-0004",
+          "EV-LEDGER-0005"
+        ]
+      },
+      {
+        "text": "all 2 metric(s) with a baseline stayed inside their usual range",
+        "evidence": [
+          "EV-METRIC-0001",
+          "EV-METRIC-0002"
+        ]
+      }
+    ],
+    "notes": [],
+    "domain_scores": {
+      "auth_permissions_connectivity": 6,
+      "data_quality_source_condition": 2
+    }
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "balanced",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "manifest_collector",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 50979,
+        "n_out": 50979,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 11042.5,
+          "median_out": 11042.5
+        },
+        "volume": {
+          "median_in": 8595.5,
+          "baseline_median_in": 13184.5,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            156,
+            156
+          ],
+          [
+            161,
+            161
+          ],
+          [
+            166,
+            166
+          ],
+          [
+            171,
+            171
+          ],
+          [
+            176,
+            176
+          ],
+          [
+            181,
+            181
+          ]
+        ]
+      },
+      {
+        "name": "manifest_unpack",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 50979,
+        "n_out": 50673,
+        "logged": {
+          "rejected": 306
+        },
+        "missing": 306,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 306
+        },
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 11042.5,
+          "median_out": 10977.0
+        },
+        "volume": {
+          "median_in": 8595.5,
+          "baseline_median_in": 13184.5,
+          "unusual": true
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            157,
+            157
+          ],
+          [
+            162,
+            162
+          ],
+          [
+            167,
+            167
+          ],
+          [
+            172,
+            172
+          ],
+          [
+            177,
+            177
+          ],
+          [
+            182,
+            182
+          ]
+        ]
+      },
+      {
+        "name": "hub_code_resolver",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 50673,
+        "n_out": 50181,
+        "logged": {
+          "filtered": 492
+        },
+        "missing": 492,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "filtered": 492
+        },
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 10977.0,
+          "median_out": 10879.5
+        },
+        "volume": {
+          "median_in": 8541.5,
+          "baseline_median_in": 13112.5,
+          "unusual": true
+        },
+        "notes": [
+          "counted against manifest_items, the input that the output usually follows",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            158,
+            158
+          ],
+          [
+            163,
+            163
+          ],
+          [
+            168,
+            168
+          ],
+          [
+            173,
+            173
+          ],
+          [
+            178,
+            178
+          ],
+          [
+            183,
+            183
+          ]
+        ]
+      },
+      {
+        "name": "item_dedupe",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 50181,
+        "n_out": 49440,
+        "logged": {
+          "dedup_removed": 741
+        },
+        "missing": 741,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "dedup_removed": 741
+        },
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 10879.5,
+          "median_out": 10709.5
+        },
+        "volume": {
+          "median_in": 8452.5,
+          "baseline_median_in": 12974.5,
+          "unusual": true
+        },
+        "notes": [
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            159,
+            159
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            169,
+            169
+          ],
+          [
+            174,
+            174
+          ],
+          [
+            179,
+            179
+          ],
+          [
+            184,
+            184
+          ]
+        ]
+      },
+      {
+        "name": "inbound_forecast",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 49440,
+        "n_out": 49440,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 6,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 10709.5,
+          "median_out": 10709.5
+        },
+        "volume": {
+          "median_in": 8329.5,
+          "baseline_median_in": 12801.0,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            160,
+            160
+          ],
+          [
+            165,
+            165
+          ],
+          [
+            170,
+            170
+          ],
+          [
+            175,
+            175
+          ],
+          [
+            180,
+            180
+          ],
+          [
+            185,
+            185
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "IAM-0409",
+      "ts": "2026-04-09 08:31:00Z",
+      "type": "iam",
+      "components": [
+        "gs://mnf-iberia"
+      ],
+      "summary": "Access review Q2: remove grants that nobody claimed",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "yes"
+      },
+      "verdict": "prime_suspect",
+      "reason": "it touches gs://mnf-iberia, where the fault first shows; it was made 30 minutes before the onset at 2026-04-09 09:01:02Z; no records were lost, but the change and the error share bucket, mnf-iberia, storage; it edits \"resource \"google_storage_bucket_iam_memb\", and the new error is about permissions; the amount is not proven",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "f0b13",
+      "ts": "2026-04-09 10:15:00Z",
+      "type": "commit",
+      "components": [
+        "hub_code_resolver"
+      ],
+      "summary": "Correct the opening hours of hub Nis",
+      "fit": {
+        "location": "no",
+        "timing": "no",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches hub_code_resolver, which is not gs://mnf-iberia or upstream of it; it was made at 2026-04-09 10:15:00Z, after the onset at 2026-04-09 09:01:02Z",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "f0a77",
+      "ts": "2026-04-06 11:20:00Z",
+      "type": "commit",
+      "components": [
+        "item_dedupe"
+      ],
+      "summary": "More tests for the dedupe key",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches item_dedupe, which is not gs://mnf-iberia or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change IAM-0409 caused the incident: Access review Q2: remove grants that nobody claimed. Effect: new error in gs://mnf-iberia: W, [2026-04-09T09:01:02 #126] manifest_collector: gs://mnf-iberia: list objects failed, HTTP 403 storage.objects.list denied for manifest-collector; skipping this bucket",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-ERROR-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change f0b13 caused the incident: Correct the opening hours of hub Nis",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "Change f0a77 caused the incident: More tests for the dedupe key",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-04-09 08:31:00Z",
+      "event": "change IAM-0409: Access review Q2: remove grants that nobody claimed",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-04-09 09:01:02Z",
+      "event": "first new error in gs://mnf-iberia",
+      "evidence": [
+        "EV-ERROR-0001"
+      ]
+    },
+    {
+      "ts": "2026-04-09 14:40:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": {
+      "component": "gs://mnf-iberia",
+      "change_id": "IAM-0409",
+      "mechanism": "Access review Q2: remove grants that nobody claimed. Effect: new error in gs://mnf-iberia: W, [2026-04-09T09:01:02 #126] manifest_collector: gs://mnf-iberia: list objects failed, HTTP 403 storage.objects.list denied for manifest-collector; skipping this bucket",
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-ERROR-0001"
+      ]
+    },
+    "symptoms": [
+      {
+        "text": "manifest_collector received about 8595.5 records per run, baseline 13184.5",
+        "evidence": [
+          "EV-LEDGER-0001"
+        ]
+      },
+      {
+        "text": "new error in gs://mnf-iberia, 6 time(s): W, [2026-04-09T09:01:02 #126] manifest_collector: gs://mnf-iberia: list objects failed, HTTP 403 storage.objects.list denied for manifest-collector; skipping th",
+        "evidence": [
+          "EV-ERROR-0001"
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "from": "change IAM-0409: Access review Q2: remove grants that nobody claimed",
+        "to": "new error in gs://mnf-iberia: W, [2026-04-09T09:01:02 #126] manifest_collector: gs://mnf-iberia: list objects failed, HTTP 403 storage.objects.list denied for manifest-collector; skipping this bucket",
+        "evidence": [
+          "EV-CHANGE-0001",
+          "EV-LOG-0001",
+          "EV-ERROR-0001"
+        ]
+      },
+      {
+        "from": "gs://mnf-iberia",
+        "to": "downstream: manifest_collector, manifests_landed, manifest_unpack, manifest_items, hub_code_resolver",
+        "evidence": [
+          "EV-LINEAGE-0001"
+        ]
+      }
+    ],
+    "other_faults": [],
+    "confidence": "Medium",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Raise to Medium: 2 independent source types agree (changes, logs).",
+      "Limit Medium: the ledger shows no record loss to measure against, and fewer than three source types agree.",
+      "Result: Medium."
+    ],
+    "independent_sources": [
+      "changes",
+      "logs"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [],
+    "could_not_check": [
+      "no alerts provided"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "auth_permissions_connectivity",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "permission",
+      "repo": null,
+      "file": "terraform/buckets_iam.tf",
+      "change_summary": "Give gs://mnf-iberia back only the permission that it lost, on only the resource that it needs. Check first whether the removal was a deliberate security decision.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the incident data does not hold the change's own diff, and only exact reversals are drafted.",
+      "risks": [
+        "The permission may have been removed on purpose. Ask the security owner before restoring it.",
+        "A broader role than needed would create a security risk."
+      ],
+      "impacted_components": [
+        "gs://mnf-iberia",
+        "manifest_collector",
+        "manifests_landed",
+        "manifest_unpack",
+        "manifest_items",
+        "hub_code_resolver",
+        "items_with_hub",
+        "item_dedupe",
+        "items_clean",
+        "inbound_forecast",
+        "hub_inbound_forecast",
+        "shift_planner"
+      ],
+      "validation": [
+        "Try the fix on a copy of the affected input, away from production.",
+        "gs://mnf-iberia completes a run with its own identity and without a refusal.",
+        "The identity has no permission that it does not need.",
+        "gs://mnf-iberia finishes its next run, and its output count matches its input count."
+      ],
+      "rollback": [
+        "Remove the restored permission or rule again."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LOG-0001",
+        "EV-ERROR-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": null,
+      "plan": [
+        "Ask the source whether it holds records that manifest_collector never received.",
+        "If it does, have them sent again for the affected time only."
+      ],
+      "risks": [
+        "Asking for everything again would create duplicates."
+      ],
+      "validation": [
+        "The input volume matches the count that the source reports."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "change",
+      "passed": true,
+      "detail": "the change it names is real, was not cleared and is connected to the effect"
+    },
+    {
+      "guard": "upstream",
+      "passed": true,
+      "detail": "the position of the component could not be checked against the ledger"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2,
+    "email": 1
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "8caef17c7618163564eccc4e41e9547a02a66b7e48ecd0b843418e90f76f921c",
+    "bundle_hash_after": "8caef17c7618163564eccc4e41e9547a02a66b7e48ecd0b843418e90f76f921c",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "forecast-check",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-04-09T14:40:00Z row_count: hub_inbound_forecast shows no inbound parcels for Zaragoza, Porto and Sevilla [signal time 2026-04-09 14:40:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        156,
+        181
+      ],
+      "excerpt_masked": "manifest_collector: status balanced; in=50979 out=50979 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 11042.5, median out 11042.5; unusual input volume: about 8595.5 records per run, baseline 13184.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        157,
+        182
+      ],
+      "excerpt_masked": "manifest_unpack: status balanced; in=50979 out=50673 rejected=306 missing=306 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 11042.5, median out 10977; unusual input volume: about 8595.5 records per run, baseline 13184.5; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        158,
+        183
+      ],
+      "excerpt_masked": "hub_code_resolver: status balanced; in=50673 out=50181 filtered=492 missing=492 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 10977, median out 10879.5; unusual input volume: about 8541.5 records per run, baseline 13112.5; counted against manifest_items, the input that the output usually follows; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        159,
+        184
+      ],
+      "excerpt_masked": "item_dedupe: status balanced; in=50181 out=49440 dedup_removed=741 missing=741 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 10879.5, median out 10709.5; unusual input volume: about 8452.5 records per run, baseline 12974.5; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        160,
+        185
+      ],
+      "excerpt_masked": "inbound_forecast: status balanced; in=49440 out=49440 missing=0 unexplained=0 abnormal=0; runs checked 6, abnormal 0; baseline of 20 runs, median in 10709.5, median out 10709.5; unusual input volume: about 8329.5 records per run, baseline 12801"
+    },
+    {
+      "id": "EV-ERROR-0001",
+      "kind": "ERROR",
+      "source": "gs://mnf-iberia",
+      "path": "logs/manifest_collector.log",
+      "lines": [
+        30,
+        30
+      ],
+      "excerpt_masked": "ERROR seen 6 time(s) in the window (first 2026-04-09 09:01:02Z, last 2026-04-09 14:00:59Z), 0 before it. Example: W, [2026-04-09T09:01:02 #126] manifest_collector: gs://mnf-iberia: list objects failed, HTTP 403 storage.objects.list denied for manifest-collector; skipping this bucket"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "gs://mnf-iberia",
+      "path": "metrics.csv",
+      "lines": [
+        14,
+        14
+      ],
+      "excerpt_masked": "gs://mnf-iberia objects_created_1h: furthest value 39, normal range 29.174 to 58.826 from 5 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-METRIC-0002",
+      "kind": "METRIC",
+      "source": "gs://mnf-nordics",
+      "path": "metrics.csv",
+      "lines": [
+        17,
+        17
+      ],
+      "excerpt_masked": "gs://mnf-nordics objects_created_1h: furthest value 58, normal range 38.174 to 67.826 from 5 earlier point(s), inside the range"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: completeness is 100.00%, target 97% (met)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "iam",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "IAM-0409 at 2026-04-09 08:31:00Z: Access review Q2: remove grants that nobody claimed [prime_suspect; location yes, timing yes, size yes; it touches gs://mnf-iberia, where the fault first shows; it was made 30 minutes before the onset at 2026-04-09 09:01:02Z; no records were lost, but the change and the error share bucket, mnf-iberia, storage; it edits \"resource \"google_storage_bucket_iam_memb\", and the new error is about permissions; the amount is not proven]\nLines removed (-) and added (+) by this change:\n-\n-resource \"google_storage_bucket_iam_member\" \"iberia_reader\" {\n-  bucket = \"mnf-iberia\"\n-  role   = \"roles/storage.objectViewer\"\n-  member = \"serviceAccount:<EMAIL_1>\"\n-}"
+    },
+    {
+      "id": "EV-LOG-0001",
+      "kind": "LOG",
+      "source": "logs/manifest_collector.log",
+      "path": "logs/manifest_collector.log",
+      "lines": [
+        30,
+        30
+      ],
+      "excerpt_masked": "W, [2026-04-09T09:01:02 #126] manifest_collector: gs://mnf-iberia: list objects failed, HTTP 403 storage.objects.list denied for manifest-collector; skipping this bucket"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "f0b13 at 2026-04-09 10:15:00Z: Correct the opening hours of hub Nis [cleared; location no, timing no, size unknown; it touches hub_code_resolver, which is not gs://mnf-iberia or upstream of it; it was made at 2026-04-09 10:15:00Z, after the onset at 2026-04-09 09:01:02Z]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "f0a77 at 2026-04-06 11:20:00Z: More tests for the dedupe key [cleared; location no, timing unknown, size unknown; it touches item_dedupe, which is not gs://mnf-iberia or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "15 components from lineage data; fault first shows at gs://mnf-iberia; upstream none; downstream 11: ['manifest_collector', 'manifests_landed', 'manifest_unpack', 'manifest_items', 'hub_code_resolver', 'items_with_hub', 'item_dedupe', 'items_clean', 'inbound_forecast', 'hub_inbound_forecast', 'shift_planner']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

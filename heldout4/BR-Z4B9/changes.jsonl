@@ -1,0 +1,3 @@
+{"id": "c5aa901", "ts": "2026-07-27T09:30:00Z", "type": "commit", "author": "Joao Mendes", "component": "pod_match", "files": ["match/doc.go"], "summary": "Package comment"}
+{"id": "c6e2d18", "ts": "2026-07-28T15:20:00Z", "type": "commit", "author": "Rhea Kapoor", "component": "pod_archive_writer", "files": ["archive/writer.go"], "summary": "Writer: drop the min() call in the chunk loop", "diff_path": "repo_snapshot/changes/c6e2d18.diff"}
+{"id": "rel-74", "ts": "2026-07-29T12:25:00Z", "type": "deploy", "author": "Rhea Kapoor", "component": "pod_archive_writer", "files": [], "summary": "Release 74 of pod_archive_writer, contains c6e2d18"}

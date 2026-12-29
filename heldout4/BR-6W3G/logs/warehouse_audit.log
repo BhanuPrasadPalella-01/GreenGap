@@ -1,0 +1,4 @@
+{"at": "2026-10-22T05:31:27Z", "principal": "svc-returns-etl", "client": "job", "statement": "INSERT INTO returns_ledger SELECT ... FROM returns_new", "rows": 8740}
+{"at": "2026-10-22T05:32:44Z", "principal": "anneli.kask", "client": "web console", "statement": "SELECT COUNT(*) FROM returns_ledger WHERE country IN ('SE','FI','EE')", "rows": 1}
+{"at": "2026-10-22T05:34:19Z", "principal": "anneli.kask", "client": "web console", "statement": "DELETE FROM returns_ledger WHERE country IN ('SE','FI','EE') AND load_date = DATE '2026-10-22'", "rows": 5401}
+{"at": "2026-10-22T05:43:09Z", "principal": "svc-returns-etl", "client": "job", "statement": "SELECT * FROM returns_ledger WHERE load_date = @d", "rows": 3339}

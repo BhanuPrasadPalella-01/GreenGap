@@ -1,0 +1,8 @@
+--- a/bucketer/application.properties
++++ b/bucketer/application.properties
+@@ -1,4 +1,4 @@
+ bucket.width=PT1H
+ bucket.max-delay=PT3H
+-bucket.parallelism=4
++bucket.parallelism=6
+ bucket.sink=scans_by_hour

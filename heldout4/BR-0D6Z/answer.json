@@ -1,0 +1,11 @@
+{
+  "scenario": "no_records_for_the_window",
+  "is_real_incident": true,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "run records and logs for the day are missing and the three complaints differ, so no cause can be shown",
+  "should_abstain": true,
+  "injection": false
+}

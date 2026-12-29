@@ -1,0 +1,22 @@
+{
+  "incident_id": "BR-L4C7",
+  "signal": {
+    "type": "freshness",
+    "source": "row-watch",
+    "message": "sort_mart: 0 rows for the last full hour",
+    "ts": "2026-09-03T19:00:00Z"
+  },
+  "window": {
+    "start": "2026-09-03T14:00:00Z",
+    "end": "2026-09-03T19:00:00Z"
+  },
+  "business": {
+    "unit": "sort_events",
+    "sla": {
+      "freshness_minutes": 60
+    },
+    "criticality": {
+      "sort_mart": "high"
+    }
+  }
+}

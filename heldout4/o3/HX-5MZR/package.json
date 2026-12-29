@@ -1,0 +1,880 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "HX-5MZR",
+  "generated_at": "2026-12-29T16:08:13+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "Job route_optimise failed and delivered nothing. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "data_pipeline_failure",
+    "severity": "SEV1",
+    "severity_justification": "115335 delivery stops affected (records not delivered by the failed job, 100.0% of input); SLA met: last successful run ended 2 minutes before the signal, limit 45 minutes (met); 6 downstream component(s): routes, driver_sheet_publish, route_cost_stats, driver_sheets, route_costs, driver_app; critical: driver_sheets=high. Score 8.",
+    "first_affected_component": "route_optimise",
+    "onset": "2026-01-21 12:20:00Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "route_optimise: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "driver_sheet_publish: no run started after 2026-01-21 11:32:00Z; it normally starts every 120 minutes",
+        "evidence": [
+          "EV-RUN-0002"
+        ]
+      },
+      {
+        "text": "route_cost_stats: no run started after 2026-01-21 11:32:00Z; it normally starts every 120 minutes",
+        "evidence": [
+          "EV-RUN-0003"
+        ]
+      },
+      {
+        "text": "route_optimise heap_peak_mb reached 2298, usual range 4114.5595 to 5871.4405",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      },
+      {
+        "text": "route_optimise duration_s reached 4260, usual range 543.1205 to 861.8795",
+        "evidence": [
+          "EV-METRIC-0002"
+        ]
+      },
+      {
+        "text": "route_optimise cpu_cores_avg reached 3.56, usual range 1.6449 to 2.9051",
+        "evidence": [
+          "EV-METRIC-0003"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [
+      "route_optimise: a run took 71.0 minutes; the baseline median is 11.7 minutes"
+    ],
+    "domain_scores": {
+      "data_pipeline_failure": 5,
+      "data_quality_source_condition": 1
+    }
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "job_failed",
+    "first_divergent_hop": "route_optimise",
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "stop_intake",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 153260,
+        "n_out": 153260,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 38219.5,
+          "median_out": 38219.5
+        },
+        "volume": {
+          "median_in": 38355.0,
+          "baseline_median_in": 38346.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            133,
+            133
+          ],
+          [
+            139,
+            139
+          ],
+          [
+            143,
+            143
+          ],
+          [
+            147,
+            147
+          ]
+        ]
+      },
+      {
+        "name": "stop_geofence",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 153260,
+        "n_out": 152860,
+        "logged": {
+          "filtered": 400
+        },
+        "missing": 400,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "filtered": 400
+        },
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 38219.5,
+          "median_out": 38130.0
+        },
+        "volume": {
+          "median_in": 38355.0,
+          "baseline_median_in": 38346.5,
+          "unusual": false
+        },
+        "notes": [
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared",
+          "filtered is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            134,
+            134
+          ],
+          [
+            140,
+            140
+          ],
+          [
+            144,
+            144
+          ],
+          [
+            148,
+            148
+          ]
+        ]
+      },
+      {
+        "name": "stop_cluster",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 152860,
+        "n_out": 152860,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 38130.0,
+          "median_out": 38130.0
+        },
+        "volume": {
+          "median_in": 38268.5,
+          "baseline_median_in": 38248.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            135,
+            135
+          ],
+          [
+            141,
+            141
+          ],
+          [
+            145,
+            145
+          ],
+          [
+            149,
+            149
+          ]
+        ]
+      },
+      {
+        "name": "route_optimise",
+        "kind": "job",
+        "status": "zero_output_job_failed",
+        "statuses": [
+          "zero_output_job_failed"
+        ],
+        "n_in": 115335,
+        "n_out": 0,
+        "logged": {},
+        "missing": 115335,
+        "unexplained": null,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 4,
+        "runs_abnormal": 3,
+        "onset": "2026-01-21 12:20:00Z",
+        "onset_end": null,
+        "last_healthy": "2026-01-21 10:20:00Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 38130.0,
+          "median_out": 38130.0
+        },
+        "volume": {
+          "median_in": 38268.5,
+          "baseline_median_in": 38248.5,
+          "unusual": false
+        },
+        "notes": [
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost",
+          "the job failed and wrote nothing, so records are undelivered, not lost"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            142,
+            142
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            150,
+            150
+          ]
+        ]
+      },
+      {
+        "name": "driver_sheet_publish",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 37525,
+        "n_out": 37525,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 38130.0,
+          "median_out": 38130.0
+        },
+        "volume": {
+          "median_in": 37525,
+          "baseline_median_in": 38130.0,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            137,
+            137
+          ]
+        ]
+      },
+      {
+        "name": "route_cost_stats",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 37525,
+        "n_out": 279,
+        "logged": {},
+        "missing": 37246,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 38130.0,
+          "median_out": 274.5
+        },
+        "volume": {
+          "median_in": 37525,
+          "baseline_median_in": 38130.0,
+          "unusual": false
+        },
+        "notes": [
+          "this job usually writes 0.007 rows per input row, so its gap is an estimate from that ratio"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            138,
+            138
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "6cc2f10",
+      "ts": "2026-01-21 09:58:12Z",
+      "type": "commit",
+      "components": [
+        "stop_cluster"
+      ],
+      "summary": "Improve Javadoc in StopCluster",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches stop_cluster, upstream of route_optimise; it was made at 2026-01-21 09:58:12Z, but a healthy run started later, at 2026-01-21 10:20:00Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "OPS-1406",
+      "ts": "2026-01-21 09:33:00Z",
+      "type": "config",
+      "components": [
+        "route_optimise"
+      ],
+      "summary": "Cost review January: align planning jobs with p50 usage",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches route_optimise, where the fault first shows; it was made at 2026-01-21 09:33:00Z, but a healthy run started later, at 2026-01-21 10:20:00Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "REL-5.3.0",
+      "ts": "2026-01-19 13:05:00Z",
+      "type": "deploy",
+      "components": [
+        "route_optimise"
+      ],
+      "summary": "route-optimise 5.3.0: prefer right turns in city centres",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches route_optimise, where the fault first shows; it was made at 2026-01-19 13:05:00Z, but a healthy run started later, at 2026-01-21 10:20:00Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change 6cc2f10 caused the incident: Improve Javadoc in StopCluster",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change OPS-1406 caused the incident: Cost review January: align planning jobs with p50 usage",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change REL-5.3.0 caused the incident: route-optimise 5.3.0: prefer right turns in city centres",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0003"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H4",
+      "statement": "The cause is unknown. What is known: route_optimise failed with no output",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0004"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-01-19 13:05:00Z",
+      "event": "change REL-5.3.0: route-optimise 5.3.0: prefer right turns in city centres",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "ts": "2026-01-21 09:33:00Z",
+      "event": "change OPS-1406: Cost review January: align planning jobs with p50 usage",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-01-21 09:58:12Z",
+      "event": "change 6cc2f10: Improve Javadoc in StopCluster",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-01-21 12:15:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    },
+    {
+      "ts": "2026-01-21 12:20:00Z",
+      "event": "first abnormal run at route_optimise",
+      "evidence": [
+        "EV-LEDGER-0004"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "route_optimise: job failed with no output",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      },
+      {
+        "text": "driver_sheet_publish: no run started after 2026-01-21 11:32:00Z; it normally starts every 120 minutes",
+        "evidence": [
+          "EV-RUN-0002"
+        ]
+      },
+      {
+        "text": "route_cost_stats: no run started after 2026-01-21 11:32:00Z; it normally starts every 120 minutes",
+        "evidence": [
+          "EV-RUN-0003"
+        ]
+      },
+      {
+        "text": "route_optimise heap_peak_mb reached 2298, usual range 4114.5595 to 5871.4405",
+        "evidence": [
+          "EV-METRIC-0001"
+        ]
+      },
+      {
+        "text": "route_optimise duration_s reached 4260, usual range 543.1205 to 861.8795",
+        "evidence": [
+          "EV-METRIC-0002"
+        ]
+      },
+      {
+        "text": "route_optimise cpu_cores_avg reached 3.56, usual range 1.6449 to 2.9051",
+        "evidence": [
+          "EV-METRIC-0003"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "other_faults": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change 6cc2f10 caused the incident: Improve Javadoc in StopCluster",
+      "Not settled: Change OPS-1406 caused the incident: Cost review January: align planning jobs with p50 usage",
+      "Not settled: Change REL-5.3.0 caused the incident: route-optimise 5.3.0: prefer right turns in city centres",
+      "Not settled: The cause is unknown. What is known: route_optimise failed with no output"
+    ],
+    "could_not_check": [
+      "no alerts provided",
+      "no logs provided",
+      "Change 6cc2f10 could not be cleared or confirmed: it touches stop_cluster, upstream of route_optimise; it was made at 2026-01-21 09:58:12Z, but a healthy run started later, at 2026-01-21 10:20:00Z; there is no record loss to compare it with",
+      "Change OPS-1406 could not be cleared or confirmed: it touches route_optimise, where the fault first shows; it was made at 2026-01-21 09:33:00Z, but a healthy run started later, at 2026-01-21 10:20:00Z; there is no record loss to compare it with",
+      "Change REL-5.3.0 could not be cleared or confirmed: it touches route_optimise, where the fault first shows; it was made at 2026-01-19 13:05:00Z, but a healthy run started later, at 2026-01-21 10:20:00Z; there is no record loss to compare it with"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "data_pipeline_failure",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at route_optimise.",
+      "proposed_diff": null,
+      "tried_on_copy": [],
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "route_optimise",
+        "routes",
+        "driver_sheet_publish",
+        "route_cost_stats",
+        "driver_sheets",
+        "route_costs",
+        "driver_app"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "route_optimise finishes its next run, and its output count matches its input count."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0004",
+        "EV-CHANGE-0001",
+        "EV-CHANGE-0002",
+        "EV-CHANGE-0003"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-01-21 12:20:00Z until the fix is live.",
+        "Rerun route_optimise from stops_clustered for the failed runs, writing to a staging table first.",
+        "Rerun what depends on it, in this order: routes, driver_sheet_publish, route_cost_stats, driver_sheets, route_costs, driver_app."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that route_optimise can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "route_optimise finishes its next run, and its output count matches its input count."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0004"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "740935dbb37a43099757d0f12629349443f7af6e338a9ec96e60f1878bcfeb10",
+    "bundle_hash_after": "740935dbb37a43099757d0f12629349443f7af6e338a9ec96e60f1878bcfeb10",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "planning-slo",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-01-21T12:15:00Z latency: driver_sheets arrive more than 60 minutes late or not at all [signal time 2026-01-21 12:15:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        133,
+        147
+      ],
+      "excerpt_masked": "stop_intake: status balanced; in=153260 out=153260 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 38219.5, median out 38219.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        134,
+        148
+      ],
+      "excerpt_masked": "stop_geofence: status balanced; in=153260 out=152860 filtered=400 missing=400 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 38219.5, median out 38130; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        135,
+        149
+      ],
+      "excerpt_masked": "stop_cluster: status balanced; in=152860 out=152860 missing=0 unexplained=0 abnormal=0; runs checked 4, abnormal 0; baseline of 20 runs, median in 38130, median out 38130"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        142,
+        150
+      ],
+      "excerpt_masked": "route_optimise: status zero_output_job_failed; in=115335 out=0 missing=115335 unexplained=None abnormal=0; runs checked 4, abnormal 3; onset 2026-01-21 12:20:00Z; baseline of 20 runs, median in 38130, median out 38130; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        137,
+        137
+      ],
+      "excerpt_masked": "driver_sheet_publish: status balanced; in=37525 out=37525 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 20 runs, median in 38130, median out 38130"
+    },
+    {
+      "id": "EV-LEDGER-0006",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        138,
+        138
+      ],
+      "excerpt_masked": "route_cost_stats: status balanced; in=37525 out=279 missing=37246 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 20 runs, median in 38130, median out 274.5; this job usually writes 0.007 rows per input row, so its gap is an estimate from that ratio"
+    },
+    {
+      "id": "EV-METRIC-0001",
+      "kind": "METRIC",
+      "source": "route_optimise",
+      "path": "metrics.csv",
+      "lines": [
+        68,
+        68
+      ],
+      "excerpt_masked": "route_optimise heap_peak_mb: furthest value 2298, normal range 4114.5595 to 5871.4405 from 22 earlier point(s), outside the range, first outside at 2026-01-21 11:31:00Z"
+    },
+    {
+      "id": "EV-METRIC-0002",
+      "kind": "METRIC",
+      "source": "route_optimise",
+      "path": "metrics.csv",
+      "lines": [
+        69,
+        69
+      ],
+      "excerpt_masked": "route_optimise duration_s: furthest value 4260, normal range 543.1205 to 861.8795 from 22 earlier point(s), outside the range, first outside at 2026-01-21 11:31:00Z"
+    },
+    {
+      "id": "EV-METRIC-0003",
+      "kind": "METRIC",
+      "source": "route_optimise",
+      "path": "metrics.csv",
+      "lines": [
+        79,
+        79
+      ],
+      "excerpt_masked": "route_optimise cpu_cores_avg: furthest value 3.56, normal range 1.6449 to 2.9051 from 22 earlier point(s), outside the range, first outside at 2026-01-21 11:31:00Z"
+    },
+    {
+      "id": "EV-RUN-0001",
+      "kind": "RUN",
+      "source": "route_optimise",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "route_optimise: a run took 71.0 minutes; the baseline median is 11.7 minutes"
+    },
+    {
+      "id": "EV-RUN-0002",
+      "kind": "RUN",
+      "source": "driver_sheet_publish",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "driver_sheet_publish: no run started after 2026-01-21 11:32:00Z; it normally starts every 120 minutes"
+    },
+    {
+      "id": "EV-RUN-0003",
+      "kind": "RUN",
+      "source": "route_cost_stats",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "route_cost_stats: no run started after 2026-01-21 11:32:00Z; it normally starts every 120 minutes"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: last successful run ended 2 minutes before the signal, limit 45 minutes (met)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "6cc2f10 at 2026-01-21 09:58:12Z: Improve Javadoc in StopCluster [unknown; location yes, timing unknown, size unknown; it touches stop_cluster, upstream of route_optimise; it was made at 2026-01-21 09:58:12Z, but a healthy run started later, at 2026-01-21 10:20:00Z; there is no record loss to compare it with]"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "OPS-1406 at 2026-01-21 09:33:00Z: Cost review January: align planning jobs with p50 usage [unknown; location yes, timing unknown, size unknown; it touches route_optimise, where the fault first shows; it was made at 2026-01-21 09:33:00Z, but a healthy run started later, at 2026-01-21 10:20:00Z; there is no record loss to compare it with]\nLines removed (-) and added (+) by this change:\n-  requests: {cpu: \"2\", memory: 8Gi}\n-  limits: {cpu: \"4\", memory: 8Gi}\n+  requests: {cpu: \"2\", memory: 3Gi}\n+  limits: {cpu: \"4\", memory: 3Gi}"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "REL-5.3.0 at 2026-01-19 13:05:00Z: route-optimise 5.3.0: prefer right turns in city centres [unknown; location yes, timing unknown, size unknown; it touches route_optimise, where the fault first shows; it was made at 2026-01-19 13:05:00Z, but a healthy run started later, at 2026-01-21 10:20:00Z; there is no record loss to compare it with]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "14 components from lineage data; fault first shows at route_optimise; upstream ['stops_clustered', 'stop_cluster', 'stops_in_area', 'stop_geofence', 'stops_raw', 'stop_intake', 'stop_orders']; downstream 6: ['routes', 'driver_sheet_publish', 'route_cost_stats', 'driver_sheets', 'route_costs', 'driver_app']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

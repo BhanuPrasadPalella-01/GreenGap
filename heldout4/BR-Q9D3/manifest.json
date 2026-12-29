@@ -1,0 +1,22 @@
+{
+  "incident_id": "BR-Q9D3",
+  "signal": {
+    "type": "volume",
+    "source": "billing-watch",
+    "message": "billing_queue received far more charge lines than there are consignments",
+    "ts": "2026-06-24T19:30:00Z"
+  },
+  "window": {
+    "start": "2026-06-24T15:00:00Z",
+    "end": "2026-06-24T19:30:00Z"
+  },
+  "business": {
+    "unit": "charge_lines",
+    "sla": {
+      "line_ratio_max": 1.02
+    },
+    "criticality": {
+      "billing_queue": "high"
+    }
+  }
+}

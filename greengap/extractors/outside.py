@@ -9,6 +9,7 @@ from .counts import _line_counts
 EXPLAIN = {
     "left behind": "{} waits for something that an earlier run left behind",
     "expired": "Something that {} needs to sign in or connect has expired",
+    "full": "A disk that {} writes to is full",
     "clock": "A clock that {} relies on is wrong",
 }
 # names are bounded and start at a word edge, so that a crafted line cannot stall a run
@@ -21,6 +22,8 @@ LOST = re.compile(
     r"(?:refused|rejected|dropped|skipped|discarded|too late|invalid|set aside|not ok)\b"
 )
 LABEL = re.compile(r"(?<![A-Za-z_])([A-Za-z_]{1,80})\"?\s{0,3}[=:]\s{0,3}\"?([A-Za-z][\w\-]{0,80})")
+
+REASON = re.compile(r"(?i)reason|error|code|type|rule|status|cause|kind|check|field|because")
 
 
 def one_source(bundle, graph, hop, window, config):
@@ -69,7 +72,7 @@ def one_source(bundle, graph, hop, window, config):
         if (
             n < rules["min_share"] * total
             or n < rules["min_growth"] * usual
-            or not (key[0] == "file" or _is_source(bundle, hop, value))
+            or not (key[0] == "file" or _is_source(bundle, hop, value, key[1] if key[0] == "list" else ""))
         ):
             continue
         path, line = where[key, value]
@@ -83,8 +86,15 @@ def one_source(bundle, graph, hop, window, config):
     return None
 
 
-def _is_source(bundle, hop, value):
-    """True if another place gives this value to a field, as in site=X. A reject reason has no such place."""
+def _is_source(bundle, hop, value, lead):
+    """True if another place gives this value to a field, as in site=X. A reject reason has no such place.
+    A list "by depot: X=3" and a field "depot=X" of the same step also name a place."""
+    if lead and not REASON.search(lead):
+        same = re.compile(
+            rf"(?<![A-Za-z]){re.escape(lead)}\"?\s{{0,3}}[=:]\s{{0,3}}\"?{re.escape(value)}(?![\w\-])", re.I
+        )
+        if any(file.section == "logs" and any(map(same.search, file.lines)) for file in bundle.files):
+            return True
     label = re.compile(rf"[=:]\s*\"?{re.escape(value)}\b")
     return any(
         file.section in ("logs", "code") and not mentions(file.path, hop.name) and any(map(label.search, file.lines))
@@ -103,6 +113,41 @@ def service_metric(cards, config):
     return None
 
 
+def foreign_service(cards, config):
+    """A new refusal or failure at the faulty step, while a metric of a system that is no job of ours and that no
+    change names left its range. That holds even if a change was made at the step shortly before."""
+    fault, jobs = cards.fault["component"], {h.name for h in cards.ledger.hops}
+    error = next(
+        (
+            i
+            for i, e in enumerate(cards.errors)
+            if e["new"] and e["level"] == "ERROR" and e["component"] == fault
+            if re.search(config["triage"]["service_failure"], e["sample"], re.I)
+        ),
+        None,
+    )
+    metric = next(
+        (
+            i
+            for i, m in enumerate(cards.metrics)
+            if m["status"] == "outside" and m["peak"] > m["baseline"]["high"]
+            if not {m["component"], cards.graph.find(m["component"])} & {*jobs, fault}
+            if not any(mentions(c["text"], m["component"]) for c in cards.changes if c["verdict"] != "cleared")
+        ),
+        None,
+    )
+    if error is None or metric is None:
+        return None
+    m, e = cards.metrics[metric], cards.errors[error]
+    return {
+        "kind": "service",
+        "component": fault,
+        "ids": [cards.ids["error", error], cards.ids["metric", metric]],
+        "text": f"A service that {fault} depends on is failing: {m['metric']} of {m['component']} reached {m['peak']}, "
+        f"and the step reports {e['sample'][:200]}",
+    }
+
+
 def find_outside(cards, config):
     """{"component", "text", "ids", "kind"} or None. A change that can explain the same thing always comes first."""
     fault, graph = cards.fault["component"], cards.graph
@@ -111,6 +156,8 @@ def find_outside(cards, config):
     open_changes = [c for c in cards.changes if c["verdict"] != "cleared"]
     if any(c["fit"]["size"] == "yes" or c["link"] for c in open_changes):
         return None
+    if foreign := foreign_service(cards, config):
+        return foreign
     metric = service_metric(cards, config)
     if metric and not any(c["fit"]["location"] != "no" and c["fit"]["timing"] == "yes" for c in open_changes):
         return {

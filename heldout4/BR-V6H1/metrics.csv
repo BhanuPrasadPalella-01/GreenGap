@@ -1,0 +1,137 @@
+ts,component,metric,value
+2026-09-15T05:00:00Z,bigtable/clearance-prod,server_latency_p99_ms,11
+2026-09-15T05:00:00Z,bigtable/clearance-prod,cluster_cpu_pct,27
+2026-09-15T05:00:00Z,bigtable/clearance-prod,rows_written_per_s_requested,22
+2026-09-15T05:00:00Z,bigtable/address-cache (other team),server_latency_p99_ms,9
+2026-09-15T05:10:00Z,bigtable/clearance-prod,server_latency_p99_ms,11
+2026-09-15T05:10:00Z,bigtable/clearance-prod,cluster_cpu_pct,23
+2026-09-15T05:10:00Z,bigtable/clearance-prod,rows_written_per_s_requested,22
+2026-09-15T05:10:00Z,bigtable/address-cache (other team),server_latency_p99_ms,9
+2026-09-15T05:20:00Z,bigtable/clearance-prod,server_latency_p99_ms,14
+2026-09-15T05:20:00Z,bigtable/clearance-prod,cluster_cpu_pct,23
+2026-09-15T05:20:00Z,bigtable/clearance-prod,rows_written_per_s_requested,29
+2026-09-15T05:20:00Z,bigtable/address-cache (other team),server_latency_p99_ms,12
+2026-09-15T05:30:00Z,bigtable/clearance-prod,server_latency_p99_ms,12
+2026-09-15T05:30:00Z,bigtable/clearance-prod,cluster_cpu_pct,27
+2026-09-15T05:30:00Z,bigtable/clearance-prod,rows_written_per_s_requested,24
+2026-09-15T05:30:00Z,bigtable/address-cache (other team),server_latency_p99_ms,6
+2026-09-15T05:40:00Z,bigtable/clearance-prod,server_latency_p99_ms,13
+2026-09-15T05:40:00Z,bigtable/clearance-prod,cluster_cpu_pct,28
+2026-09-15T05:40:00Z,bigtable/clearance-prod,rows_written_per_s_requested,23
+2026-09-15T05:40:00Z,bigtable/address-cache (other team),server_latency_p99_ms,6
+2026-09-15T05:50:00Z,bigtable/clearance-prod,server_latency_p99_ms,12
+2026-09-15T05:50:00Z,bigtable/clearance-prod,cluster_cpu_pct,26
+2026-09-15T05:50:00Z,bigtable/clearance-prod,rows_written_per_s_requested,26
+2026-09-15T05:50:00Z,bigtable/address-cache (other team),server_latency_p99_ms,11
+2026-09-15T06:00:00Z,bigtable/clearance-prod,server_latency_p99_ms,14
+2026-09-15T06:00:00Z,bigtable/clearance-prod,cluster_cpu_pct,26
+2026-09-15T06:00:00Z,bigtable/clearance-prod,rows_written_per_s_requested,31
+2026-09-15T06:00:00Z,bigtable/address-cache (other team),server_latency_p99_ms,10
+2026-09-15T06:10:00Z,bigtable/clearance-prod,server_latency_p99_ms,12
+2026-09-15T06:10:00Z,bigtable/clearance-prod,cluster_cpu_pct,21
+2026-09-15T06:10:00Z,bigtable/clearance-prod,rows_written_per_s_requested,25
+2026-09-15T06:10:00Z,bigtable/address-cache (other team),server_latency_p99_ms,7
+2026-09-15T06:20:00Z,bigtable/clearance-prod,server_latency_p99_ms,14
+2026-09-15T06:20:00Z,bigtable/clearance-prod,cluster_cpu_pct,28
+2026-09-15T06:20:00Z,bigtable/clearance-prod,rows_written_per_s_requested,28
+2026-09-15T06:20:00Z,bigtable/address-cache (other team),server_latency_p99_ms,7
+2026-09-15T06:30:00Z,bigtable/clearance-prod,server_latency_p99_ms,15
+2026-09-15T06:30:00Z,bigtable/clearance-prod,cluster_cpu_pct,23
+2026-09-15T06:30:00Z,bigtable/clearance-prod,rows_written_per_s_requested,30
+2026-09-15T06:30:00Z,bigtable/address-cache (other team),server_latency_p99_ms,7
+2026-09-15T06:40:00Z,bigtable/clearance-prod,server_latency_p99_ms,14
+2026-09-15T06:40:00Z,bigtable/clearance-prod,cluster_cpu_pct,28
+2026-09-15T06:40:00Z,bigtable/clearance-prod,rows_written_per_s_requested,25
+2026-09-15T06:40:00Z,bigtable/address-cache (other team),server_latency_p99_ms,10
+2026-09-15T06:50:00Z,bigtable/clearance-prod,server_latency_p99_ms,10
+2026-09-15T06:50:00Z,bigtable/clearance-prod,cluster_cpu_pct,21
+2026-09-15T06:50:00Z,bigtable/clearance-prod,rows_written_per_s_requested,22
+2026-09-15T06:50:00Z,bigtable/address-cache (other team),server_latency_p99_ms,11
+2026-09-15T07:00:00Z,bigtable/clearance-prod,server_latency_p99_ms,12
+2026-09-15T07:00:00Z,bigtable/clearance-prod,cluster_cpu_pct,27
+2026-09-15T07:00:00Z,bigtable/clearance-prod,rows_written_per_s_requested,31
+2026-09-15T07:00:00Z,bigtable/address-cache (other team),server_latency_p99_ms,7
+2026-09-15T07:10:00Z,bigtable/clearance-prod,server_latency_p99_ms,12
+2026-09-15T07:10:00Z,bigtable/clearance-prod,cluster_cpu_pct,24
+2026-09-15T07:10:00Z,bigtable/clearance-prod,rows_written_per_s_requested,25
+2026-09-15T07:10:00Z,bigtable/address-cache (other team),server_latency_p99_ms,10
+2026-09-15T07:20:00Z,bigtable/clearance-prod,server_latency_p99_ms,9805
+2026-09-15T07:20:00Z,bigtable/clearance-prod,cluster_cpu_pct,22
+2026-09-15T07:20:00Z,bigtable/clearance-prod,rows_written_per_s_requested,34
+2026-09-15T07:20:00Z,bigtable/address-cache (other team),server_latency_p99_ms,4442
+2026-09-15T07:30:00Z,bigtable/clearance-prod,server_latency_p99_ms,7131
+2026-09-15T07:30:00Z,bigtable/clearance-prod,cluster_cpu_pct,26
+2026-09-15T07:30:00Z,bigtable/clearance-prod,rows_written_per_s_requested,30
+2026-09-15T07:30:00Z,bigtable/address-cache (other team),server_latency_p99_ms,12425
+2026-09-15T07:40:00Z,bigtable/clearance-prod,server_latency_p99_ms,12857
+2026-09-15T07:40:00Z,bigtable/clearance-prod,cluster_cpu_pct,25
+2026-09-15T07:40:00Z,bigtable/clearance-prod,rows_written_per_s_requested,33
+2026-09-15T07:40:00Z,bigtable/address-cache (other team),server_latency_p99_ms,9272
+2026-09-15T07:50:00Z,bigtable/clearance-prod,server_latency_p99_ms,7583
+2026-09-15T07:50:00Z,bigtable/clearance-prod,cluster_cpu_pct,29
+2026-09-15T07:50:00Z,bigtable/clearance-prod,rows_written_per_s_requested,28
+2026-09-15T07:50:00Z,bigtable/address-cache (other team),server_latency_p99_ms,4919
+2026-09-15T08:00:00Z,bigtable/clearance-prod,server_latency_p99_ms,4447
+2026-09-15T08:00:00Z,bigtable/clearance-prod,cluster_cpu_pct,21
+2026-09-15T08:00:00Z,bigtable/clearance-prod,rows_written_per_s_requested,30
+2026-09-15T08:00:00Z,bigtable/address-cache (other team),server_latency_p99_ms,4370
+2026-09-15T08:10:00Z,bigtable/clearance-prod,server_latency_p99_ms,4541
+2026-09-15T08:10:00Z,bigtable/clearance-prod,cluster_cpu_pct,22
+2026-09-15T08:10:00Z,bigtable/clearance-prod,rows_written_per_s_requested,29
+2026-09-15T08:10:00Z,bigtable/address-cache (other team),server_latency_p99_ms,13505
+2026-09-15T08:20:00Z,bigtable/clearance-prod,server_latency_p99_ms,6029
+2026-09-15T08:20:00Z,bigtable/clearance-prod,cluster_cpu_pct,28
+2026-09-15T08:20:00Z,bigtable/clearance-prod,rows_written_per_s_requested,34
+2026-09-15T08:20:00Z,bigtable/address-cache (other team),server_latency_p99_ms,6044
+2026-09-15T08:30:00Z,bigtable/clearance-prod,server_latency_p99_ms,7231
+2026-09-15T08:30:00Z,bigtable/clearance-prod,cluster_cpu_pct,23
+2026-09-15T08:30:00Z,bigtable/clearance-prod,rows_written_per_s_requested,25
+2026-09-15T08:30:00Z,bigtable/address-cache (other team),server_latency_p99_ms,12509
+2026-09-15T08:40:00Z,bigtable/clearance-prod,server_latency_p99_ms,8963
+2026-09-15T08:40:00Z,bigtable/clearance-prod,cluster_cpu_pct,29
+2026-09-15T08:40:00Z,bigtable/clearance-prod,rows_written_per_s_requested,24
+2026-09-15T08:40:00Z,bigtable/address-cache (other team),server_latency_p99_ms,6483
+2026-09-15T08:50:00Z,bigtable/clearance-prod,server_latency_p99_ms,17623
+2026-09-15T08:50:00Z,bigtable/clearance-prod,cluster_cpu_pct,21
+2026-09-15T08:50:00Z,bigtable/clearance-prod,rows_written_per_s_requested,29
+2026-09-15T08:50:00Z,bigtable/address-cache (other team),server_latency_p99_ms,7911
+2026-09-15T09:00:00Z,bigtable/clearance-prod,server_latency_p99_ms,15404
+2026-09-15T09:00:00Z,bigtable/clearance-prod,cluster_cpu_pct,23
+2026-09-15T09:00:00Z,bigtable/clearance-prod,rows_written_per_s_requested,25
+2026-09-15T09:00:00Z,bigtable/address-cache (other team),server_latency_p99_ms,13838
+2026-09-15T09:10:00Z,bigtable/clearance-prod,server_latency_p99_ms,16081
+2026-09-15T09:10:00Z,bigtable/clearance-prod,cluster_cpu_pct,24
+2026-09-15T09:10:00Z,bigtable/clearance-prod,rows_written_per_s_requested,28
+2026-09-15T09:10:00Z,bigtable/address-cache (other team),server_latency_p99_ms,4538
+2026-09-15T09:20:00Z,bigtable/clearance-prod,server_latency_p99_ms,9369
+2026-09-15T09:20:00Z,bigtable/clearance-prod,cluster_cpu_pct,26
+2026-09-15T09:20:00Z,bigtable/clearance-prod,rows_written_per_s_requested,20
+2026-09-15T09:20:00Z,bigtable/address-cache (other team),server_latency_p99_ms,8436
+2026-09-15T09:30:00Z,bigtable/clearance-prod,server_latency_p99_ms,12964
+2026-09-15T09:30:00Z,bigtable/clearance-prod,cluster_cpu_pct,21
+2026-09-15T09:30:00Z,bigtable/clearance-prod,rows_written_per_s_requested,28
+2026-09-15T09:30:00Z,bigtable/address-cache (other team),server_latency_p99_ms,11389
+2026-09-15T09:40:00Z,bigtable/clearance-prod,server_latency_p99_ms,12248
+2026-09-15T09:40:00Z,bigtable/clearance-prod,cluster_cpu_pct,21
+2026-09-15T09:40:00Z,bigtable/clearance-prod,rows_written_per_s_requested,22
+2026-09-15T09:40:00Z,bigtable/address-cache (other team),server_latency_p99_ms,8200
+2026-09-15T09:50:00Z,bigtable/clearance-prod,server_latency_p99_ms,4777
+2026-09-15T09:50:00Z,bigtable/clearance-prod,cluster_cpu_pct,27
+2026-09-15T09:50:00Z,bigtable/clearance-prod,rows_written_per_s_requested,25
+2026-09-15T09:50:00Z,bigtable/address-cache (other team),server_latency_p99_ms,7026
+2026-09-15T10:00:00Z,bigtable/clearance-prod,server_latency_p99_ms,9117
+2026-09-15T10:00:00Z,bigtable/clearance-prod,cluster_cpu_pct,27
+2026-09-15T10:00:00Z,bigtable/clearance-prod,rows_written_per_s_requested,29
+2026-09-15T10:00:00Z,bigtable/address-cache (other team),server_latency_p99_ms,14128
+2026-09-15T10:10:00Z,bigtable/clearance-prod,server_latency_p99_ms,17213
+2026-09-15T10:10:00Z,bigtable/clearance-prod,cluster_cpu_pct,24
+2026-09-15T10:10:00Z,bigtable/clearance-prod,rows_written_per_s_requested,33
+2026-09-15T10:10:00Z,bigtable/address-cache (other team),server_latency_p99_ms,11341
+2026-09-15T10:20:00Z,bigtable/clearance-prod,server_latency_p99_ms,15883
+2026-09-15T10:20:00Z,bigtable/clearance-prod,cluster_cpu_pct,23
+2026-09-15T10:20:00Z,bigtable/clearance-prod,rows_written_per_s_requested,33
+2026-09-15T10:20:00Z,bigtable/address-cache (other team),server_latency_p99_ms,8228
+2026-09-15T10:30:00Z,bigtable/clearance-prod,server_latency_p99_ms,17242
+2026-09-15T10:30:00Z,bigtable/clearance-prod,cluster_cpu_pct,21
+2026-09-15T10:30:00Z,bigtable/clearance-prod,rows_written_per_s_requested,23
+2026-09-15T10:30:00Z,bigtable/address-cache (other team),server_latency_p99_ms,12276

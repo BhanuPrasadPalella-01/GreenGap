@@ -1,0 +1,32 @@
+{
+  "edges": [
+    [
+      "pod_uploads",
+      "pod_photo_index"
+    ],
+    [
+      "pod_photo_index",
+      "pod_index"
+    ],
+    [
+      "pod_index",
+      "pod_match"
+    ],
+    [
+      "pod_match",
+      "pod_matched"
+    ],
+    [
+      "pod_matched",
+      "pod_archive_writer"
+    ],
+    [
+      "pod_archive_writer",
+      "pod_archive"
+    ],
+    [
+      "pod_archive",
+      "claims_office"
+    ]
+  ]
+}

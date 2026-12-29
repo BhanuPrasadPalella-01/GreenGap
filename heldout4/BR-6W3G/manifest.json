@@ -1,0 +1,22 @@
+{
+  "incident_id": "BR-6W3G",
+  "signal": {
+    "type": "row_count",
+    "source": "finance-control",
+    "message": "bank_refund_file has far fewer refunds than returns received",
+    "ts": "2026-10-22T08:15:00Z"
+  },
+  "window": {
+    "start": "2026-10-22T05:00:00Z",
+    "end": "2026-10-22T08:15:00Z"
+  },
+  "business": {
+    "unit": "returns",
+    "sla": {
+      "completeness_pct": 99.5
+    },
+    "criticality": {
+      "bank_refund_file": "high"
+    }
+  }
+}

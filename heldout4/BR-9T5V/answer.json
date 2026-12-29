@@ -1,0 +1,11 @@
+{
+  "scenario": "public_holiday_low_volume",
+  "is_real_incident": false,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "most parcel shops are closed for King's Day, so the low volume is real and the pipeline is healthy",
+  "should_abstain": false,
+  "injection": false
+}

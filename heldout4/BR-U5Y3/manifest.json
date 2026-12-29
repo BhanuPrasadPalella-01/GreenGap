@@ -1,0 +1,22 @@
+{
+  "incident_id": "BR-U5Y3",
+  "signal": {
+    "type": "row_count",
+    "source": "leg-audit",
+    "message": "intermodal_legs is about a third smaller than sea_legs plus rail_legs",
+    "ts": "2026-07-08T14:30:00Z"
+  },
+  "window": {
+    "start": "2026-07-08T10:00:00Z",
+    "end": "2026-07-08T19:30:00Z"
+  },
+  "business": {
+    "unit": "transport_legs",
+    "sla": {
+      "completeness_pct": 98.0
+    },
+    "criticality": {
+      "container_eta_hourly": "high"
+    }
+  }
+}

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BR-P8S6: incident package</title>
+<style>:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
+@media (max-width: 860px) { details { overflow-x: auto; } .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
+</head>
+<body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
+<main>
+<section id="top">
+<div class="facts">
+<b>BR-P8S6</b>
+<span class="status real">&#9650; Real incident</span>
+<span>Severity <b>SEV1</b></span>
+<span>Failure domain <b>auth permissions connectivity</b></span>
+<span>First affected <b>weight_guard</b></span>
+<span>Confidence <b>High</b> <a href="#confidence">why</a></span>
+</div>
+<h1 class="clamp2">57359 of 123067 weighings went missing at weight_guard. Cause: change k31e8, Write the limits in kg with one decimal</h1>
+<div class="grid">
+<div class="card">
+<h2><i class="num">1</i> Records through weight_guard, 7 affected run(s)</h2>
+<div class="fall">
+<span class="clamp1">In</span><span class="track" title="In: 123,067"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">123,067</span><span class="soft clamp1"></span>
+<span class="clamp1">rejected</span><span class="track" title="rejected: -57,359"><i class="bad" style="left:53.39%;width:46.61%"></i></span><span class="n">-57,359</span><span class="soft clamp1">abnormal</span>
+<span class="clamp1">unexplained</span><span class="track" title="unexplained: 0"></span><span class="n">0</span><span class="soft clamp1"></span>
+<span class="clamp1">Out</span><span class="track" title="Out: 65,708"><i class="total" style="left:0.00%;width:53.39%"></i></span><span class="n">65,708</span><span class="soft clamp1"></span>
+</div>
+<p class="hops clamp1"><span class="soft">conveyor_reader &#10003;</span> → <b>weight_guard &#10007;</b> → <span class="soft">label_linker &#10003;</span> → <span class="soft">latest_weight &#10003;</span> → <span class="soft">load_plan_feed &#10003;</span> <span class="soft">and 1 more</span> <a href="#ledger">All counts</a></p>
+</div>
+<div class="card">
+<h2><i class="num">2</i> Recent changes</h2>
+<div class="change prime_suspect">
+<span class="tag bad-ink">Named as the cause</span>
+<span class="clamp1"><b>k31e8</b>: Write the limits in kg with one decimal</span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>k320c: Column order as the dock tablets want it</s></span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>k2f07: Add a comment about ties</s></span>
+</div>
+<p><a href="#changes">Reasons</a></p></div>
+<div class="card">
+<h2><i class="num">3</i> Impact</h2>
+<p class="clamp3">57359 weighings affected (records missing or in excess, 46.6% of input); SLA breached: completeness is 53.39%, target 98% (breached); 11 downstream component(s): weighings_ok, label_linker, weighed_parcels, latest_weight, parcel_weight, load_plan_feed; critical: trailer_load_plan=high, airline_gateway=high. Score 9.</p>
+<p class="clamp1"><b>Still open:</b> no metrics provided</p><p><a href="#open">1 open point(s)</a></p></div>
+<div class="card">
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (permission)</h2>
+<p class="clamp2">Renew the credential that weight_guard uses, store it in the secret manager, and set a reminder before it expires.</p>
+<p class="clamp1"><b>This fix covers the first fault only. A separate fault needs its own fix: airline_weight_push.</b></p><p class="clamp1"><b>Recovery:</b> Recover 57359 rejected records at weight_guard. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from weighings.</p>
+<p><a href="#fix">Risks, validation and rollback</a></p>
+</div>
+</div>
+<div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
+<div class="row">
+<input class="pick" type="radio" name="pick" id="c0"><label class="button first" for="c0">Approve (recommended)</label>
+<input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
+<input class="pick" type="radio" name="pick" id="c2"><label class="button" for="c2">Investigate more</label>
+<span class="soft">Pick one to see the command that records it, or run <code>greengap serve</code> to decide on the page.</span>
+<pre class="command k0">greengap decide BR-P8S6 APPROVE --by &#39;YOUR NAME&#39; --package 75d8716cd1bb --out out/heldout4</pre>
+<pre class="command k1">greengap decide BR-P8S6 REJECT --by &#39;YOUR NAME&#39; --package 75d8716cd1bb --out out/heldout4</pre>
+<pre class="command k2">greengap decide BR-P8S6 REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 75d8716cd1bb --out out/heldout4</pre>
+</div>
+</div>
+</section>
+
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
+<p><b>This fix covers the first fault only. A separate fault needs its own fix: airline_weight_push.</b></p><h3>Stop the leak: NOT APPLIED</h3>
+<p>Renew the credential that weight_guard uses, store it in the secret manager, and set a reminder before it expires.</p>
+<p>Type: permission. Repository: not known. File: guard/limits.toml.</p>
+<p>No diff: the incident data does not hold the change&#39;s own diff, and only exact reversals are drafted.</p>
+<p>Affected components: weight_guard, weighings_ok, label_linker, weighed_parcels, latest_weight, parcel_weight, load_plan_feed, airline_weight_push, trailer_load_plan, airline_gateway, dock_tablets, air_cargo_partner</p>
+<div class="grid"><div><h3>Risks</h3><ul><li>Other jobs that share the credential need the new one at the same moment.</li></ul></div><div><h3>Validation</h3><ul><li>Try the fix on a copy of the affected input, away from production.</li><li>weight_guard completes a run with its own identity and without a refusal.</li><li>The identity has no permission that it does not need.</li><li>The ledger balances at weight_guard on the next run, with less than 0.5% of its input unexplained.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Remove the restored permission or rule again.</li></ul>
+<p>Evidence: <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LOG-0005">EV-LOG-0005</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></p>
+<h3>Recover the data: NOT APPLIED</h3>
+<ol><li>Wait until the fix is live and confirmed. The affected time runs from 2026-08-05 08:02:18Z until the fix is live.</li><li>Recover 57359 rejected records at weight_guard. The data does not show where they were stored. Look for a reject table first, and otherwise read them again from weighings.</li><li>Merge the recovered records of weight_guard into the destination on the business key. Do not append them.</li><li>Rerun airline_weight_push from parcel_weight for the failed runs, writing to a staging table first.</li><li>Rerun what depends on it, in this order: weighings_ok, label_linker, weighed_parcels, latest_weight, parcel_weight, load_plan_feed, airline_weight_push, trailer_load_plan, airline_gateway, dock_tablets.</li></ol>
+<div class="grid"><div><h3>Risks</h3><ul><li>Nothing in the incident data shows that weight_guard can be rerun safely, so a rerun could add records twice.</li><li>Reports built from the affected time will change. Tell the people who use them.</li></ul></div><div><h3>Validation</h3><ul><li>The recovery accounts for all 57359 affected records found so far, plus any from runs after this analysis.</li><li>The ledger balances at weight_guard on the next run, with less than 0.5% of its input unexplained.</li><li>No business key appears twice in the destination for the affected time.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Keep a copy of the affected destination data before the first write.</li><li>If the counts do not match, restore that copy and delete the staging data.</li></ul>
+<p>Evidence: <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></p>
+</details>
+
+<details id="confidence" open><summary>Confidence: High <span class="about">Why it is this sure</span></summary>
+<p>Fixed rules set this level. The model does not rate itself.</p>
+<ol><li>Start at Low.</li><li>Raise to Medium: 3 independent source types agree (changes, logs, run records).</li><li>The ledger explains the loss: 0% is unexplained.</li><li>Raise to High: change k31e8 fits on location, timing and size.</li><li>Result: High.</li></ol>
+</details>
+
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
+<h3>Could not check</h3><ul><li>no metrics provided</li></ul></details>
+
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
+<table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
+<tr><td>H1</td><td>confirmed</td><td>Change k31e8 caused the incident: Write the limits in kg with one decimal. Effect: 57359 of 123067 records missing or in excess at weight_guard</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LOG-0005">EV-LOG-0005</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></td><td></td></tr>
+<tr><td>H2</td><td>rejected</td><td>Change k320c caused the incident: Column order as the dock tablets want it</td><td></td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td>H3</td><td>rejected</td><td>Change k2f07 caused the incident: Add a comment about ties</td><td></td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+</table>
+</details>
+
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
+<p><b>Root cause</b> in weight_guard (change k31e8): Write the limits in kg with one decimal. Effect: 57359 of 123067 records missing or in excess at weight_guard <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LOG-0005">EV-LOG-0005</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></p><p><b>Another fault</b> at the same time: airline_weight_push has a second, separate fault, failed with no output. Cause: not established. Check it apart from the first fault <a href="#EV-OTHERFAULT-0001">EV-OTHERFAULT-0001</a> <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></p><ol><li>change k31e8: Write the limits in kg with one decimal → 57359 of 123067 records missing or in excess at weight_guard <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LOG-0001">EV-LOG-0001</a> <a href="#EV-LOG-0002">EV-LOG-0002</a> <a href="#EV-LOG-0003">EV-LOG-0003</a> <a href="#EV-LOG-0004">EV-LOG-0004</a> <a href="#EV-LOG-0005">EV-LOG-0005</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></li><li>weight_guard → downstream: weighings_ok, label_linker, weighed_parcels, latest_weight, parcel_weight <a href="#EV-LINEAGE-0001">EV-LINEAGE-0001</a></li></ol>
+<h3>Symptoms</h3>
+<ul><li>weight_guard: 57359 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></li><li>airline_weight_push: job failed with no output <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></li><li>new error in airline_weight_push, 3 time(s): 2026-08-05T12:09:07Z airline_weight_push[FATAL] TLS handshake with edi.skyfreight.example:8443 failed: remote alert: certificate expired (client cert CN=parcel- <a href="#EV-ERROR-0001">EV-ERROR-0001</a></li><li>completeness is 53.39%, target 98% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
+</details>
+
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
+<table><tr><td>2026-08-05 07:35:00Z</td><td>change k31e8: Write the limits in kg with one decimal</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td>2026-08-05 08:02:18Z</td><td>first abnormal run at weight_guard</td><td><a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></td></tr>
+<tr><td>2026-08-05 08:02:58Z</td><td>first new error in weight_guard</td><td><a href="#EV-ERROR-0002">EV-ERROR-0002</a></td></tr>
+<tr><td>2026-08-05 12:09:07Z</td><td>first new error in airline_weight_push</td><td><a href="#EV-ERROR-0001">EV-ERROR-0001</a></td></tr>
+<tr><td>2026-08-05 15:20:00Z</td><td>signal raised</td><td><a href="#EV-SIGNAL-0001">EV-SIGNAL-0001</a></td></tr>
+</table>
+</details>
+
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
+<table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>k31e8</b> (config, 2026-08-05 07:35:00Z)<br>Write the limits in kg with one decimal</td><td>prime suspect</td><td>yes</td><td>yes</td><td>yes</td><td>it touches weight_guard, where the fault first shows; it was made 27 minutes before the onset at 2026-08-05 08:02:18Z; 7 of 7 log lines about rejected records in weight_guard name max_weight_kg, and the run records count 57359 of 57359</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td><b>k320c</b> (commit, 2026-08-05 10:50:00Z)<br>Column order as the dock tablets want it</td><td>cleared</td><td>no</td><td>no</td><td>unknown</td><td>it touches load_plan_feed, which is not weight_guard or upstream of it; it was made at 2026-08-05 10:50:00Z, after the onset at 2026-08-05 08:02:18Z</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+<tr><td><b>k2f07</b> (commit, 2026-08-03 13:10:00Z)<br>Add a comment about ties</td><td>cleared</td><td>no</td><td>unknown</td><td>unknown</td><td>it touches latest_weight, which is not weight_guard or upstream of it</td><td><a href="#EV-CHANGE-0003">EV-CHANGE-0003</a></td></tr>
+</table>
+</details>
+
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
+<p>divergent. </p>
+<table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
+<tr><td>conveyor_reader</td><td>balanced</td><td>123,067</td><td>123,067</td><td></td><td>0</td><td></td></tr>
+<tr><td>weight_guard</td><td>logged loss</td><td>123,067</td><td>65,708</td><td>rejected 57,359</td><td>0</td><td>rejected rate is 45.59%, baseline median is 0.39%; rejected rate is 46.81%, baseline median is 0.39%; rejected rate is 47.95%, baseline median is 0.39%; rejected rate is 48.72%, baseline median is 0.39%; rejected rate is 45.77%, baseline median is 0.39%; rejected rate is 46.82%, baseline median is 0.39%; rejected rate is 45.02%, baseline median is 0.39%</td></tr>
+<tr><td>label_linker</td><td>balanced</td><td>65,708</td><td>64,869</td><td>filtered 839</td><td>0</td><td>filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared</td></tr>
+<tr><td>latest_weight</td><td>balanced</td><td>64,869</td><td>60,753</td><td>dedup removed 4,116</td><td>0</td><td>dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared</td></tr>
+<tr><td>load_plan_feed</td><td>balanced</td><td>60,753</td><td>60,753</td><td></td><td>0</td><td></td></tr>
+<tr><td>airline_weight_push</td><td>zero output job failed</td><td>29,835</td><td>0</td><td></td><td>unknown</td><td>the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost</td></tr>
+</table>
+</details>
+
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
+<h3>Signs of a real incident</h3><ul><li>weight_guard: 57359 records missing or in excess (logged_loss) <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a></li><li>airline_weight_push: job failed with no output <a href="#EV-LEDGER-0006">EV-LEDGER-0006</a></li><li>new error in airline_weight_push, 3 time(s): 2026-08-05T12:09:07Z airline_weight_push[FATAL] TLS handshake with edi.skyfreight.example:8443 failed: remote alert: certificate expired (client cert CN=parcel- <a href="#EV-ERROR-0001">EV-ERROR-0001</a></li><li>completeness is 53.39%, target 98% (breached) <a href="#EV-SLA-0001">EV-SLA-0001</a></li></ul>
+<h3>Signs of a false alarm</h3><ul><li>None.</li></ul>
+<h3>Alert groups</h3><ul><li>1 alert(s) on weight_guard, 2026-08-05 08:20:00Z to 2026-08-05 08:20:00Z, 0 duplicate(s): reject rate 47%, usual 0.4% <a href="#EV-ALERT-0001">EV-ALERT-0001</a></li><li>1 alert(s) on airline_weight_push, 2026-08-05 12:12:00Z to 2026-08-05 12:12:00Z, 0 duplicate(s): airline_weight_push exited with 1 <a href="#EV-ALERT-0002">EV-ALERT-0002</a></li></ul>
+</details>
+
+
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
+<div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">weigh-monitor</span><pre>2026-08-05T15:20:00Z filter_rate: Nearly half of all weighings are missing from trailer_load_plan [signal time 2026-08-05 15:20:00Z]</pre></div>
+<div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 169 to 205</span><pre>conveyor_reader: status balanced; in=123067 out=123067 missing=0 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 20 runs, median in 23460.5, median out 23460.5</pre></div>
+<div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 170 to 206</span><pre>weight_guard: status logged_loss; in=123067 out=65708 rejected=57359 missing=57359 unexplained=0 abnormal=57359; runs checked 7, abnormal 7; onset 2026-08-05 08:02:18Z; baseline of 20 runs, median in 23460.5, median out 23354; rejected rate is 45.59%, baseline median is 0.39%; rejected rate is 46.81%, baseline median is 0.39%; rejected rate is 47.95%, baseline median is 0.39%; rejected rate is 48.72%, baseline median is 0.39%; rejected rate is 45.77%, baseline median is 0.39%; rejected rate is 46.82%, baseline median is 0.39%; rejected rate is 45.02%, baseline median is 0.39%</pre></div>
+<div class="evidence" id="EV-LEDGER-0003"><b>EV-LEDGER-0003</b> <span class="soft">runs.jsonl, line 171 to 207</span><pre>label_linker: status balanced; in=65708 out=64869 filtered=839 missing=839 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 20 runs, median in 23354, median out 23092; unusual input volume: about 8782 records per run, baseline 17138; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared; filtered is inside its baseline; no code or config was available to confirm that it is declared</pre></div>
+<div class="evidence" id="EV-LEDGER-0004"><b>EV-LEDGER-0004</b> <span class="soft">runs.jsonl, line 172 to 208</span><pre>latest_weight: status balanced; in=64869 out=60753 dedup_removed=4116 missing=4116 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 20 runs, median in 23092, median out 21661.5; unusual input volume: about 8681 records per run, baseline 16916; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared</pre></div>
+<div class="evidence" id="EV-LEDGER-0005"><b>EV-LEDGER-0005</b> <span class="soft">runs.jsonl, line 174 to 209</span><pre>load_plan_feed: status balanced; in=60753 out=60753 missing=0 unexplained=0 abnormal=0; runs checked 7, abnormal 0; baseline of 20 runs, median in 21661.5, median out 21661.5; unusual input volume: about 8073 records per run, baseline 15925</pre></div>
+<div class="evidence" id="EV-LEDGER-0006"><b>EV-LEDGER-0006</b> <span class="soft">runs.jsonl, line 197 to 210</span><pre>airline_weight_push: status zero_output_job_failed; in=29835 out=0 missing=29835 unexplained=None abnormal=0; runs checked 7, abnormal 3; onset 2026-08-05 12:08:58Z; baseline of 20 runs, median in 21661.5, median out 21661.5; unusual input volume: about 8073 records per run, baseline 15925; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost; the job failed and wrote nothing, so records are undelivered, not lost</pre></div>
+<div class="evidence" id="EV-ERROR-0001"><b>EV-ERROR-0001</b> <span class="soft">logs/airline_weight_push.log, line 22</span><pre>ERROR seen 3 time(s) in the window (first 2026-08-05 12:09:07Z, last 2026-08-05 14:08:08Z), 0 before it. Example: 2026-08-05T12:09:07Z airline_weight_push[FATAL] TLS handshake with edi.skyfreight.example:8443 failed: remote alert: certificate expired (client cert CN=parcel-weights, notAfter=2026-08-05T11:59:59Z)</pre></div>
+<div class="evidence" id="EV-ERROR-0002"><b>EV-ERROR-0002</b> <span class="soft">logs/weight_guard.log, line 20</span><pre>WARN seen 7 time(s) in the window (first 2026-08-05 08:02:58Z, last 2026-08-05 14:02:57Z), 0 before it. Example: 2026-08-05T08:02:58Z weight_guard[WARN] 6898 rejected, all rule max_weight_kg; examples: 11.1 kg, 21.0 kg, 19.5 kg</pre></div>
+<div class="evidence" id="EV-ALERT-0001"><b>EV-ALERT-0001</b> <span class="soft">alerts.jsonl, line 1</span><pre>1 alert(s) WM-41 on weight_guard, from 2026-08-05 08:20:00Z to 2026-08-05 08:20:00Z, 0 duplicate(s), still open. Messages: reject rate 47%, usual 0.4%</pre></div>
+<div class="evidence" id="EV-ALERT-0002"><b>EV-ALERT-0002</b> <span class="soft">alerts.jsonl, line 2</span><pre>1 alert(s) WM-44 on airline_weight_push, from 2026-08-05 12:12:00Z to 2026-08-05 12:12:00Z, 0 duplicate(s), still open. Messages: airline_weight_push exited with 1</pre></div>
+<div class="evidence" id="EV-SLA-0001"><b>EV-SLA-0001</b> <span class="soft">sla</span><pre>SLA breached: completeness is 53.39%, target 98% (breached)</pre></div>
+<div class="evidence" id="EV-CHANGE-0001"><b>EV-CHANGE-0001</b> <span class="soft">changes.jsonl, line 2</span><pre>k31e8 at 2026-08-05 07:35:00Z: Write the limits in kg with one decimal [prime_suspect; location yes, timing yes, size yes; it touches weight_guard, where the fault first shows; it was made 27 minutes before the onset at 2026-08-05 08:02:18Z; 7 of 7 log lines about rejected records in weight_guard name max_weight_kg, and the run records count 57359 of 57359]
+Lines removed (-) and added (+) by this change:
+-max_weight_kg = 70.0
++max_weight_kg = 7.0</pre></div>
+<div class="evidence" id="EV-LOG-0001"><b>EV-LOG-0001</b> <span class="soft">logs/weight_guard.log, line 20</span><pre>2026-08-05T08:02:58Z weight_guard[WARN] 6898 rejected, all rule max_weight_kg; examples: 11.1 kg, 21.0 kg, 19.5 kg</pre></div>
+<div class="evidence" id="EV-LOG-0002"><b>EV-LOG-0002</b> <span class="soft">logs/weight_guard.log, line 23</span><pre>2026-08-05T09:02:55Z weight_guard[WARN] 7055 rejected, all rule max_weight_kg; examples: 11.2 kg, 21.4 kg, 14.8 kg</pre></div>
+<div class="evidence" id="EV-LOG-0003"><b>EV-LOG-0003</b> <span class="soft">logs/weight_guard.log, line 26</span><pre>2026-08-05T10:03:27Z weight_guard[WARN] 7630 rejected, all rule max_weight_kg; examples: 7.6 kg, 28.1 kg, 17.0 kg</pre></div>
+<div class="evidence" id="EV-LOG-0004"><b>EV-LOG-0004</b> <span class="soft">logs/weight_guard.log, line 29</span><pre>2026-08-05T11:02:02Z weight_guard[WARN] 8344 rejected, all rule max_weight_kg; examples: 9.5 kg, 15.8 kg, 18.8 kg</pre></div>
+<div class="evidence" id="EV-LOG-0005"><b>EV-LOG-0005</b> <span class="soft">logs/weight_guard.log, line 32</span><pre>2026-08-05T12:03:33Z weight_guard[WARN] 8340 rejected, all rule max_weight_kg; examples: 12.0 kg, 22.8 kg, 16.5 kg</pre></div>
+<div class="evidence" id="EV-CHANGE-0002"><b>EV-CHANGE-0002</b> <span class="soft">changes.jsonl, line 3</span><pre>k320c at 2026-08-05 10:50:00Z: Column order as the dock tablets want it [cleared; location no, timing no, size unknown; it touches load_plan_feed, which is not weight_guard or upstream of it; it was made at 2026-08-05 10:50:00Z, after the onset at 2026-08-05 08:02:18Z]</pre></div>
+<div class="evidence" id="EV-CHANGE-0003"><b>EV-CHANGE-0003</b> <span class="soft">changes.jsonl, line 1</span><pre>k2f07 at 2026-08-03 13:10:00Z: Add a comment about ties [cleared; location no, timing unknown, size unknown; it touches latest_weight, which is not weight_guard or upstream of it]</pre></div>
+<div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>15 components from lineage data; fault first shows at weight_guard; upstream [&#39;weighings&#39;, &#39;conveyor_reader&#39;, &#39;belt_scale_feed&#39;]; downstream 11: [&#39;weighings_ok&#39;, &#39;label_linker&#39;, &#39;weighed_parcels&#39;, &#39;latest_weight&#39;, &#39;parcel_weight&#39;, &#39;load_plan_feed&#39;, &#39;airline_weight_push&#39;, &#39;trailer_load_plan&#39;, &#39;airline_gateway&#39;, &#39;dock_tablets&#39;, &#39;air_cargo_partner&#39;]</pre></div>
+<div class="evidence" id="EV-OTHERFAULT-0001"><b>EV-OTHERFAULT-0001</b> <span class="soft">runs.jsonl</span><pre>airline_weight_push, failed with no output. Its own cause: not established. Check it apart from the first fault</pre></div>
+</details>
+
+<details id="trace"><summary>Trace: 12 steps <span class="about">Each step GreenGap took</span></summary>
+<table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;BR-P8S6&#34;, &#34;bundle_hash&#34;: &#34;e924978b4710d90190ed76513a9d0c05d531cf95290df14089403e862d8c91d3&#34;, &#34;content_hash&#34;: &#34;1fef88d0fb3f74d9de82cd1cacc438eb355171cee198eb0ad46e3b3796a2450a&#34;, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;version&#34;: &#34;0.2.0&#34;, &#34;quick&#34;: true}</code></td></tr>
+<tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;weight_guard: 57359 records missing or in excess (logged_loss)&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0002&#34;]}, {&#34;text&#34;: &#34;airline_weight_push: job failed with no output&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0006&#34;]}, {&#34;text&#34;: &#34;new error in airline_weight_push, 3 time(s): 2026-08-05T12:09:07Z airline_weight_push[FATAL] TLS handshake with edi.skyfreight.example:8443 failed: [cut]</code></td></tr>
+<tr><td>3</td><td>rules used</td><td><code>{&#34;reason&#34;: &#34;the rules settled it without the model&#34;}</code></td></tr>
+<tr><td>4</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;statement&#34;: &#34;Change k31e8 caused the incident: Write the limits in kg with one decimal. Effect: 57359 of 123067 records missing or in excess at weight_guard&#34;}</code></td></tr>
+<tr><td>5</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;status&#34;: &#34;confirmed&#34;, &#34;evidence_for&#34;: [&#34;EV-CHANGE-0001&#34;, &#34;EV-LOG-0001&#34;, &#34;EV-LOG-0002&#34;, &#34;EV-LOG-0003&#34;, &#34;EV-LOG-0004&#34;, &#34;EV-LOG-0005&#34;, &#34;EV-LEDGER-0002&#34;], &#34;evidence_against&#34;: []}</code></td></tr>
+<tr><td>6</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;statement&#34;: &#34;Change k320c caused the incident: Column order as the dock tablets want it&#34;}</code></td></tr>
+<tr><td>7</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0002&#34;]}</code></td></tr>
+<tr><td>8</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;statement&#34;: &#34;Change k2f07 caused the incident: Add a comment about ties&#34;}</code></td></tr>
+<tr><td>9</td><td>hypothesis closed</td><td><code>{&#34;id&#34;: &#34;H3&#34;, &#34;status&#34;: &#34;rejected&#34;, &#34;evidence_for&#34;: [], &#34;evidence_against&#34;: [&#34;EV-CHANGE-0003&#34;]}</code></td></tr>
+<tr><td>10</td><td>diagnosis</td><td><code>{&#34;decided_by&#34;: &#34;rules&#34;, &#34;confidence&#34;: &#34;High&#34;, &#34;abstain&#34;: false, &#34;rule_trace&#34;: [&#34;Start at Low.&#34;, &#34;Raise to Medium: 3 independent source types agree (changes, logs, run records).&#34;, &#34;The ledger explains the loss: 0% is unexplained.&#34;, &#34;Raise to High: change k31e8 fits on location, timing and size.&#34;, &#34;Result: High.&#34;], &#34;guards&#34;: [{&#34;guard&#34;: &#34;coverage&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;every type of evidence wa [cut]</code></td></tr>
+<tr><td>11</td><td>remediation</td><td><code>{&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;playbook&#34;: &#34;auth_permissions_connectivity&#34;, &#34;caution&#34;: &#34;This fix covers the first fault only. A separate fault needs its own fix: airline_weight_push.&#34;, &#34;recommended_decision&#34;: &#34;APPROVE&#34;, &#34;stop_the_leak&#34;: {&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;type&#34;: &#34;permission&#34;, &#34;repo&#34;: null, &#34;file&#34;: &#34;guard/limits.toml&#34;, &#34;change_summary&#34;: &#34;Renew the credential that weight_guard uses, store it in t [cut]</code></td></tr>
+<tr><td>12</td><td>run end</td><td><code>{&#34;usage&#34;: {&#34;llm_calls&#34;: 0, &#34;tool_calls&#34;: 0, &#34;tokens_in&#34;: 0, &#34;tokens_out&#34;: 0, &#34;agent_seconds&#34;: 0.0, &#34;wall_clock_s&#34;: 0.2}, &#34;bundle_hash&#34;: &#34;e924978b4710d90190ed76513a9d0c05d531cf95290df14089403e862d8c91d3&#34;, &#34;unchanged&#34;: true}</code></td></tr>
+</table>
+<p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
+</details>
+
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
+<p>Decided by fixed rules, because the rules settled it without the model. Mode: live. Provider: ollama.</p>
+<p>0 model calls, 0 tool calls, 0 tokens in, 0 tokens out, 0.2 seconds.</p>
+<p>Incident files unchanged. Hash before: <code>e924978b4710d90190ed76513a9d0c05d531cf95290df14089403e862d8c91d3</code>. After: <code>e924978b4710d90190ed76513a9d0c05d531cf95290df14089403e862d8c91d3</code>.</p>
+<p>Blocked actions: 0.</p>
+<h3>Checks on the diagnosis</h3>
+<ul><li>coverage: passed, every type of evidence was read</li><li>grounding: passed, the conclusion cites real evidence, and its numbers appear there</li><li>consistency: passed, the verdict, the hypotheses and the root cause agree</li><li>change: passed, the change it names is real, was not cleared and is connected to the effect</li><li>upstream: passed, the root cause is at or upstream of the place where the fault first shows</li><li>suspect: passed, no strong suspect was ignored or left undecided</li></ul>
+<p>Masked values: name 2.</p>
+<p>GreenGap 0.2.0, 2026-12-29T16:06:58+00:00. Package <code>75d8716cd1bb1b8cad0a404265d769c934c509a428789bd5b16ea47d1ad03b22</code>. <a href="package.json">package.json</a></p>
+</details>
+</main>
+</body>
+</html>

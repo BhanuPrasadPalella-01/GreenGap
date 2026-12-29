@@ -1,0 +1,23 @@
+{
+  "incident_id": "BR-P8S6",
+  "signal": {
+    "type": "filter_rate",
+    "source": "weigh-monitor",
+    "message": "Nearly half of all weighings are missing from trailer_load_plan",
+    "ts": "2026-08-05T15:20:00Z"
+  },
+  "window": {
+    "start": "2026-08-05T08:00:00Z",
+    "end": "2026-08-05T15:00:00Z"
+  },
+  "business": {
+    "unit": "weighings",
+    "sla": {
+      "completeness_pct": 98.0
+    },
+    "criticality": {
+      "trailer_load_plan": "high",
+      "airline_gateway": "high"
+    }
+  }
+}

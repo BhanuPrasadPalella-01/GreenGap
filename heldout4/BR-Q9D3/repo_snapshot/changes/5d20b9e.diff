@@ -1,0 +1,7 @@
+--- a/sql/charge_pricing.sql
++++ b/sql/charge_pricing.sql
+@@ -6,4 +6,3 @@
+ FROM consignments_weighed AS c
+ JOIN rate_cards AS r
+   ON r.service_code = c.service_code
+- AND c.booked_on BETWEEN r.valid_from AND r.valid_to

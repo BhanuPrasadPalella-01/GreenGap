@@ -1,0 +1,2 @@
+{"id": "LH-3301", "ts": "2026-03-18T02:55:00Z", "source": "airflow", "name": "task failed", "severity": "high", "component": "trip_cost_aggregate", "message": "Task trip_cost_aggregate failed, 0 of 4 retries left", "status": "acknowledged"}
+{"id": "LH-3307", "ts": "2026-03-19T02:54:00Z", "source": "airflow", "name": "task failed", "severity": "high", "component": "trip_cost_aggregate", "message": "Task trip_cost_aggregate failed, 0 of 4 retries left", "status": "open"}

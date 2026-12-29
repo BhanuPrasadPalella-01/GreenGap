@@ -1,0 +1,39 @@
+2026-08-05T02:02:31Z weight_guard[INFO] 21593 rows to do
+2026-08-05T02:03:24Z weight_guard[INFO] 92 rejected, rules min_weight_kg and max_weight_kg
+2026-08-05T02:04:00Z weight_guard[INFO] 21501 rows done
+2026-08-05T03:02:40Z weight_guard[INFO] 19489 rows to do
+2026-08-05T03:03:06Z weight_guard[INFO] 65 rejected, rules min_weight_kg and max_weight_kg
+2026-08-05T03:03:24Z weight_guard[INFO] 19424 rows done
+2026-08-05T04:01:45Z weight_guard[INFO] 18258 rows to do
+2026-08-05T04:02:24Z weight_guard[INFO] 62 rejected, rules min_weight_kg and max_weight_kg
+2026-08-05T04:02:50Z weight_guard[INFO] 18196 rows done
+2026-08-05T05:01:52Z weight_guard[INFO] 16684 rows to do
+2026-08-05T05:02:21Z weight_guard[INFO] 72 rejected, rules min_weight_kg and max_weight_kg
+2026-08-05T05:02:40Z weight_guard[INFO] 16612 rows done
+2026-08-05T06:02:42Z weight_guard[INFO] 15964 rows to do
+2026-08-05T06:03:41Z weight_guard[INFO] 52 rejected, rules min_weight_kg and max_weight_kg
+2026-08-05T06:04:20Z weight_guard[INFO] 15912 rows done
+2026-08-05T07:02:51Z weight_guard[INFO] 15058 rows to do
+2026-08-05T07:03:22Z weight_guard[INFO] 52 rejected, rules min_weight_kg and max_weight_kg
+2026-08-05T07:03:44Z weight_guard[INFO] 15006 rows done
+2026-08-05T08:02:18Z weight_guard[INFO] 15131 rows to do
+2026-08-05T08:02:58Z weight_guard[WARN] 6898 rejected, all rule max_weight_kg; examples: 11.1 kg, 21.0 kg, 19.5 kg
+2026-08-05T08:03:25Z weight_guard[INFO] 8233 rows done
+2026-08-05T09:02:19Z weight_guard[INFO] 15072 rows to do
+2026-08-05T09:02:55Z weight_guard[WARN] 7055 rejected, all rule max_weight_kg; examples: 11.2 kg, 21.4 kg, 14.8 kg
+2026-08-05T09:03:18Z weight_guard[INFO] 8017 rows done
+2026-08-05T10:02:39Z weight_guard[INFO] 15911 rows to do
+2026-08-05T10:03:27Z weight_guard[WARN] 7630 rejected, all rule max_weight_kg; examples: 7.6 kg, 28.1 kg, 17.0 kg
+2026-08-05T10:03:59Z weight_guard[INFO] 8281 rows done
+2026-08-05T11:01:37Z weight_guard[INFO] 17126 rows to do
+2026-08-05T11:02:02Z weight_guard[WARN] 8344 rejected, all rule max_weight_kg; examples: 9.5 kg, 15.8 kg, 18.8 kg
+2026-08-05T11:02:18Z weight_guard[INFO] 8782 rows done
+2026-08-05T12:02:27Z weight_guard[INFO] 18222 rows to do
+2026-08-05T12:03:33Z weight_guard[WARN] 8340 rejected, all rule max_weight_kg; examples: 12.0 kg, 22.8 kg, 16.5 kg
+2026-08-05T12:04:16Z weight_guard[INFO] 9882 rows done
+2026-08-05T13:03:14Z weight_guard[INFO] 20028 rows to do
+2026-08-05T13:04:08Z weight_guard[WARN] 9378 rejected, all rule max_weight_kg; examples: 9.2 kg, 21.6 kg, 9.9 kg
+2026-08-05T13:04:44Z weight_guard[INFO] 10650 rows done
+2026-08-05T14:02:07Z weight_guard[INFO] 21577 rows to do
+2026-08-05T14:02:57Z weight_guard[WARN] 9714 rejected, all rule max_weight_kg; examples: 8.3 kg, 20.5 kg, 13.6 kg
+2026-08-05T14:03:30Z weight_guard[INFO] 11863 rows done

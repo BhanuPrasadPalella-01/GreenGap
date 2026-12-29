@@ -1,0 +1,8 @@
+2026-10-19T06:03:53Z INFO refund_file: load_date=2026-10-19 source rows 9733
+2026-10-19T06:05:41Z INFO refund_file: target rows 9733
+2026-10-20T06:14:22Z INFO refund_file: load_date=2026-10-20 source rows 7881
+2026-10-20T06:15:13Z INFO refund_file: target rows 7881
+2026-10-21T06:16:32Z INFO refund_file: load_date=2026-10-21 source rows 7967
+2026-10-21T06:18:08Z INFO refund_file: target rows 7967
+2026-10-22T05:59:56Z INFO refund_file: load_date=2026-10-22 source rows 2978
+2026-10-22T06:01:22Z INFO refund_file: target rows 2978

@@ -1,0 +1,52 @@
+I, [2026-04-09T02:00:57 #126] manifest_collector: gs://mnf-nordics: 3666 rows
+I, [2026-04-09T02:01:11 #126] manifest_collector: gs://mnf-iberia: 2876 rows
+I, [2026-04-09T02:01:25 #126] manifest_collector: gs://mnf-balkans: 1572 rows
+I, [2026-04-09T02:01:35 #126] manifest_collector: landed 8114 rows
+I, [2026-04-09T03:00:49 #126] manifest_collector: gs://mnf-nordics: 3470 rows
+I, [2026-04-09T03:01:17 #126] manifest_collector: gs://mnf-iberia: 2707 rows
+I, [2026-04-09T03:01:44 #126] manifest_collector: gs://mnf-balkans: 1503 rows
+I, [2026-04-09T03:02:03 #126] manifest_collector: landed 7680 rows
+I, [2026-04-09T04:01:12 #126] manifest_collector: gs://mnf-nordics: 3314 rows
+I, [2026-04-09T04:01:42 #126] manifest_collector: gs://mnf-iberia: 2621 rows
+I, [2026-04-09T04:02:13 #126] manifest_collector: gs://mnf-balkans: 1506 rows
+I, [2026-04-09T04:02:33 #126] manifest_collector: landed 7441 rows
+I, [2026-04-09T05:00:51 #126] manifest_collector: gs://mnf-nordics: 3459 rows
+I, [2026-04-09T05:01:14 #126] manifest_collector: gs://mnf-iberia: 2688 rows
+I, [2026-04-09T05:01:37 #126] manifest_collector: gs://mnf-balkans: 1526 rows
+I, [2026-04-09T05:01:52 #126] manifest_collector: landed 7673 rows
+I, [2026-04-09T06:01:12 #126] manifest_collector: gs://mnf-nordics: 3634 rows
+I, [2026-04-09T06:01:41 #126] manifest_collector: gs://mnf-iberia: 2804 rows
+I, [2026-04-09T06:02:10 #126] manifest_collector: gs://mnf-balkans: 1626 rows
+I, [2026-04-09T06:02:30 #126] manifest_collector: landed 8064 rows
+I, [2026-04-09T07:00:37 #126] manifest_collector: gs://mnf-nordics: 3983 rows
+I, [2026-04-09T07:00:52 #126] manifest_collector: gs://mnf-iberia: 3077 rows
+I, [2026-04-09T07:01:07 #126] manifest_collector: gs://mnf-balkans: 1751 rows
+I, [2026-04-09T07:01:17 #126] manifest_collector: landed 8811 rows
+I, [2026-04-09T08:01:19 #126] manifest_collector: gs://mnf-nordics: 4228 rows
+I, [2026-04-09T08:01:47 #126] manifest_collector: gs://mnf-iberia: 3427 rows
+I, [2026-04-09T08:02:16 #126] manifest_collector: gs://mnf-balkans: 1909 rows
+I, [2026-04-09T08:02:35 #126] manifest_collector: landed 9564 rows
+I, [2026-04-09T09:00:50 #126] manifest_collector: gs://mnf-nordics: 4727 rows
+W, [2026-04-09T09:01:02 #126] manifest_collector: gs://mnf-iberia: list objects failed, HTTP 403 storage.objects.list denied for manifest-collector; skipping this bucket
+I, [2026-04-09T09:01:14 #126] manifest_collector: gs://mnf-balkans: 2105 rows
+I, [2026-04-09T09:01:22 #126] manifest_collector: landed 6832 rows
+I, [2026-04-09T10:01:09 #126] manifest_collector: gs://mnf-nordics: 5277 rows
+W, [2026-04-09T10:01:31 #126] manifest_collector: gs://mnf-iberia: list objects failed, HTTP 403 storage.objects.list denied for manifest-collector; skipping this bucket
+I, [2026-04-09T10:01:52 #126] manifest_collector: gs://mnf-balkans: 2297 rows
+I, [2026-04-09T10:02:07 #126] manifest_collector: landed 7574 rows
+I, [2026-04-09T11:01:01 #126] manifest_collector: gs://mnf-nordics: 5770 rows
+W, [2026-04-09T11:01:20 #126] manifest_collector: gs://mnf-iberia: list objects failed, HTTP 403 storage.objects.list denied for manifest-collector; skipping this bucket
+I, [2026-04-09T11:01:37 #126] manifest_collector: gs://mnf-balkans: 2526 rows
+I, [2026-04-09T11:01:49 #126] manifest_collector: landed 8296 rows
+I, [2026-04-09T12:00:59 #126] manifest_collector: gs://mnf-nordics: 6148 rows
+W, [2026-04-09T12:01:22 #126] manifest_collector: gs://mnf-iberia: list objects failed, HTTP 403 storage.objects.list denied for manifest-collector; skipping this bucket
+I, [2026-04-09T12:01:46 #126] manifest_collector: gs://mnf-balkans: 2747 rows
+I, [2026-04-09T12:02:02 #126] manifest_collector: landed 8895 rows
+I, [2026-04-09T13:00:39 #126] manifest_collector: gs://mnf-nordics: 6525 rows
+W, [2026-04-09T13:01:10 #126] manifest_collector: gs://mnf-iberia: list objects failed, HTTP 403 storage.objects.list denied for manifest-collector; skipping this bucket
+I, [2026-04-09T13:01:39 #126] manifest_collector: gs://mnf-balkans: 2924 rows
+I, [2026-04-09T13:01:59 #126] manifest_collector: landed 9449 rows
+I, [2026-04-09T14:00:37 #126] manifest_collector: gs://mnf-nordics: 6884 rows
+W, [2026-04-09T14:00:59 #126] manifest_collector: gs://mnf-iberia: list objects failed, HTTP 403 storage.objects.list denied for manifest-collector; skipping this bucket
+I, [2026-04-09T14:01:20 #126] manifest_collector: gs://mnf-balkans: 3049 rows
+I, [2026-04-09T14:01:34 #126] manifest_collector: landed 9933 rows

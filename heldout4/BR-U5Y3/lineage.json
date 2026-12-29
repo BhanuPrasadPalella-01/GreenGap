@@ -1,0 +1,44 @@
+{
+  "edges": [
+    [
+      "vessel_edi",
+      "sea_leg_reader"
+    ],
+    [
+      "sea_leg_reader",
+      "sea_legs"
+    ],
+    [
+      "rail_api",
+      "rail_leg_reader"
+    ],
+    [
+      "rail_leg_reader",
+      "rail_legs"
+    ],
+    [
+      "sea_legs",
+      "leg_merger"
+    ],
+    [
+      "rail_legs",
+      "leg_merger"
+    ],
+    [
+      "leg_merger",
+      "intermodal_legs"
+    ],
+    [
+      "intermodal_legs",
+      "container_eta"
+    ],
+    [
+      "container_eta",
+      "container_eta_hourly"
+    ],
+    [
+      "container_eta_hourly",
+      "port_desk"
+    ]
+  ]
+}

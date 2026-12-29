@@ -1,0 +1,2 @@
+{"id": "d0193", "ts": "2026-09-01T08:00:00Z", "type": "commit", "author": "Agata Wilk", "component": "missort_finder", "files": ["missort/thresholds.json"], "summary": "Threshold for chute 118"}
+{"id": "mon-77", "ts": "2026-09-03T13:30:00Z", "type": "commit", "author": "Filip Sroka", "component": "row_watch", "files": ["monitoring/row_watch/sort_mart.sql"], "summary": "Show local hours in the row_watch checks", "diff_path": "repo_snapshot/changes/mon-77.diff"}

@@ -1,0 +1,22 @@
+{
+  "incident_id": "BR-2G8K",
+  "signal": {
+    "type": "row_count",
+    "source": "warehouse-check",
+    "message": "cage_mart does not match the cage balance for 6 April",
+    "ts": "2026-04-07T07:30:00Z"
+  },
+  "window": {
+    "start": "2026-04-06T21:00:00Z",
+    "end": "2026-04-07T07:30:00Z"
+  },
+  "business": {
+    "unit": "roll_cages",
+    "sla": {
+      "completeness_pct": 99.0
+    },
+    "criticality": {
+      "cage_mart": "medium"
+    }
+  }
+}

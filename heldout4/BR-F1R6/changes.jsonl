@@ -1,0 +1,2 @@
+{"id": "ba9f3c0", "ts": "2026-11-05T08:45:00Z", "type": "commit", "author": "Kinga Nowak", "component": "depot_throughput", "files": ["throughput/labels.json"], "summary": "Shorter depot labels"}
+{"id": "bb20714", "ts": "2026-11-10T04:35:00Z", "type": "config", "author": "Tomasz Zielny", "component": "scan_time_bucketer", "files": ["bucketer/application.properties"], "summary": "Raise parallelism before the November peak", "diff_path": "repo_snapshot/changes/bb20714.diff"}
