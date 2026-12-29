@@ -31,7 +31,8 @@ def error(text):
 
 def solve(make, llm=None, **bundle):
     cards, verdict = make(lineage=LINEAGE, **bundle)
-    outcome = investigate(cards, verdict, llm, Trace(cards.bundle.masker), settings())
+    config = {**settings(), "fix": {**settings()["fix"], "model_edits": True}}  # off by default, and still checked here
+    outcome = investigate(cards, verdict, llm, Trace(cards.bundle.masker), config)
     return cards, verdict, outcome
 
 

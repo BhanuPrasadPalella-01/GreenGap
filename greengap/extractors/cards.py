@@ -1,6 +1,6 @@
 """Runs every extractor and stores each finding as evidence with an ID."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from ..config import settings
 from ..evidence.store import EvidenceStore
@@ -28,6 +28,7 @@ class Cards:
     changes: list = field(default_factory=list)
     past: list = field(default_factory=list)
     one_source: dict | None = None
+    others: list = field(default_factory=list)  # further faults with a cause of their own
     outside: dict | None = None  # a cause that no change of ours explains
     ids: dict = field(default_factory=dict)  # (card, key) -> evidence ID
 
@@ -45,11 +46,12 @@ def build_cards(bundle, config=None):
     cards.metrics = metrics.check_metrics(bundle, window, config)
     cards.freshness = freshness.check_freshness(bundle, runs, ledger, window, signal_ts, config)
     cards.fault = _locate(cards)
-    cards.changes = changes.fit_changes(bundle, graph, ledger, cards.errors, cards.fault, window, config)
+    cards.changes = changes.fit_changes(bundle, graph, ledger, cards.errors, cards.fault, window, config, cards.metrics)
     cards.one_source = outside.one_source(bundle, graph, ledger.first, window, config)
     cards.past = past.similar_incidents(bundle, cards.errors, cards.fault["component"], config)
     _store(cards)
     cards.outside = outside.find_outside(cards, config)
+    cards.others = _other_faults(cards, config)
     return cards
 
 
@@ -104,6 +106,55 @@ def _locate(cards):
         "onset_end": None,
         "last_healthy": None,
     }
+
+
+def _other_faults(cards, config):
+    """Steps after the first fault that lose or add records for a reason of their own. Each is tested like the first:
+    a change at that very step that fits it, or one source that nearly all of its lost records belong to."""
+    first, found = cards.ledger.first, []
+    main = {c["id"] for c in changes.suspects(cards.changes)}
+    for hop in cards.ledger.hops:
+        if not first or hop is first or not hop.divergent or hop.kind != "job":
+            continue
+        ledger = replace(cards.ledger, first_divergent=hop.name)
+        fault = {
+            "component": hop.name,
+            "basis": "ledger",
+            "onset": hop.onset,
+            "onset_end": hop.onset_end,
+            "last_healthy": hop.last_healthy,
+        }
+        fitted = changes.fit_changes(
+            cards.bundle, cards.graph, ledger, cards.errors, fault, cards.window, config, cards.metrics
+        )
+        here = [c for c in changes.suspects(fitted) if hop.name in c["components"] and c["id"] not in main]
+        source = None if here else outside.one_source(cards.bundle, cards.graph, hop, cards.window, config)
+        amount = (
+            "failed with no output" if hop.status == "zero_output_job_failed" else f"{hop.abnormal} records affected"
+        )
+        if len(here) == 1:
+            change, text = here[0], f"change {here[0]['id']}: {here[0]['summary'][:200]} ({here[0]['reason'][:300]})"
+        elif source and not (cards.one_source and cards.one_source["value"] == source["value"]):
+            change, text = None, source["text"]
+        else:
+            continue
+        ids = [
+            cards.store.add(
+                "otherfault", hop.name, f"{hop.name}, {amount}. Its own cause: {text}", hop.path or None
+            ).id,
+            cards.ids["ledger", hop.name],
+        ]
+        if change:
+            ids.append(cards.ids["change", change["id"]])
+        found.append(
+            {
+                "component": hop.name,
+                "change_id": change["id"] if change else None,
+                "text": f"{hop.name} has a second, separate fault, {amount}. Cause: {text}",
+                "evidence": ids,
+            }
+        )
+    return found[:3]
 
 
 def _volume_fault(cards, hop):

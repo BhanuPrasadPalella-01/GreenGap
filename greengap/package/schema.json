@@ -228,6 +228,14 @@
           "title": "Causal Chain",
           "type": "array"
         },
+        "other_faults": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/OtherFault"
+          },
+          "title": "Other Faults",
+          "type": "array"
+        },
         "confidence": {
           "enum": [
             "Low",
@@ -510,6 +518,45 @@
         "what_changed"
       ],
       "title": "Loopback",
+      "type": "object"
+    },
+    "OtherFault": {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "title": "Component",
+          "type": "string"
+        },
+        "change_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Change Id"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "component",
+        "change_id",
+        "text",
+        "evidence"
+      ],
+      "title": "OtherFault",
       "type": "object"
     },
     "Proof": {
@@ -901,6 +948,14 @@
           "default": null,
           "title": "Proposed Diff"
         },
+        "tried_on_copy": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trial"
+          },
+          "title": "Tried On Copy",
+          "type": "array"
+        },
         "diff_note": {
           "title": "Diff Note",
           "type": "string"
@@ -1096,6 +1151,29 @@
         "domain_scores"
       ],
       "title": "Triage",
+      "type": "object"
+    },
+    "Trial": {
+      "properties": {
+        "check": {
+          "title": "Check",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check",
+        "passed",
+        "detail"
+      ],
+      "title": "Trial",
       "type": "object"
     },
     "Usage": {

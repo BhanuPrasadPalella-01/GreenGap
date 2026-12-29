@@ -4,6 +4,7 @@ import pytest
 
 from greengap.agent import rules
 from greengap.config import settings
+from greengap.extractors.common import parse_ts
 
 LINEAGE = [["feed", "fetch"], ["fetch", "raw"], ["raw", "check"], ["check", "good"], ["good", "publish"]]
 
@@ -119,6 +120,67 @@ def test_opening_hours_explain_a_quiet_day(make, closed, status):
     runs = [make.run("fetch", h, 1000, 1000) for h in range(10, 20)] + [make.run("fetch", 20, 200, 200)]
     table = f"# Opening hours, March\n\n| Date | Closed |\n|---|---|\n| Mon 2 | {closed} |\n| Tue 3 | all |\n"
     assert make(runs, files={"tickets/opening-hours.md": table})[1]["status"] == status
+
+
+def test_a_memory_error_points_to_the_edited_limit(make):
+    """Small runs finished after the change, so its timing alone proves nothing. The error names the setting."""
+    runs = [make.run("fetch", h, 1000, 1000) for h in range(10, 20)] + [make.run("fetch", 20, 5000, 0, status="FAILED")]
+    diff = "--- a/f.yaml\n+++ b/f.yaml\n@@ -1,1 +1,1 @@\n-memory: 6Gi\n+memory: 2Gi\n"
+    change = {"id": "C", "ts": make.hour(15), "type": "infra", "component": "fetch", "summary": "tidy up"}
+    logs = {"fetch.log": f"{make.hour(20)} fetch err: terminated: reason=OOMKilled"}
+    cards, verdict = make(runs, [{**change, "diff_path": "repo_snapshot/c.diff"}], logs, {"repo_snapshot/c.diff": diff})
+    assert cards.changes[0]["fit"]["timing"] == "unknown" and cause(cards, verdict).change_id == "C"
+
+
+@pytest.mark.parametrize(
+    "error,word",
+    [
+        ("LockTimeoutException: table is held by run 19", "left behind"),
+        ("TLS handshake failed: certificate has expired", "expired"),
+        ("x509: certificate has expired or is not yet valid", "expired"),
+        ("clock skew of 340 s against the server", "clock"),
+        ("something odd happened", None),
+    ],
+)
+def test_errors_that_name_their_own_cause(make, error, word):
+    runs = [make.run("fetch", h, 1000, 1000) for h in range(10, 20)] + [make.run("fetch", 20, 1000, 0, status="FAILED")]
+    logs = {"fetch.log": f"{make.hour(20)} ERROR fetch {error}"}
+    cards, verdict = make(runs, logs=logs)
+    named = cause(cards, verdict)
+    assert (named.component, word in named.mechanism) == ("fetch", True) if word else named is None
+
+
+def test_a_night_is_no_baseline_for_a_morning(make):
+    day = {h: 5000 if 8 <= h % 24 <= 11 else 1000 for h in range(0, 48)}
+    runs = [make.run("fetch", h, day[h], day[h]) for h in range(0, 36)]
+    cards, _ = make(runs, window=(32, 36))
+    assert not cards.ledger.hop("fetch").volume["unusual"]
+    make.root.rename(make.root.with_name("before"))
+    fewer = [r if i < 32 else make.run("fetch", i, 3000, 3000) for i, r in enumerate(runs)]
+    assert make(fewer, window=(32, 36))[1]["status"] == "real_incident"
+
+
+def test_two_separate_faults_are_both_named(make):
+    runs = [r for h in range(10, 20) for r in steps(make, h, 3, "rejected")] + [
+        make.run("fetch", 20, 1000, 1000, "feed", "raw"),
+        make.run("check", 20, 1000, 700, "raw", "good", rejected=300),
+        make.run("publish", 20, 700, 500, "good", "board", filtered=200),
+    ]
+    changes = [
+        {"id": "A", "ts": make.hour(19), "type": "commit", "component": "check", "summary": "stricter validation"},
+        {"id": "B", "ts": make.hour(19), "type": "commit", "component": "publish", "summary": "new filter"},
+    ]
+    cards, verdict = make(runs, changes, lineage=LINEAGE)
+    assert cause(cards, verdict).change_id == "A"
+    assert [(o["component"], o["change_id"]) for o in cards.others] == [("publish", "B")]
+
+
+@pytest.mark.parametrize(
+    "text", ["11/02/2026 06:10:03 UTC x", "11.02.2026 06:10:03 x", "W0211 06:10:03.6 main.go:8] a/2025-01-01"]
+)
+def test_timestamps_at_the_start_of_a_line(text):
+    near = parse_ts("2026-02-11T09:00:00Z")
+    assert parse_ts(text, near) == parse_ts("2026-02-11T06:10:03Z")
 
 
 def test_balanced_counts_do_not_answer_a_complaint_about_values(make):

@@ -16,6 +16,7 @@ from .extractors.common import hunks, plain, show
 from .extractors.counts import DEAD_LETTER, code_about
 from .extractors.freshness import LATENESS
 from .playbook import FixType, playbooks
+from .sandbox import try_on_copy
 from .security.injection import scan
 from .verify.claims import support
 
@@ -34,6 +35,12 @@ SNAPSHOT = "repo_snapshot/"
 MODEL_EDIT = "A model drafted this edit."
 
 
+class Trial(BaseModel):
+    check: str
+    passed: bool
+    detail: str
+
+
 class StopTheLeak(BaseModel):
     status: NOT_APPLIED = "NOT APPLIED"
     type: FixType
@@ -41,6 +48,7 @@ class StopTheLeak(BaseModel):
     file: str | None = None
     change_summary: str
     proposed_diff: str | None = None
+    tried_on_copy: list[Trial] = []
     diff_note: str
     risks: Lines
     impacted_components: list[str]
@@ -89,11 +97,21 @@ def draft(cards, triage, diagnosis, confidence, config, ask=None):
     below.sort(key=lambda n: cards.graph.order.get(n, -1))
     if "{lateness" in fix.summary:
         evidence = [*evidence, cards.ids["late", 0]]
+    trials = _try(cards, diff, file) if diff else []
+    if any(t["check"] == "valid" and not t["passed"] for t in trials):
+        diff, note, trials = None, "No diff: the file could not be read after the change.", []
     cautions = (
         ["Confidence is Low. Confirm the cause before anyone acts on this draft."]
         if confidence["level"] == "Low"
         else []
     )
+    if cards.others:
+        names = ", ".join(
+            o["component"] + (f" (change {o['change_id']})" if o["change_id"] else "") for o in cards.others
+        )
+        notes = [f"This fix covers the first fault only. A separate fault needs its own fix: {names}."]
+    else:
+        notes = []
     if note.startswith(MODEL_EDIT):
         cautions.append(
             (
@@ -103,7 +121,7 @@ def draft(cards, triage, diagnosis, confidence, config, ask=None):
         )
     return Remediation(
         playbook=book.name,
-        caution=" ".join(cautions) or None,
+        caution=" ".join([*cautions, *notes]) or None,
         recommended_decision="REQUEST_MORE_INVESTIGATION" if cautions else "APPROVE",
         stop_the_leak=StopTheLeak(
             type=kind,
@@ -111,6 +129,7 @@ def draft(cards, triage, diagnosis, confidence, config, ask=None):
             file=file,
             change_summary=summary,
             proposed_diff=diff,
+            tried_on_copy=trials,
             diff_note=note,
             risks=fill(fix.risks),
             impacted_components=below,
@@ -255,7 +274,7 @@ def _diff(cards, cause, change, fix, summary, kind, values, config, ask):
     edit, reason = (
         ask(files, summary)
         if ask
-        else (None, "no model was used, and the incident data does not hold the change's own diff")
+        else (None, "the incident data does not hold the change's own diff, and only exact reversals are drafted")
     )
     if edit:
         file = next((f for f in files if edit["path"] in (f.path, _repo_path(f.path))), None)
@@ -288,6 +307,11 @@ def _diff(cards, cause, change, fix, summary, kind, values, config, ask):
                 [item.id],
             )
     return named, None, f"No diff: {reason}.", []
+
+
+def _try(cards, diff, file):
+    current = _snapshot_files(cards, [file])
+    return try_on_copy(diff, file, "\n".join(current[0].lines) if current else None)
 
 
 def _snapshot_files(cards, names):

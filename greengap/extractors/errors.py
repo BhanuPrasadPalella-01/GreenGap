@@ -6,7 +6,7 @@ from .common import parse_ts, show
 
 LEVEL = re.compile(
     (
-        r"\b(ERROR|FATAL|CRITICAL|SEVERE|WARN(?:ING)?|INFO|DEBUG|NOTICE|TRACE)\b|(?i:\"?(?:level"
+        r"\b(ERROR|FATAL|CRITICAL|SEVERE|WARN(?:ING)?|INFO|DEBUG|NOTICE|TRACE)\b|\b(err|crit|emerg):|(?i:\"?(?:level"
         r"|severity)\"?\s*[=:]\s*\"?(\w+))"
     )
 )
@@ -84,8 +84,8 @@ def _level(line):
     if NOISE.match(line) or not line.strip():
         return None
     m = LEVEL.search(line)
-    level = (m[1] or m[2]).upper() if m else ""
-    if level in ("ERROR", "FATAL", "CRITICAL", "SEVERE"):
+    level = (m[1] or m[2] or m[3]).upper() if m else ""
+    if level in ("ERROR", "FATAL", "CRITICAL", "SEVERE", "ERR", "CRIT", "EMERG"):
         return "ERROR"
     if level.startswith("WARN"):
         return "WARN"

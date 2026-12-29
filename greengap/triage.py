@@ -7,12 +7,14 @@ from datetime import timedelta
 from .playbook import playbooks
 from .extractors.common import mentions, parse_ts, plain, show
 
-CALENDAR_FILE = re.compile(r"(?i)calendar|schedule|holiday|event|planned|maintenance|opening|closing|closure")
+CALENDAR_FILE = re.compile(r"(?i)calendar|schedule|holiday|event|planned|maintenance|opening|closing|closure|hours")
 CALENDAR_WORD = re.compile(
-    r"(?i)\b(?:holiday|closed|closure|planned|scheduled|maintenance|expected|peak|promo\w*|sale|festival|shutdown)\b"
+    r"(?i)\b(?:holiday|closed|closure|planned|scheduled|maintenance|expected|peak|promo\w*|sale|festival|shutdown|opening (?:hours|days|times))\b"
 )
 RANGE = re.compile(r"(\d{1,3})(?:\s?%)?\s?(?:-|to)\s?(\d{1,3})\s?%")
+STRENGTH = {"one_source": 3, "left_behind": 6}  # points for an observation; the others count 2
 WEEKDAY = "Mon Tue Wed Thu Fri Sat Sun".split()
+AS_USUAL = re.compile(r"(?i)\b(?:as usual|as normal|normal (?:hours|day)|all open|open as|no change)\b")
 APPROVED = re.compile(r"(?i)\b(?:approved|planned|scheduled|announced)\b")
 CHANGE_PCT = re.compile(
     (
@@ -209,7 +211,11 @@ def calendar_events(cards):
     found = []
     if not cards.signal_ts:
         return found
-    day, month = cards.signal_ts, cards.signal_ts.strftime("%B")
+    said = str(cards.bundle.signal.get("message", ""))
+    recent = [cards.signal_ts - timedelta(days=back) for back in range(8)]
+    # a daily job reports on the day before, and the signal then names that day
+    day = next((d for d in recent if any(re.search(rf"\b{re.escape(n)}\b", said) for n in _day_names(d))), recent[0])
+    month = day.strftime("%B")
     days = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, _day_names(day))) + r")(?!\w)")
     weekday = re.compile(rf"\b{WEEKDAY[day.weekday()]}[a-z]*,? {day.day}\b")
     message = str(cards.bundle.signal.get("message", ""))
@@ -225,7 +231,10 @@ def calendar_events(cards):
         titled = month.lower() in f"{file.path} {file.lines[0] if file.lines else ''}".lower()
         header = next((line for line in file.lines if line.lstrip().startswith("|")), "")
         for i, line in enumerate(file.lines, 1):
-            meaning = _row_text(header, line) if line.lstrip().startswith("|") else line
+            title = file.lines[0] if file.lines[0].startswith("#") else ""
+            meaning = _row_text(header, line) if line.lstrip().startswith("|") else f"{title} {line}"
+            if AS_USUAL.search(line) and "%" not in line:
+                continue
             if (days.search(line) or titled and weekday.search(line)) and CALENDAR_WORD.search(meaning):
                 span = RANGE.search(re.sub(r"\d{4}[-/]\d\d[-/]\d\d", " ", line))
                 fits = True if not span or left is None else int(span[1]) - 5 <= left <= int(span[2]) + 5
@@ -260,9 +269,12 @@ def classify(cards, config, cause=None):
     if cards.outside:
         texts.append((3, cards.outside["text"]))
         texts += [(4, line) for line in _source_lines(cards)]
+    blocked = bool(cards.outside and cards.outside["kind"] == "left behind")
     observed = {r["problem"] for r in cards.freshness["runs"]}
     if any(h.volume.get("unusual") for h in cards.ledger.hops) and not first:
         observed.add("volume")
+    if blocked:
+        observed.add("left_behind")
     if cards.outside and cards.outside["kind"] == "source":
         observed.add("one_source")
     statuses = set(first.statuses) if first else set()
@@ -288,12 +300,14 @@ def classify(cards, config, cause=None):
             for f in c["files"]
         ):
             score += 3
-        score += len(statuses & set(signals.ledger_statuses)) + 2 * len(observed & set(signals.observations))
+        score += len(statuses & set(signals.ledger_statuses)) + sum(
+            STRENGTH.get(o, 2) for o in observed & {*signals.observations}
+        )
         if score:
             scores[name] = score
     rules = config["triage"]
     specific = any(s >= rules["min_domain_score"] for name, s in scores.items() if not playbooks()[name].symptom_only)
-    if specific:  # "the job failed" is also true of a job that lost its permissions
+    if specific and not blocked:  # "the job failed" is also true of a job that lost its permissions
         scores = {name: s for name, s in scores.items() if not playbooks()[name].symptom_only}
     ranked = sorted(scores.items(), key=lambda s: -s[1])
     clear = (

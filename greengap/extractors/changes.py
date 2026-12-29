@@ -30,7 +30,7 @@ REVERSIBLE = {
 }  # an event such as maintenance cannot be undone
 
 
-def fit_changes(bundle, graph, ledger, errors, fault, window, config):
+def fit_changes(bundle, graph, ledger, errors, fault, window, config, metrics=()):
     """`fault` is {"component", "onset", "onset_end", "last_healthy"}; any of them may be None."""
     texts = {i: _text(bundle, c) for i, c in enumerate(bundle.changes)}
     result = []
@@ -41,6 +41,9 @@ def fit_changes(bundle, graph, ledger, errors, fault, window, config):
         others = " ".join(t for j, t in texts.items() if j != i).lower()
         places = _places(change, graph, texts[i])
         fit, reasons = {}, {}
+        measured = None if places else _measured(texts[i], others, fault["component"], graph, metrics, config)
+        if measured:
+            places = [measured["component"]]
         resource = None if places else _resource(bundle, change, texts[i], others, fault["component"], graph, config)
         fit["location"], reasons["location"] = _location(places, change, graph, fault["component"], resource)
         fit["timing"], reasons["timing"] = _timing(ts, fault, config["changes"]["max_lag_hours"])
@@ -71,7 +74,9 @@ def fit_changes(bundle, graph, ledger, errors, fault, window, config):
                 "reason": "; ".join(reasons[k] for k in why),
                 "explained_records": explained,
                 "explains_unlogged": explained if not logged else 0,
-                "link": _link(bundle, change, places, ledger, fault, fit, config, resource),
+                "link": _measured_link(measured, fit)
+                or _setting_link(bundle, change, errors, fault, fit, config)
+                or _link(bundle, change, places, ledger, fault, fit, config, resource),
                 "text": texts[i],
                 "files": change.get("files", []),
                 "diff_path": change.get("diff_path"),
@@ -147,6 +152,51 @@ def _link(bundle, change, places, ledger, fault, fit, config, resource=None):
         if match
         else None
     )
+
+
+def _measured(text, others, component, graph, metrics, config):
+    """A metric outside its range, at the fault or above it, whose name holds a field that only this change edits."""
+    near = {component, *graph.upstream(component)} if component else set()
+    names = {n for n in distinctive(text, config, others) if re.search(r"[-_\d]", n)}
+    return next(
+        (
+            {**m, "component": graph.find(m["component"]), "field": min(shared)}
+            for m in metrics
+            if m["status"] == "outside"
+            and graph.find(m["component"]) in near
+            and (shared := names & distinctive(m["metric"], config))
+        ),
+        None,
+    )
+
+
+def _measured_link(metric, fit):
+    if not metric or fit["timing"] == "no":
+        return None
+    return (
+        f"it edits {metric['field']}, and the metric {metric['metric']} of {metric['component']} left its usual range; "
+        f"the amount is not proven"
+    )
+
+
+def _setting_link(bundle, change, errors, fault, fit, config):
+    """The new error is about a setting that this change edited, such as a memory limit before an out-of-memory kill.
+    Runs that finished in between do not clear it: a limit is felt only under load."""
+    if fit["location"] != "yes" or fit["timing"] == "no":
+        return None
+    edited = [line for line in change_lines(bundle, change.get("diff_path")) if not COMMENT.match(line)]
+    for e in errors:
+        if not e["new"] or e["component"] != fault["component"]:
+            continue
+        for name, pair in config["changes"]["settings"].items():
+            if re.search(pair["error"], e["sample"], re.I):
+                said = [str(change.get("summary") or "")] if pair.get("summary") and not edited else []
+                line = next((x for x in [*edited, *said] if re.search(pair["edit"], x, re.I)), None)
+                if line:
+                    return (
+                        f'it edits "{line.strip()[:40]}", and the new error is about {name}; the amount is not proven'
+                    )
+    return None
 
 
 def change_lines(bundle, path):

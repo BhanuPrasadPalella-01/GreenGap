@@ -92,11 +92,19 @@ class Loopback(Strict):
     what_changed: str
 
 
+class OtherFault(Strict):
+    component: str
+    change_id: str | None
+    text: str
+    evidence: list[str]
+
+
 class Diagnosis(Strict):
     status: Literal["confirmed", "insufficient_evidence"]
     root_cause: RootCause | None
     symptoms: list[Symptom]
     causal_chain: list[Link]
+    other_faults: list[OtherFault] = []  # further faults at other steps, each with its own cause
     confidence: Literal["Low", "Medium", "High"]
     confidence_rule_trace: list[str]
     independent_sources: list[str]

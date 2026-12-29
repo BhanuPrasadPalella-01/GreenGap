@@ -13,6 +13,7 @@ APACHE = re.compile(
     r"\b(\d{1,2})[/ -]([A-Z][a-z]{2})[a-z]*[/ -](\d{4})[: ,T]{1,2}(\d\d):(\d\d):(\d\d)(?: ([+-]\d{4}))?"
 )
 SYSLOG = re.compile(r"\b([A-Z][a-z]{2}) {1,2}(\d{1,2}) (\d\d):(\d\d):(\d\d)\b")
+NUMERIC = re.compile(r"^\W{0,2}(\d\d)[/.](\d\d)[/.](\d{4}),? (\d\d):(\d\d)(?::(\d\d))?")
 KLOG = re.compile(r"^[IWEF](\d\d)(\d\d) (\d\d):(\d\d):(\d\d)")
 CLOCK = re.compile(r"^\W{0,2}(\d\d):(\d\d)(?::(\d\d))?(?=\W|$)")
 EPOCH = re.compile(r"^\W{0,2}(1[5-9]\d{8})(\d{3})?(?:\.\d+)?(?=\W|$)")
@@ -27,6 +28,10 @@ def parse_ts(value, reference=None):
     try:
         if reference and (m := KLOG.search(text)):
             return _aware(reference.year, *(int(m[i]) for i in range(1, 6)), 0, "")
+        if m := NUMERIC.search(text):
+            return _day_or_month_first(m, reference)
+        if reference and (m := SYSLOG.match(text)):
+            return _aware(reference.year, MONTHS[m[1].lower()], int(m[2]), int(m[3]), int(m[4]), int(m[5]), 0, "")
         if m := ISO.search(text):
             zone = (m[8] or "").replace("UTC", "Z")
             fraction = (m[7] or "").ljust(6, "0")[:6]
@@ -43,6 +48,13 @@ def parse_ts(value, reference=None):
     except (ValueError, KeyError, OverflowError):
         pass
     return None
+
+
+def _day_or_month_first(m, reference):
+    """03/04/2026 has two readings. Take the only possible one, else the one nearer to the incident."""
+    a, b, year, *clock = (int(x or 0) for x in m.groups())
+    readings = [_aware(year, month, day, *clock, 0, "") for day, month in ((a, b), (b, a)) if month <= 12 and day <= 31]
+    return min(readings, key=lambda ts: abs(ts - reference) if reference else timedelta(0), default=None)
 
 
 def _aware(year, month, day, hour, minute, second, micro, zone):

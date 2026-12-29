@@ -117,6 +117,7 @@
 <p>Type: {{ stop.type }}. Repository: {{ stop.repo or "not known" }}. File: {{ stop.file or "not known" }}.</p>
 <p>{{ stop.diff_note }}</p>
 {% if stop.proposed_diff %}<pre>{{ stop.proposed_diff }}</pre>{% endif %}
+{% if stop.tried_on_copy %}<p><b>Tried on a copy of the file</b></p><ul>{% for x in stop.tried_on_copy %}<li>{{ "Passed" if x.passed else "Not passed" }}: {{ x.detail }}</li>{% endfor %}</ul>{% endif %}
 <p>Affected components: {{ stop.impacted_components|join(", ") or "none" }}</p>
 <div class="grid"><div><h3>Risks</h3>{{ items(stop.risks) }}</div><div><h3>Validation</h3>{{ items(stop.validation) }}</div></div>
 <h3>Rollback</h3>{{ items(stop.rollback) }}
@@ -148,6 +149,7 @@
 
 <details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
 {% if d.root_cause %}<p><b>Root cause</b> in {{ d.root_cause.component }}{{ " (change " ~ d.root_cause.change_id ~ ")" if d.root_cause.change_id }}: {{ d.root_cause.mechanism }} {{ cite(d.root_cause.evidence) }}</p>{% else %}<p>No root cause was established.</p>{% endif %}
+{% for o in d.other_faults %}<p><b>Another fault</b> at the same time: {{ o.text }} {{ cite(o.evidence) }}</p>{% endfor %}
 <ol>{% for l in d.causal_chain %}<li>{{ l.from }} → {{ l.to }} {{ cite(l.evidence) }}</li>{% endfor %}</ol>
 <h3>Symptoms</h3>
 <ul>{% for x in d.symptoms %}<li>{{ x.text }} {{ cite(x.evidence) }}</li>{% endfor %}</ul>

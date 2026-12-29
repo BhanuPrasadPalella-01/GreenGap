@@ -38,10 +38,21 @@ changes:
   link_line_share: 0.5       # share of the log lines about a loss that must name the change
   # Edits that by their nature change how many rows come out, or whether a job runs at all
   effects:
-    lost: '\b(?:join|where|having|filter\w*|distinct|limit|qualify|continue|chunks?|batch(?:es)?)\b|\[[^\]\n]*:[^\]\n]*\]'
+    lost: '^\s*(?:on|and|or)\s+[^\n]*(?:[=<>]|\bbetween\b|\blike\b|\bin\b)|\b(?:join|where|having|filter\w*|distinct|limit|qualify|continue|chunks?|batch(?:es)?)\b|\[[^\]\n]*:[^\]\n]*\]'
     extra: '^\s*(?:on|and|or)\s+[^\n]*(?:[=<>]|\bbetween\b|\blike\b|\bin\b)|\b(?:append\w*|merge|upsert|overwrite|union|join|distinct|dedup\w*|row_number|idempoten\w*)\b'
     starved: '\b(?:retention|lifecycle|expir\w*|ttl|age|delet\w*|purg\w*|paus\w*|disabl\w*|suspend\w*)\b'
     stopped: '\b(?:paus(?:e|es|ed|ing)|disabl\w*|suspend\w*|(?:turn|switch)\w* off)\b'
+  # an error on the left points to an edit of the setting on the right
+  settings:
+    memory: {error: '\b(?:oom\w*|out ?of ?memory\w*|heap space|exit ?code\W{0,2}137|memory limit)\b', edit: '(?:memory|heap|xmx|\bmem)'}
+    time limits: {error: '\b(?:timed? ?out|timeout\w*|deadline exceeded)\b', edit: '(?:time_?-?out|deadline)'}
+    permissions: {error: '\b(?:403|permission ?denied|access ?denied|forbidden|not authori[sz]ed|unauthori[sz]ed)\b', edit: '(?:role|grant|member|permission|policy|polic(?:y|ies)|iam)'}
+    credentials: {error: '\b(?:401|unauthenticated|invalid (?:token|credentials?|password|key)|authentication failed|expired)\b', edit: '(?:secret|credential|token|password|passwd|\bkey)'}
+    connections: {error: '\b(?:too many (?:connections|clients)|pool (?:exhausted|is full)|connection pool)\b', edit: '(?:connections?|pool)'}
+    storage: {error: '\b(?:no space left|disk (?:is )?full|disk quota)\b', edit: '(?:disk|volume|storage|retention|size)'}
+    addresses: {error: '\b(?:connection refused|unknown host|name resolution|no route to host|unreachable)\b', edit: '(?:host|port|url|endpoint|address|network|firewall|cidr)'}
+    clocks: {error: '\b(?:clock|time ?zone|ntp)\b', edit: '\b(?:clocks?|time ?zone|tz|utc|ntp)\b', summary: true}   # its summary is enough
+    request rates: {error: '\b(?:429|too many requests|rate ?limit\w*|throttl\w*|quota ?exceeded|slots?)\b', edit: '(?:concurren|parallel|rate|quota|slots?|batch|workers|threads)'}
   # without a diff, a change that says it touched only text is not taken as an edit of the step that it mentions
   text_only: '\b(?:comments?|readme|docs?|document\w*|typos?|rename a (?:local )?variable|log messages?|unit tests?|wording)\b'
   # words too common to tie a change to a log line
@@ -71,11 +82,17 @@ triage:
   min_domain_score: 3
   min_domain_margin: 1
   # an error in which another service gives up, and not our own code
+  # errors that name their own cause, although nobody changed anything
+  self_explaining:
+    left behind: '\b(?:lock\w*\b[^\n]{0,80}\b(?:held|timed? ?out|stale)|(?:held by|is held|stale lock|already (?:locked|running))|lock\w*timeout\w*|checkpoint\w*\b[^\n]{0,40}\b(?:corrupt\w*|missing|not found))'
+    expired: '\b(?:certificate|cert|credential\w*|token|key|secret|password|licen[cs]e|subscription)\b[^\n]{0,60}\bexpired\b|\bexpired\b[^\n]{0,40}\b(?:certificate|cert|credential\w*|token|key|secret|password|licen[cs]e|subscription)\b'
+    clock: '\bclock\b[^\n]{0,60}\b(?:skew\w*|drift\w*|ahead|behind|off|wrong)\b|\b(?:ahead of|behind)\b[^\n]{0,30}\bclock\b|\bclock (?:skew|drift)\b|\bntp\b[^\n]{0,40}\b(?:fail\w*|unsync\w*|lost)\b'
   service_failure: '\b(?:429|too many requests|rate[ -]?limit\w*|quota ?exceeded|50[0-4]|service unavailable|unavailable|backend ?error|internal (?:server )?error|bad gateway|gateway timeout|timed? ?out|outage)\b'
   announced_margin: 0.15     # how closely an approved amount must match the extra records
   planned_share_margin: 5    # points between the share that a plan names and the share that was removed
 
 outside:
+  min_warnings: 3          # a refusal that is only a warning counts if it repeats this often
   min_share: 0.8           # share of the lost records that must belong to one source
   min_growth: 3            # how many times more records of that source are lost than before
   total_margin: 0.1        # how closely the counts by source must add up to the loss
@@ -106,6 +123,7 @@ confidence:
   max_unexplained_pct_for_medium: 50
 
 fix:
+  model_edits: false         # a small model wrote useless or harmful edits, so only exact reversals become a diff
   max_edit_lines: 12         # a larger edit from the model is not minimal
   max_file_lines: 300
   max_unexplained_pct_after: 0.5

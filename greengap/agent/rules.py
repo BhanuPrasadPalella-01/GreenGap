@@ -68,7 +68,11 @@ def diagnose(cards, triage, config):
             {"component": cards.outside["component"], "change_id": None, "mechanism": text, "evidence": ids},
             [
                 {
-                    "from": {"service": "the failing service", "source": "the source"}[cards.outside["kind"]],
+                    "from": {
+                        "service": "the failing service",
+                        "source": "the source",
+                        "left behind": "the earlier run",
+                    }.get(cards.outside["kind"], text[:60]),
                     "to": effect,
                     "evidence": ids,
                 }

@@ -194,7 +194,8 @@ def _rates(runs, category):
 
 
 def _job_hop(job, current, earlier, bundle, config, rules):
-    healthy = [r for r in earlier if r.n_in and r.n_out is not None and not r.failed][-rules["baseline_runs"] :]
+    healthy_all = [r for r in earlier if r.n_in and r.n_out is not None and not r.failed]
+    healthy = healthy_all[-rules["baseline_runs"] :]
     enough = len(healthy) >= rules["min_baseline_runs"]
     files = code_about(bundle, job)
     reshapes = any(re.search(config["reshaping_words"], line, re.I) for f in files for line in f.lines)
@@ -271,6 +272,10 @@ def _job_hop(job, current, earlier, bundle, config, rules):
         centre, allowed = band(volumes, rules["mad_k"], rules["volume_tolerance"] * median(volumes))
         hop.baseline = {"runs": len(healthy), "median_in": centre, "median_out": median(r.n_out for r in healthy)}
         seen = [r.n_in for r, _ in results if r.n_in is not None]
+        pairs = _same_time_of_day([r for r, _ in results if r.n_in is not None], healthy_all)
+        if pairs:  # a quiet night is no baseline for a busy morning
+            seen, usual = [now for now, _ in pairs], [then for _, then in pairs]
+            centre, allowed = band(usual, 0, rules["volume_tolerance"] * median(usual))
         if seen:
             typical = median(seen)
             hop.volume = {
@@ -279,6 +284,20 @@ def _job_hop(job, current, earlier, bundle, config, rules):
                 "unusual": abs(typical - centre) > allowed,
             }
     return hop
+
+
+def _same_time_of_day(current, earlier):
+    """[(records now, records in the latest run at the same time of day)], or [] if most runs have no such partner."""
+    clock = lambda r: r.when.hour * 60 + r.when.minute
+    current, earlier = [r for r in current if r.when], [r for r in earlier if r.when]
+    if len({clock(r) // 30 for r in current}) < 3:
+        return []
+    pairs = []
+    for run in current:
+        same = [r for r in earlier if abs(clock(r) - clock(run)) <= 10]
+        if same:
+            pairs.append((run.n_in, max(same, key=lambda r: r.when).n_in))
+    return pairs if len(pairs) >= 0.7 * len(current) else []
 
 
 def _assess(run, healthy, files, reshapes, bundle, config, rules, hop):

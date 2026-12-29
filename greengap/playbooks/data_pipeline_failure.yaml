@@ -15,6 +15,7 @@ signals:
   observations:
     - missing_run
     - slow_run
+    - left_behind
 checklist:
   - Which job failed, stalled or did not start first, and which jobs only waited for it?
   - Did the same job succeed with the same code and config before?

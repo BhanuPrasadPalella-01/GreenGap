@@ -97,7 +97,9 @@ def investigate(cards, triage, llm, trace, config):
         diagnosis,
         confidence,
         config,
-        (lambda files, summary: run.draft_edit(files, summary, diagnosis)) if decided_by == "model" else None,
+        (lambda files, summary: run.draft_edit(files, summary, diagnosis))
+        if decided_by == "model" and config["fix"]["model_edits"]
+        else None,
     )
     trace.log("remediation", **remediation.model_dump())
     usage = {

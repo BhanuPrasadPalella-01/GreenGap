@@ -1,13 +1,16 @@
 import argparse
 import os
 import shlex
+import sqlite3
 import sys
+import time
 from pathlib import Path
 
 from . import decisions
 from .agent.llm import LLMError
 from .package.render import write_report
 from .package.schema import OPTIONS
+from . import live
 from .run import find_incidents, run_incident
 from .server import make_server
 
@@ -34,6 +37,12 @@ def main(argv=None):
     serve = commands.add_parser("serve", help="show the reports on this computer and record decisions")
     serve.add_argument("--out", default="out")
     serve.add_argument("--port", type=int, default=8080)
+    watch = commands.add_parser("watch", help="read a running platform, read-only, and investigate an abnormal signal")
+    watch.add_argument("database", help="the platform's SQLite database")
+    watch.add_argument("--every", type=int, default=5, metavar="SECONDS")
+    watch.add_argument("--once", action="store_true", help="look once and stop")
+    watch.add_argument("--provider", choices=["ollama", "gemini", "none"], default="none")
+    watch.add_argument("--out", default="out")
     decide = commands.add_parser("decide", help="record your decision on a package. Nothing is applied")
     decide.add_argument("incident_id")
     decide.add_argument("decision", choices=OPTIONS)
@@ -49,6 +58,8 @@ def main(argv=None):
     if args.command == "decide":
         return _decide(args)
     load_env()
+    if args.command == "watch":
+        return _watch(args, parser)
     failed = 0
     try:
         incidents = find_incidents(args.path)
@@ -69,21 +80,7 @@ def main(argv=None):
             if sys.flags.dev_mode:
                 raise
             continue
-        d, s = r["diagnosis"], r["summary"]
-        print(f"{r['incident_id']}: {STATUS[s['is_real_incident']]}, {s['failure_domain']}, {s['severity']}")
-        print(f"  {s['one_line']}")
-        print(
-            f"  confidence: {d['confidence']} ({d['status']}), decided by {r['run']['decided_by']}"
-            + (f" because {r['run']['note']}" if r["run"]["note"] else "")
-        )
-        fix = r["remediation"]
-        print(f"  fix ({fix['status']}): {fix['stop_the_leak']['change_summary']}")
-        print(
-            (
-                f"  {r['usage']['llm_calls']} model calls, {r['usage']['tool_calls']} tool calls, "
-                f"{r['usage']['wall_clock_s']} s, bundle unchanged: {r['readonly_proof']['unchanged']}"
-            )
-        )
+        _show(r)
     if failed < len(incidents):
         print(
             (
@@ -92,6 +89,49 @@ def main(argv=None):
             )
         )
     return 1 if failed else 0
+
+
+def _show(r):
+    d, s = r["diagnosis"], r["summary"]
+    print(f"{r['incident_id']}: {STATUS[s['is_real_incident']]}, {s['failure_domain']}, {s['severity']}")
+    print(f"  {s['one_line']}")
+    print(
+        f"  confidence: {d['confidence']} ({d['status']}), decided by {r['run']['decided_by']}"
+        + (f" because {r['run']['note']}" if r["run"]["note"] else "")
+    )
+    fix = r["remediation"]
+    print(f"  fix ({fix['status']}): {fix['stop_the_leak']['change_summary']}")
+    print(
+        (
+            f"  {r['usage']['llm_calls']} model calls, {r['usage']['tool_calls']} tool calls, "
+            f"{r['usage']['wall_clock_s']} s, bundle unchanged: {r['readonly_proof']['unchanged']}"
+        )
+    )
+
+
+def _watch(args, parser):
+    """Look at the platform until something abnormal shows, investigate it, and stop for a person to decide."""
+    try:
+        while True:
+            db = live.connect(args.database)
+            try:
+                signal = live.find_signal(db)
+                folder = live.export(db, signal, args.out) if signal else None
+            finally:
+                db.close()
+            if folder:
+                print(f"Abnormal signal: {signal['message']}. Read-only copy of the records: {folder}", flush=True)
+                _show(run_incident(folder, args.out, args.provider))
+                print("Nothing on the platform was changed. A person decides.")
+                return 0
+            print("Every job looks normal.", flush=True)
+            if args.once:
+                return 0
+            time.sleep(args.every)
+    except sqlite3.Error as error:
+        parser.error(f"cannot read {args.database}: {error}")
+    except KeyboardInterrupt:
+        return 0
 
 
 def _serve(args, parser):

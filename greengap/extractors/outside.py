@@ -6,9 +6,18 @@ from collections import defaultdict
 from .common import mentions, parse_ts
 from .counts import _line_counts
 
+EXPLAIN = {
+    "left behind": "{} waits for something that an earlier run left behind",
+    "expired": "Something that {} needs to sign in or connect has expired",
+    "clock": "A clock that {} relies on is wrong",
+}
 PAIR = r"\"?[A-Za-z][\w.\-]*\"?\s*[=:]\s*\d+\b"
 GROUP = re.compile(rf"{PAIR}(?:[,;\s]+{PAIR})+")
 COUNT = re.compile(r"\"?([A-Za-z][\w.\-]*)\"?\s*[=:]\s*(\d+)\b")
+FILE = re.compile(r"(?<![\w/])([A-Za-z]{2,12})[_\-.]\d[\w\-]*\.[a-z]{2,8}(?:\.gz)?\b")
+LOST = re.compile(
+    r"(?i)\b(\d+)\s+(?:\w+\s+)?(?:refused|rejected|dropped|skipped|discarded|too late|invalid|set aside|not ok)\b"
+)
 LABEL = re.compile(r"\"?([A-Za-z_]+)\"?\s*[=:]\s*\"?([A-Za-z][\w\-]*)")
 
 
@@ -36,6 +45,8 @@ def one_source(bundle, graph, hop, window, config):
             counts = [n for _, kind, n in _line_counts(line, config, known, file.path) if kind == category]
             if len(counts) == 1:
                 found += [(("label", field), [(value, counts[0])]) for field, value in LABEL.findall(line)]
+            if (name := FILE.search(line)) and (n := LOST.search(line)):  # one line for each file of a site or partner
+                found.append((("file", ""), [(name[1], int(n[1]))]))
             for key, pairs in found:
                 current = ts >= window[0]
                 table = tables[key]
@@ -53,7 +64,11 @@ def one_source(bundle, graph, hop, window, config):
         value, n = max(table["now"].items(), key=lambda x: x[1])
         now, before = (len(t) for t in table["times"])
         usual = table["before"][value] / before * now if before else 0
-        if n < rules["min_share"] * total or n < rules["min_growth"] * usual or not _is_source(bundle, hop, value):
+        if (
+            n < rules["min_share"] * total
+            or n < rules["min_growth"] * usual
+            or not (key[0] == "file" or _is_source(bundle, hop, value))
+        ):
             continue
         path, line = where[key, value]
         return {
@@ -86,7 +101,7 @@ def find_outside(cards, config):
     for i, e in enumerate(cards.errors):
         place, last = e["component"], cards.fault["onset_end"] or cards.fault["onset"]
         if (
-            not (e["new"] and e["level"] == "ERROR" and place)
+            not (e["new"] and place and (e["level"] == "ERROR" or e["count"] >= config["outside"]["min_warnings"]))
             or place != fault
             and (place not in graph.upstream(fault) or not e["first"] or not last or e["first"] > last)
             or not re.search(config["triage"]["service_failure"], e["sample"], re.I)
@@ -97,13 +112,28 @@ def find_outside(cards, config):
             c["fit"]["timing"] == "yes" and (not c["components"] or reach & {*c["components"]}) for c in open_changes
         ):
             continue
+        job = place if any(h.name == place for h in cards.ledger.hops) else fault
         return {
             "kind": "service",
-            "component": place,
+            "component": job,
             "ids": [cards.ids["error", i]],
-            "text": f"A service that {place} depends on is failing or refusing requests, and no recent change here "
+            "text": f"A service that {job} depends on is failing or refusing requests, and no recent change here "
             f"explains it: {e['sample'][:250]}",
         }
+    for i, e in enumerate(cards.errors):
+        if not (e["new"] and e["component"] == fault) or e["level"] != "ERROR" and not cards.fault["basis"] == "ledger":
+            continue
+        kind = next(
+            (k for k, p in config["triage"]["self_explaining"].items() if re.search(p, e["sample"], re.I)), None
+        )
+        # a change at the step just before the onset has to be ruled out by a person
+        if kind and not any(c["fit"]["location"] != "no" and c["fit"]["timing"] == "yes" for c in open_changes):
+            return {
+                "kind": kind,
+                "component": fault,
+                "ids": [cards.ids["error", i]],
+                "text": f"{EXPLAIN[kind].format(fault)}, and no recent change here explains it: {e['sample'][:250]}",
+            }
     if source := cards.one_source:
         if not any(mentions(c["text"], source["value"]) for c in open_changes):
             return {
