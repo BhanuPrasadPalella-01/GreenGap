@@ -420,3 +420,12 @@ def test_low_confidence_is_not_presented_as_fact(make, tmp_path):
     )
     result = run_incident(make.root, tmp_path / "o", "none")
     assert result["diagnosis"]["confidence"] == "Low" and " Cause: " not in result["summary"]["one_line"]
+
+
+def test_every_saved_package_still_opens():
+    """The README and the demo open runs that an older version wrote."""
+    saved = [p.parent for p in (Path(__file__).parent.parent / "out").glob("*/*/package.json")]
+    saved = [p for p in saved if p.parent.name != "live"]
+    assert len(saved) > 100
+    for folder in saved:
+        assert "NOT APPLIED" in render(folder.parent, folder, token="t")
