@@ -1,0 +1,4 @@
+# Keep every file byte for byte. A replay checks a hash of the incident files, and run.sh needs Unix line endings.
+* -text
+# GreenGap wrote these files, so they do not count as source code on GitHub.
+out/** linguist-generated

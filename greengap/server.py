@@ -34,7 +34,7 @@ def make_server(out="out", port=8080):
             if self.headers.get("Host") not in self._hosts():
                 return self._send(403, "text/plain", "wrong host")
             try:
-                action([p for p in urlsplit(self.path).path.split("/")])
+                action(urlsplit(self.path).path.split("/"))
             except decisions.DecisionError as error:
                 self._send(400, "text/html", f"<!DOCTYPE html><title>Not recorded</title><p>Nothing was recorded: {escape(str(error))}.</p><p><a href=\"/\">All incidents</a></p>")
 
@@ -57,7 +57,7 @@ def make_server(out="out", port=8080):
             if len(parts) != 4 or parts[1] != "incident" or parts[3] != "decision":
                 return self._send(404, "text/plain", "not found")
             size = self.headers.get("Content-Length", "")
-            if not size.isdigit() or int(size) > MAX_BODY:
+            if not size.isdecimal() or int(size) > MAX_BODY:
                 return self._send(413, "text/plain", "the request is too large")
             form = {k: v[0] for k, v in parse_qs(self.rfile.read(int(size)).decode("utf-8", "replace")).items()}
             origin = self.headers.get("Origin")

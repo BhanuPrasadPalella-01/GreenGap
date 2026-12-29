@@ -1,5 +1,13 @@
 # Changelog
 
+## Repository clean-up (29 Dec 2026)
+
+- `.gitattributes` keeps every file unchanged on checkout. Before, Git for Windows could change the line endings, which broke `run.sh` and made every replay fail with "a different version of this incident".
+- The report server answers a request with a malformed `Content-Length` with status 413. Before, it dropped the connection.
+- The README now has the problem, how it works, the settings and the next steps. `PLAN.md` became `docs/DECISIONS.md`, without the finished schedule and questions.
+- The fourth Level 1 sample moved from `misleading_change/` to the other three in `greengap_round1/incidents/`.
+- The diagnosis did not change.
+
 ## Easier reports and one command to run them (28 Dec 2026)
 
 The list of incidents now explains itself, suggests four incidents to open first, and groups the rest by result. Each report has a menu, numbered steps from the record counts to the decision, and a link to the next incident without a decision. The pages still have no JavaScript. `./run.sh demo` investigates the practice incidents and shows the reports. `run.sh` now uses Python when it is installed, and Docker only when it is not, because the Docker image is untested. The diagnosis did not change.

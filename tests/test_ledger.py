@@ -4,7 +4,6 @@ import time
 import pytest
 
 from greengap.bundle.loader import load
-from greengap.config import settings
 from greengap.extractors.cards import build_cards
 
 LEVEL1 = pathlib.Path(__file__).parent / "fixtures" / "level1"
@@ -128,7 +127,7 @@ def test_first_divergent_hop_is_the_most_upstream_one(make):
     assert make(runs)[0].ledger.first_divergent == "clean"
 
 
-# --- gaps in the build prompt that PLAN.md section 5 fills
+# --- cases that need more than in - logged loss - out, see docs/DECISIONS.md
 
 def test_aggregation_is_compared_with_its_own_ratio(make):
     before = [make.run("rollup", h, 1000, 100) for h in range(10, 20)]

@@ -38,7 +38,7 @@ SEP = r"(\\?[\"']?\s*(?:=>|:=|[=:])\s*)"
 QUOTED = r"\\?\"((?:[^\"\\\n]|\\[^\"])*)\\?\"|'([^'\n]*)'"
 # no word boundary in front: dbPassword, DB_PASSWORD and x-api-key count too
 SECRET_FIELD = re.compile(rf"(?i)({SECRET_WORD}){SEP}(?:{QUOTED}|([^\s,;&\"'<>)}}\]]+))")
-PHRASE_FIELD = re.compile(rf"(?i)\b(?:password|passphrase|passwd)\s*:[ \t]+(?![\"'<])([^\n=:,;\"']+)$", re.M)
+PHRASE_FIELD = re.compile(r"(?i)\b(?:password|passphrase|passwd)\s*:[ \t]+(?![\"'<])([^\n=:,;\"']+)$", re.M)
 NAME_FIELD = re.compile(rf"(?i:(?<![A-Za-z])(?:{NAME_WORD}){SEP})(?:{QUOTED}|([A-Za-z][\w.'\-]*(?: [A-Z][\w.'\-]*){{0,3}}))")
 ADDRESS_FIELD = re.compile(rf"(?i:(?<![A-Za-z])(?:{ADDRESS_WORD}){SEP})(?:{QUOTED}|([^\n;|]+))")
 PHONE_FIELD = re.compile(rf"(?i:(?<![A-Za-z])(?:{PHONE_WORD})\\?[\"']?\s*(?:[=:]|\bis\b|\s)\s*\\?[\"']?)(\+?\(?\d[\d\s().\-]{{5,17}}\d)")

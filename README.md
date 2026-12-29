@@ -4,6 +4,21 @@ GreenGap investigates incidents in data platforms. It reads an incident folder, 
 
 Built for Level 2 of the IITM FedEx SMART Center Hackathon.
 
+![A GreenGap report: record counts, recent changes, impact, proposed fix and the decision buttons](docs/report.png)
+
+## The problem
+
+A data pipeline can report SUCCESS on every job while records go missing. In the practice incident above, 39,281 shipment scans entered one job and 27,262 came out. No job failed. Someone then has to search logs, configuration and recent changes by hand to find out why.
+
+## What GreenGap does
+
+- Counts the records in and out of every job, and finds the first one where the numbers stop adding up.
+- Tests every recent change on place, time and size, so that a harmless change is not blamed for being recent.
+- Lets a language model investigate with read-only tools, or works without a model.
+- Checks each claim in code. A claim without real evidence is removed, and a weak answer goes back to the model.
+- Sets the confidence with fixed rules, and names no cause when the evidence is not enough.
+- Drafts a fix and a recovery plan, marked NOT APPLIED, and records what a person decides.
+
 ## Quick start
 
 You need Python 3.11 or newer. You do not need an API key or a language model.
@@ -17,6 +32,33 @@ cd GreenGap
 This investigates the 30 practice incidents in a few seconds. Then open http://127.0.0.1:8080/ in a browser. The page suggests which incidents to open first.
 
 [docs/RUNNING.md](docs/RUNNING.md) has the steps for Windows, what to look at in a report, and what to do if something goes wrong. This was tested from a fresh clone on macOS. Windows is untested. The Docker image, which is used only when Python is missing, has not been built or tested.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Incident folder] --> B[Load, mask, hash]
+  B --> C[Count records, test changes]
+  C --> D[Model or rules investigate]
+  D --> E{Checks in code}
+  E -- not accepted --> D
+  E -- accepted --> F[Confidence, draft fix]
+  F --> G[Report and trace]
+  G --> H((A person decides))
+```
+
+It is plain Python 3.11 without an agent framework. It uses pydantic to validate data, PyYAML for settings and playbooks, httpx to call the model, and Jinja2 for the reports. The default model is `qwen2.5:7b` in Ollama. The tests use pytest. [docs/DESIGN.md](docs/DESIGN.md) explains each part.
+
+| Folder | Contents |
+|---|---|
+| `greengap/` | The engine, with its playbooks, prompts and report templates |
+| `tests/` | Automated tests |
+| `incidents/` | 30 generated practice incidents |
+| `eval/` | The scorer and the results |
+| `out/` | Packages and traces from all scored runs. See one set with `./run.sh serve --out out/practice` |
+| `scripts/` | The incident generator and the usage report |
+| `docs/` | Running, design, decisions, security, and how to add a failure class |
+| `greengap_round1/` | The Level 1 submission |
 
 ## Where to find each deliverable
 
@@ -46,6 +88,13 @@ An incident takes about 2.5 minutes on an Apple M4 with 16 GB. If GreenGap canno
 | No model | `--provider none` | Measured below |
 | Replay of a recorded run | `--replay out/practice/<ID>/trace.jsonl`, Python only | Tested |
 | Gemini | `--provider gemini`, with `GEMINI_API_KEY` in `.env` | Code only. Never run with a real key |
+
+No setting is required. These two are optional, in the environment or in `.env` (copy `.env.example`):
+
+| Variable | Use |
+|---|---|
+| `GEMINI_API_KEY` | Needed only for `--provider gemini` |
+| `OLLAMA_URL` | Address of Ollama, if it is not `http://localhost:11434/api/chat` |
 
 ## Run it on your own incident
 
@@ -104,17 +153,30 @@ Read these figures with care:
 - The reviewer's name is typed and not verified. There is no login.
 - Nobody has tested the drafted fixes by running them.
 
+## Next steps
+
+None of this is built yet:
+
+- Run the held-out set, written by someone who did not work on the engine.
+- Test the Docker image and Windows.
+- Diagnose clock errors.
+- Read from live platforms such as BigQuery and Airflow, with read-only access.
+- Try drafted fixes on a copy of the data before a person sees them.
+
 ## More
 
-- [docs/DESIGN.md](docs/DESIGN.md): how it works and why
+- [docs/DECISIONS.md](docs/DECISIONS.md): the choices we made and why
 - [docs/ADDING_A_CLASS.md](docs/ADDING_A_CLASS.md): add a failure class with one YAML file
 - [USAGE_DECLARATION.md](USAGE_DECLARATION.md): models, tokens, time and AI tools used
 - [eval/README.md](eval/README.md): how to repeat the evaluation
-- [CHANGELOG.md](CHANGELOG.md) and [PLAN.md](PLAN.md): what changed and which choices we made
-- `out/`: packages and traces from all scored runs. See one set with `./run.sh serve --out out/practice`
+- [CHANGELOG.md](CHANGELOG.md): what changed
 
 Run the tests with `.venv/bin/pip install -e ".[dev]"` and then `.venv/bin/python -m pytest`.
 
-`greengap_round1/` and `misleading_change/` hold the Level 1 submission, which was developed in [Abhiram-ch7/Green-Gap_AI-](https://github.com/Abhiram-ch7/Green-Gap_AI-). The Level 1 documents said that code forces the agent to read every file, but the submitted `agent.py` has no such check. Level 2 does check that every type of evidence was read.
+The Level 1 submission was developed in [Abhiram-ch7/Green-Gap_AI-](https://github.com/Abhiram-ch7/Green-Gap_AI-). Its documents said that code forces the agent to read every file, but the submitted `agent.py` has no such check. Level 2 does check that every type of evidence was read.
+
+## Team
+
+Chunduru Venkata Abhiram, Bhanu Prasad Palella and Gullanki Bhagya Lakshmi.
 
 MIT licence.

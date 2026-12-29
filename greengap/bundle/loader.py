@@ -96,7 +96,7 @@ def load(folder):
         elif value is not None:
             gaps.append(f"manifest field {key!r} is not an object and was ignored")
     bundle.incident_id = safe_id(manifest.get("incident_id") or masker.mask(root.resolve().name))
-    present = {s for s in sections.values()}
+    present = set(sections.values())
     gaps.extend(f"no {name} provided" for name in EXPECTED if name not in present)
     if not bundle.signal:
         gaps.append("no signal provided")

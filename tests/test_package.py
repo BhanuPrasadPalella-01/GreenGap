@@ -1,3 +1,4 @@
+import http.client
 import json
 import re
 import threading
@@ -229,6 +230,13 @@ def test_menu_links_reach_a_section(site, out):
                                                    ({"package": ""}, {}, 400), ({"by": ""}, {}, 400), ({"decision": ""}, {}, 400), ({"comment": "x" * 30000}, {}, 413)])
 def test_forged_or_incomplete_posts_record_nothing(site, out, fields, headers, status):
     assert site.post(POST, data=form(site, **fields), headers=headers).status_code == status and not (out / "decisions").exists()
+
+
+def test_a_length_that_is_not_a_number_gets_an_answer(site):
+    connection = http.client.HTTPConnection("127.0.0.1", site.base_url.port, timeout=5)
+    connection.request("POST", POST, headers={"Content-Length": "\u00b2"})      # str.isdigit accepts this, int() does not
+    assert connection.getresponse().status == 413
+    connection.close()
 
 
 @pytest.mark.parametrize("path", ["/incident/..%2f..%2fx/", "/incident/decisions/", "/incident/misleading_change/..%2f", "/incident/misleading_change/secret.txt", "/x", "/incident/%2e%2e/package.json"])

@@ -11,7 +11,7 @@ MAX_LINES, MAX_HITS, MAX_POINTS = 60, 15, 40
 class Toolkit:
     def __init__(self, cards):
         self.cards, self.bundle, self.store = cards, cards.bundle, cards.store
-        self.required = [k for k in self.store.kinds()]      # card types that exist before the agent starts
+        self.required = self.store.kinds()      # card types that exist before the agent starts
         self.opened = set()
 
     def functions(self):

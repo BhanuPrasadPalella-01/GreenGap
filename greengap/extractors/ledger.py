@@ -284,7 +284,7 @@ def _assess(run, healthy, files, reshapes, bundle, config, rules, hop):
             if abs(unexplained) <= max(allowed, rules["ratio_tolerance"] * centre) * run.n_in:
                 unexplained = 0
             hop.notes.append(f"this job usually writes {centre:.3f} rows per input row, so its gap is an estimate from that ratio")
-    elif reshapes or len(run.inputs) > 1 or len([d for d in run.outputs]) > 1:
+    elif reshapes or len(run.inputs) > 1 or len(run.outputs) > 1:
         result["statuses"] = ["logged_loss"] if result["anomalous"] else ["not_applicable"]
         hop.notes.append("this job joins, aggregates or fans out, and there is no baseline, so in and out cannot be compared")
         return result

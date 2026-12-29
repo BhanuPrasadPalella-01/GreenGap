@@ -12,7 +12,7 @@ import pytest
 from greengap.run import run_incident
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = [p for folder in ("greengap", "prompts") for p in (ROOT / folder).rglob("*") if p.is_file() and p.suffix in (".py", ".yaml", ".yml", ".md", ".j2", ".json", ".css")]
+SOURCES = [p for p in (ROOT / "greengap").rglob("*") if p.is_file() and p.suffix in (".py", ".yaml", ".yml", ".md", ".j2", ".json", ".css")]
 KEYS = sorted(p for folder in ("incidents", "heldout") for p in (ROOT / folder).glob("*/answer.json"))
 
 

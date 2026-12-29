@@ -1,4 +1,4 @@
-"""GreenGap's own format, described in section 4 of the build prompt."""
+"""GreenGap's own format: manifest.json plus one file or folder for each kind of record."""
 from . import generic
 
 NAME = "greengap"
