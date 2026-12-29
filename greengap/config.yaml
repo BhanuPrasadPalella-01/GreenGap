@@ -118,7 +118,7 @@ llm:
   temperature: 0
   max_output_tokens: 1500    # a full answer takes about 700. The cap stops a small model that starts to ramble.
   max_calls_per_turn: 12
-  request_timeout_s: 240
+  request_timeout_s: 300     # a warm laptop needed 223 s for one reply; max_seconds still limits the whole run
   max_attempts: 3
   max_wait_s: 45
   providers:
