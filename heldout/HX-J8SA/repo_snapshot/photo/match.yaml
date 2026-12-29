@@ -1,0 +1,5 @@
+job: photo_parcel_match
+reads: [photo_labels, parcel_reference]
+writes: photo_matched
+min_score: ${MATCH_MIN_SCORE}   # value lives in the parameter store
+keep_unmatched: false

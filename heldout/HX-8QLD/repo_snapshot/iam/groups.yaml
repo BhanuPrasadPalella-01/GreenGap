@@ -1,0 +1,12 @@
+# Google groups used by the data platform. Applied by the access pipeline on merge.
+groups:
+  - name: dw-stage-readers
+    members:
+      - ana.prieto@parcelhaus.example
+      - lars.holm@parcelhaus.example
+      - svc-cubic-report@ph-data.iam.example
+  - name: dw-stage-writers
+    grants:
+      - {bucket: ph-dw-stage, role: roles/storage.objectAdmin}
+    members:
+      - svc-returns-writer@ph-data.iam.example

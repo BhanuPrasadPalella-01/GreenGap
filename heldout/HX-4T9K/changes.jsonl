@@ -1,0 +1,4 @@
+{"id": "4be71d0", "ts": "2026-03-11T10:14:00Z", "type": "commit", "author": "Ines Falk", "component": "billables_extract", "files": [], "summary": "Log the watermark at start of extract"}
+{"id": "c08aa57", "ts": "2026-03-16T13:27:09Z", "type": "commit", "author": "Marek Dvorsky", "component": "tariff_rating", "files": ["models/billing/tariff_rating.sql"], "summary": "rating model: tidy up join, style guide pass", "diff_path": "repo_snapshot/changes/c08aa57.diff"}
+{"id": "e91f3b2", "ts": "2026-03-16T19:48:31Z", "type": "commit", "author": "Ines Falk", "component": "vat_apply", "files": ["billing/vat_apply.py"], "summary": "Add Liechtenstein VAT rate", "diff_path": "repo_snapshot/changes/e91f3b2.diff"}
+{"id": "77d0c4e", "ts": "2026-03-16T20:30:00Z", "type": "infra", "author": "Oke Brandt", "component": "revenue_rollup", "files": [], "summary": "Renew TLS certificate on the BI gateway"}

@@ -1,0 +1,40 @@
+{
+  "edges": [
+    [
+      "depot_pod_uploads",
+      "pod_archive_loader"
+    ],
+    [
+      "pod_archive_loader",
+      "pod_docs"
+    ],
+    [
+      "pod_docs",
+      "pod_hash_dedupe"
+    ],
+    [
+      "pod_hash_dedupe",
+      "pod_docs_unique"
+    ],
+    [
+      "pod_docs_unique",
+      "pod_index_build"
+    ],
+    [
+      "pod_index_build",
+      "pod_index"
+    ],
+    [
+      "pod_index",
+      "pod_search_sync"
+    ],
+    [
+      "pod_search_sync",
+      "pod_search"
+    ],
+    [
+      "pod_search",
+      "claims_portal"
+    ]
+  ]
+}

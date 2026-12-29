@@ -1,0 +1,14 @@
+--- a/locker-core/src/main/java/lockers/EventKey.java
++++ b/locker-core/src/main/java/lockers/EventKey.java
+@@ -1,9 +1,9 @@
+ package lockers;
+ 
+ /** Identity of a locker event inside the dedupe store (TTL 30 minutes). */
+-public record EventKey(String lockerId, int compartment, EventKind kind, long eventMillis) {
++public record EventKey(String lockerId, EventKind kind) {
+ 
+     public static EventKey of(LockerEvent e) {
+-        return new EventKey(e.lockerId(), e.compartment(), e.kind(), e.eventMillis());
++        return new EventKey(e.lockerId(), e.kind());
+     }
+ }

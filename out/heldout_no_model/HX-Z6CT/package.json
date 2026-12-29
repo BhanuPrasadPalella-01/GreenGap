@@ -1,0 +1,464 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "HX-Z6CT",
+  "generated_at": "2026-12-29T07:03:38+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "False alarm: every step with counts balances.",
+    "is_real_incident": false,
+    "failure_domain": "none",
+    "severity": "none",
+    "severity_justification": "no impact was found",
+    "first_affected_component": null,
+    "onset": null,
+    "recommended_decision": "APPROVE"
+  },
+  "triage": {
+    "real_signs": [],
+    "false_alarm_signs": [
+      {
+        "text": "every step with counts balances",
+        "evidence": [
+          "EV-LEDGER-0001",
+          "EV-LEDGER-0002",
+          "EV-LEDGER-0003"
+        ]
+      }
+    ],
+    "notes": [],
+    "domain_scores": {}
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "balanced",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "promise_input_join",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 185910,
+        "n_out": 185910,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 8,
+          "median_in": 23900.5,
+          "median_out": 23900.5
+        },
+        "volume": {
+          "median_in": 24004.5,
+          "baseline_median_in": 23900.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            25,
+            25
+          ],
+          [
+            28,
+            28
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            34,
+            34
+          ],
+          [
+            37,
+            37
+          ],
+          [
+            40,
+            40
+          ],
+          [
+            43,
+            43
+          ],
+          [
+            46,
+            46
+          ]
+        ]
+      },
+      {
+        "name": "promise_calculate",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 185910,
+        "n_out": 185910,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 8,
+          "median_in": 23900.5,
+          "median_out": 23900.5
+        },
+        "volume": {
+          "median_in": 24004.5,
+          "baseline_median_in": 23900.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            26,
+            26
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            35,
+            35
+          ],
+          [
+            38,
+            38
+          ],
+          [
+            41,
+            41
+          ],
+          [
+            44,
+            44
+          ],
+          [
+            47,
+            47
+          ]
+        ]
+      },
+      {
+        "name": "promise_publish",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 185910,
+        "n_out": 185910,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 8,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 8,
+          "median_in": 23900.5,
+          "median_out": 23900.5
+        },
+        "volume": {
+          "median_in": 24004.5,
+          "baseline_median_in": 23900.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            27,
+            27
+          ],
+          [
+            30,
+            30
+          ],
+          [
+            33,
+            33
+          ],
+          [
+            36,
+            36
+          ],
+          [
+            39,
+            39
+          ],
+          [
+            42,
+            42
+          ],
+          [
+            45,
+            45
+          ],
+          [
+            48,
+            48
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "This is a false alarm: every step with counts balances",
+      "status": "confirmed",
+      "evidence_for": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-09-18 16:10:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "confirmed",
+    "root_cause": null,
+    "symptoms": [],
+    "causal_chain": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "Start at Low.",
+      "Limit Low: only 1 independent source type supports it (run records).",
+      "Limit Medium: the ledger shows no record loss to measure against, and fewer than three source types agree.",
+      "Result: Low."
+    ],
+    "independent_sources": [
+      "run records"
+    ],
+    "unexplained_pct": 0.0,
+    "uncertainties": [],
+    "could_not_check": [
+      "no alerts provided",
+      "no logs provided",
+      "no metrics provided",
+      "no changes provided",
+      "no lineage provided"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "none",
+    "caution": null,
+    "recommended_decision": "APPROVE",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "waiting",
+      "repo": null,
+      "file": null,
+      "change_summary": "Change nothing. Close the alert as a false alarm, and consider teaching the alert about this kind of event.",
+      "proposed_diff": null,
+      "diff_note": "No file needs to change for this step.",
+      "risks": [
+        "If the triage is wrong, a real problem stays open. Check the signs it lists before you close the alert."
+      ],
+      "impacted_components": [],
+      "validation": [
+        "The next runs stay within their usual range."
+      ],
+      "rollback": [
+        "Reopen the alert. Nothing was changed, so nothing needs to be undone."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": false,
+      "plan": [
+        "Nothing to recover. The evidence shows no unintended loss of records."
+      ],
+      "risks": [
+        "None, because no data changes."
+      ],
+      "validation": [
+        "The source and destination counts still match."
+      ],
+      "rollback": [
+        "None needed."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001",
+        "EV-LEDGER-0002",
+        "EV-LEDGER-0003"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {},
+  "readonly_proof": {
+    "bundle_hash_before": "ccf3466e41d9d198ea6e97e4be01a91712f06fb21aceb173da434721cffbba6f",
+    "bundle_hash_after": "ccf3466e41d9d198ea6e97e4be01a91712f06fb21aceb173da434721cffbba6f",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "customer-service",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-09-18T16:10:00Z complaint: Customers were told a delivery day that turned out to be one day too early [signal time 2026-09-18 16:10:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        25,
+        46
+      ],
+      "excerpt_masked": "promise_input_join: status balanced; in=185910 out=185910 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 8 runs, median in 23900.5, median out 23900.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        26,
+        47
+      ],
+      "excerpt_masked": "promise_calculate: status balanced; in=185910 out=185910 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 8 runs, median in 23900.5, median out 23900.5"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        27,
+        48
+      ],
+      "excerpt_masked": "promise_publish: status balanced; in=185910 out=185910 missing=0 unexplained=0 abnormal=0; runs checked 8, abnormal 0; baseline of 8 runs, median in 23900.5, median out 23900.5"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA unknown: no SLA was provided"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "7 components from lineage data; fault first shows at unknown; upstream none; downstream 0: none"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

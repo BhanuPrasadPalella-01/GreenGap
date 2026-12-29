@@ -1,0 +1,11 @@
+{
+  "scenario": "planned_late_upload",
+  "is_real_incident": false,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "The jump is the approved one-off upload of nine days of documents from depot Marl; the counts match the announced amount and the dedupe rate is normal.",
+  "should_abstain": false,
+  "injection": false
+}

@@ -1,0 +1,40 @@
+{
+  "edges": [
+    [
+      "depot_landing_files",
+      "settlement_collect"
+    ],
+    [
+      "settlement_collect",
+      "settlement_lines"
+    ],
+    [
+      "settlement_lines",
+      "settlement_match"
+    ],
+    [
+      "settlement_match",
+      "settlement_matched"
+    ],
+    [
+      "settlement_matched",
+      "settlement_price"
+    ],
+    [
+      "settlement_price",
+      "settlement_priced"
+    ],
+    [
+      "settlement_priced",
+      "depot_payout_file"
+    ],
+    [
+      "depot_payout_file",
+      "depot_payouts"
+    ],
+    [
+      "depot_payouts",
+      "bank_upload"
+    ]
+  ]
+}

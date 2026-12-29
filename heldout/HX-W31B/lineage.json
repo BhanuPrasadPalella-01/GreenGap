@@ -1,0 +1,40 @@
+{
+  "edges": [
+    [
+      "partner_manifests",
+      "carrier_pull"
+    ],
+    [
+      "carrier_pull",
+      "manifests_raw"
+    ],
+    [
+      "manifests_raw",
+      "manifest_parse"
+    ],
+    [
+      "manifest_parse",
+      "manifests_parsed"
+    ],
+    [
+      "manifests_parsed",
+      "manifest_normalise"
+    ],
+    [
+      "manifest_normalise",
+      "manifests_clean"
+    ],
+    [
+      "manifests_clean",
+      "linehaul_board_sync"
+    ],
+    [
+      "linehaul_board_sync",
+      "linehaul_board"
+    ],
+    [
+      "linehaul_board",
+      "dock_planner_screen"
+    ]
+  ]
+}

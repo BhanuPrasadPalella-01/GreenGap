@@ -5,7 +5,6 @@ __pycache__/
 .venv/
 .env
 organiser/
-heldout/
 .DS_Store
 out/*
 !out/practice/
@@ -13,5 +12,7 @@ out/*
 !out/hidden_cause/
 !out/repeat/
 !out/no_model/
+!out/heldout/
+!out/heldout_no_model/
 !out/first_live/
 !out/interrupted/

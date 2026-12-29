@@ -1,5 +1,9 @@
 # Changelog
 
+## First held-out score (29 Dec 2026)
+
+12 incidents written by a separate Claude helper that was not shown the engine. Live model: 3 right, 6 stopped without a cause, 3 wrong. Rules only: 3 right, 8 stopped, 1 wrong. The engine did not change. The tables and reasons are in `eval/heldout.md`.
+
 ## Repository clean-up (29 Dec 2026)
 
 - `.gitattributes` keeps every file unchanged on checkout. Before, Git for Windows could change the line endings, which broke `run.sh` and made every replay fail with "a different version of this incident".

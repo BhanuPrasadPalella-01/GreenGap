@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: pricing
+    tables:
+      - name: tariff_book
+        description: One row per service, lane and validity period. Loaded by Pricing when a new price list is agreed.
+        columns:
+          - name: tariff_id
+          - name: service_code
+          - name: lane
+          - name: valid_from
+          - name: valid_to
+          - name: base_fee
+          - name: fee_per_kg

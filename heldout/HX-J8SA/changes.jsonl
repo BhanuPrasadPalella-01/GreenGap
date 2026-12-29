@@ -1,0 +1,4 @@
+{"id": "8ab03e6", "ts": "2026-08-17T07:55:00Z", "type": "commit", "author": "Selin Arslan", "component": "photo_quality_stats", "files": [], "summary": "Round blur score to three digits"}
+{"id": "PRM-441", "ts": "2026-08-18T13:42:00Z", "type": "config", "author": "Jonas Weidt", "component": "photo_parcel_match", "files": [], "summary": "Update match parameters after review with claims team"}
+{"id": "APP-6.2", "ts": "2026-08-18T13:45:00Z", "type": "event", "author": "driver-app-team", "component": "driver_photo_uploads", "files": [], "summary": "Driver app 6.2 released to all drivers, includes new camera screen"}
+{"id": "DB-1093", "ts": "2026-08-18T13:51:00Z", "type": "infra", "author": "Rosa Conti", "component": "parcel_reference", "files": [], "summary": "parcel_reference reads now served from the new replica"}

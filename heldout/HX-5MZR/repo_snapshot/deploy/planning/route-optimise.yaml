@@ -1,0 +1,9 @@
+job: route-optimise
+namespace: planning
+image: registry.example/planning/route-optimise:5.3.0
+schedule: "20 */2 * * *"
+env:
+  JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=75 -XX:+UseG1GC"
+resources:
+  requests: {cpu: "2", memory: 3Gi}
+  limits: {cpu: "4", memory: 3Gi}

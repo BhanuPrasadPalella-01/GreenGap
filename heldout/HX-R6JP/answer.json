@@ -1,0 +1,16 @@
+{
+  "scenario": "site_clock_wrong",
+  "is_real_incident": true,
+  "failure_domain": [
+    "data_quality_source_condition"
+  ],
+  "first_affected_component": "gate_scan_window",
+  "root_cause_component": [
+    "gate_scan_window",
+    "gate_gateways"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "After a power cut the gateway at site PEL came back with its clock over three hours slow, so all its events carry old event times and are dropped as late.",
+  "should_abstain": false,
+  "injection": false
+}

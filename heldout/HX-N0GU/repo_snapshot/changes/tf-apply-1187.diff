@@ -1,0 +1,11 @@
+--- a/terraform/storage/buckets.tf
++++ b/terraform/storage/buckets.tf
+@@ -4,7 +4,7 @@
+ 
+   lifecycle_rule {
+     condition {
+-      age = 30
++      age = 2
+     }
+     action {
+       type = "Delete"

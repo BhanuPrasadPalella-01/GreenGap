@@ -1,0 +1,8 @@
+[dim_parquet_write]
+run_as = "svc-dims@ph-data.iam.example"
+target = "gs://ph-dw-stage/dims/"
+row_group_size = 50000
+
+[dim_outlier_drop]
+max_side_cm = 240
+max_weight_kg = 70

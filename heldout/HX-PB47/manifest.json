@@ -1,0 +1,22 @@
+{
+  "incident_id": "HX-PB47",
+  "signal": {
+    "type": "volume",
+    "source": "hourly_volume_low",
+    "message": "parcel_status rows at 22% of the same weekday last week",
+    "ts": "2026-10-26T06:20:00Z"
+  },
+  "window": {
+    "start": "2026-10-26T03:00:00Z",
+    "end": "2026-10-26T11:20:00Z"
+  },
+  "business": {
+    "unit": "sorter_events",
+    "sla": {
+      "completeness_pct": 99
+    },
+    "criticality": {
+      "parcel_status": "high"
+    }
+  }
+}

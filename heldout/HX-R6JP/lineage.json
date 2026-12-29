@@ -1,0 +1,32 @@
+{
+  "edges": [
+    [
+      "gate_gateways",
+      "gate_scan_ingest"
+    ],
+    [
+      "gate_scan_ingest",
+      "gate_scans"
+    ],
+    [
+      "gate_scans",
+      "gate_scan_window"
+    ],
+    [
+      "gate_scan_window",
+      "gate_windows"
+    ],
+    [
+      "gate_windows",
+      "dock_dwell_report"
+    ],
+    [
+      "dock_dwell_report",
+      "dock_dwell"
+    ],
+    [
+      "dock_dwell",
+      "yard_wallboard"
+    ]
+  ]
+}

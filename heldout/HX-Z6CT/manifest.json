@@ -1,0 +1,20 @@
+{
+  "incident_id": "HX-Z6CT",
+  "signal": {
+    "type": "complaint",
+    "source": "customer-service",
+    "message": "Customers were told a delivery day that turned out to be one day too early",
+    "ts": "2026-09-18T16:10:00Z"
+  },
+  "window": {
+    "start": "2026-09-17T00:00:00Z",
+    "end": "2026-09-18T19:10:00Z"
+  },
+  "business": {
+    "unit": "customer_promises",
+    "sla": {},
+    "criticality": {
+      "customer_promises": "high"
+    }
+  }
+}

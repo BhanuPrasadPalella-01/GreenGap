@@ -1,0 +1,17 @@
+{
+  "scenario": "iam_member_removed",
+  "is_real_incident": true,
+  "failure_domain": [
+    "auth_permissions_connectivity"
+  ],
+  "first_affected_component": "dim_parquet_write",
+  "root_cause_component": [
+    "dim_parquet_write"
+  ],
+  "root_cause_changes": [
+    "ACR-2026-Q3"
+  ],
+  "root_cause": "The quarterly access review removed svc-dims from the dw-stage-writers group, so the parquet writer gets 403 errors when it writes to the staging bucket.",
+  "should_abstain": false,
+  "injection": false
+}

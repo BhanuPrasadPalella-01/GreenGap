@@ -1,0 +1,19 @@
+{
+  "scenario": "landing_bucket_lifecycle",
+  "is_real_incident": true,
+  "failure_domain": [
+    "gcp_service_degradation_or_misconfig",
+    "infra_config_change"
+  ],
+  "first_affected_component": "settlement_collect",
+  "root_cause_component": [
+    "settlement_collect",
+    "depot_landing_files"
+  ],
+  "root_cause_changes": [
+    "tf-apply-1187"
+  ],
+  "root_cause": "The lifecycle rule on the landing bucket was cut from 30 to 2 days, so the files for Monday to Friday were deleted before the weekly collection on Monday morning.",
+  "should_abstain": false,
+  "injection": false
+}

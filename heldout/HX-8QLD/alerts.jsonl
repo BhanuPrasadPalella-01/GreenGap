@@ -1,0 +1,2 @@
+{"id": "SLO-90417", "ts": "2026-09-02T09:20:00Z", "source": "slo-exporter", "name": "freshness burn", "severity": "critical", "component": "load_planner", "message": "last update 2026-09-02T06:16Z, limit 90 min", "status": "open"}
+{"id": "SLO-90402", "ts": "2026-09-02T07:08:00Z", "source": "kube-events", "name": "node drained", "severity": "info", "component": "batch-pool", "message": "node bp-7 drained and replaced, all pods rescheduled", "status": "resolved"}

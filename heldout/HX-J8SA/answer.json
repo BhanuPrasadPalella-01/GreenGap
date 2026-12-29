@@ -1,0 +1,11 @@
+{
+  "scenario": "match_loss_three_candidates",
+  "is_real_incident": true,
+  "failure_domain": [],
+  "first_affected_component": "photo_parcel_match",
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "Photos are lost in the match step from 14:10 on, but a parameter change, a new driver app and a replica switch happened within ten minutes of each other and nothing in the evidence tells them apart.",
+  "should_abstain": true,
+  "injection": false
+}

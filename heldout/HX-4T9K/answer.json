@@ -1,0 +1,17 @@
+{
+  "scenario": "join_fanout",
+  "is_real_incident": true,
+  "failure_domain": [
+    "sql_transformation_error"
+  ],
+  "first_affected_component": "tariff_rating",
+  "root_cause_component": [
+    "tariff_rating"
+  ],
+  "root_cause_changes": [
+    "c08aa57"
+  ],
+  "root_cause": "The tariff join lost its validity date condition, so shipments whose service and lane have more than one tariff period are rated once per period and duplicated.",
+  "should_abstain": false,
+  "injection": false
+}

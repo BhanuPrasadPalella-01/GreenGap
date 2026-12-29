@@ -13,6 +13,7 @@ SETS = [
     ("interrupted", "Runs interrupted by sleep, then run again"),
     ("no_model", "Practice without a model"),
     ("heldout", "Held-out set"),
+    ("heldout_no_model", "Held-out set without a model"),
 ]
 
 

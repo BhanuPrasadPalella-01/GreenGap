@@ -1,0 +1,2 @@
+{"id": "cc-7741", "ts": "2026-02-12T08:45:00Z", "source": "count-compare", "name": "completeness", "severity": "high", "component": "dock_dwell", "message": "66% of expected events in the last hour", "status": "open"}
+{"id": "cc-7733", "ts": "2026-02-12T07:22:00Z", "source": "site-ping", "name": "site unreachable", "severity": "medium", "component": "gate_gateways", "message": "PEL: no answer from gateway", "status": "resolved"}

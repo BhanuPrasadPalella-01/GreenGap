@@ -1,0 +1,39 @@
+I0902 00:12:00.114 writer.go:41] start batch=0200 rows=3070 target=gs://ph-dw-stage/dims/
+I0902 00:12:54.310 writer.go:97] committed batch=0200 rows=3070
+I0902 01:12:00.114 writer.go:41] start batch=0201 rows=3193 target=gs://ph-dw-stage/dims/
+I0902 01:12:44.310 writer.go:97] committed batch=0201 rows=3193
+I0902 02:12:00.114 writer.go:41] start batch=0202 rows=3423 target=gs://ph-dw-stage/dims/
+I0902 02:12:52.310 writer.go:97] committed batch=0202 rows=3423
+I0902 03:12:00.114 writer.go:41] start batch=0203 rows=3080 target=gs://ph-dw-stage/dims/
+I0902 03:12:51.310 writer.go:97] committed batch=0203 rows=3080
+I0902 04:12:00.114 writer.go:41] start batch=0204 rows=3410 target=gs://ph-dw-stage/dims/
+I0902 04:13:08.310 writer.go:97] committed batch=0204 rows=3410
+I0902 05:12:00.114 writer.go:41] start batch=0205 rows=4910 target=gs://ph-dw-stage/dims/
+I0902 05:12:51.310 writer.go:97] committed batch=0205 rows=4910
+I0902 06:12:00.114 writer.go:41] start batch=0206 rows=4843 target=gs://ph-dw-stage/dims/ row_group_size=50000
+I0902 06:13:05.310 writer.go:97] committed batch=0206 rows=4843
+I0902 07:12:00.114 writer.go:41] start batch=0207 rows=5214 target=gs://ph-dw-stage/dims/ row_group_size=50000
+W0902 07:12:28.602 writer.go:88] attempt 1/3 PUT dims/2026-09-02/07/part-000.parquet: googleapi: Error 403: svc-dims@ph-data.iam.example does not have storage.objects.create access to the Google Cloud Storage object., forbidden
+W0902 07:12:56.602 writer.go:88] attempt 2/3 PUT dims/2026-09-02/07/part-000.parquet: googleapi: Error 403: svc-dims@ph-data.iam.example does not have storage.objects.create access to the Google Cloud Storage object., forbidden
+W0902 07:13:24.602 writer.go:88] attempt 3/3 PUT dims/2026-09-02/07/part-000.parquet: googleapi: Error 403: svc-dims@ph-data.iam.example does not have storage.objects.create access to the Google Cloud Storage object., forbidden
+F0902 07:13:39.007 main.go:63] giving up batch=0207
+I0902 08:12:00.114 writer.go:41] start batch=0208 rows=5478 target=gs://ph-dw-stage/dims/ row_group_size=50000
+W0902 08:12:28.602 writer.go:88] attempt 1/3 PUT dims/2026-09-02/08/part-000.parquet: googleapi: Error 403: svc-dims@ph-data.iam.example does not have storage.objects.create access to the Google Cloud Storage object., forbidden
+W0902 08:12:56.602 writer.go:88] attempt 2/3 PUT dims/2026-09-02/08/part-000.parquet: googleapi: Error 403: svc-dims@ph-data.iam.example does not have storage.objects.create access to the Google Cloud Storage object., forbidden
+W0902 08:13:24.602 writer.go:88] attempt 3/3 PUT dims/2026-09-02/08/part-000.parquet: googleapi: Error 403: svc-dims@ph-data.iam.example does not have storage.objects.create access to the Google Cloud Storage object., forbidden
+F0902 08:13:47.007 main.go:63] giving up batch=0208
+I0902 09:12:00.114 writer.go:41] start batch=0209 rows=5017 target=gs://ph-dw-stage/dims/ row_group_size=50000
+W0902 09:12:28.602 writer.go:88] attempt 1/3 PUT dims/2026-09-02/09/part-000.parquet: googleapi: Error 403: svc-dims@ph-data.iam.example does not have storage.objects.create access to the Google Cloud Storage object., forbidden
+W0902 09:12:56.602 writer.go:88] attempt 2/3 PUT dims/2026-09-02/09/part-000.parquet: googleapi: Error 403: svc-dims@ph-data.iam.example does not have storage.objects.create access to the Google Cloud Storage object., forbidden
+W0902 09:13:24.602 writer.go:88] attempt 3/3 PUT dims/2026-09-02/09/part-000.parquet: googleapi: Error 403: svc-dims@ph-data.iam.example does not have storage.objects.create access to the Google Cloud Storage object., forbidden
+F0902 09:13:46.007 main.go:63] giving up batch=0209
+I0902 10:12:00.114 writer.go:41] start batch=0210 rows=4853 target=gs://ph-dw-stage/dims/ row_group_size=50000
+W0902 10:12:28.602 writer.go:88] attempt 1/3 PUT dims/2026-09-02/10/part-000.parquet: googleapi: Error 403: svc-dims@ph-data.iam.example does not have storage.objects.create access to the Google Cloud Storage object., forbidden
+W0902 10:12:56.602 writer.go:88] attempt 2/3 PUT dims/2026-09-02/10/part-000.parquet: googleapi: Error 403: svc-dims@ph-data.iam.example does not have storage.objects.create access to the Google Cloud Storage object., forbidden
+W0902 10:13:24.602 writer.go:88] attempt 3/3 PUT dims/2026-09-02/10/part-000.parquet: googleapi: Error 403: svc-dims@ph-data.iam.example does not have storage.objects.create access to the Google Cloud Storage object., forbidden
+F0902 10:13:43.007 main.go:63] giving up batch=0210
+I0902 11:12:00.114 writer.go:41] start batch=0211 rows=5436 target=gs://ph-dw-stage/dims/ row_group_size=50000
+W0902 11:12:28.602 writer.go:88] attempt 1/3 PUT dims/2026-09-02/11/part-000.parquet: googleapi: Error 403: svc-dims@ph-data.iam.example does not have storage.objects.create access to the Google Cloud Storage object., forbidden
+W0902 11:12:56.602 writer.go:88] attempt 2/3 PUT dims/2026-09-02/11/part-000.parquet: googleapi: Error 403: svc-dims@ph-data.iam.example does not have storage.objects.create access to the Google Cloud Storage object., forbidden
+W0902 11:13:24.602 writer.go:88] attempt 3/3 PUT dims/2026-09-02/11/part-000.parquet: googleapi: Error 403: svc-dims@ph-data.iam.example does not have storage.objects.create access to the Google Cloud Storage object., forbidden
+F0902 11:13:44.007 main.go:63] giving up batch=0211

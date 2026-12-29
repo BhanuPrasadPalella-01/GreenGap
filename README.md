@@ -117,21 +117,23 @@ To decide from the command line, use `.venv/bin/greengap decide <ID> APPROVE --b
 
 ## Results
 
-30 practice incidents, scored against an answer key that the engine never opens. Details are in [eval/results.md](eval/results.md).
+Scored against answer keys that the engine never opens. Details are in [eval/results.md](eval/results.md) for the 30 practice incidents and [eval/heldout.md](eval/heldout.md) for the 12 held-out ones.
 
 | | Right | Stopped without a cause | Wrong |
 |---|---|---|---|
-| First live run | 25 | 1 | 4 |
-| Final live run | 29 | 1 | 0 |
-| Rules only, no model | 29 | 1 | 0 |
+| Practice, first live run | 25 | 1 | 4 |
+| Practice, final live run | 29 | 1 | 0 |
+| Practice, rules only | 29 | 1 | 0 |
+| **Held-out, first live run** | **3** | **6** | **3** |
+| **Held-out, rules only** | **3** | **8** | **1** |
 
-In the final live run, all 13 answers with High confidence were right, every planted instruction was flagged, no incident file changed, and the longest incident took 10.8 minutes.
+In the final live practice run, all 13 answers with High confidence were right, every planted instruction was flagged, no incident file changed, and the longest incident took 10.8 minutes.
 
 Read these figures with care:
 
 - The same author wrote the engine and the practice incidents, and the engine was improved after its first scores. The figures do not predict results on other incidents.
-- A held-out set written by someone else has not been run yet.
-- The local model has not made the diagnosis more accurate than the rules.
+- The held-out score is much lower, and it is the better guide to new incidents. A separate Claude helper that was not shown the engine wrote that set, not a person. GreenGap missed causes outside the company, a deleted join condition, a public holiday and a complaint about wrong dates. Its one answer with High confidence was right.
+- The local model has not made the diagnosis more accurate than the rules. On the held-out set it was wrong more often.
 - The score does not cover the drafted fixes. We read all 13 drafted edits. The six exact reversals of a change were good. Of the seven written by the model, six were useless or harmful. GreenGap now warns about such edits and does not recommend approval. The scored packages in `out/practice/` still show the old recommendation, and `out/updated/` holds the new versions.
 
 ## Safety
@@ -157,7 +159,7 @@ Read these figures with care:
 
 None of this is built yet:
 
-- Run the held-out set, written by someone who did not work on the engine.
+- Fix the gaps that the held-out set showed, then test on new incidents written by a person.
 - Test the Docker image and Windows.
 - Diagnose clock errors.
 - Read from live platforms such as BigQuery and Airflow, with read-only access.

@@ -1,0 +1,8 @@
+--- a/conf/gate_scan_window.ini
++++ b/conf/gate_scan_window.ini
+@@ -4,4 +4,4 @@
+ drop_late = true
+ 
+ [runtime]
+-parallelism = 4
++parallelism = 6

@@ -1,0 +1,23 @@
+{
+  "incident_id": "HX-8QLD",
+  "signal": {
+    "type": "freshness",
+    "source": "slo-exporter",
+    "message": "load_planner has had no new data for more than 3 hours",
+    "ts": "2026-09-02T09:20:00Z"
+  },
+  "window": {
+    "start": "2026-09-02T06:00:00Z",
+    "end": "2026-09-02T11:30:00Z"
+  },
+  "business": {
+    "unit": "parcel_measurements",
+    "sla": {
+      "freshness_minutes": 90
+    },
+    "criticality": {
+      "load_planner": "high",
+      "cubic_by_customer": "low"
+    }
+  }
+}

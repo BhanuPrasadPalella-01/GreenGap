@@ -1,0 +1,7 @@
+--- a/models/billing/tariff_rating.sql
++++ b/models/billing/tariff_rating.sql
+@@ -16,4 +16,3 @@
+ join {{ source('pricing', 'tariff_book') }} t
+   on t.service_code = c.service_code
+  and t.lane = c.lane
+- and c.ship_date between t.valid_from and t.valid_to

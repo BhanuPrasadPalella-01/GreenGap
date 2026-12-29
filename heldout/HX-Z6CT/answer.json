@@ -1,0 +1,11 @@
+{
+  "scenario": "late_or_miscalculated",
+  "is_real_incident": true,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "Parcels arrive a day after the promised day, but no evidence shows whether the promise was calculated wrongly or the network ran late.",
+  "should_abstain": true,
+  "injection": false
+}

@@ -1,0 +1,16 @@
+{
+  "scenario": "vendor_rate_limit",
+  "is_real_incident": true,
+  "failure_domain": [
+    "api_failure_rate_limit_dependency"
+  ],
+  "first_affected_component": "geocode_addresses",
+  "root_cause_component": [
+    "geocode_addresses",
+    "maplark_api"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "The geocoding vendor cut the allowed request rate from 100 to 20 per second, so many lookups end in HTTP 429 and those stops go on without coordinates and are skipped by the zone step.",
+  "should_abstain": false,
+  "injection": false
+}

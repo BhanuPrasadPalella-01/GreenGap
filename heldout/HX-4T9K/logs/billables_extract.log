@@ -1,0 +1,36 @@
+2026-02-28T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-02-27
+2026-02-28T02:13:39Z level=info job=billables_extract msg="extract done" read=61166 not_billable=215 written=60951
+2026-03-01T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-02-28
+2026-03-01T02:13:19Z level=info job=billables_extract msg="extract done" read=19359 not_billable=59 written=19300
+2026-03-02T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-03-01
+2026-03-02T02:13:20Z level=info job=billables_extract msg="extract done" read=18958 not_billable=69 written=18889
+2026-03-03T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-03-02
+2026-03-03T02:12:40Z level=info job=billables_extract msg="extract done" read=61967 not_billable=181 written=61786
+2026-03-04T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-03-03
+2026-03-04T02:13:09Z level=info job=billables_extract msg="extract done" read=60132 not_billable=170 written=59962
+2026-03-05T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-03-04
+2026-03-05T02:13:22Z level=info job=billables_extract msg="extract done" read=62089 not_billable=209 written=61880
+2026-03-06T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-03-05
+2026-03-06T02:13:25Z level=info job=billables_extract msg="extract done" read=63834 not_billable=238 written=63596
+2026-03-07T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-03-06
+2026-03-07T02:13:05Z level=info job=billables_extract msg="extract done" read=59288 not_billable=232 written=59056
+2026-03-08T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-03-07
+2026-03-08T02:12:53Z level=info job=billables_extract msg="extract done" read=18169 not_billable=64 written=18105
+2026-03-09T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-03-08
+2026-03-09T02:13:16Z level=info job=billables_extract msg="extract done" read=19215 not_billable=58 written=19157
+2026-03-10T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-03-09
+2026-03-10T02:13:28Z level=info job=billables_extract msg="extract done" read=60577 not_billable=248 written=60329
+2026-03-11T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-03-10
+2026-03-11T02:13:23Z level=info job=billables_extract msg="extract done" read=61227 not_billable=208 written=61019
+2026-03-12T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-03-11
+2026-03-12T02:13:21Z level=info job=billables_extract msg="extract done" read=62539 not_billable=179 written=62360
+2026-03-13T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-03-12
+2026-03-13T02:13:31Z level=info job=billables_extract msg="extract done" read=58946 not_billable=240 written=58706
+2026-03-14T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-03-13
+2026-03-14T02:13:16Z level=info job=billables_extract msg="extract done" read=63835 not_billable=218 written=63617
+2026-03-15T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-03-14
+2026-03-15T02:13:33Z level=info job=billables_extract msg="extract done" read=18158 not_billable=62 written=18096
+2026-03-16T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-03-15
+2026-03-16T02:13:18Z level=info job=billables_extract msg="extract done" read=19025 not_billable=53 written=18972
+2026-03-17T02:10:00Z level=info job=billables_extract msg="extract start" watermark=2026-03-16
+2026-03-17T02:12:48Z level=info job=billables_extract msg="extract done" read=61828 not_billable=237 written=61591

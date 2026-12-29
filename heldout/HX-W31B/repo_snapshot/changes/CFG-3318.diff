@@ -1,0 +1,8 @@
+--- a/services/carrier-pull/partners.yaml
++++ b/services/carrier-pull/partners.yaml
+@@ -1,4 +1,4 @@
+ partners:
+   - {id: norvik, url: "https://edi.norvik.example/outbound", timeout_s: 20}
+   - {id: tessel, url: "https://api.tessel.example/manifests", timeout_s: 20}
+-  - {id: oakhaul, url: "https://feeds.oakhaul.example/v1/daily", timeout_s: 20}
++  - {id: oakhaul, url: "https://feeds.oakhaul.example/v1/daily", timeout_s: 45}

@@ -1,0 +1,20 @@
+{
+  "incident_id": "HX-N0GU",
+  "signal": {
+    "type": "complaint",
+    "source": "service-desk",
+    "message": "Several depot owners say their weekly payout is far too low",
+    "ts": "2025-12-08T08:40:00Z"
+  },
+  "window": {
+    "start": "2025-12-08T04:00:00Z",
+    "end": "2025-12-08T09:00:00Z"
+  },
+  "business": {
+    "unit": "settlement_lines",
+    "sla": {},
+    "criticality": {
+      "depot_payouts": "high"
+    }
+  }
+}

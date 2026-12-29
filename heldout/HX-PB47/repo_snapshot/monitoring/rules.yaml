@@ -1,0 +1,5 @@
+rules:
+  - name: hourly_volume_low
+    dataset: parcel_status
+    compare_with: same_weekday_last_week
+    alert_if_below_pct: 50

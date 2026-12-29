@@ -1,0 +1,23 @@
+{
+  "incident_id": "HX-5MZR",
+  "signal": {
+    "type": "latency",
+    "source": "planning-slo",
+    "message": "driver_sheets arrive more than 60 minutes late or not at all",
+    "ts": "2026-01-21T12:15:00Z"
+  },
+  "window": {
+    "start": "2026-01-21T10:00:00Z",
+    "end": "2026-01-21T17:30:00Z"
+  },
+  "business": {
+    "unit": "delivery_stops",
+    "sla": {
+      "latency_minutes": 45
+    },
+    "criticality": {
+      "driver_sheets": "high",
+      "route_costs": "low"
+    }
+  }
+}

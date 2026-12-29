@@ -1,0 +1,9 @@
+--- a/iam/groups.yaml
++++ b/iam/groups.yaml
+@@ -9,6 +9,4 @@
+     grants:
+       - {bucket: ph-dw-stage, role: roles/storage.objectAdmin}
+     members:
+-      - svc-dims@ph-data.iam.example
+-      - tmp-migration-24@ph-data.iam.example
+       - svc-returns-writer@ph-data.iam.example

@@ -1,0 +1,3 @@
+{"id": "CFG-3318", "ts": "2026-06-08T08:20:00Z", "type": "config", "author": "Dilan Aksoy", "component": "carrier_pull", "files": ["services/carrier-pull/partners.yaml"], "summary": "Raise Oakhaul timeout, they are slow in the morning", "diff_path": "repo_snapshot/changes/CFG-3318.diff"}
+{"id": "b7750ae", "ts": "2026-06-09T15:02:44Z", "type": "commit", "author": "Freya Lindqvist", "component": "manifest_parse", "files": [], "summary": "Bump eslint and prettier"}
+{"id": "REL-0912", "ts": "2026-06-10T12:52:00Z", "type": "deploy", "author": "Dilan Aksoy", "component": "manifest_normalise", "files": [], "summary": "manifest-normalise 1.14.2: round weight to two decimals"}

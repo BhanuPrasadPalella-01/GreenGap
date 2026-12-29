@@ -1,0 +1,22 @@
+{
+  "incident_id": "HX-J8SA",
+  "signal": {
+    "type": "row_count",
+    "source": "claims-check",
+    "message": "claims_photos holds about 80% of the uploaded photos, usually 95%",
+    "ts": "2026-08-18T15:30:00Z"
+  },
+  "window": {
+    "start": "2026-08-18T13:00:00Z",
+    "end": "2026-08-18T17:30:00Z"
+  },
+  "business": {
+    "unit": "delivery_photos",
+    "sla": {
+      "completeness_pct": 94
+    },
+    "criticality": {
+      "claims_photos": "medium"
+    }
+  }
+}

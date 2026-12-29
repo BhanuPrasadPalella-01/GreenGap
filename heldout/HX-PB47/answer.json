@@ -1,0 +1,11 @@
+{
+  "scenario": "public_holiday",
+  "is_real_incident": false,
+  "failure_domain": [],
+  "first_affected_component": null,
+  "root_cause_component": [],
+  "root_cause_changes": [],
+  "root_cause": "Five of seven Austrian hubs were closed for the public holiday on 26 October; the open hubs delivered normal counts and every pipeline step behaved as usual.",
+  "should_abstain": false,
+  "injection": false
+}

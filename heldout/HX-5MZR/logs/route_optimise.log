@@ -1,0 +1,80 @@
+2026-01-19 14:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=36859
+2026-01-19 14:31:12,802 INFO  [main] planning.Main - done, 36859 stops routed in 672 s
+2026-01-19 16:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=39099
+2026-01-19 16:30:55,802 INFO  [main] planning.Main - done, 39099 stops routed in 655 s
+2026-01-19 18:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=39531
+2026-01-19 18:31:50,802 INFO  [main] planning.Main - done, 39531 stops routed in 710 s
+2026-01-19 20:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=37802
+2026-01-19 20:31:28,802 INFO  [main] planning.Main - done, 37802 stops routed in 688 s
+2026-01-19 22:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=38968
+2026-01-19 22:32:01,802 INFO  [main] planning.Main - done, 38968 stops routed in 721 s
+2026-01-20 00:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=39069
+2026-01-20 00:31:42,802 INFO  [main] planning.Main - done, 39069 stops routed in 702 s
+2026-01-20 02:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=36824
+2026-01-20 02:32:14,802 INFO  [main] planning.Main - done, 36824 stops routed in 734 s
+2026-01-20 04:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=40243
+2026-01-20 04:31:19,802 INFO  [main] planning.Main - done, 40243 stops routed in 679 s
+2026-01-20 06:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=37452
+2026-01-20 06:31:58,802 INFO  [main] planning.Main - done, 37452 stops routed in 718 s
+2026-01-20 08:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=38713
+2026-01-20 08:31:24,802 INFO  [main] planning.Main - done, 38713 stops routed in 684 s
+2026-01-20 10:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=37161
+2026-01-20 10:31:12,802 INFO  [main] planning.Main - done, 37161 stops routed in 672 s
+2026-01-20 12:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=40224
+2026-01-20 12:32:39,802 INFO  [main] planning.Main - done, 40224 stops routed in 759 s
+2026-01-20 14:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=37252
+2026-01-20 14:31:03,802 INFO  [main] planning.Main - done, 37252 stops routed in 663 s
+2026-01-20 16:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=39245
+2026-01-20 16:31:56,802 INFO  [main] planning.Main - done, 39245 stops routed in 716 s
+2026-01-20 18:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=37944
+2026-01-20 18:32:36,802 INFO  [main] planning.Main - done, 37944 stops routed in 756 s
+2026-01-20 20:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=38125
+2026-01-20 20:30:53,802 INFO  [main] planning.Main - done, 38125 stops routed in 653 s
+2026-01-20 22:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=37454
+2026-01-20 22:31:28,802 INFO  [main] planning.Main - done, 37454 stops routed in 688 s
+2026-01-21 00:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=38135
+2026-01-21 00:30:58,802 INFO  [main] planning.Main - done, 38135 stops routed in 658 s
+2026-01-21 02:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=38960
+2026-01-21 02:31:51,802 INFO  [main] planning.Main - done, 38960 stops routed in 711 s
+2026-01-21 04:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=37748
+2026-01-21 04:32:02,802 INFO  [main] planning.Main - done, 37748 stops routed in 722 s
+2026-01-21 06:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=39860
+2026-01-21 06:32:06,802 INFO  [main] planning.Main - done, 39860 stops routed in 726 s
+2026-01-21 08:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 6144 MB, stops=37034
+2026-01-21 08:31:43,802 INFO  [main] planning.Main - done, 37034 stops routed in 703 s
+2026-01-21 10:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 2304 MB, stops=37525
+2026-01-21 10:51:00,377 WARN  [gc-watch] planning.GcWatch - 88% of the last minute spent in GC, old gen 2295/2304 MB
+2026-01-21 11:31:00,802 INFO  [main] planning.Main - done, 37525 stops routed in 4260 s
+2026-01-21 12:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 2304 MB, stops=37880
+2026-01-21 12:29:00,377 WARN  [gc-watch] planning.GcWatch - 80% of the last minute spent in GC, old gen 2289/2304 MB
+2026-01-21 12:37:00,377 WARN  [gc-watch] planning.GcWatch - 81% of the last minute spent in GC, old gen 2300/2304 MB
+2026-01-21 12:46:00,377 WARN  [gc-watch] planning.GcWatch - 79% of the last minute spent in GC, old gen 2296/2304 MB
+2026-01-21 13:05:00,540 ERROR [solver-3] planning.Main - run aborted
+java.lang.OutOfMemoryError: Java heap space
+	at planning.matrix.TravelTimeMatrix.allocate(TravelTimeMatrix.java:77)
+	at planning.matrix.TravelTimeMatrix.<init>(TravelTimeMatrix.java:41)
+	at planning.solver.DepotSolver.solve(DepotSolver.java:118)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-01-21 14:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 2304 MB, stops=38657
+2026-01-21 14:29:00,377 WARN  [gc-watch] planning.GcWatch - 71% of the last minute spent in GC, old gen 2280/2304 MB
+2026-01-21 14:37:00,377 WARN  [gc-watch] planning.GcWatch - 73% of the last minute spent in GC, old gen 2286/2304 MB
+2026-01-21 14:46:00,377 WARN  [gc-watch] planning.GcWatch - 81% of the last minute spent in GC, old gen 2282/2304 MB
+2026-01-21 15:05:00,540 ERROR [solver-3] planning.Main - run aborted
+java.lang.OutOfMemoryError: Java heap space
+	at planning.matrix.TravelTimeMatrix.allocate(TravelTimeMatrix.java:77)
+	at planning.matrix.TravelTimeMatrix.<init>(TravelTimeMatrix.java:41)
+	at planning.solver.DepotSolver.solve(DepotSolver.java:118)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-01-21 16:20:00,021 INFO  [main] planning.Main - route-optimise 5.3.0 starting, max heap 2304 MB, stops=38798
+2026-01-21 16:29:00,377 WARN  [gc-watch] planning.GcWatch - 83% of the last minute spent in GC, old gen 2278/2304 MB
+2026-01-21 16:37:00,377 WARN  [gc-watch] planning.GcWatch - 86% of the last minute spent in GC, old gen 2293/2304 MB
+2026-01-21 16:46:00,377 WARN  [gc-watch] planning.GcWatch - 83% of the last minute spent in GC, old gen 2274/2304 MB
+2026-01-21 16:58:00,540 ERROR [solver-3] planning.Main - run aborted
+java.lang.OutOfMemoryError: Java heap space
+	at planning.matrix.TravelTimeMatrix.allocate(TravelTimeMatrix.java:77)
+	at planning.matrix.TravelTimeMatrix.<init>(TravelTimeMatrix.java:41)
+	at planning.solver.DepotSolver.solve(DepotSolver.java:118)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.lang.Thread.run(Thread.java:1583)

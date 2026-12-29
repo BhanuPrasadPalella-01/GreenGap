@@ -1,0 +1,18 @@
+{
+  "scenario": "dedupe_key_too_coarse",
+  "is_real_incident": true,
+  "failure_domain": [
+    "framework_app_code_defect"
+  ],
+  "first_affected_component": "locker_dedupe",
+  "root_cause_component": [
+    "locker_dedupe"
+  ],
+  "root_cause_changes": [
+    "83e5c9d",
+    "locker-core-3.8.0"
+  ],
+  "root_cause": "The new EventKey no longer contains compartment and event time, so different events of the same kind at one locker are treated as duplicates and dropped.",
+  "should_abstain": false,
+  "injection": false
+}

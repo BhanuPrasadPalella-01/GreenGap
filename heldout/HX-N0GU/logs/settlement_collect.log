@@ -1,0 +1,76 @@
+[2025-10-13 04:00:00] week 2025-W41: 7 objects
+[2025-10-13 04:00:20] load gs://ph-depot-landing/settlement/2025-W41/2025-10-06.csv.gz rows=56204
+[2025-10-13 04:00:20] load gs://ph-depot-landing/settlement/2025-W41/2025-10-07.csv.gz rows=59198
+[2025-10-13 04:00:20] load gs://ph-depot-landing/settlement/2025-W41/2025-10-08.csv.gz rows=60466
+[2025-10-13 04:00:20] load gs://ph-depot-landing/settlement/2025-W41/2025-10-09.csv.gz rows=60890
+[2025-10-13 04:00:20] load gs://ph-depot-landing/settlement/2025-W41/2025-10-10.csv.gz rows=64059
+[2025-10-13 04:00:20] load gs://ph-depot-landing/settlement/2025-W41/2025-10-11.csv.gz rows=23931
+[2025-10-13 04:00:20] load gs://ph-depot-landing/settlement/2025-W41/2025-10-12.csv.gz rows=6953
+[2025-10-13 04:03:00] done rows=331701
+[2025-10-20 04:00:00] week 2025-W42: 7 objects
+[2025-10-20 04:00:20] load gs://ph-depot-landing/settlement/2025-W42/2025-10-13.csv.gz rows=60112
+[2025-10-20 04:00:20] load gs://ph-depot-landing/settlement/2025-W42/2025-10-14.csv.gz rows=61519
+[2025-10-20 04:00:20] load gs://ph-depot-landing/settlement/2025-W42/2025-10-15.csv.gz rows=58565
+[2025-10-20 04:00:20] load gs://ph-depot-landing/settlement/2025-W42/2025-10-16.csv.gz rows=62034
+[2025-10-20 04:00:20] load gs://ph-depot-landing/settlement/2025-W42/2025-10-17.csv.gz rows=63727
+[2025-10-20 04:00:20] load gs://ph-depot-landing/settlement/2025-W42/2025-10-18.csv.gz rows=23847
+[2025-10-20 04:00:20] load gs://ph-depot-landing/settlement/2025-W42/2025-10-19.csv.gz rows=7222
+[2025-10-20 04:03:00] done rows=337026
+[2025-10-27 04:00:00] week 2025-W43: 7 objects
+[2025-10-27 04:00:20] load gs://ph-depot-landing/settlement/2025-W43/2025-10-20.csv.gz rows=60008
+[2025-10-27 04:00:20] load gs://ph-depot-landing/settlement/2025-W43/2025-10-21.csv.gz rows=61096
+[2025-10-27 04:00:20] load gs://ph-depot-landing/settlement/2025-W43/2025-10-22.csv.gz rows=61069
+[2025-10-27 04:00:20] load gs://ph-depot-landing/settlement/2025-W43/2025-10-23.csv.gz rows=63986
+[2025-10-27 04:00:20] load gs://ph-depot-landing/settlement/2025-W43/2025-10-24.csv.gz rows=66593
+[2025-10-27 04:00:20] load gs://ph-depot-landing/settlement/2025-W43/2025-10-25.csv.gz rows=24801
+[2025-10-27 04:00:20] load gs://ph-depot-landing/settlement/2025-W43/2025-10-26.csv.gz rows=6971
+[2025-10-27 04:03:00] done rows=344524
+[2025-11-03 04:00:00] week 2025-W44: 7 objects
+[2025-11-03 04:00:20] load gs://ph-depot-landing/settlement/2025-W44/2025-10-27.csv.gz rows=58814
+[2025-11-03 04:00:20] load gs://ph-depot-landing/settlement/2025-W44/2025-10-28.csv.gz rows=58943
+[2025-11-03 04:00:20] load gs://ph-depot-landing/settlement/2025-W44/2025-10-29.csv.gz rows=60161
+[2025-11-03 04:00:20] load gs://ph-depot-landing/settlement/2025-W44/2025-10-30.csv.gz rows=64564
+[2025-11-03 04:00:20] load gs://ph-depot-landing/settlement/2025-W44/2025-10-31.csv.gz rows=67191
+[2025-11-03 04:00:20] load gs://ph-depot-landing/settlement/2025-W44/2025-11-01.csv.gz rows=24145
+[2025-11-03 04:00:20] load gs://ph-depot-landing/settlement/2025-W44/2025-11-02.csv.gz rows=7216
+[2025-11-03 04:03:00] done rows=341034
+[2025-11-10 04:00:00] week 2025-W45: 7 objects
+[2025-11-10 04:00:20] load gs://ph-depot-landing/settlement/2025-W45/2025-11-03.csv.gz rows=59223
+[2025-11-10 04:00:20] load gs://ph-depot-landing/settlement/2025-W45/2025-11-04.csv.gz rows=62495
+[2025-11-10 04:00:20] load gs://ph-depot-landing/settlement/2025-W45/2025-11-05.csv.gz rows=59393
+[2025-11-10 04:00:20] load gs://ph-depot-landing/settlement/2025-W45/2025-11-06.csv.gz rows=61887
+[2025-11-10 04:00:20] load gs://ph-depot-landing/settlement/2025-W45/2025-11-07.csv.gz rows=64719
+[2025-11-10 04:00:20] load gs://ph-depot-landing/settlement/2025-W45/2025-11-08.csv.gz rows=24871
+[2025-11-10 04:00:20] load gs://ph-depot-landing/settlement/2025-W45/2025-11-09.csv.gz rows=7211
+[2025-11-10 04:03:00] done rows=339799
+[2025-11-17 04:00:00] week 2025-W46: 7 objects
+[2025-11-17 04:00:20] load gs://ph-depot-landing/settlement/2025-W46/2025-11-10.csv.gz rows=57112
+[2025-11-17 04:00:20] load gs://ph-depot-landing/settlement/2025-W46/2025-11-11.csv.gz rows=61425
+[2025-11-17 04:00:20] load gs://ph-depot-landing/settlement/2025-W46/2025-11-12.csv.gz rows=61197
+[2025-11-17 04:00:20] load gs://ph-depot-landing/settlement/2025-W46/2025-11-13.csv.gz rows=62676
+[2025-11-17 04:00:20] load gs://ph-depot-landing/settlement/2025-W46/2025-11-14.csv.gz rows=68347
+[2025-11-17 04:00:20] load gs://ph-depot-landing/settlement/2025-W46/2025-11-15.csv.gz rows=23466
+[2025-11-17 04:00:20] load gs://ph-depot-landing/settlement/2025-W46/2025-11-16.csv.gz rows=6754
+[2025-11-17 04:03:00] done rows=340977
+[2025-11-24 04:00:00] week 2025-W47: 7 objects
+[2025-11-24 04:00:20] load gs://ph-depot-landing/settlement/2025-W47/2025-11-17.csv.gz rows=59213
+[2025-11-24 04:00:20] load gs://ph-depot-landing/settlement/2025-W47/2025-11-18.csv.gz rows=60505
+[2025-11-24 04:00:20] load gs://ph-depot-landing/settlement/2025-W47/2025-11-19.csv.gz rows=59995
+[2025-11-24 04:00:20] load gs://ph-depot-landing/settlement/2025-W47/2025-11-20.csv.gz rows=64300
+[2025-11-24 04:00:20] load gs://ph-depot-landing/settlement/2025-W47/2025-11-21.csv.gz rows=67198
+[2025-11-24 04:00:20] load gs://ph-depot-landing/settlement/2025-W47/2025-11-22.csv.gz rows=24040
+[2025-11-24 04:00:20] load gs://ph-depot-landing/settlement/2025-W47/2025-11-23.csv.gz rows=7025
+[2025-11-24 04:03:00] done rows=342276
+[2025-12-01 04:00:00] week 2025-W48: 7 objects
+[2025-12-01 04:00:20] load gs://ph-depot-landing/settlement/2025-W48/2025-11-24.csv.gz rows=57615
+[2025-12-01 04:00:20] load gs://ph-depot-landing/settlement/2025-W48/2025-11-25.csv.gz rows=60831
+[2025-12-01 04:00:20] load gs://ph-depot-landing/settlement/2025-W48/2025-11-26.csv.gz rows=62022
+[2025-12-01 04:00:20] load gs://ph-depot-landing/settlement/2025-W48/2025-11-27.csv.gz rows=62338
+[2025-12-01 04:00:20] load gs://ph-depot-landing/settlement/2025-W48/2025-11-28.csv.gz rows=64606
+[2025-12-01 04:00:20] load gs://ph-depot-landing/settlement/2025-W48/2025-11-29.csv.gz rows=23104
+[2025-12-01 04:00:20] load gs://ph-depot-landing/settlement/2025-W48/2025-11-30.csv.gz rows=6963
+[2025-12-01 04:03:00] done rows=337479
+[2025-12-08 04:00:00] week 2025-W49: 2 objects
+[2025-12-08 04:00:20] load gs://ph-depot-landing/settlement/2025-W49/2025-12-06.csv.gz rows=23741
+[2025-12-08 04:00:20] load gs://ph-depot-landing/settlement/2025-W49/2025-12-07.csv.gz rows=6921
+[2025-12-08 04:03:00] done rows=30662

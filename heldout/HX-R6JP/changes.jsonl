@@ -1,0 +1,2 @@
+{"id": "d40b9ae", "ts": "2026-02-10T16:22:00Z", "type": "commit", "author": "Sanna Virtanen", "component": "dock_dwell_report", "files": [], "summary": "Show dwell time in minutes instead of seconds"}
+{"id": "CONF-218", "ts": "2026-02-12T07:31:00Z", "type": "config", "author": "Emil Novak", "component": "gate_scan_window", "files": ["conf/gate_scan_window.ini"], "summary": "Raise parallelism from 4 to 6 before spring volumes", "diff_path": "repo_snapshot/changes/CONF-218.diff"}

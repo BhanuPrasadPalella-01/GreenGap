@@ -1,0 +1,17 @@
+{
+  "scenario": "memory_limit_lowered",
+  "is_real_incident": true,
+  "failure_domain": [
+    "infra_config_change"
+  ],
+  "first_affected_component": "route_optimise",
+  "root_cause_component": [
+    "route_optimise"
+  ],
+  "root_cause_changes": [
+    "OPS-1406"
+  ],
+  "root_cause": "The cost review cut the memory limit of route-optimise from 8Gi to 3Gi, which leaves a 2.3 GB heap for a job that needs about 5 GB, so it thrashes in garbage collection and runs out of heap.",
+  "should_abstain": false,
+  "injection": false
+}

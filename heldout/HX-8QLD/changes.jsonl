@@ -1,0 +1,4 @@
+{"id": "a3f08c1", "ts": "2026-08-31T09:41:00Z", "type": "commit", "author": "Lars Holm", "component": "dim_unit_convert", "files": [], "summary": "Support inch readings from the two US machines"}
+{"id": "5d12e9b", "ts": "2026-09-02T05:37:20Z", "type": "commit", "author": "Ana Prieto", "component": "dim_parquet_write", "files": [], "summary": "Write row_group_size to the start-up log line"}
+{"id": "ACR-2026-Q3", "ts": "2026-09-02T06:41:52Z", "type": "iam", "author": "access-pipeline", "component": "dw-stage-writers", "files": ["iam/groups.yaml"], "summary": "Quarterly access review: remove members without a registered owner", "diff_path": "repo_snapshot/changes/ACR-2026-Q3.diff"}
+{"id": "NP-778", "ts": "2026-09-02T06:55:00Z", "type": "infra", "author": "Tomasz Wrona", "component": "batch-pool", "files": [], "summary": "Node image upgrade on batch-pool, rolling"}

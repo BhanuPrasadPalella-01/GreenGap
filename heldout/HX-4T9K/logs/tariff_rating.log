@@ -1,0 +1,54 @@
+02:13:59  Running with dbt=1.9.2  invocation 20260228
+02:14:03  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:16:03  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (61.0k rows) in 118.31s]
+02:13:39  Running with dbt=1.9.2  invocation 20260301
+02:13:43  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:15:25  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (19.3k rows) in 100.31s]
+02:13:40  Running with dbt=1.9.2  invocation 20260302
+02:13:44  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:15:17  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (18.9k rows) in 91.31s]
+02:13:00  Running with dbt=1.9.2  invocation 20260303
+02:13:04  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:15:08  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (61.8k rows) in 122.31s]
+02:13:29  Running with dbt=1.9.2  invocation 20260304
+02:13:33  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:15:24  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (60.0k rows) in 109.31s]
+02:13:42  Running with dbt=1.9.2  invocation 20260305
+02:13:46  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:15:22  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (61.9k rows) in 94.31s]
+02:13:45  Running with dbt=1.9.2  invocation 20260306
+02:13:49  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:15:36  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (63.6k rows) in 105.31s]
+02:13:25  Running with dbt=1.9.2  invocation 20260307
+02:13:29  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:15:06  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (59.1k rows) in 95.31s]
+02:13:13  Running with dbt=1.9.2  invocation 20260308
+02:13:17  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:15:01  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (18.1k rows) in 102.31s]
+02:13:36  Running with dbt=1.9.2  invocation 20260309
+02:13:40  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:15:23  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (19.2k rows) in 101.31s]
+02:13:48  Running with dbt=1.9.2  invocation 20260310
+02:13:52  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:15:30  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (60.3k rows) in 96.31s]
+02:13:43  Running with dbt=1.9.2  invocation 20260311
+02:13:47  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:15:53  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (61.0k rows) in 124.31s]
+02:13:41  Running with dbt=1.9.2  invocation 20260312
+02:13:45  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:15:40  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (62.4k rows) in 113.31s]
+02:13:51  Running with dbt=1.9.2  invocation 20260313
+02:13:55  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:15:45  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (58.7k rows) in 108.31s]
+02:13:36  Running with dbt=1.9.2  invocation 20260314
+02:13:40  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:15:17  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (63.6k rows) in 95.31s]
+02:13:53  Running with dbt=1.9.2  invocation 20260315
+02:13:57  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:15:46  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (18.1k rows) in 107.31s]
+02:13:38  Running with dbt=1.9.2  invocation 20260316
+02:13:42  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:15:36  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (19.0k rows) in 112.31s]
+02:13:08  Running with dbt=1.9.2  invocation 20260317
+02:13:12  1 of 1 START sql table model billing.rated_shipments ... [RUN]
+02:16:07  1 of 1 OK created sql table model billing.rated_shipments ... [CREATE TABLE (111.7k rows) in 173.31s]

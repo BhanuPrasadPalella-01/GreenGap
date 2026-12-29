@@ -1,0 +1,899 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "HX-PB47",
+  "generated_at": "2026-12-29T07:03:38+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "sort_intake received about 2629 records per run, baseline 11623.5. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV1",
+    "severity_justification": "8994 sorter events affected (records per run away from the usual volume, 77.4% of input); SLA met: completeness is 100.00%, target 99% (met); 10 downstream component(s): sort_events, sort_direction_check, sort_checked, sort_repeat_filter, sort_unique, status_mapper; critical: parcel_status=high. Score 7.",
+    "first_affected_component": "sort_intake",
+    "onset": "2026-10-26 06:20:00Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "sort_intake received about 2629 records per run, baseline 11623.5",
+        "evidence": [
+          "EV-LEDGER-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [
+      {
+        "text": "every step with counts balances",
+        "evidence": [
+          "EV-LEDGER-0001",
+          "EV-LEDGER-0002",
+          "EV-LEDGER-0003",
+          "EV-LEDGER-0004",
+          "EV-LEDGER-0005"
+        ]
+      }
+    ],
+    "notes": [],
+    "domain_scores": {
+      "data_quality_source_condition": 2,
+      "framework_app_code_defect": 1
+    }
+  },
+  "alerts_grouped": [
+    {
+      "alerts": [
+        "V-900"
+      ],
+      "components": [
+        "parcel_status"
+      ],
+      "messages": [
+        "22% of same_weekday_last_week, limit 50%"
+      ],
+      "first": "2026-10-26 04:20:00Z",
+      "last": "2026-10-26 04:20:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0001"
+      ]
+    },
+    {
+      "alerts": [
+        "V-901"
+      ],
+      "components": [
+        "parcel_status"
+      ],
+      "messages": [
+        "22% of same_weekday_last_week, limit 50%"
+      ],
+      "first": "2026-10-26 06:20:00Z",
+      "last": "2026-10-26 06:20:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0002"
+      ]
+    },
+    {
+      "alerts": [
+        "V-902"
+      ],
+      "components": [
+        "parcel_status"
+      ],
+      "messages": [
+        "23% of same_weekday_last_week, limit 50%"
+      ],
+      "first": "2026-10-26 08:20:00Z",
+      "last": "2026-10-26 08:20:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0003"
+      ]
+    },
+    {
+      "alerts": [
+        "V-903"
+      ],
+      "components": [
+        "parcel_status"
+      ],
+      "messages": [
+        "22% of same_weekday_last_week, limit 50%"
+      ],
+      "first": "2026-10-26 10:20:00Z",
+      "last": "2026-10-26 10:20:00Z",
+      "duplicates": 0,
+      "auto_resolved": false,
+      "evidence": [
+        "EV-ALERT-0004"
+      ]
+    }
+  ],
+  "ledger": {
+    "status": "balanced",
+    "first_divergent_hop": null,
+    "abnormal_records": 0,
+    "unexplained_pct_before_attribution": 0.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "sort_intake",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 23425,
+        "n_out": 23425,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 9,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 11623.5,
+          "median_out": 11623.5
+        },
+        "volume": {
+          "median_in": 2629,
+          "baseline_median_in": 11623.5,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            111,
+            111
+          ],
+          [
+            116,
+            116
+          ],
+          [
+            121,
+            121
+          ],
+          [
+            126,
+            126
+          ],
+          [
+            131,
+            131
+          ],
+          [
+            136,
+            136
+          ],
+          [
+            141,
+            141
+          ],
+          [
+            146,
+            146
+          ],
+          [
+            151,
+            151
+          ]
+        ]
+      },
+      {
+        "name": "sort_direction_check",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 23425,
+        "n_out": 23315,
+        "logged": {
+          "rejected": 110
+        },
+        "missing": 110,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 110
+        },
+        "runs_checked": 9,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 11623.5,
+          "median_out": 11576.0
+        },
+        "volume": {
+          "median_in": 2629,
+          "baseline_median_in": 11623.5,
+          "unusual": true
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            112,
+            112
+          ],
+          [
+            117,
+            117
+          ],
+          [
+            122,
+            122
+          ],
+          [
+            127,
+            127
+          ],
+          [
+            132,
+            132
+          ],
+          [
+            137,
+            137
+          ],
+          [
+            142,
+            142
+          ],
+          [
+            147,
+            147
+          ],
+          [
+            152,
+            152
+          ]
+        ]
+      },
+      {
+        "name": "sort_repeat_filter",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 23315,
+        "n_out": 23050,
+        "logged": {
+          "dedup_removed": 265
+        },
+        "missing": 265,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "dedup_removed": 265
+        },
+        "runs_checked": 9,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 11576.0,
+          "median_out": 11443.0
+        },
+        "volume": {
+          "median_in": 2618,
+          "baseline_median_in": 11576.0,
+          "unusual": true
+        },
+        "notes": [
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared",
+          "dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            113,
+            113
+          ],
+          [
+            118,
+            118
+          ],
+          [
+            123,
+            123
+          ],
+          [
+            128,
+            128
+          ],
+          [
+            133,
+            133
+          ],
+          [
+            138,
+            138
+          ],
+          [
+            143,
+            143
+          ],
+          [
+            148,
+            148
+          ],
+          [
+            153,
+            153
+          ]
+        ]
+      },
+      {
+        "name": "status_mapper",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 23050,
+        "n_out": 23050,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 9,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 11443.0,
+          "median_out": 11443.0
+        },
+        "volume": {
+          "median_in": 2589,
+          "baseline_median_in": 11443.0,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            114,
+            114
+          ],
+          [
+            119,
+            119
+          ],
+          [
+            124,
+            124
+          ],
+          [
+            129,
+            129
+          ],
+          [
+            134,
+            134
+          ],
+          [
+            139,
+            139
+          ],
+          [
+            144,
+            144
+          ],
+          [
+            149,
+            149
+          ],
+          [
+            154,
+            154
+          ]
+        ]
+      },
+      {
+        "name": "status_store_load",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 23050,
+        "n_out": 23050,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 9,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 11443.0,
+          "median_out": 11443.0
+        },
+        "volume": {
+          "median_in": 2589,
+          "baseline_median_in": 11443.0,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            115,
+            115
+          ],
+          [
+            120,
+            120
+          ],
+          [
+            125,
+            125
+          ],
+          [
+            130,
+            130
+          ],
+          [
+            135,
+            135
+          ],
+          [
+            140,
+            140
+          ],
+          [
+            145,
+            145
+          ],
+          [
+            150,
+            150
+          ],
+          [
+            155,
+            155
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "D-2051",
+      "ts": "2026-10-26 04:42:00Z",
+      "type": "deploy",
+      "components": [
+        "sort_intake"
+      ],
+      "summary": "sort-intake 2.9.1, dependency updates",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches sort_intake, where the fault first shows; it was made 98 minutes before the onset at 2026-10-26 06:20:00Z; there is no record loss to compare it with",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "3a91be0",
+      "ts": "2026-10-22 12:18:00Z",
+      "type": "commit",
+      "components": [
+        "sort_direction_check"
+      ],
+      "summary": "Unit tests for chute mapping",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches sort_direction_check, which is not sort_intake or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change D-2051 caused the incident: sort-intake 2.9.1, dependency updates",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change 3a91be0 caused the incident: Unit tests for chute mapping",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "The cause is unknown. What is known: unusual input volume at sort_intake",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0001"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2026-10-26 04:42:00Z",
+      "event": "change D-2051: sort-intake 2.9.1, dependency updates",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-10-26 06:20:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "sort_intake received about 2629 records per run, baseline 11623.5",
+        "evidence": [
+          "EV-LEDGER-0001"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 0.0,
+    "uncertainties": [
+      "Not settled: Change D-2051 caused the incident: sort-intake 2.9.1, dependency updates",
+      "Not settled: The cause is unknown. What is known: unusual input volume at sort_intake"
+    ],
+    "could_not_check": [
+      "no metrics provided",
+      "Change D-2051 could not be cleared or confirmed: it touches sort_intake, where the fault first shows; it was made 98 minutes before the onset at 2026-10-26 06:20:00Z; there is no record loss to compare it with"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at sort_intake. Check these changes first: D-2051.",
+      "proposed_diff": null,
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence."
+      ],
+      "impacted_components": [
+        "sort_intake",
+        "sort_events",
+        "sort_direction_check",
+        "sort_checked",
+        "sort_repeat_filter",
+        "sort_unique",
+        "status_mapper",
+        "status_updates",
+        "status_store_load",
+        "parcel_status",
+        "track_and_trace"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "sort_intake finishes its next run, and its output count matches its input count."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0001"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": null,
+      "plan": [
+        "Ask the source whether it holds records that sort_intake never received.",
+        "If it does, have them sent again for the affected time only."
+      ],
+      "risks": [
+        "Asking for everything again would create duplicates."
+      ],
+      "validation": [
+        "The input volume matches the count that the source reports."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0001"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "f43402808321166dbc7782e92eafddcd79409ba2b66e64c619284803a5af3bfd",
+    "bundle_hash_after": "f43402808321166dbc7782e92eafddcd79409ba2b66e64c619284803a5af3bfd",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.2
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "hourly_volume_low",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-10-26T06:20:00Z volume: parcel_status rows at 22% of the same weekday last week [signal time 2026-10-26 06:20:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        111,
+        151
+      ],
+      "excerpt_masked": "sort_intake: status balanced; in=23425 out=23425 missing=0 unexplained=0 abnormal=0; runs checked 9, abnormal 0; baseline of 20 runs, median in 11623.5, median out 11623.5; unusual input volume: about 2629 records per run, baseline 11623.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        112,
+        152
+      ],
+      "excerpt_masked": "sort_direction_check: status balanced; in=23425 out=23315 rejected=110 missing=110 unexplained=0 abnormal=0; runs checked 9, abnormal 0; baseline of 20 runs, median in 11623.5, median out 11576; unusual input volume: about 2629 records per run, baseline 11623.5; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        113,
+        153
+      ],
+      "excerpt_masked": "sort_repeat_filter: status balanced; in=23315 out=23050 dedup_removed=265 missing=265 unexplained=0 abnormal=0; runs checked 9, abnormal 0; baseline of 20 runs, median in 11576, median out 11443; unusual input volume: about 2618 records per run, baseline 11576; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        114,
+        154
+      ],
+      "excerpt_masked": "status_mapper: status balanced; in=23050 out=23050 missing=0 unexplained=0 abnormal=0; runs checked 9, abnormal 0; baseline of 20 runs, median in 11443, median out 11443; unusual input volume: about 2589 records per run, baseline 11443"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        115,
+        155
+      ],
+      "excerpt_masked": "status_store_load: status balanced; in=23050 out=23050 missing=0 unexplained=0 abnormal=0; runs checked 9, abnormal 0; baseline of 20 runs, median in 11443, median out 11443; unusual input volume: about 2589 records per run, baseline 11443"
+    },
+    {
+      "id": "EV-ALERT-0001",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "1 alert(s) V-900 on parcel_status, from 2026-10-26 04:20:00Z to 2026-10-26 04:20:00Z, 0 duplicate(s), still open. Messages: 22% of same_weekday_last_week, limit 50%"
+    },
+    {
+      "id": "EV-ALERT-0002",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "1 alert(s) V-901 on parcel_status, from 2026-10-26 06:20:00Z to 2026-10-26 06:20:00Z, 0 duplicate(s), still open. Messages: 22% of same_weekday_last_week, limit 50%"
+    },
+    {
+      "id": "EV-ALERT-0003",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "1 alert(s) V-902 on parcel_status, from 2026-10-26 08:20:00Z to 2026-10-26 08:20:00Z, 0 duplicate(s), still open. Messages: 23% of same_weekday_last_week, limit 50%"
+    },
+    {
+      "id": "EV-ALERT-0004",
+      "kind": "ALERT",
+      "source": "alerts",
+      "path": "alerts.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "1 alert(s) V-903 on parcel_status, from 2026-10-26 10:20:00Z to 2026-10-26 10:20:00Z, 0 duplicate(s), still open. Messages: 22% of same_weekday_last_week, limit 50%"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA met: completeness is 100.00%, target 99% (met)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "deploy",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "D-2051 at 2026-10-26 04:42:00Z: sort-intake 2.9.1, dependency updates [unknown; location yes, timing yes, size unknown; it touches sort_intake, where the fault first shows; it was made 98 minutes before the onset at 2026-10-26 06:20:00Z; there is no record loss to compare it with]"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "3a91be0 at 2026-10-22 12:18:00Z: Unit tests for chute mapping [cleared; location no, timing unknown, size unknown; it touches sort_direction_check, which is not sort_intake or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "12 components from lineage data; fault first shows at sort_intake; upstream ['sorter_events_at']; downstream 10: ['sort_events', 'sort_direction_check', 'sort_checked', 'sort_repeat_filter', 'sort_unique', 'status_mapper', 'status_updates', 'status_store_load', 'parcel_status', 'track_and_trace']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "incident_id": "HX-W31B",
+  "signal": {
+    "type": "row_count",
+    "source": "board-watch",
+    "message": "linehaul_board receives roughly 40% fewer consignments than partner_manifests",
+    "ts": "2026-06-10T14:00:00Z"
+  },
+  "window": {
+    "start": "2026-06-10T13:00:00Z",
+    "end": "2026-06-10T16:00:00Z"
+  },
+  "business": {
+    "unit": "consignments",
+    "sla": {
+      "completeness_pct": 99
+    },
+    "criticality": {
+      "linehaul_board": "high"
+    }
+  }
+}

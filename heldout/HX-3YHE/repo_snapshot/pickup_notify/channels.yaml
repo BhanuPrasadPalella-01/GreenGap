@@ -1,0 +1,3 @@
+channel_order: [push, sms, email]
+sms_quiet_hours: {from: "21:00", to: "08:00"}
+reminder_after_hours: 24

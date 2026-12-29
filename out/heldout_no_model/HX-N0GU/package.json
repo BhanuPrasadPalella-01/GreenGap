@@ -1,0 +1,605 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "HX-N0GU",
+  "generated_at": "2026-12-29T07:03:38+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "no_llm",
+    "provider": "none",
+    "model": null,
+    "temperature": 0.0,
+    "seed": null,
+    "reasoning_effort": null,
+    "prompt_versions": {},
+    "decided_by": "rules",
+    "note": "the model is switched off",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "43 extra settlement lines appeared at depot_payout_file. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV2",
+    "severity_justification": "43 settlement lines affected (records missing or in excess, 0.1% of input); SLA unknown: no SLA was provided; 2 downstream component(s): depot_payouts, bank_upload; critical: depot_payouts=high. Score 3.",
+    "first_affected_component": "depot_payout_file",
+    "onset": "2025-12-08 04:35:00Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "depot_payout_file: 43 records missing or in excess (excess)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "data_pipeline_failure": 1,
+      "framework_app_code_defect": 1
+    }
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "depot_payout_file",
+    "abnormal_records": 43,
+    "unexplained_pct_before_attribution": 100.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "settlement_collect",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 30662,
+        "n_out": 30662,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 8,
+          "median_in": 340388.0,
+          "median_out": 340388.0
+        },
+        "volume": {
+          "median_in": 30662,
+          "baseline_median_in": 340388.0,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            33,
+            33
+          ]
+        ]
+      },
+      {
+        "name": "settlement_match",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 30662,
+        "n_out": 30550,
+        "logged": {
+          "rejected": 112
+        },
+        "missing": 112,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 112
+        },
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 8,
+          "median_in": 340388.0,
+          "median_out": 338537.5
+        },
+        "volume": {
+          "median_in": 30662,
+          "baseline_median_in": 340388.0,
+          "unusual": true
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            34,
+            34
+          ]
+        ]
+      },
+      {
+        "name": "settlement_price",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 30550,
+        "n_out": 30550,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 8,
+          "median_in": 338537.5,
+          "median_out": 338537.5
+        },
+        "volume": {
+          "median_in": 30550,
+          "baseline_median_in": 338537.5,
+          "unusual": true
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            35,
+            35
+          ]
+        ]
+      },
+      {
+        "name": "depot_payout_file",
+        "kind": "job",
+        "status": "excess",
+        "statuses": [
+          "excess"
+        ],
+        "n_in": 30550,
+        "n_out": 47,
+        "logged": {},
+        "missing": 30503,
+        "unexplained": -43,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 1,
+        "runs_abnormal": 1,
+        "onset": "2025-12-08 04:35:00Z",
+        "onset_end": null,
+        "last_healthy": "2025-12-01 04:35:00Z",
+        "baseline": {
+          "runs": 8,
+          "median_in": 338537.5,
+          "median_out": 47.0
+        },
+        "volume": {
+          "median_in": 30550,
+          "baseline_median_in": 338537.5,
+          "unusual": true
+        },
+        "notes": [
+          "this job usually writes 0.000 rows per input row, so its gap is an estimate from that ratio"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            36,
+            36
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "c93d5a8",
+      "ts": "2025-12-08 03:10:00Z",
+      "type": "commit",
+      "components": [
+        "settlement_price"
+      ],
+      "summary": "Fee for bulky parcels 2.10 from December",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches settlement_price, upstream of depot_payout_file; it was made 85 minutes before the onset at 2025-12-08 04:35:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "0be44fa",
+      "ts": "2025-11-19 10:05:00Z",
+      "type": "commit",
+      "components": [
+        "depot_payout_file"
+      ],
+      "summary": "Add depot VAT number to payout header",
+      "fit": {
+        "location": "yes",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches depot_payout_file, where the fault first shows; it was made at 2025-11-19 10:05:00Z, but a healthy run started later, at 2025-12-01 04:35:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "tf-apply-1187",
+      "ts": "2025-12-04 14:26:33Z",
+      "type": "infra",
+      "components": [],
+      "summary": "Storage housekeeping: same clean-up policy for landing and scratch",
+      "fit": {
+        "location": "unknown",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "ph-depot-landing is not in the lineage we have; it was made 86.1 hours before the onset, longer than the 24-hour limit; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change c93d5a8 caused the incident: Fee for bulky parcels 2.10 from December",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change 0be44fa caused the incident: Add depot VAT number to payout header",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change tf-apply-1187 caused the incident: Storage housekeeping: same clean-up policy for landing and scratch",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0003"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H4",
+      "statement": "The cause is unknown. What is known: 43 of 30550 records missing or in excess at depot_payout_file",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0004"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [],
+  "timeline": [
+    {
+      "ts": "2025-11-19 10:05:00Z",
+      "event": "change 0be44fa: Add depot VAT number to payout header",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2025-12-04 14:26:33Z",
+      "event": "change tf-apply-1187: Storage housekeeping: same clean-up policy for landing and scratch",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "ts": "2025-12-08 03:10:00Z",
+      "event": "change c93d5a8: Fee for bulky parcels 2.10 from December",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2025-12-08 04:35:00Z",
+      "event": "first abnormal run at depot_payout_file",
+      "evidence": [
+        "EV-LEDGER-0004"
+      ]
+    },
+    {
+      "ts": "2025-12-08 08:40:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "depot_payout_file: 43 records missing or in excess (excess)",
+        "evidence": [
+          "EV-LEDGER-0004"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 100.0,
+    "uncertainties": [
+      "Not settled: Change c93d5a8 caused the incident: Fee for bulky parcels 2.10 from December",
+      "Not settled: Change 0be44fa caused the incident: Add depot VAT number to payout header",
+      "Not settled: Change tf-apply-1187 caused the incident: Storage housekeeping: same clean-up policy for landing and scratch",
+      "Not settled: The cause is unknown. What is known: 43 of 30550 records missing or in excess at depot_payout_file",
+      "100% of the affected records have no explanation yet."
+    ],
+    "could_not_check": [
+      "no alerts provided",
+      "no metrics provided",
+      "Change c93d5a8 could not be cleared or confirmed: it touches settlement_price, upstream of depot_payout_file; it was made 85 minutes before the onset at 2025-12-08 04:35:00Z; nothing we have links this change to a number of records",
+      "Change 0be44fa could not be cleared or confirmed: it touches depot_payout_file, where the fault first shows; it was made at 2025-11-19 10:05:00Z, but a healthy run started later, at 2025-12-01 04:35:00Z; nothing we have links this change to a number of records",
+      "Change tf-apply-1187 could not be cleared or confirmed: ph-depot-landing is not in the lineage we have; it was made 86.1 hours before the onset, longer than the 24-hour limit; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at depot_payout_file. Check these changes first: c93d5a8.",
+      "proposed_diff": null,
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "depot_payout_file",
+        "depot_payouts",
+        "bank_upload"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at depot_payout_file on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-LEDGER-0004",
+        "EV-CHANGE-0002",
+        "EV-CHANGE-0003"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2025-12-08 04:35:00Z until the fix is live.",
+        "Remove 43 surplus records at depot_payout_file. List them by business key in a staging table, have someone check the list, and only then delete them.",
+        "Rerun what depends on it, in this order: depot_payouts, bank_upload."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that depot_payout_file can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them.",
+        "Deleting by the wrong key would remove real records."
+      ],
+      "validation": [
+        "The recovery accounts for all 43 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at depot_payout_file on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0004"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 2,
+    "secret": 6
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "0cb86e4df54e7e30eb032c825ee58e6eda2fbdce162d523a4b11c3f340b462f9",
+    "bundle_hash_after": "0cb86e4df54e7e30eb032c825ee58e6eda2fbdce162d523a4b11c3f340b462f9",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 0,
+    "tool_calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "agent_seconds": 0.0,
+    "wall_clock_s": 0.1
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "service-desk",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2025-12-08T08:40:00Z complaint: Several depot owners say their weekly payout is far too low [signal time 2025-12-08 08:40:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        33,
+        33
+      ],
+      "excerpt_masked": "settlement_collect: status balanced; in=30662 out=30662 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 8 runs, median in 340388, median out 340388; unusual input volume: about 30662 records per run, baseline 340388"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        34,
+        34
+      ],
+      "excerpt_masked": "settlement_match: status balanced; in=30662 out=30550 rejected=112 missing=112 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 8 runs, median in 340388, median out 338537.5; unusual input volume: about 30662 records per run, baseline 340388; rejected is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        35,
+        35
+      ],
+      "excerpt_masked": "settlement_price: status balanced; in=30550 out=30550 missing=0 unexplained=0 abnormal=0; runs checked 1, abnormal 0; baseline of 8 runs, median in 338537.5, median out 338537.5; unusual input volume: about 30550 records per run, baseline 338537.5"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        36,
+        36
+      ],
+      "excerpt_masked": "depot_payout_file: status excess; in=30550 out=47 missing=30503 unexplained=-43 abnormal=43; runs checked 1, abnormal 1; onset 2025-12-08 04:35:00Z; baseline of 8 runs, median in 338537.5, median out 47; unusual input volume: about 30550 records per run, baseline 338537.5; this job usually writes 0.000 rows per input row, so its gap is an estimate from that ratio"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA unknown: no SLA was provided"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "c93d5a8 at 2025-12-08 03:10:00Z: Fee for bulky parcels 2.10 from December [unknown; location yes, timing yes, size unknown; it touches settlement_price, upstream of depot_payout_file; it was made 85 minutes before the onset at 2025-12-08 04:35:00Z; nothing we have links this change to a number of records]\nLines removed (-) and added (+) by this change:\n-bulky,1.95\n+bulky,2.10"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "0be44fa at 2025-11-19 10:05:00Z: Add depot VAT number to payout header [unknown; location yes, timing unknown, size unknown; it touches depot_payout_file, where the fault first shows; it was made at 2025-11-19 10:05:00Z, but a healthy run started later, at 2025-12-01 04:35:00Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "infra",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "tf-apply-1187 at 2025-12-04 14:26:33Z: Storage housekeeping: same clean-up policy for landing and scratch [unknown; location unknown, timing unknown, size unknown; ph-depot-landing is not in the lineage we have; it was made 86.1 hours before the onset, longer than the 24-hour limit; nothing we have links this change to a number of records]\nLines removed (-) and added (+) by this change:\n-      age = 30\n+      age = 2"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "10 components from lineage data; fault first shows at depot_payout_file; upstream ['settlement_priced', 'settlement_price', 'settlement_matched', 'settlement_match', 'settlement_lines', 'settlement_collect', 'depot_landing_files']; downstream 2: ['depot_payouts', 'bank_upload']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

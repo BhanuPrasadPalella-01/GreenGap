@@ -1,0 +1,22 @@
+{
+  "incident_id": "HX-1DFX",
+  "signal": {
+    "type": "volume",
+    "source": "anomaly-bot",
+    "message": "pod_search grew by far more rows than on any day this month",
+    "ts": "2026-07-22T03:00:00Z"
+  },
+  "window": {
+    "start": "2026-07-22T01:30:00Z",
+    "end": "2026-07-22T03:00:00Z"
+  },
+  "business": {
+    "unit": "proof_of_delivery_docs",
+    "sla": {
+      "completeness_pct": 99.5
+    },
+    "criticality": {
+      "pod_search": "medium"
+    }
+  }
+}

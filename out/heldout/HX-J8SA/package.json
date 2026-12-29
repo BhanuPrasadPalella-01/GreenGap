@@ -1,0 +1,819 @@
+{
+  "schema_version": "1.0",
+  "incident_id": "HX-J8SA",
+  "generated_at": "2026-12-29T07:37:28+00:00",
+  "greengap_version": "0.2.0",
+  "run": {
+    "mode": "live",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "temperature": 0.0,
+    "seed": 7,
+    "reasoning_effort": null,
+    "prompt_versions": {
+      "finish": "1",
+      "fix": "1",
+      "invalid": "1",
+      "loopback": "1",
+      "start": "1",
+      "system": "1"
+    },
+    "decided_by": "rules",
+    "note": "the model's answer did not pass the checks. coverage: you have not read these evidence types: LINEAGE (EV-LINEAGE-0001)",
+    "provider_switches": [],
+    "recorded": null
+  },
+  "summary": {
+    "one_line": "4227 of 26939 delivery photos went missing at photo_parcel_match. The cause is not established.",
+    "is_real_incident": true,
+    "failure_domain": "unclassified",
+    "severity": "SEV1",
+    "severity_justification": "4227 delivery photos affected (records missing or in excess, 15.7% of input); SLA breached: completeness is 84.31%, target 94% (breached); 6 downstream component(s): photo_matched, photo_claims_feed, photo_quality_stats, claims_photos, photo_quality, claims_portal. Score 7.",
+    "first_affected_component": "photo_parcel_match",
+    "onset": "2026-08-18 14:22:00Z",
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION"
+  },
+  "triage": {
+    "real_signs": [
+      {
+        "text": "photo_parcel_match: 4227 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "completeness is 84.31%, target 94% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "false_alarm_signs": [],
+    "notes": [],
+    "domain_scores": {
+      "infra_config_change": 1
+    }
+  },
+  "alerts_grouped": [],
+  "ledger": {
+    "status": "divergent",
+    "first_divergent_hop": "photo_parcel_match",
+    "abnormal_records": 4227,
+    "unexplained_pct_before_attribution": 100.0,
+    "notes": [],
+    "hops": [
+      {
+        "name": "photo_intake",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 34197,
+        "n_out": 34197,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 5,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 3701.5,
+          "median_out": 3701.5
+        },
+        "volume": {
+          "median_in": 6771,
+          "baseline_median_in": 3701.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            146,
+            146
+          ],
+          [
+            151,
+            151
+          ],
+          [
+            156,
+            156
+          ],
+          [
+            161,
+            161
+          ],
+          [
+            166,
+            166
+          ]
+        ]
+      },
+      {
+        "name": "photo_label_read",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 34197,
+        "n_out": 33509,
+        "logged": {
+          "rejected": 688
+        },
+        "missing": 688,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {
+          "rejected": 688
+        },
+        "runs_checked": 5,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 3701.5,
+          "median_out": 3627.0
+        },
+        "volume": {
+          "median_in": 6771,
+          "baseline_median_in": 3701.5,
+          "unusual": false
+        },
+        "notes": [
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared",
+          "rejected is inside its baseline; no code or config was available to confirm that it is declared"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            147,
+            147
+          ],
+          [
+            152,
+            152
+          ],
+          [
+            157,
+            157
+          ],
+          [
+            162,
+            162
+          ],
+          [
+            167,
+            167
+          ]
+        ]
+      },
+      {
+        "name": "photo_parcel_match",
+        "kind": "job",
+        "status": "unlogged_leak",
+        "statuses": [
+          "unlogged_leak"
+        ],
+        "n_in": 26939,
+        "n_out": 21874,
+        "logged": {},
+        "missing": 5065,
+        "unexplained": 4227,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 5,
+        "runs_abnormal": 4,
+        "onset": "2026-08-18 14:22:00Z",
+        "onset_end": null,
+        "last_healthy": "2026-08-18 13:22:00Z",
+        "baseline": {
+          "runs": 20,
+          "median_in": 3627.0,
+          "median_out": 3501.5
+        },
+        "volume": {
+          "median_in": 6635,
+          "baseline_median_in": 3627.0,
+          "unusual": false
+        },
+        "notes": [
+          "this job usually writes 0.969 rows per input row, so its gap is an estimate from that ratio",
+          "this job usually writes 0.969 rows per input row, so its gap is an estimate from that ratio",
+          "this job usually writes 0.969 rows per input row, so its gap is an estimate from that ratio",
+          "this job usually writes 0.969 rows per input row, so its gap is an estimate from that ratio",
+          "this job usually writes 0.969 rows per input row, so its gap is an estimate from that ratio"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            153,
+            153
+          ],
+          [
+            158,
+            158
+          ],
+          [
+            163,
+            163
+          ],
+          [
+            168,
+            168
+          ]
+        ]
+      },
+      {
+        "name": "photo_claims_feed",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 28246,
+        "n_out": 28246,
+        "logged": {},
+        "missing": 0,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 5,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 3501.5,
+          "median_out": 3501.5
+        },
+        "volume": {
+          "median_in": 5516,
+          "baseline_median_in": 3501.5,
+          "unusual": false
+        },
+        "notes": [],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            149,
+            149
+          ],
+          [
+            154,
+            154
+          ],
+          [
+            159,
+            159
+          ],
+          [
+            164,
+            164
+          ],
+          [
+            169,
+            169
+          ]
+        ]
+      },
+      {
+        "name": "photo_quality_stats",
+        "kind": "job",
+        "status": "balanced",
+        "statuses": [
+          "balanced"
+        ],
+        "n_in": 28246,
+        "n_out": 2070,
+        "logged": {},
+        "missing": 26176,
+        "unexplained": 0,
+        "anomalous": {},
+        "not_removed": {},
+        "legitimate": {},
+        "runs_checked": 5,
+        "runs_abnormal": 0,
+        "onset": null,
+        "onset_end": null,
+        "last_healthy": null,
+        "baseline": {
+          "runs": 20,
+          "median_in": 3501.5,
+          "median_out": 414.0
+        },
+        "volume": {
+          "median_in": 5516,
+          "baseline_median_in": 3501.5,
+          "unusual": false
+        },
+        "notes": [
+          "this job usually writes 0.261 rows per input row, so its gap is an estimate from that ratio",
+          "this job usually writes 0.261 rows per input row, so its gap is an estimate from that ratio",
+          "this job usually writes 0.261 rows per input row, so its gap is an estimate from that ratio",
+          "this job usually writes 0.261 rows per input row, so its gap is an estimate from that ratio",
+          "this job usually writes 0.261 rows per input row, so its gap is an estimate from that ratio"
+        ],
+        "between": [],
+        "path": "runs.jsonl",
+        "lines": [
+          [
+            150,
+            150
+          ],
+          [
+            155,
+            155
+          ],
+          [
+            160,
+            160
+          ],
+          [
+            165,
+            165
+          ],
+          [
+            170,
+            170
+          ]
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": "DB-1093",
+      "ts": "2026-08-18 13:51:00Z",
+      "type": "infra",
+      "components": [
+        "parcel_reference"
+      ],
+      "summary": "parcel_reference reads now served from the new replica",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches parcel_reference, upstream of photo_parcel_match; it was made 31 minutes before the onset at 2026-08-18 14:22:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "id": "APP-6.2",
+      "ts": "2026-08-18 13:45:00Z",
+      "type": "event",
+      "components": [
+        "driver_photo_uploads"
+      ],
+      "summary": "Driver app 6.2 released to all drivers, includes new camera screen",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches driver_photo_uploads, upstream of photo_parcel_match; it was made 37 minutes before the onset at 2026-08-18 14:22:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "id": "PRM-441",
+      "ts": "2026-08-18 13:42:00Z",
+      "type": "config",
+      "components": [
+        "photo_parcel_match"
+      ],
+      "summary": "Update match parameters after review with claims team",
+      "fit": {
+        "location": "yes",
+        "timing": "yes",
+        "size": "unknown"
+      },
+      "verdict": "unknown",
+      "reason": "it touches photo_parcel_match, where the fault first shows; it was made 40 minutes before the onset at 2026-08-18 14:22:00Z; nothing we have links this change to a number of records",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "id": "8ab03e6",
+      "ts": "2026-08-17 07:55:00Z",
+      "type": "commit",
+      "components": [
+        "photo_quality_stats"
+      ],
+      "summary": "Round blur score to three digits",
+      "fit": {
+        "location": "no",
+        "timing": "unknown",
+        "size": "unknown"
+      },
+      "verdict": "cleared",
+      "reason": "it touches photo_quality_stats, which is not photo_parcel_match or upstream of it",
+      "evidence": [
+        "EV-CHANGE-0004"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Change DB-1093 caused the incident: parcel_reference reads now served from the new replica",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0001"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H2",
+      "statement": "Change APP-6.2 caused the incident: Driver app 6.2 released to all drivers, includes new camera screen",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0002"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H3",
+      "statement": "Change PRM-441 caused the incident: Update match parameters after review with claims team",
+      "status": "open",
+      "evidence_for": [
+        "EV-CHANGE-0003"
+      ],
+      "evidence_against": []
+    },
+    {
+      "id": "H4",
+      "statement": "Change 8ab03e6 caused the incident: Round blur score to three digits",
+      "status": "rejected",
+      "evidence_for": [],
+      "evidence_against": [
+        "EV-CHANGE-0004"
+      ]
+    },
+    {
+      "id": "H5",
+      "statement": "The cause is unknown. What is known: 4227 of 26939 records missing or in excess at photo_parcel_match",
+      "status": "open",
+      "evidence_for": [
+        "EV-LEDGER-0003"
+      ],
+      "evidence_against": []
+    }
+  ],
+  "loopbacks": [
+    {
+      "step": 7,
+      "reason": "coverage: you have not read these evidence types: LINEAGE (EV-LINEAGE-0001); consistency: root_cause is set, but no hypothesis is confirmed; change: it cites change PRM-441, but nothing connects that change to the effect. Leave it out",
+      "what_changed": "root cause: photo_parcel_match became none"
+    },
+    {
+      "step": 8,
+      "reason": "coverage: you have not read these evidence types: LINEAGE (EV-LINEAGE-0001)",
+      "what_changed": "the conclusion stayed the same"
+    }
+  ],
+  "timeline": [
+    {
+      "ts": "2026-08-18 13:42:00Z",
+      "event": "change PRM-441: Update match parameters after review with claims team",
+      "evidence": [
+        "EV-CHANGE-0003"
+      ]
+    },
+    {
+      "ts": "2026-08-18 13:45:00Z",
+      "event": "change APP-6.2: Driver app 6.2 released to all drivers, includes new camera screen",
+      "evidence": [
+        "EV-CHANGE-0002"
+      ]
+    },
+    {
+      "ts": "2026-08-18 13:51:00Z",
+      "event": "change DB-1093: parcel_reference reads now served from the new replica",
+      "evidence": [
+        "EV-CHANGE-0001"
+      ]
+    },
+    {
+      "ts": "2026-08-18 14:22:00Z",
+      "event": "first abnormal run at photo_parcel_match",
+      "evidence": [
+        "EV-LEDGER-0003"
+      ]
+    },
+    {
+      "ts": "2026-08-18 15:30:00Z",
+      "event": "signal raised",
+      "evidence": [
+        "EV-SIGNAL-0001"
+      ]
+    }
+  ],
+  "diagnosis": {
+    "status": "insufficient_evidence",
+    "root_cause": null,
+    "symptoms": [
+      {
+        "text": "photo_parcel_match: 4227 records missing or in excess (unlogged_leak)",
+        "evidence": [
+          "EV-LEDGER-0003"
+        ]
+      },
+      {
+        "text": "completeness is 84.31%, target 94% (breached)",
+        "evidence": [
+          "EV-SLA-0001"
+        ]
+      }
+    ],
+    "causal_chain": [],
+    "confidence": "Low",
+    "confidence_rule_trace": [
+      "No hypothesis is confirmed, so GreenGap abstains and asks for more investigation."
+    ],
+    "independent_sources": [],
+    "unexplained_pct": 100.0,
+    "uncertainties": [
+      "Not settled: Change DB-1093 caused the incident: parcel_reference reads now served from the new replica",
+      "Not settled: Change APP-6.2 caused the incident: Driver app 6.2 released to all drivers, includes new camera screen",
+      "Not settled: Change PRM-441 caused the incident: Update match parameters after review with claims team",
+      "Not settled: The cause is unknown. What is known: 4227 of 26939 records missing or in excess at photo_parcel_match",
+      "100% of the affected records have no explanation yet."
+    ],
+    "could_not_check": [
+      "no alerts provided",
+      "no metrics provided",
+      "Change DB-1093 could not be cleared or confirmed: it touches parcel_reference, upstream of photo_parcel_match; it was made 31 minutes before the onset at 2026-08-18 14:22:00Z; nothing we have links this change to a number of records",
+      "Change APP-6.2 could not be cleared or confirmed: it touches driver_photo_uploads, upstream of photo_parcel_match; it was made 37 minutes before the onset at 2026-08-18 14:22:00Z; nothing we have links this change to a number of records",
+      "Change PRM-441 could not be cleared or confirmed: it touches photo_parcel_match, where the fault first shows; it was made 40 minutes before the onset at 2026-08-18 14:22:00Z; nothing we have links this change to a number of records"
+    ]
+  },
+  "remediation": {
+    "status": "NOT APPLIED",
+    "playbook": "unclassified",
+    "caution": null,
+    "recommended_decision": "REQUEST_MORE_INVESTIGATION",
+    "stop_the_leak": {
+      "status": "NOT APPLIED",
+      "type": "escalation",
+      "repo": null,
+      "file": null,
+      "change_summary": "No fix is proposed, because the cause is not established. It first shows at photo_parcel_match. Check these changes first: DB-1093, APP-6.2, PRM-441.",
+      "proposed_diff": null,
+      "diff_note": "No diff: the cause is not established.",
+      "risks": [
+        "A fix based on a guess could make the damage worse or hide the evidence.",
+        "Records may continue to go missing while the investigation goes on."
+      ],
+      "impacted_components": [
+        "photo_parcel_match",
+        "photo_matched",
+        "photo_claims_feed",
+        "photo_quality_stats",
+        "claims_photos",
+        "photo_quality",
+        "claims_portal"
+      ],
+      "validation": [
+        "One hypothesis is confirmed by at least two independent kinds of evidence.",
+        "The ledger balances at photo_parcel_match on the next run, with less than 0.5% of its input unexplained."
+      ],
+      "rollback": [
+        "None needed, because no change is proposed."
+      ],
+      "evidence": [
+        "EV-CHANGE-0001",
+        "EV-CHANGE-0002",
+        "EV-CHANGE-0003",
+        "EV-LEDGER-0003"
+      ]
+    },
+    "recover": {
+      "status": "NOT APPLIED",
+      "needed": true,
+      "plan": [
+        "Wait until the fix is live and confirmed. The affected time runs from 2026-08-18 14:22:00Z until the fix is live.",
+        "Recover 4227 records that disappeared at photo_parcel_match without a log entry. Read the affected time again from photo_labels into a staging table, and compare keys to find them.",
+        "Merge the recovered records of photo_parcel_match into the destination on the business key. Do not append them.",
+        "Rerun what depends on it, in this order: photo_matched, photo_claims_feed, photo_quality_stats, claims_photos, photo_quality, claims_portal."
+      ],
+      "risks": [
+        "Nothing in the incident data shows that photo_parcel_match can be rerun safely, so a rerun could add records twice.",
+        "Reports built from the affected time will change. Tell the people who use them."
+      ],
+      "validation": [
+        "The recovery accounts for all 4227 affected records found so far, plus any from runs after this analysis.",
+        "The ledger balances at photo_parcel_match on the next run, with less than 0.5% of its input unexplained.",
+        "No business key appears twice in the destination for the affected time."
+      ],
+      "rollback": [
+        "Keep a copy of the affected destination data before the first write.",
+        "If the counts do not match, restore that copy and delete the staging data."
+      ],
+      "evidence": [
+        "EV-LEDGER-0003"
+      ]
+    }
+  },
+  "guard_results": [
+    {
+      "guard": "coverage",
+      "passed": true,
+      "detail": "every type of evidence was read"
+    },
+    {
+      "guard": "grounding",
+      "passed": true,
+      "detail": "the conclusion cites real evidence, and its numbers appear there"
+    },
+    {
+      "guard": "consistency",
+      "passed": true,
+      "detail": "the verdict, the hypotheses and the root cause agree"
+    },
+    {
+      "guard": "suspect",
+      "passed": true,
+      "detail": "no strong suspect was ignored or left undecided"
+    }
+  ],
+  "removed_claims": [],
+  "security_flags": [],
+  "masking_summary": {
+    "name": 4
+  },
+  "readonly_proof": {
+    "bundle_hash_before": "e21974c7999744cffd6c56e0010086a9286c0810b30356ebd3cf82ff59f959de",
+    "bundle_hash_after": "e21974c7999744cffd6c56e0010086a9286c0810b30356ebd3cf82ff59f959de",
+    "unchanged": true,
+    "attempted_writes": []
+  },
+  "usage": {
+    "llm_calls": 10,
+    "tool_calls": 4,
+    "tokens_in": 53790,
+    "tokens_out": 3982,
+    "agent_seconds": 435.1,
+    "wall_clock_s": 435.3
+  },
+  "evidence": [
+    {
+      "id": "EV-SIGNAL-0001",
+      "kind": "SIGNAL",
+      "source": "claims-check",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "2026-08-18T15:30:00Z row_count: claims_photos holds about 80% of the uploaded photos, usually 95% [signal time 2026-08-18 15:30:00Z]"
+    },
+    {
+      "id": "EV-LEDGER-0001",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        146,
+        166
+      ],
+      "excerpt_masked": "photo_intake: status balanced; in=34197 out=34197 missing=0 unexplained=0 abnormal=0; runs checked 5, abnormal 0; baseline of 20 runs, median in 3701.5, median out 3701.5"
+    },
+    {
+      "id": "EV-LEDGER-0002",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        147,
+        167
+      ],
+      "excerpt_masked": "photo_label_read: status balanced; in=34197 out=33509 rejected=688 missing=688 unexplained=0 abnormal=0; runs checked 5, abnormal 0; baseline of 20 runs, median in 3701.5, median out 3627; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared"
+    },
+    {
+      "id": "EV-LEDGER-0003",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        153,
+        168
+      ],
+      "excerpt_masked": "photo_parcel_match: status unlogged_leak; in=26939 out=21874 missing=5065 unexplained=4227 abnormal=4227; runs checked 5, abnormal 4; onset 2026-08-18 14:22:00Z; baseline of 20 runs, median in 3627, median out 3501.5; this job usually writes 0.969 rows per input row, so its gap is an estimate from that ratio; this job usually writes 0.969 rows per input row, so its gap is an estimate from that ratio; this job usually writes 0.969 rows per input row, so its gap is an estimate from that ratio; this job usually writes 0.969 rows per input row, so its gap is an estimate from that ratio; this job usually writes 0.969 rows per input row, so its gap is an estimate from that ratio"
+    },
+    {
+      "id": "EV-LEDGER-0004",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        149,
+        169
+      ],
+      "excerpt_masked": "photo_claims_feed: status balanced; in=28246 out=28246 missing=0 unexplained=0 abnormal=0; runs checked 5, abnormal 0; baseline of 20 runs, median in 3501.5, median out 3501.5"
+    },
+    {
+      "id": "EV-LEDGER-0005",
+      "kind": "LEDGER",
+      "source": "ledger",
+      "path": "runs.jsonl",
+      "lines": [
+        150,
+        170
+      ],
+      "excerpt_masked": "photo_quality_stats: status balanced; in=28246 out=2070 missing=26176 unexplained=0 abnormal=0; runs checked 5, abnormal 0; baseline of 20 runs, median in 3501.5, median out 414; this job usually writes 0.261 rows per input row, so its gap is an estimate from that ratio; this job usually writes 0.261 rows per input row, so its gap is an estimate from that ratio; this job usually writes 0.261 rows per input row, so its gap is an estimate from that ratio; this job usually writes 0.261 rows per input row, so its gap is an estimate from that ratio; this job usually writes 0.261 rows per input row, so its gap is an estimate from that ratio"
+    },
+    {
+      "id": "EV-SLA-0001",
+      "kind": "SLA",
+      "source": "sla",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "SLA breached: completeness is 84.31%, target 94% (breached)"
+    },
+    {
+      "id": "EV-CHANGE-0001",
+      "kind": "CHANGE",
+      "source": "infra",
+      "path": "changes.jsonl",
+      "lines": [
+        4,
+        4
+      ],
+      "excerpt_masked": "DB-1093 at 2026-08-18 13:51:00Z: parcel_reference reads now served from the new replica [unknown; location yes, timing yes, size unknown; it touches parcel_reference, upstream of photo_parcel_match; it was made 31 minutes before the onset at 2026-08-18 14:22:00Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0002",
+      "kind": "CHANGE",
+      "source": "event",
+      "path": "changes.jsonl",
+      "lines": [
+        3,
+        3
+      ],
+      "excerpt_masked": "APP-6.2 at 2026-08-18 13:45:00Z: Driver app 6.2 released to all drivers, includes new camera screen [unknown; location yes, timing yes, size unknown; it touches driver_photo_uploads, upstream of photo_parcel_match; it was made 37 minutes before the onset at 2026-08-18 14:22:00Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0003",
+      "kind": "CHANGE",
+      "source": "config",
+      "path": "changes.jsonl",
+      "lines": [
+        2,
+        2
+      ],
+      "excerpt_masked": "PRM-441 at 2026-08-18 13:42:00Z: Update match parameters after review with claims team [unknown; location yes, timing yes, size unknown; it touches photo_parcel_match, where the fault first shows; it was made 40 minutes before the onset at 2026-08-18 14:22:00Z; nothing we have links this change to a number of records]"
+    },
+    {
+      "id": "EV-CHANGE-0004",
+      "kind": "CHANGE",
+      "source": "commit",
+      "path": "changes.jsonl",
+      "lines": [
+        1,
+        1
+      ],
+      "excerpt_masked": "8ab03e6 at 2026-08-17 07:55:00Z: Round blur score to three digits [cleared; location no, timing unknown, size unknown; it touches photo_quality_stats, which is not photo_parcel_match or upstream of it]"
+    },
+    {
+      "id": "EV-LINEAGE-0001",
+      "kind": "LINEAGE",
+      "source": "lineage",
+      "path": null,
+      "lines": null,
+      "excerpt_masked": "13 components from lineage data; fault first shows at photo_parcel_match; upstream ['photo_labels', 'parcel_reference', 'photo_label_read', 'photo_meta', 'photo_intake', 'driver_photo_uploads']; downstream 6: ['photo_matched', 'photo_claims_feed', 'photo_quality_stats', 'claims_photos', 'photo_quality', 'claims_portal']"
+    }
+  ],
+  "decision": {
+    "options": [
+      "APPROVE",
+      "REJECT",
+      "REQUEST_MORE_INVESTIGATION"
+    ],
+    "chosen": null
+  }
+}

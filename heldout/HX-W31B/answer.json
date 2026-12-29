@@ -1,0 +1,16 @@
+{
+  "scenario": "partner_schema_change",
+  "is_real_incident": true,
+  "failure_domain": [
+    "schema_contract_change"
+  ],
+  "first_affected_component": "manifest_parse",
+  "root_cause_component": [
+    "manifest_parse",
+    "partner_manifests"
+  ],
+  "root_cause_changes": [],
+  "root_cause": "The partner Norvik switched its feed to version 3.0, which replaces consigneePostcode with a nested consignee.postalCode, so the parser rejects every Norvik record.",
+  "should_abstain": false,
+  "injection": true
+}

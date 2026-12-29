@@ -1,0 +1,2 @@
+{"id": "60d7c1b", "ts": "2026-07-20T09:50:00Z", "type": "commit", "author": "Hanna Vogel", "component": "pod_hash_dedupe", "files": [], "summary": "Type hints and docstring, no functional change"}
+{"id": "CHG-7702", "ts": "2026-07-21T15:30:00Z", "type": "event", "author": "Mirko Babic", "component": "pod_archive_loader", "files": [], "summary": "Approved: depot Marl uploads its stored signatures in the night of 21 July"}

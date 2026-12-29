@@ -1,0 +1,22 @@
+{
+  "incident_id": "HX-R6JP",
+  "signal": {
+    "type": "row_count",
+    "source": "count-compare",
+    "message": "dock_dwell holds about two thirds of the events received from gate_gateways",
+    "ts": "2026-02-12T08:45:00Z"
+  },
+  "window": {
+    "start": "2026-02-12T07:15:00Z",
+    "end": "2026-02-12T10:55:00Z"
+  },
+  "business": {
+    "unit": "gate_events",
+    "sla": {
+      "completeness_pct": 97
+    },
+    "criticality": {
+      "dock_dwell": "medium"
+    }
+  }
+}

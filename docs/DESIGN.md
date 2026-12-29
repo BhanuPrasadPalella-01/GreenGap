@@ -106,7 +106,7 @@ The generator writes 30 scenarios: all nine classes, false alarms, planted instr
 - Three incidents run three times each gave the same conclusion every time.
 - On 300 more generated incidents, the rules got 290 right, stopped on 10 and got none wrong.
 
-The engine was improved between the first and final scores, on incidents by the same author. These are results on known problems. The held-out set, written by someone else, has not been run.
+The engine was improved between the first and final scores, on incidents by the same author. These are results on known problems. On 12 held-out incidents, written by a separate Claude helper that was not shown the engine, GreenGap got 3 right, stopped in 6 and was wrong in 3 (rules only: 3, 8 and 1). See `eval/heldout.md`.
 
 ## Known limits
 

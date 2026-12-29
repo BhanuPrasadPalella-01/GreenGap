@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HX-PB47: incident package</title>
+<style>:root { color-scheme: light; --ink: #191919; --soft: #5c5c5c; --line: #dedede; --page: #f5f6f7; --card: #fff; --blue: #257de0; --grey: #a3a9b1; --bad: #dc3c3d; --bad-ink: #a32021; --good-ink: #006c10; --warn: #fff3d6; --warn-ink: #6b4700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 13.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 1320px; margin: 0 auto; padding: 8px 16px; }
+h1 { font-size: 18px; line-height: 1.3; margin: 5px 0 7px; }
+h2 { font-size: 13.5px; margin: 0 0 5px; }
+h3 { font-size: 13.5px; margin: 12px 0 3px; }
+p { margin: 0 0 5px; }
+a { color: #1757ac; }
+code, pre { font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; }
+pre { background: var(--page); border: 1px solid var(--line); border-radius: 4px; padding: 8px; margin: 4px 0; white-space: pre-wrap; overflow-x: auto; }
+.soft { color: var(--soft); }
+.clamp1, .clamp2, .clamp3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; -webkit-line-clamp: 1; }
+.clamp2 { -webkit-line-clamp: 2; } .clamp3 { -webkit-line-clamp: 3; }
+.flags { background: var(--warn); color: var(--warn-ink); border: 1px solid #e6b84a; border-radius: 4px; padding: 5px 10px; margin-bottom: 6px; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.facts b { font-weight: 600; }
+.status { font-weight: 700; } .status.real { color: var(--bad-ink); } .status.false { color: var(--good-ink); } .status.unclear { color: var(--warn-ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.fall { display: grid; grid-template-columns: 104px 1fr 66px 92px; gap: 3px 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.fall .n { text-align: right; }
+.track { position: relative; height: 13px; }
+.track i { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 0 3px 3px 0; }
+.total { background: var(--blue); } .normal { background: var(--grey); } .bad { background: var(--bad); }
+.hops { margin-top: 6px; }
+.change { margin-bottom: 4px; }
+.cleared s { color: var(--soft); }
+.tag { font-size: 12px; font-weight: 600; } .tag.bad-ink { color: var(--bad-ink); }
+.na { display: inline-block; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 6px; font-size: 12px; font-weight: 700; }
+.decide { margin-top: 8px; }
+.decide form, .decide .row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.decide input[type=text] { font: inherit; padding: 5px 8px; border: 1px solid #8b8f95; border-radius: 4px; background: #fff; color: var(--ink); } .decide input[name=comment] { flex: 1; min-width: 160px; }
+.button, button { font: inherit; font-weight: 600; padding: 5px 13px; border: 1px solid #555; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.button:hover, button:hover { background: #ebeef2; }
+.first { background: #1757ac; color: #fff; border-color: #1757ac; } .first:hover { background: #0f4a96; }
+.pick { position: absolute; opacity: 0; }
+.pick:focus-visible + .button, button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #84b9f3; outline-offset: 1px; }
+.command { display: none; flex-basis: 100%; margin: 2px 0 0; }
+#c0:checked ~ .k0, #c1:checked ~ .k1, #c2:checked ~ .k2 { display: block; }
+.pick:checked + .button { box-shadow: 0 0 0 2px #84b9f3; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin-top: 8px; padding: 8px 12px; }
+summary { font-weight: 600; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; margin-top: 6px; } th, td { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); overflow-wrap: break-word; } th { font-weight: 600; }
+.evidence { padding: 6px 0; border-top: 1px solid var(--line); } .evidence:target { background: var(--warn); }
+.bar { position: sticky; top: 0; z-index: 1; display: flex; gap: 2px 14px; align-items: center; background: #fff; border-bottom: 1px solid var(--line); padding: 6px max(16px, calc((100% - 1320px) / 2 + 16px)); white-space: nowrap; overflow-x: auto; }
+.bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+.bar .brand { font-weight: 700; margin-right: 6px; } .bar .next { margin-left: auto; font-weight: 600; }
+html { scroll-padding-top: 42px; }
+.num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #1757ac; color: #fff; font: 600 11.5px/18px system-ui, sans-serif; text-align: center; }
+.about { color: var(--soft); font-weight: 400; margin-left: 6px; }
+.big { font-size: 24px; margin: 14px 0 4px; } .lead { font-size: 15px; max-width: 80ch; margin-bottom: 12px; }
+.steps, .picks { margin: 0; line-height: 1.7; } .card .steps { padding-left: 20px; list-style: decimal; }
+.group { margin-top: 12px; } .group h2 { font-size: 16px; } .wide { overflow-x: auto; }
+.list td { padding: 8px 12px 8px 0; } .list td:first-child, .list td:nth-child(4) { white-space: nowrap; font-weight: 600; } .list td:nth-child(2) { min-width: 260px; } .list tr:hover td { background: #f3f7fc; }
+.pill { display: inline-block; border: 1px solid; border-radius: 9px; padding: 0 8px; font-size: 12px; font-weight: 600; } .pill.High { color: var(--good-ink); } .pill.Medium { color: var(--warn-ink); } .pill.Low { color: var(--bad-ink); }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .fall { grid-template-columns: 78px 1fr 58px 78px; } }</style>
+</head>
+<body>
+<nav class="bar" aria-label="Report sections">
+<b class="brand">GreenGap</b>
+<a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
+
+</nav>
+<main>
+<section id="top">
+<div class="facts">
+<b>HX-PB47</b>
+<span class="status real">&#9650; Real incident</span>
+<span>Severity <b>SEV1</b></span>
+<span>Failure domain <b>unclassified</b></span>
+<span>First affected <b>sort_intake</b></span>
+<span>Confidence <b>Low</b> <a href="#confidence">why</a></span>
+</div>
+<h1 class="clamp2">sort_intake received about 2629 records per run, baseline 11623.5. The cause is not established.</h1>
+<div class="grid">
+<div class="card">
+<h2><i class="num">1</i> Records through sort_repeat_filter, 9 run(s)</h2>
+<div class="fall">
+<span class="clamp1">In</span><span class="track" title="In: 23,315"><i class="total" style="left:0.00%;width:100.00%"></i></span><span class="n">23,315</span><span class="soft clamp1"></span>
+<span class="clamp1">dedup removed</span><span class="track" title="dedup removed: -265"><i class="normal" style="left:98.86%;width:1.14%"></i></span><span class="n">-265</span><span class="soft clamp1">normal</span>
+<span class="clamp1">unexplained</span><span class="track" title="unexplained: 0"></span><span class="n">0</span><span class="soft clamp1"></span>
+<span class="clamp1">Out</span><span class="track" title="Out: 23,050"><i class="total" style="left:0.00%;width:98.86%"></i></span><span class="n">23,050</span><span class="soft clamp1"></span>
+</div>
+<p class="hops clamp1"><span class="soft">sort_intake &#10003;</span> → <span class="soft">sort_direction_check &#10003;</span> → <span class="soft">sort_repeat_filter &#10003;</span> → <span class="soft">status_mapper &#10003;</span> → <span class="soft">status_store_load &#10003;</span> <a href="#ledger">All counts</a></p>
+</div>
+<div class="card">
+<h2><i class="num">2</i> Recent changes</h2>
+<div class="change unknown">
+<span class="tag">Not cleared</span>
+<span class="clamp1"><b>D-2051</b>: sort-intake 2.9.1, dependency updates</span>
+</div>
+<div class="change cleared">
+<span class="tag soft">Cleared</span>
+<span class="clamp1"><s>3a91be0: Unit tests for chute mapping</s></span>
+</div>
+<p><a href="#changes">Reasons</a></p></div>
+<div class="card">
+<h2><i class="num">3</i> Impact</h2>
+<p class="clamp3">8994 sorter events affected (records per run away from the usual volume, 77.4% of input); SLA met: completeness is 100.00%, target 99% (met); 10 downstream component(s): sort_events, sort_direction_check, sort_checked, sort_repeat_filter, sort_unique, status_mapper; critical: parcel_status=high. Score 7.</p>
+<p class="clamp1"><b>Still open:</b> Not settled: The root cause is the change D-2051 at 2026-10-26 04:42:00Z, which introduced a bug in sort_intake, leading to an abnormal input volume of about 2629 records per run.</p><p><a href="#open">4 open point(s)</a></p></div>
+<div class="card">
+<h2><i class="num">4</i> <span class="na">NOT APPLIED</span> Proposed fix (escalation)</h2>
+<p class="clamp2">No fix is proposed, because the cause is not established. It first shows at sort_intake. Check these changes first: D-2051.</p>
+<p class="clamp1"><b>Recovery:</b> not known if needed. Ask the source whether it holds records that sort_intake never received.</p>
+<p><a href="#fix">Risks, validation and rollback</a></p>
+</div>
+</div>
+<div class="card decide">
+<h2><i class="num">5</i> Your decision <span class="about">It is only recorded. GreenGap applies nothing, whatever you choose.</span></h2>
+<div class="row">
+<input class="pick" type="radio" name="pick" id="c0"><label class="button" for="c0">Approve</label>
+<input class="pick" type="radio" name="pick" id="c1"><label class="button" for="c1">Reject</label>
+<input class="pick" type="radio" name="pick" id="c2"><label class="button first" for="c2">Investigate more (recommended)</label>
+<span class="soft">Pick one to see the command that records it, or run <code>greengap serve</code> to decide on the page.</span>
+<pre class="command k0">greengap decide HX-PB47 APPROVE --by &#39;YOUR NAME&#39; --package 5a94adc38498 --out out/heldout</pre>
+<pre class="command k1">greengap decide HX-PB47 REJECT --by &#39;YOUR NAME&#39; --package 5a94adc38498 --out out/heldout</pre>
+<pre class="command k2">greengap decide HX-PB47 REQUEST_MORE_INVESTIGATION --by &#39;YOUR NAME&#39; --package 5a94adc38498 --out out/heldout</pre>
+</div>
+</div>
+</section>
+
+<details id="fix" open><summary>Fix and recovery drafts: NOT APPLIED <span class="about">What to change, the risks, and how to undo it</span></summary>
+<h3>Stop the leak: NOT APPLIED</h3>
+<p>No fix is proposed, because the cause is not established. It first shows at sort_intake. Check these changes first: D-2051.</p>
+<p>Type: escalation. Repository: not known. File: not known.</p>
+<p>No diff: the cause is not established.</p>
+<p>Affected components: sort_intake, sort_events, sort_direction_check, sort_checked, sort_repeat_filter, sort_unique, status_mapper, status_updates, status_store_load, parcel_status, track_and_trace</p>
+<div class="grid"><div><h3>Risks</h3><ul><li>A fix based on a guess could make the damage worse or hide the evidence.</li></ul></div><div><h3>Validation</h3><ul><li>One hypothesis is confirmed by at least two independent kinds of evidence.</li><li>sort_intake finishes its next run, and its output count matches its input count.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>None needed, because no change is proposed.</li></ul>
+<p>Evidence: <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a> <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a> <a href="#EV-LINEAGE-0001">EV-LINEAGE-0001</a></p>
+<h3>Recover the data: NOT APPLIED</h3>
+<ol><li>Ask the source whether it holds records that sort_intake never received.</li><li>If it does, have them sent again for the affected time only.</li></ol>
+<div class="grid"><div><h3>Risks</h3><ul><li>Asking for everything again would create duplicates.</li></ul></div><div><h3>Validation</h3><ul><li>The input volume matches the count that the source reports.</li></ul></div></div>
+<h3>Rollback</h3><ul><li>Keep a copy of the affected destination data before the first write.</li><li>If the counts do not match, restore that copy and delete the staging data.</li></ul>
+<p>Evidence: <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a></p>
+</details>
+
+<details id="confidence" open><summary>Confidence: Low <span class="about">Why it is this sure</span></summary>
+<p>Fixed rules set this level. The model does not rate itself.</p>
+<ol><li>No hypothesis is confirmed, so GreenGap abstains and asks for more investigation.</li></ol>
+</details>
+
+<details id="open" open><summary>Open points and what could not be checked <span class="about">Read this before you approve</span></summary>
+<h3>Open points</h3><ul><li>Not settled: The root cause is the change D-2051 at 2026-10-26 04:42:00Z, which introduced a bug in sort_intake, leading to an abnormal input volume of about 2629 records per run.</li><li>Not settled: The root cause is an upstream issue in sorter_events_at, which caused an abnormal input volume of about 2629 records per run to sort_intake.</li></ul><h3>Could not check</h3><ul><li>no metrics provided</li><li>Change D-2051 could not be cleared or confirmed: it touches sort_intake, where the fault first shows; it was made 98 minutes before the onset at 2026-10-26 06:20:00Z; there is no record loss to compare it with</li></ul></details>
+
+<details id="hypotheses" open><summary>Hypotheses <span class="about">Every cause that was considered, and what speaks for or against it</span></summary>
+<table><tr><th>ID</th><th>Status</th><th>Statement</th><th>For</th><th>Against</th></tr>
+<tr><td>H1</td><td>open</td><td>The root cause is the change D-2051 at 2026-10-26 04:42:00Z, which introduced a bug in sort_intake, leading to an abnormal input volume of about 2629 records per run.</td><td><a href="#EV-LEDGER-0001">EV-LEDGER-0001</a> <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td><td><a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></td></tr>
+<tr><td>H2</td><td>open</td><td>The root cause is an upstream issue in sorter_events_at, which caused an abnormal input volume of about 2629 records per run to sort_intake.</td><td><a href="#EV-LINEAGE-0001">EV-LINEAGE-0001</a></td><td><a href="#EV-LEDGER-0001">EV-LEDGER-0001</a> <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+</table>
+</details>
+
+<details id="chain" open><summary>Causal chain and symptoms <span class="about">How the cause led to what people saw</span></summary>
+<p>No root cause was established.</p><ol><li>H1 → EV-LEDGER-0001 <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a> <a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></li><li>H2 → EV-LINEAGE-0001 <a href="#EV-LINEAGE-0001">EV-LINEAGE-0001</a></li></ol>
+<h3>Symptoms</h3>
+<ul><li>sort_intake received about 2629 records per run, baseline 11623.5 <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a></li><li>22% of same_weekday_last_week, limit 50% <a href="#EV-ALERT-0001">EV-ALERT-0001</a> <a href="#EV-ALERT-0002">EV-ALERT-0002</a> <a href="#EV-ALERT-0003">EV-ALERT-0003</a> <a href="#EV-ALERT-0004">EV-ALERT-0004</a></li></ul>
+</details>
+
+<details id="timeline" open><summary>Timeline <span class="about">What happened, in order</span></summary>
+<table><tr><td>2026-10-26 04:42:00Z</td><td>Change D-2051 introduced in sort_intake</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+</table>
+</details>
+
+<details id="changes" open><summary>Changes <span class="about">Does each change fit the place, time and size of the fault?</span></summary>
+<table><tr><th>Change</th><th>Verdict</th><th>Location</th><th>Timing</th><th>Size</th><th>Reason</th><th>Evidence</th></tr>
+<tr><td><b>D-2051</b> (deploy, 2026-10-26 04:42:00Z)<br>sort-intake 2.9.1, dependency updates</td><td>unknown</td><td>yes</td><td>yes</td><td>unknown</td><td>it touches sort_intake, where the fault first shows; it was made 98 minutes before the onset at 2026-10-26 06:20:00Z; there is no record loss to compare it with</td><td><a href="#EV-CHANGE-0001">EV-CHANGE-0001</a></td></tr>
+<tr><td><b>3a91be0</b> (commit, 2026-10-22 12:18:00Z)<br>Unit tests for chute mapping</td><td>cleared</td><td>no</td><td>unknown</td><td>unknown</td><td>it touches sort_direction_check, which is not sort_intake or upstream of it</td><td><a href="#EV-CHANGE-0002">EV-CHANGE-0002</a></td></tr>
+</table>
+</details>
+
+<details id="ledger" open><summary>Record counts at every step <span class="about">In, out and removed, so that no loss stays hidden</span></summary>
+<p>balanced. </p>
+<table><tr><th>Step</th><th>Status</th><th>In</th><th>Out</th><th>Removed, as logged</th><th>Unexplained</th><th>Notes</th></tr>
+<tr><td>sort_intake</td><td>balanced</td><td>23,425</td><td>23,425</td><td></td><td>0</td><td></td></tr>
+<tr><td>sort_direction_check</td><td>balanced</td><td>23,425</td><td>23,315</td><td>rejected 110</td><td>0</td><td>rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared</td></tr>
+<tr><td>sort_repeat_filter</td><td>balanced</td><td>23,315</td><td>23,050</td><td>dedup removed 265</td><td>0</td><td>dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared</td></tr>
+<tr><td>status_mapper</td><td>balanced</td><td>23,050</td><td>23,050</td><td></td><td>0</td><td></td></tr>
+<tr><td>status_store_load</td><td>balanced</td><td>23,050</td><td>23,050</td><td></td><td>0</td><td></td></tr>
+</table>
+</details>
+
+<details id="alerts"><summary>Triage signs and alerts <span class="about">Real incident or false alarm?</span></summary>
+<h3>Signs of a real incident</h3><ul><li>sort_intake received about 2629 records per run, baseline 11623.5 <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a></li></ul>
+<h3>Signs of a false alarm</h3><ul><li>every step with counts balances <a href="#EV-LEDGER-0001">EV-LEDGER-0001</a> <a href="#EV-LEDGER-0002">EV-LEDGER-0002</a> <a href="#EV-LEDGER-0003">EV-LEDGER-0003</a> <a href="#EV-LEDGER-0004">EV-LEDGER-0004</a> <a href="#EV-LEDGER-0005">EV-LEDGER-0005</a></li></ul>
+<h3>Alert groups</h3><ul><li>1 alert(s) on parcel_status, 2026-10-26 04:20:00Z to 2026-10-26 04:20:00Z, 0 duplicate(s): 22% of same_weekday_last_week, limit 50% <a href="#EV-ALERT-0001">EV-ALERT-0001</a></li><li>1 alert(s) on parcel_status, 2026-10-26 06:20:00Z to 2026-10-26 06:20:00Z, 0 duplicate(s): 22% of same_weekday_last_week, limit 50% <a href="#EV-ALERT-0002">EV-ALERT-0002</a></li><li>1 alert(s) on parcel_status, 2026-10-26 08:20:00Z to 2026-10-26 08:20:00Z, 0 duplicate(s): 23% of same_weekday_last_week, limit 50% <a href="#EV-ALERT-0003">EV-ALERT-0003</a></li><li>1 alert(s) on parcel_status, 2026-10-26 10:20:00Z to 2026-10-26 10:20:00Z, 0 duplicate(s): 22% of same_weekday_last_week, limit 50% <a href="#EV-ALERT-0004">EV-ALERT-0004</a></li></ul>
+</details>
+
+
+<details id="evidence" open><summary>Evidence, with secrets and personal data masked <span class="about">The original lines behind each claim</span></summary>
+<div class="evidence" id="EV-SIGNAL-0001"><b>EV-SIGNAL-0001</b> <span class="soft">hourly_volume_low</span><pre>2026-10-26T06:20:00Z volume: parcel_status rows at 22% of the same weekday last week [signal time 2026-10-26 06:20:00Z]</pre></div>
+<div class="evidence" id="EV-LEDGER-0001"><b>EV-LEDGER-0001</b> <span class="soft">runs.jsonl, line 111 to 151</span><pre>sort_intake: status balanced; in=23425 out=23425 missing=0 unexplained=0 abnormal=0; runs checked 9, abnormal 0; baseline of 20 runs, median in 11623.5, median out 11623.5; unusual input volume: about 2629 records per run, baseline 11623.5</pre></div>
+<div class="evidence" id="EV-LEDGER-0002"><b>EV-LEDGER-0002</b> <span class="soft">runs.jsonl, line 112 to 152</span><pre>sort_direction_check: status balanced; in=23425 out=23315 rejected=110 missing=110 unexplained=0 abnormal=0; runs checked 9, abnormal 0; baseline of 20 runs, median in 11623.5, median out 11576; unusual input volume: about 2629 records per run, baseline 11623.5; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared; rejected is inside its baseline; no code or config was available to confirm that it is declared</pre></div>
+<div class="evidence" id="EV-LEDGER-0003"><b>EV-LEDGER-0003</b> <span class="soft">runs.jsonl, line 113 to 153</span><pre>sort_repeat_filter: status balanced; in=23315 out=23050 dedup_removed=265 missing=265 unexplained=0 abnormal=0; runs checked 9, abnormal 0; baseline of 20 runs, median in 11576, median out 11443; unusual input volume: about 2618 records per run, baseline 11576; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared; dedup_removed is inside its baseline; no code or config was available to confirm that it is declared</pre></div>
+<div class="evidence" id="EV-LEDGER-0004"><b>EV-LEDGER-0004</b> <span class="soft">runs.jsonl, line 114 to 154</span><pre>status_mapper: status balanced; in=23050 out=23050 missing=0 unexplained=0 abnormal=0; runs checked 9, abnormal 0; baseline of 20 runs, median in 11443, median out 11443; unusual input volume: about 2589 records per run, baseline 11443</pre></div>
+<div class="evidence" id="EV-LEDGER-0005"><b>EV-LEDGER-0005</b> <span class="soft">runs.jsonl, line 115 to 155</span><pre>status_store_load: status balanced; in=23050 out=23050 missing=0 unexplained=0 abnormal=0; runs checked 9, abnormal 0; baseline of 20 runs, median in 11443, median out 11443; unusual input volume: about 2589 records per run, baseline 11443</pre></div>
+<div class="evidence" id="EV-ALERT-0001"><b>EV-ALERT-0001</b> <span class="soft">alerts.jsonl, line 1</span><pre>1 alert(s) V-900 on parcel_status, from 2026-10-26 04:20:00Z to 2026-10-26 04:20:00Z, 0 duplicate(s), still open. Messages: 22% of same_weekday_last_week, limit 50%</pre></div>
+<div class="evidence" id="EV-ALERT-0002"><b>EV-ALERT-0002</b> <span class="soft">alerts.jsonl, line 2</span><pre>1 alert(s) V-901 on parcel_status, from 2026-10-26 06:20:00Z to 2026-10-26 06:20:00Z, 0 duplicate(s), still open. Messages: 22% of same_weekday_last_week, limit 50%</pre></div>
+<div class="evidence" id="EV-ALERT-0003"><b>EV-ALERT-0003</b> <span class="soft">alerts.jsonl, line 3</span><pre>1 alert(s) V-902 on parcel_status, from 2026-10-26 08:20:00Z to 2026-10-26 08:20:00Z, 0 duplicate(s), still open. Messages: 23% of same_weekday_last_week, limit 50%</pre></div>
+<div class="evidence" id="EV-ALERT-0004"><b>EV-ALERT-0004</b> <span class="soft">alerts.jsonl, line 4</span><pre>1 alert(s) V-903 on parcel_status, from 2026-10-26 10:20:00Z to 2026-10-26 10:20:00Z, 0 duplicate(s), still open. Messages: 22% of same_weekday_last_week, limit 50%</pre></div>
+<div class="evidence" id="EV-SLA-0001"><b>EV-SLA-0001</b> <span class="soft">sla</span><pre>SLA met: completeness is 100.00%, target 99% (met)</pre></div>
+<div class="evidence" id="EV-CHANGE-0001"><b>EV-CHANGE-0001</b> <span class="soft">changes.jsonl, line 2</span><pre>D-2051 at 2026-10-26 04:42:00Z: sort-intake 2.9.1, dependency updates [unknown; location yes, timing yes, size unknown; it touches sort_intake, where the fault first shows; it was made 98 minutes before the onset at 2026-10-26 06:20:00Z; there is no record loss to compare it with]</pre></div>
+<div class="evidence" id="EV-CHANGE-0002"><b>EV-CHANGE-0002</b> <span class="soft">changes.jsonl, line 1</span><pre>3a91be0 at 2026-10-22 12:18:00Z: Unit tests for chute mapping [cleared; location no, timing unknown, size unknown; it touches sort_direction_check, which is not sort_intake or upstream of it]</pre></div>
+<div class="evidence" id="EV-LINEAGE-0001"><b>EV-LINEAGE-0001</b> <span class="soft">lineage</span><pre>12 components from lineage data; fault first shows at sort_intake; upstream [&#39;sorter_events_at&#39;]; downstream 10: [&#39;sort_events&#39;, &#39;sort_direction_check&#39;, &#39;sort_checked&#39;, &#39;sort_repeat_filter&#39;, &#39;sort_unique&#39;, &#39;status_mapper&#39;, &#39;status_updates&#39;, &#39;status_store_load&#39;, &#39;parcel_status&#39;, &#39;track_and_trace&#39;]</pre></div>
+</details>
+
+<details id="trace"><summary>Trace: 18 steps <span class="about">Each step GreenGap took</span></summary>
+<table><tr><td>1</td><td>run start</td><td><code>{&#34;incident_id&#34;: &#34;HX-PB47&#34;, &#34;bundle_hash&#34;: &#34;f43402808321166dbc7782e92eafddcd79409ba2b66e64c619284803a5af3bfd&#34;, &#34;content_hash&#34;: &#34;2080e3740afc360414261f4737d4c7e406899f4b93ae6d7b7888a61959f6a3ea&#34;, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;version&#34;: &#34;0.2.0&#34;}</code></td></tr>
+<tr><td>2</td><td>triage</td><td><code>{&#34;status&#34;: &#34;real_incident&#34;, &#34;real_signs&#34;: [{&#34;text&#34;: &#34;sort_intake received about 2629 records per run, baseline 11623.5&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0001&#34;]}], &#34;false_alarm_signs&#34;: [{&#34;text&#34;: &#34;every step with counts balances&#34;, &#34;evidence&#34;: [&#34;EV-LEDGER-0001&#34;, &#34;EV-LEDGER-0002&#34;, &#34;EV-LEDGER-0003&#34;, &#34;EV-LEDGER-0004&#34;, &#34;EV-LEDGER-0005&#34;]}], &#34;notes&#34;: [], &#34;first_affected_component&#34;: &#34;sort_intake&#34;, &#34;onset&#34;: &#34;2026-10 [cut]</code></td></tr>
+<tr><td>3</td><td>llm request</td><td><code>{&#34;call&#34;: 1, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>4</td><td>llm reply</td><td><code>{&#34;call&#34;: 1, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;&#34;, &#34;calls&#34;: [{&#34;id&#34;: &#34;call-1&#34;, &#34;name&#34;: &#34;get_evidence&#34;, &#34;args&#34;: {&#34;id&#34;: &#34;EV-SIGNAL-0001,EV-LEDGER-0001,EV-CHANGE-0001,EV-LINEAGE-0001&#34;}}], &#34;tokens_in&#34;: 2890, &#34;tokens_out&#34;: 57, &#34;seconds&#34;: 21.2}</code></td></tr>
+<tr><td>5</td><td>tool call</td><td><code>{&#34;tool&#34;: &#34;get_evidence&#34;, &#34;args&#34;: {&#34;id&#34;: &#34;EV-SIGNAL-0001,EV-LEDGER-0001,EV-CHANGE-0001,EV-LINEAGE-0001&#34;}}</code></td></tr>
+<tr><td>6</td><td>llm request</td><td><code>{&#34;call&#34;: 2, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>7</td><td>llm reply</td><td><code>{&#34;call&#34;: 2, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;&#34;, &#34;calls&#34;: [{&#34;id&#34;: &#34;call-2&#34;, &#34;name&#34;: &#34;get_evidence&#34;, &#34;args&#34;: {&#34;id&#34;: &#34;EV-ALERT-0001,EV-ALERT-0002,EV-ALERT-0003,EV-ALERT-0004,EV-SLA-0001&#34;}}], &#34;tokens_in&#34;: 3531, &#34;tokens_out&#34;: 67, &#34;seconds&#34;: 21.6}</code></td></tr>
+<tr><td>8</td><td>tool call</td><td><code>{&#34;tool&#34;: &#34;get_evidence&#34;, &#34;args&#34;: {&#34;id&#34;: &#34;EV-ALERT-0001,EV-ALERT-0002,EV-ALERT-0003,EV-ALERT-0004,EV-SLA-0001&#34;}}</code></td></tr>
+<tr><td>9</td><td>llm request</td><td><code>{&#34;call&#34;: 3, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>10</td><td>llm reply</td><td><code>{&#34;call&#34;: 3, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;&#34;, &#34;calls&#34;: [{&#34;id&#34;: &#34;call-3&#34;, &#34;name&#34;: &#34;get_ledger&#34;, &#34;args&#34;: {}}], &#34;tokens_in&#34;: 4192, &#34;tokens_out&#34;: 17, &#34;seconds&#34;: 11.7}</code></td></tr>
+<tr><td>11</td><td>tool call</td><td><code>{&#34;tool&#34;: &#34;get_ledger&#34;, &#34;args&#34;: {}}</code></td></tr>
+<tr><td>12</td><td>llm request</td><td><code>{&#34;call&#34;: 4, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;tools&#34;: true}</code></td></tr>
+<tr><td>13</td><td>llm reply</td><td><code>{&#34;call&#34;: 4, &#34;provider&#34;: &#34;ollama&#34;, &#34;model&#34;: &#34;qwen2.5:7b&#34;, &#34;text&#34;: &#34;{\n  \&#34;hypotheses\&#34;: [\n    {\n      \&#34;id\&#34;: \&#34;H1\&#34;,\n      \&#34;statement\&#34;: \&#34;The root cause is the change D-2051 at 2026-10-26 04:42:00Z, which introduced a bug in sort_intake, leading to an abnormal input volume of about 2629 records per run.\&#34;,\n      \&#34;status\&#34;: \&#34;open\&#34;,\n      \&#34;evidence_for\&#34;: [\&#34;EV-LEDGER-0001\&#34;, \&#34;EV-CHANGE- [cut]</code></td></tr>
+<tr><td>14</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H1&#34;, &#34;statement&#34;: &#34;The root cause is the change D-2051 at 2026-10-26 04:42:00Z, which introduced a bug in sort_intake, leading to an abnormal input volume of about 2629 records per run.&#34;}</code></td></tr>
+<tr><td>15</td><td>hypothesis opened</td><td><code>{&#34;id&#34;: &#34;H2&#34;, &#34;statement&#34;: &#34;The root cause is an upstream issue in sorter_events_at, which caused an abnormal input volume of about 2629 records per run to sort_intake.&#34;}</code></td></tr>
+<tr><td>16</td><td>diagnosis</td><td><code>{&#34;decided_by&#34;: &#34;model&#34;, &#34;confidence&#34;: &#34;Low&#34;, &#34;abstain&#34;: true, &#34;rule_trace&#34;: [&#34;No hypothesis is confirmed, so GreenGap abstains and asks for more investigation.&#34;], &#34;guards&#34;: [{&#34;guard&#34;: &#34;coverage&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;every type of evidence was read&#34;}, {&#34;guard&#34;: &#34;grounding&#34;, &#34;passed&#34;: true, &#34;detail&#34;: &#34;the conclusion cites real evidence, and its numbers appear there&#34;}, {&#34;guard&#34;: &#34;consistency&#34;, [cut]</code></td></tr>
+<tr><td>17</td><td>remediation</td><td><code>{&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;playbook&#34;: &#34;unclassified&#34;, &#34;caution&#34;: null, &#34;recommended_decision&#34;: &#34;REQUEST_MORE_INVESTIGATION&#34;, &#34;stop_the_leak&#34;: {&#34;status&#34;: &#34;NOT APPLIED&#34;, &#34;type&#34;: &#34;escalation&#34;, &#34;repo&#34;: null, &#34;file&#34;: null, &#34;change_summary&#34;: &#34;No fix is proposed, because the cause is not established. It first shows at sort_intake. Check these changes first: D-2051.&#34;, &#34;proposed_diff&#34;: null, &#34;diff_note&#34;: &#34; [cut]</code></td></tr>
+<tr><td>18</td><td>run end</td><td><code>{&#34;usage&#34;: {&#34;llm_calls&#34;: 4, &#34;tool_calls&#34;: 3, &#34;tokens_in&#34;: 15928, &#34;tokens_out&#34;: 796, &#34;agent_seconds&#34;: 160.8, &#34;wall_clock_s&#34;: 161.0}, &#34;bundle_hash&#34;: &#34;f43402808321166dbc7782e92eafddcd79409ba2b66e64c619284803a5af3bfd&#34;, &#34;unchanged&#34;: true}</code></td></tr>
+</table>
+<p>The full record is in <a href="trace.jsonl">trace.jsonl</a>.</p>
+</details>
+
+<details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
+<p>Decided by the model qwen2.5:7b. Mode: live. Provider: ollama.</p>
+<p>4 model calls, 3 tool calls, 15,928 tokens in, 796 tokens out, 161.0 seconds.</p>
+<p>Incident files unchanged. Hash before: <code>f43402808321166dbc7782e92eafddcd79409ba2b66e64c619284803a5af3bfd</code>. After: <code>f43402808321166dbc7782e92eafddcd79409ba2b66e64c619284803a5af3bfd</code>.</p>
+<p>Blocked actions: 0.</p>
+<h3>Checks on the diagnosis</h3>
+<ul><li>coverage: passed, every type of evidence was read</li><li>grounding: passed, the conclusion cites real evidence, and its numbers appear there</li><li>consistency: passed, the verdict, the hypotheses and the root cause agree</li><li>suspect: passed, no strong suspect was ignored or left undecided</li></ul>
+<p>Removed claim: {&#39;claim&#39;: &#39;timeline&#39;, &#39;text&#39;: &#39;2026-10-26 06:20:00Z sort_intake received about 2629 records per run&#39;, &#39;reason&#39;: &#39;06:20, 2026-10-26 is not in the evidence it cites&#39;}</p><p>Masked values: name 2.</p>
+<p>GreenGap 0.2.0, 2026-12-29T07:42:29+00:00. Package <code>5a94adc38498d6a6e15dcdcf4ef4f9f923b4838c73daad45aa53728721c8d9fe</code>. <a href="package.json">package.json</a></p>
+</details>
+</main>
+</body>
+</html>

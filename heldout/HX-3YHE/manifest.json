@@ -1,0 +1,23 @@
+{
+  "incident_id": "HX-3YHE",
+  "signal": {
+    "type": "volume",
+    "source": "notify-health",
+    "message": "pickup_messages sent per slice down by more than a third since 14:00",
+    "ts": "2026-05-06T15:20:00Z"
+  },
+  "window": {
+    "start": "2026-05-06T13:30:00Z",
+    "end": "2026-05-06T17:45:00Z"
+  },
+  "business": {
+    "unit": "locker_events",
+    "sla": {
+      "completeness_pct": 99
+    },
+    "criticality": {
+      "pickup_messages": "high",
+      "occupancy": "medium"
+    }
+  }
+}

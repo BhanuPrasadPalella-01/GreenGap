@@ -1,0 +1,23 @@
+{
+  "incident_id": "HX-4T9K",
+  "signal": {
+    "type": "volume",
+    "source": "finance-recon",
+    "message": "invoice_lines for 2026-03-16 is about 80% above a normal weekday",
+    "ts": "2026-03-17T06:30:00Z"
+  },
+  "window": {
+    "start": "2026-03-17T02:00:00Z",
+    "end": "2026-03-17T06:30:00Z"
+  },
+  "business": {
+    "unit": "invoice_lines",
+    "sla": {
+      "accuracy_pct": 99.9
+    },
+    "criticality": {
+      "invoice_lines": "high",
+      "revenue_by_account": "medium"
+    }
+  }
+}

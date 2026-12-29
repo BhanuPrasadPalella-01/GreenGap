@@ -1,0 +1,1 @@
+{"id": "BW-5521", "ts": "2026-06-10T14:00:00Z", "source": "board-watch", "name": "board completeness", "severity": "high", "component": "linehaul_board", "message": "completeness 60% over the last 45 minutes, target 99%", "status": "open"}

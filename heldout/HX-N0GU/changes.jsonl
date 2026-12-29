@@ -1,0 +1,3 @@
+{"id": "0be44fa", "ts": "2025-11-19T10:05:00Z", "type": "commit", "author": "Lotte Smits", "component": "depot_payout_file", "files": [], "summary": "Add depot VAT number to payout header"}
+{"id": "tf-apply-1187", "ts": "2025-12-04T14:26:33Z", "type": "infra", "author": "Kofi Mensah", "component": "ph-depot-landing", "files": ["terraform/storage/buckets.tf"], "summary": "Storage housekeeping: same clean-up policy for landing and scratch", "diff_path": "repo_snapshot/changes/tf-apply-1187.diff"}
+{"id": "c93d5a8", "ts": "2025-12-08T03:10:00Z", "type": "commit", "author": "Lotte Smits", "component": "settlement_price", "files": ["settlement/prices.csv"], "summary": "Fee for bulky parcels 2.10 from December", "diff_path": "repo_snapshot/changes/c93d5a8.diff"}

@@ -19,7 +19,9 @@
 | Final repeats | 6 | 34 | 86 | 216,710 | 21,656 | 32.3 |
 | Runs interrupted by sleep, then run again | 3 | 14 | 9 | 60,166 | 5,864 | 24.0 |
 | Practice without a model | 30 | 0 | 0 | 0 | 0 | 0.1 |
-| **Total** | 121 | 435 | 561 | 2,092,390 | 190,542 | 325.0 |
+| Held-out set | 12 | 58 | 48 | 280,670 | 22,582 | 42.8 |
+| Held-out set without a model | 12 | 0 | 0 | 0 | 0 | 0.0 |
+| **Total** | 145 | 493 | 609 | 2,373,060 | 213,124 | 367.8 |
 
 Copies are counted once. The replayed packages in `out/updated/` used no new tokens. Test runs during development were not kept, so they are missing from this table. So is a fourth interrupted run, which was cut off before it wrote its usage. Minutes are the running time of the agent. They leave out the breaks between incidents and any time the machine was asleep.
 
@@ -31,4 +33,4 @@ pydantic (MIT), PyYAML (MIT), httpx (BSD), Jinja2 (BSD), and pytest (MIT) for th
 
 ## AI tools used to build this
 
-Claude Code with Claude Opus 5.6 wrote the Level 2 code, tests, practice incidents and documents, directed by the team. GreenGap does not use Claude when it runs.
+Claude Code with Claude Opus 5.6 wrote the Level 2 code, tests, practice incidents and documents, directed by the team. A separate Claude helper, which was not shown the engine, wrote the 12 held-out incidents. GreenGap does not use Claude when it runs.
