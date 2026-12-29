@@ -59,9 +59,9 @@
 <h2><i class="num">2</i> Recent changes</h2>
 {% for c in changes[:4] %}
 <div class="change {{ c.verdict }}">
-{% if c.id == cause %}<span class="tag bad-ink">{{ "Suspected cause" if d.confidence == "Low" else "Named as the cause" }}</span>{% elif c.verdict == "prime_suspect" %}<span class="tag bad-ink">Prime suspect</span>{% elif c.verdict == "cleared" %}<span class="tag soft">Cleared</span>{% else %}<span class="tag">Not cleared</span>{% endif %}
+{% if c.id == cause %}<span class="tag bad-ink">{{ "Suspected cause" if d.confidence == "Low" else "Named as the cause" }}</span>{% elif c.id in d.other_faults | map(attribute="change_id") | list %}<span class="tag bad-ink">Cause of a second fault</span>{% elif c.verdict == "prime_suspect" %}<span class="tag bad-ink">Prime suspect</span>{% elif c.verdict == "cleared" %}<span class="tag soft">Cleared</span>{% else %}<span class="tag">Not cleared</span>{% endif %}
 
-<span class="clamp1">{% if c.verdict == "cleared" and c.id != cause %}<s>{{ c.id }}: {{ c.summary }}</s>{% else %}<b>{{ c.id }}</b>: {{ c.summary }}{% endif %}</span>
+<span class="clamp1">{% if c.verdict == "cleared" and c.id != cause and c.id not in d.other_faults | map(attribute="change_id") | list %}<s>{{ c.id }}: {{ c.summary }}</s>{% else %}<b>{{ c.id }}</b>: {{ c.summary }}{% endif %}</span>
 </div>
 {% else %}
 <p>The incident data lists no changes.</p>
