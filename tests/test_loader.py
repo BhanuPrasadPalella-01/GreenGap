@@ -154,6 +154,7 @@ def test_unknown_layout_uses_the_generic_adapter(tmp_path):
     [
         ("../../etc/x", "etc_x"),
         ("decisions", "decisions_"),
+        ("Live", "Live_"),
         ("..", "incident"),
         ("a/b\\c", "a_b_c"),
         ("INC-7", "INC-7"),

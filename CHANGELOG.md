@@ -1,5 +1,18 @@
 # Changelog
 
+## Defects found in an audit (29 Dec 2026)
+
+- The report server failed on packages from before `other_faults` existed, so `serve --out out/practice` showed only the list. All saved packages open again, and a test opens each one.
+- `greengap watch` crashed on a failed run without counts and on a run that was still going. It now also notices a job that suddenly reads nothing, reads the database in one transaction, waits when the platform is busy, and starts each copy in an empty folder.
+- A path in the platform's database could replace the manifest of the copied incident. It can now only reach the snapshot folder.
+- One crafted log line could stall a run for minutes, because of text patterns added the same day. They are bounded now.
+- Very long names and very large counts could stop a run.
+- A correct fix for a file that the change itself had broken was thrown away, and so was one for YAML with custom tags.
+- Log lines without a year from late December were dated a year late in a January incident.
+- The report no longer scrolls sideways on a phone.
+
+The diagnosis scores did not change on any set.
+
 ## Overlapping faults, fixes tried on a copy, and a live pipeline (29 Dec 2026)
 
 - A package names a second fault at another step when that fault has a cause of its own.

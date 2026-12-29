@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from greengap import live
+from greengap import cli, live
 from greengap.run import run_incident
 from greengap.sandbox import apply_diff, try_on_copy
 
@@ -59,3 +59,58 @@ def test_diff_is_tried_on_a_copy():
     assert [t["passed"] for t in try_on_copy(DIFF.format("["), "x.yaml", "a: 1\nb: 2\n")] == [True, False]
     assert [t["passed"] for t in try_on_copy(DIFF.format(3), "x.yaml", "a: 1\nb: 9\n")] == [False]
     assert [t["passed"] for t in try_on_copy(DIFF.format(3), "x.yaml", None)] == [False]
+
+
+def test_a_fix_for_an_unreadable_file_is_kept():
+    broken, tagged = "a: 1\nb: [\n", "a: !Ref z\nb: 2\n"
+    repair = "--- a/x.yaml\n+++ b/x.yaml\n@@ -1,2 +1,2 @@\n a: 1\n-b: [\n+b: 2\n"
+    assert [t["passed"] for t in try_on_copy(repair, "x.yaml", broken)] == [True, True]
+    tag = "--- a/x.yaml\n+++ b/x.yaml\n@@ -1,2 +1,2 @@\n a: !Ref z\n-b: 2\n+b: 3\n"
+    assert [t["passed"] for t in try_on_copy(tag, "x.yaml", tagged)] == [True, True]
+
+
+LAST = "(SELECT MAX(rowid) FROM job_runs)"
+
+
+@pytest.mark.parametrize(
+    "sql,rc,said",
+    [
+        (f"UPDATE job_runs SET status='FAILED', output_count=NULL WHERE rowid={LAST}", 0, "publish_board failed"),
+        (f"UPDATE job_runs SET status='FAILED', output_count=NULL, input_count=NULL WHERE rowid={LAST}", 0, "failed"),
+        (f"UPDATE job_runs SET status='RUNNING', ended_at=NULL, output_count=NULL WHERE rowid={LAST}", 0, "normal"),
+        (f"UPDATE job_runs SET input_count=0, output_count=0 WHERE rowid={LAST}", 0, "read 0 records"),
+        (f"UPDATE job_runs SET status='FAILED', started_at='soon' WHERE rowid={LAST}", 2, "cannot be read"),
+        ("DROP TABLE job_runs", 2, "no such table"),
+    ],
+)
+def test_watch_handles_odd_run_records(tmp_path, capsys, sql, rc, said):
+    path = tmp_path / "platform.db"
+    platform("start", path)
+    with sqlite3.connect(path) as db:
+        db.execute(sql)
+    db.close()
+    try:
+        code = cli.main(["watch", str(path), "--once", "--out", str(tmp_path / "out")])
+    except SystemExit as stop:
+        code = stop.code
+    shown = capsys.readouterr()
+    assert code == rc and said in shown.out + shown.err
+
+
+@pytest.mark.parametrize("seconds", ["0", "-1", "x"])
+def test_watch_interval_is_checked(seconds):
+    with pytest.raises(SystemExit):
+        cli.main(["watch", "x.db", "--every", seconds])
+
+
+def test_a_second_look_leaves_nothing_from_the_first(broken, tmp_path):
+    for text in ("old", None):
+        with sqlite3.connect(broken) as db:
+            db.execute("DELETE FROM job_logs WHERE job = 'ghost'")
+            if text:
+                db.execute("INSERT INTO job_logs VALUES ('2026-01-01T00:00:00Z', 'ghost', 'INFO old')")
+        db.close()
+        reader = live.connect(broken)
+        folder = live.export(reader, live.find_signal(reader), tmp_path / "out")
+        reader.close()
+        assert (folder / "logs" / "ghost.log").exists() is bool(text)

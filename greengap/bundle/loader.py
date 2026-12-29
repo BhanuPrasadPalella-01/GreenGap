@@ -55,7 +55,7 @@ class Bundle:
 def safe_id(text):
     """Incident IDs come from untrusted files and become folder names under out/."""
     cleaned = re.sub(r"[^A-Za-z0-9._\-]+", "_", str(text)).strip("._-")[:80] or "incident"
-    return cleaned + "_" if cleaned.lower() == "decisions" else cleaned
+    return cleaned + "_" if cleaned.lower() in ("decisions", "live") else cleaned
 
 
 def load(folder):

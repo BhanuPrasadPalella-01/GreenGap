@@ -447,3 +447,12 @@ def test_a_plan_never_explains_lost_records(make):
         lineage=SPAN,
     )
     assert verdict["status"] == "real_incident"
+
+
+def test_huge_names_and_counts_do_not_stop_a_run(make):
+    long, huge = "x" * 5000, 10**400
+    runs = [make.run(long, h, 1000, 1000) for h in range(10, 20)] + [make.run(long, 20, 1000, 700)]
+    runs.append(make.run("other", 20, huge, 1))
+    change = {"id": "C", "ts": make.hour(19), "type": "commit", "component": long, "summary": "drop " * 900}
+    cards, verdict = make(runs, [change])
+    assert rules.diagnose(cards, verdict, settings()).hypotheses

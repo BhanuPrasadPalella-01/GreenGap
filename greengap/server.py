@@ -75,7 +75,7 @@ def make_server(out="out", port=8080):
             if len(parts) != 4 or parts[1] != "incident" or parts[3] != "decision":
                 return self._send(404, "text/plain", "not found")
             size = self.headers.get("Content-Length", "")
-            if not size.isdecimal() or int(size) > MAX_BODY:
+            if not size.isdecimal() or len(size) > 9 or int(size) > MAX_BODY:
                 return self._send(413, "text/plain", "the request is too large")
             form = {k: v[0] for k, v in parse_qs(self.rfile.read(int(size)).decode("utf-8", "replace")).items()}
             origin = self.headers.get("Origin")

@@ -308,5 +308,8 @@ def _retry_after(response):
     try:
         return max(float(value), 0.5)
     except ValueError:
-        when = email.utils.parsedate_to_datetime(value).timestamp() if value[:3].isalpha() and "GMT" in value else 0
-        return max(when - time.time(), 0.5) if when else None
+        pass
+    try:
+        return max(email.utils.parsedate_to_datetime(value).timestamp() - time.time(), 0.5)
+    except (ValueError, TypeError, OverflowError):  # neither a number nor a date
+        return None

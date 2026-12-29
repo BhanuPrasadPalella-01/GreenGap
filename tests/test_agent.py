@@ -6,7 +6,7 @@ import httpx
 import pytest
 
 from greengap import cli
-from greengap.agent.llm import Chain, Client, LLMError, Replay, Reply
+from greengap.agent.llm import Chain, Client, LLMError, Replay, Reply, _retry_after
 from greengap.agent.loop import investigate, untrusted
 from greengap.agent.tools import Toolkit
 from greengap.bundle.loader import load
@@ -516,3 +516,8 @@ def test_env_file(tmp_path, monkeypatch):
 
     assert os.environ["GG_NEW"] == "abc" and os.environ["GG_SET"] == "kept"
     monkeypatch.delenv("GG_NEW")
+
+
+@pytest.mark.parametrize("value", ["Mon, 99 Foo 2026 GMT", "soon", "", "9" * 400])
+def test_an_odd_retry_after_is_ignored(value):
+    assert _retry_after(httpx.Response(429, headers={"retry-after": value})) in (None, float("inf"))

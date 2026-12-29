@@ -216,3 +216,8 @@ def test_a_refusing_service_outranks_a_change_that_a_healthy_run_followed(make):
     cards, verdict = make(history(make), [change], lineage=LINEAGE, files={"metrics.csv": metrics})
     named = cause(cards, verdict)
     assert (named.component, named.change_id) == ("fetch", None)
+
+
+@pytest.mark.parametrize("line", ["Dec 31 23:50:00 host fetch", "E1231 23:50:00.1 main.go:3] x"])
+def test_a_line_from_december_fits_an_incident_in_january(line):
+    assert parse_ts(line, parse_ts("2026-01-02T00:00:00Z")) == parse_ts("2025-12-31T23:50:00Z")

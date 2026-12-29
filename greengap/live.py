@@ -4,9 +4,11 @@ The platform keeps its run records, logs, changes, lineage and job files in one 
 mode=ro, so the database itself refuses every write. The incident folder goes to out/live/, never to the platform."""
 
 import json
+import shutil
 import sqlite3
 from datetime import timedelta
 from pathlib import Path
+from statistics import median
 
 from .bundle.loader import safe_id
 from .extractors.common import band, parse_ts
@@ -18,16 +20,21 @@ MIN_BASELINE, TOLERANCE = 5, 0.05
 def connect(path):
     db = sqlite3.connect(f"{Path(path).resolve().as_uri()}?mode=ro", uri=True)
     db.row_factory = sqlite3.Row
+    db.execute("BEGIN")  # every query sees the same moment, also while the platform writes
     return db
 
 
 def find_signal(db):
     """The first job, in the order of its runs, whose latest runs failed or keep a share of records unlike before."""
     runs = {}
-    for row in db.execute("SELECT * FROM job_runs ORDER BY started_at, rowid"):
+    # a run without an end is still going, so its counts say nothing yet
+    for row in db.execute("SELECT * FROM job_runs WHERE ended_at IS NOT NULL ORDER BY started_at, rowid"):
         runs.setdefault(row["job"], []).append(row)
     for job, rows in runs.items():
-        share = [r["output_count"] / r["input_count"] if r["input_count"] else None for r in rows]
+        share = [
+            r["output_count"] / r["input_count"] if r["input_count"] and r["output_count"] is not None else None
+            for r in rows
+        ]
         odd = len(rows)
         while odd > MIN_BASELINE:  # walk back from the latest run to the last normal one
             known = [s for s in share[: odd - 1] if s is not None]
@@ -35,12 +42,15 @@ def find_signal(db):
                 break
             centre, allowed = band(known, 4, TOLERANCE)
             now = share[odd - 1]
-            if rows[odd - 1]["status"] == "SUCCESS" and (now is None or abs(now - centre) <= allowed):
+            # a job that always had input and now reads nothing has a problem, whatever its status says
+            starved = rows[odd - 1]["input_count"] == 0 and median(r["input_count"] or 0 for r in rows[: odd - 1]) > 0
+            fine = now is None or abs(now - centre) <= allowed
+            if rows[odd - 1]["status"] == "SUCCESS" and fine and not starved:
                 break
             odd -= 1
         bad = rows[odd:]
         if bad:
-            read, wrote = sum(r["input_count"] for r in bad), sum(r["output_count"] for r in bad)
+            read, wrote = (sum(r[k] or 0 for r in bad) for k in ("input_count", "output_count"))
             failed = any(r["status"] != "SUCCESS" for r in bad)
             return {
                 "job": job,
@@ -56,9 +66,13 @@ def find_signal(db):
 def export(db, signal, out):
     """Write the platform's records about the last days as an incident folder, and return its path."""
     start, end = parse_ts(signal["first"]), parse_ts(signal["last"])
+    if not start or not end:
+        raise ValueError(f"the runs of {signal['job']} have times that cannot be read")
     name = safe_id(f"LIVE-{start:%Y%m%d-%H%M}")
     root = Path(out) / "live" / "incidents" / name
-    root.mkdir(parents=True, exist_ok=True)
+    if root.exists():  # what an earlier look wrote here must not mix with this one
+        shutil.rmtree(root)
+    root.mkdir(parents=True, mode=0o700)  # this copy is not masked yet
     stamp = lambda ts: ts.strftime("%Y-%m-%dT%H:%M:%SZ")
     manifest = {
         "incident_id": name,
@@ -81,10 +95,15 @@ def export(db, signal, out):
         for r in db.execute("SELECT * FROM job_runs ORDER BY started_at, rowid")
     ]
     _jsonl(root / "runs.jsonl", runs)
+    for f in db.execute("SELECT path, text FROM job_files"):
+        _write(root / "repo_snapshot", f["path"], f["text"])
     changes = []
     for c in db.execute("SELECT * FROM changes ORDER BY ts"):
         entry = {k: c[k] for k in ("id", "ts", "type", "author", "component", "summary")}
-        entry["files"] = json.loads(c["files"] or "[]")
+        try:
+            entry["files"] = json.loads(c["files"] or "[]")
+        except ValueError:  # the diff still names the file
+            entry["files"] = []
         if c["diff"]:
             entry["diff_path"] = f"repo_snapshot/changes/{safe_id(c['id'])}.diff"
             _write(root, entry["diff_path"], c["diff"])
@@ -92,8 +111,6 @@ def export(db, signal, out):
     _jsonl(root / "changes.jsonl", changes)
     edges = [[e["source"], e["target"]] for e in db.execute("SELECT source, target FROM lineage")]
     (root / "lineage.json").write_text(json.dumps({"edges": edges}), encoding="utf-8")
-    for f in db.execute("SELECT path, text FROM job_files"):
-        _write(root, f"repo_snapshot/{f['path']}", f["text"])
     logs = {}
     for line in db.execute("SELECT ts, job, line FROM job_logs ORDER BY ts, rowid"):
         logs.setdefault(safe_id(line["job"]), []).append(f"{line['ts']} {line['line']}")

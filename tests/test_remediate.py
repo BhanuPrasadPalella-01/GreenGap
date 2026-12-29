@@ -575,4 +575,4 @@ def test_reversed_change_carries_its_warnings(make, old, current, warning):
         files=files,
         changes=[change(make, "rewrite where clause and join", files=["clean.sql"], diff_path="repo_snapshot/C1.diff")],
     )[2].remediation.stop_the_leak.diff_note
-    assert "exact reverse" in note and (warning in note if warning else note.endswith("It was not tested."))
+    assert "exact reverse" in note and (warning in note if warning else note.endswith("It was not run."))

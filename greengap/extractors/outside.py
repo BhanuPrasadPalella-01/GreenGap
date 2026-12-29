@@ -11,14 +11,16 @@ EXPLAIN = {
     "expired": "Something that {} needs to sign in or connect has expired",
     "clock": "A clock that {} relies on is wrong",
 }
-PAIR = r"\"?[A-Za-z][\w.\-]*\"?\s*[=:]\s*\d+\b"
-GROUP = re.compile(rf"{PAIR}(?:[,;\s]+{PAIR})+")
-COUNT = re.compile(r"\"?([A-Za-z][\w.\-]*)\"?\s*[=:]\s*(\d+)\b")
-FILE = re.compile(r"(?<![\w/])([A-Za-z]{2,12})[_\-.]\d[\w\-]*\.[a-z]{2,8}(?:\.gz)?\b")
+# names are bounded and start at a word edge, so that a crafted line cannot stall a run
+PAIR = r"\"?(?<![\w.\-])[A-Za-z][\w.\-]{0,80}\"?\s{0,3}[=:]\s{0,3}\d{1,18}\b"
+GROUP = re.compile(rf"{PAIR}(?:[,;\s]{{1,5}}{PAIR})+")
+COUNT = re.compile(r"\"?(?<![\w.\-])([A-Za-z][\w.\-]{0,80})\"?\s{0,3}[=:]\s{0,3}(\d{1,18})\b")
+FILE = re.compile(r"(?<![\w/])([A-Za-z]{2,12})[_\-.]\d[\w\-]{0,80}\.[a-z]{2,8}(?:\.gz)?\b")
 LOST = re.compile(
-    r"(?i)\b(\d+)\s+(?:\w+\s+)?(?:refused|rejected|dropped|skipped|discarded|too late|invalid|set aside|not ok)\b"
+    r"(?i)\b(\d{1,18})\s{1,3}(?:\w{1,40}\s{1,3})?"
+    r"(?:refused|rejected|dropped|skipped|discarded|too late|invalid|set aside|not ok)\b"
 )
-LABEL = re.compile(r"\"?([A-Za-z_]+)\"?\s*[=:]\s*\"?([A-Za-z][\w\-]*)")
+LABEL = re.compile(r"(?<![A-Za-z_])([A-Za-z_]{1,80})\"?\s{0,3}[=:]\s{0,3}\"?([A-Za-z][\w\-]{0,80})")
 
 
 def one_source(bundle, graph, hop, window, config):
@@ -40,7 +42,7 @@ def one_source(bundle, graph, hop, window, config):
             found = []
             for group in GROUP.finditer(line):
                 pairs = [(name, int(n)) for name, n in COUNT.findall(group[0])]
-                lead = re.search(r"([A-Za-z]\w*)\W*$", line[: group.start()])
+                lead = re.search(r"([A-Za-z]\w*)\W*$", line[max(0, group.start() - 100) : group.start()])
                 found.append((("list", lead[1] if lead else ""), pairs))
             counts = [n for _, kind, n in _line_counts(line, config, known, file.path) if kind == category]
             if len(counts) == 1:

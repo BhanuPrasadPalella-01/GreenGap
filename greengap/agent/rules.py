@@ -196,13 +196,27 @@ def _timeline(cards, changes):
     return [{"ts": show(ts), "event": text, "evidence": [i]} for ts, text, i in sorted(events, key=lambda e: e[0])][:25]
 
 
+LIMITS = {"statement": 1500, "mechanism": 1500, "event": 1500, "text": 1500, "from": 500, "to": 500, "component": 200}
+
+
+def _fit(value, key=None):
+    """Cut text to what Diagnosis accepts. Names and summaries come from the incident and can have any length."""
+    if isinstance(value, dict):
+        return {k: _fit(v, k) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_fit(v) for v in value]
+    return value[: LIMITS[key]] if isinstance(value, str) and key in LIMITS else value
+
+
 def _build(hypotheses, cause=None, chain=(), timeline=(), symptoms=()):
     return Diagnosis.model_validate(
-        {
-            "hypotheses": hypotheses,
-            "root_cause": cause,
-            "causal_chain": list(chain),
-            "timeline": list(timeline),
-            "symptoms": list(symptoms),
-        }
+        _fit(
+            {
+                "hypotheses": hypotheses,
+                "root_cause": cause,
+                "causal_chain": list(chain),
+                "timeline": list(timeline),
+                "symptoms": list(symptoms),
+            }
+        )
     )

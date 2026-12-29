@@ -1,4 +1,5 @@
 import argparse
+import contextlib
 import os
 import shlex
 import sqlite3
@@ -26,6 +27,12 @@ def load_env(path=".env"):
                 os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
 
 
+def _seconds(text):
+    if not text.isdecimal() or not 1 <= int(text) <= 86_400:
+        raise argparse.ArgumentTypeError("give a whole number of seconds from 1 to 86400")
+    return int(text)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="greengap", description="Read-only incident investigator for data platforms")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -39,7 +46,7 @@ def main(argv=None):
     serve.add_argument("--port", type=int, default=8080)
     watch = commands.add_parser("watch", help="read a running platform, read-only, and investigate an abnormal signal")
     watch.add_argument("database", help="the platform's SQLite database")
-    watch.add_argument("--every", type=int, default=5, metavar="SECONDS")
+    watch.add_argument("--every", type=_seconds, default=5, metavar="SECONDS")
     watch.add_argument("--once", action="store_true", help="look once and stop")
     watch.add_argument("--provider", choices=["ollama", "gemini", "none"], default="none")
     watch.add_argument("--out", default="out")
@@ -113,12 +120,16 @@ def _watch(args, parser):
     """Look at the platform until something abnormal shows, investigate it, and stop for a person to decide."""
     try:
         while True:
-            db = live.connect(args.database)
             try:
-                signal = live.find_signal(db)
-                folder = live.export(db, signal, args.out) if signal else None
-            finally:
-                db.close()
+                with contextlib.closing(live.connect(args.database)) as db:
+                    signal = live.find_signal(db)
+                    folder = live.export(db, signal, args.out) if signal else None
+            except sqlite3.OperationalError as error:
+                if args.once or "locked" not in str(error):
+                    raise
+                print("The platform is busy. Trying again.", flush=True)
+                time.sleep(args.every)
+                continue
             if folder:
                 print(f"Abnormal signal: {signal['message']}. Read-only copy of the records: {folder}", flush=True)
                 _show(run_incident(folder, args.out, args.provider))
@@ -128,7 +139,7 @@ def _watch(args, parser):
             if args.once:
                 return 0
             time.sleep(args.every)
-    except sqlite3.Error as error:
+    except (sqlite3.Error, ValueError, OSError) as error:
         parser.error(f"cannot read {args.database}: {error}")
     except KeyboardInterrupt:
         return 0

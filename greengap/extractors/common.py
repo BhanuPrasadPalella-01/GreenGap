@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from statistics import median
 
+MAX_COUNT = 10**18
 MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
 ISO = re.compile(
     r"(\d{4})[-/](\d\d)[-/](\d\d)(?:[T _](\d\d):(\d\d)(?::(\d\d)(?:[.,](\d{1,9}))?)?\s?(Z|UTC|[+-]\d\d:?\d\d)?)?"
@@ -27,11 +28,11 @@ def parse_ts(value, reference=None):
     text = str(value)
     try:
         if reference and (m := KLOG.search(text)):
-            return _aware(reference.year, *(int(m[i]) for i in range(1, 6)), 0, "")
+            return _without_year(reference, *(int(m[i]) for i in range(1, 6)))
         if m := NUMERIC.search(text):
             return _day_or_month_first(m, reference)
         if reference and (m := SYSLOG.match(text)):
-            return _aware(reference.year, MONTHS[m[1].lower()], int(m[2]), int(m[3]), int(m[4]), int(m[5]), 0, "")
+            return _without_year(reference, MONTHS[m[1].lower()], *(int(m[i]) for i in range(2, 6)))
         if m := ISO.search(text):
             zone = (m[8] or "").replace("UTC", "Z")
             fraction = (m[7] or "").ljust(6, "0")[:6]
@@ -41,13 +42,24 @@ def parse_ts(value, reference=None):
         if m := EPOCH.search(text):
             return datetime.fromtimestamp(int(m[1]), timezone.utc)
         if reference and (m := SYSLOG.search(text)):
-            return _aware(reference.year, MONTHS[m[1].lower()], int(m[2]), int(m[3]), int(m[4]), int(m[5]), 0, "")
+            return _without_year(reference, MONTHS[m[1].lower()], *(int(m[i]) for i in range(2, 6)))
         if reference and (m := CLOCK.search(text)):
             found = reference.replace(hour=int(m[1]), minute=int(m[2]), second=int(m[3] or 0), microsecond=0)
             return found - timedelta(days=1) if found > reference + timedelta(hours=1) else found
     except (ValueError, KeyError, OverflowError):
         pass
     return None
+
+
+def _without_year(reference, *parts):
+    """The reading nearest to the incident, so that a line from December fits an incident in January."""
+    found = []
+    for year in (reference.year - 1, reference.year, reference.year + 1):
+        try:
+            found.append(_aware(year, *parts, 0, ""))
+        except ValueError:  # 29 February in another year
+            continue
+    return min(found, key=lambda ts: abs(ts - reference), default=None)
 
 
 def _day_or_month_first(m, reference):
@@ -79,9 +91,9 @@ def number(value):
     if isinstance(value, bool) or value is None:
         return None
     if isinstance(value, float):
-        return int(value) if value.is_integer() and value >= 0 else None
+        return int(value) if value.is_integer() and 0 <= value < MAX_COUNT else None
     if isinstance(value, int):
-        return value if value >= 0 else None
+        return value if 0 <= value < MAX_COUNT else None
     text = str(value).strip().replace(",", "").replace("_", "")
     return int(text) if re.fullmatch(r"\d{1,18}", text) else None
 

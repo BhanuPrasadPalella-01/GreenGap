@@ -1,14 +1,11 @@
 """Drafts a fix and a recovery plan. Nothing here is ever applied, and no function here writes a file."""
 
-import ast
 import difflib
-import json
 import math
 import re
 from string import Formatter
 from typing import Annotated, Literal
 
-import yaml
 from pydantic import BaseModel, Field
 
 from .extractors.changes import REVERSIBLE
@@ -16,7 +13,7 @@ from .extractors.common import hunks, plain, show
 from .extractors.counts import DEAD_LETTER, code_about
 from .extractors.freshness import LATENESS
 from .playbook import FixType, playbooks
-from .sandbox import try_on_copy
+from .sandbox import read_problem, try_on_copy
 from .security.injection import scan
 from .verify.claims import support
 
@@ -228,8 +225,7 @@ def _diff(cards, cause, change, fix, summary, kind, values, config, ask):
                 path[1] if path else named,
                 _cut(diff),
                 _masked(
-                    "This is the exact reverse of the recorded change. It was not tested."
-                    + _doubts(diff, edited, config),
+                    "This is the exact reverse of the recorded change. It was not run." + _doubts(diff, edited, config),
                     diff,
                 ),
                 [item.id],
@@ -252,7 +248,7 @@ def _diff(cards, cause, change, fix, summary, kind, values, config, ask):
                     return (
                         _repo_path(file.path),
                         diff,
-                        _masked("Only the limit changes. It was not tested.", diff),
+                        _masked("Only the limit changes. It was not run.", diff),
                         [item.id],
                     )
     files = list(
@@ -435,19 +431,9 @@ def check_edit(edit, file, config, known="", losing=False):
     if losing and len(re.findall(rules["narrowing"], replace, re.I)) > len(re.findall(rules["narrowing"], find, re.I)):
         return None, "records are already going missing, and the model's edit would remove more"
     new = text.replace(find, replace)
-    if _parses(file.path, text) and not _parses(file.path, new):
+    if not read_problem(file.path, text) and read_problem(file.path, new):
         return None, "the file would no longer be valid after the model's edit"
     return make_diff(file.path, file.lines, new.split("\n")), None
-
-
-def _parses(path, text):
-    check = {"py": ast.parse, "json": json.loads, "yaml": yaml.safe_load, "yml": yaml.safe_load}.get(
-        path.lower().rsplit(".", 1)[-1]
-    )
-    try:
-        return bool(check) and (check(text), True)[1]
-    except (ValueError, SyntaxError, RecursionError, MemoryError, yaml.YAMLError):
-        return False
 
 
 # --- recovery

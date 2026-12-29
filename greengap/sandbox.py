@@ -12,8 +12,9 @@ from .extractors.common import hunks
 PARSERS = {
     "py": ast.parse,
     "json": json.loads,
-    "yaml": lambda text: list(yaml.safe_load_all(text)),
-    "yml": lambda text: list(yaml.safe_load_all(text)),
+    # compose checks the syntax without building values, so a tag such as !Ref is fine
+    "yaml": lambda text: list(yaml.compose_all(text, yaml.SafeLoader)),
+    "yml": lambda text: list(yaml.compose_all(text, yaml.SafeLoader)),
     "toml": tomllib.loads,
 }
 
@@ -37,14 +38,15 @@ def try_on_copy(diff, path, text):
     if after is None:
         return [_result("applies", False, f"The diff does not fit the current {path}.")]
     results = [_result("applies", True, f"The diff fits the current {path} in exactly one place.")]
-    parse = PARSERS.get(path.lower().rsplit(".", 1)[-1])
-    if parse:
-        problem = _problem(parse, after)
-        results.append(
-            _result("valid", not problem, problem or "The file can still be read after the change.")
-            if not _problem(parse, text)
-            else _result("valid", False, "The current file cannot be read, so the change could not be checked.")
-        )
+    if path.lower().rsplit(".", 1)[-1] not in PARSERS:
+        return results
+    before, problem = read_problem(path, text), read_problem(path, after)
+    if before and problem:  # a template, for example, which this parser never could read
+        results[0]["detail"] += " Its syntax was not checked, because the current file cannot be read either."
+    elif problem:
+        results.append(_result("valid", False, f"The file could not be read after the change: {problem}"))
+    else:
+        results.append(_result("valid", True, "The file can be read after the change."))
     return results
 
 
@@ -52,9 +54,10 @@ def _result(check, passed, detail):
     return {"check": check, "passed": passed, "detail": detail}
 
 
-def _problem(parse, text):
+def read_problem(path, text):
+    """Why the text is not valid for the type of its file, or None. An unknown type has no problem."""
     try:
-        parse(text)
+        PARSERS.get(path.lower().rsplit(".", 1)[-1], str)(text)
     except (ValueError, SyntaxError, RecursionError, MemoryError, yaml.YAMLError) as error:
-        return f"The file could not be read after the change: {str(error).splitlines()[0][:160]}"
+        return (str(error).splitlines() or [type(error).__name__])[0][:160]
     return None

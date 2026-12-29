@@ -373,9 +373,10 @@ def test_forged_or_incomplete_posts_record_nothing(site, out, fields, headers, s
     )
 
 
-def test_a_length_that_is_not_a_number_gets_an_answer(site):
+@pytest.mark.parametrize("length", ["\u00b2", "9" * 5000])  # isdigit() accepts the first, int() refuses both
+def test_a_length_that_is_not_a_number_gets_an_answer(site, length):
     connection = http.client.HTTPConnection("127.0.0.1", site.base_url.port, timeout=5)
-    connection.request("POST", POST, headers={"Content-Length": "\u00b2"})  # str.isdigit accepts this, int() does not
+    connection.request("POST", POST, headers={"Content-Length": length})
     assert connection.getresponse().status == 413
     connection.close()
 
