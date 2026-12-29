@@ -40,6 +40,9 @@ def main(argv=None):
     run.add_argument("path")
     run.add_argument("--provider", choices=["ollama", "gemini", "none"], help="default: agent.provider in config.yaml")
     run.add_argument("--replay", metavar="TRACE", help="play back the model replies recorded in a trace.jsonl")
+    run.add_argument(
+        "--quick", action="store_true", help="rules first; the model only reads changes that the rules leave open"
+    )
     run.add_argument("--out", default="out")
     serve = commands.add_parser("serve", help="show the reports on this computer and record decisions")
     serve.add_argument("--out", default="out")
@@ -74,7 +77,7 @@ def main(argv=None):
         parser.error(str(error))
     for folder in incidents:
         try:
-            r = run_incident(folder, args.out, args.provider, args.replay)
+            r = run_incident(folder, args.out, args.provider, args.replay, quick=args.quick)
         except Exception as error:  # one broken incident must not stop the others
             failed += 1
             print(

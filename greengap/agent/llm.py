@@ -278,6 +278,7 @@ class Replay:
             )
         except (OSError, TypeError, ValueError, KeyError, StopIteration) as error:
             raise LLMError(f"cannot replay {path}: {type(error).__name__}") from None
+        self.quick = bool(start.get("quick"))
         if not self._replies:
             raise LLMError(f"cannot replay {path}: it holds no model replies")
         self.name, self.model, self.context, self.switches = "replay", self.recorded["model"], None, []

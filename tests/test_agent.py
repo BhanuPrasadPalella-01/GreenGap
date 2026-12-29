@@ -496,7 +496,7 @@ def test_cli_runs_a_folder_and_survives_a_broken_incident(tmp_path, monkeypatch,
     monkeypatch.chdir(tmp_path)
     shutil.copytree(LEVEL1, tmp_path / "in")
     monkeypatch.setattr(
-        "greengap.cli.run_incident", lambda f, *a: 1 / 0 if f.name == "permissions" else run_incident(f, *a)
+        "greengap.cli.run_incident", lambda f, *a, **k: 1 / 0 if f.name == "permissions" else run_incident(f, *a, **k)
     )
     assert cli.main(["run", "in", "--provider", "none"]) == 1
     shown = capsys.readouterr()

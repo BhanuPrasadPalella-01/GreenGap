@@ -820,7 +820,8 @@
         "decided_by": {
           "enum": [
             "model",
-            "rules"
+            "rules",
+            "rules and model"
           ],
           "title": "Decided By",
           "type": "string"

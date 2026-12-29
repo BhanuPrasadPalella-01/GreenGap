@@ -141,6 +141,9 @@ def _other_faults(cards, config):
             change, text = here[0], f"change {here[0]['id']}: {here[0]['summary'][:200]} ({here[0]['reason'][:300]})"
         elif source and not (cards.one_source and cards.one_source["value"] == source["value"]):
             change, text = None, source["text"]
+        elif hop.status == "zero_output_job_failed" and first.status != hop.status and hop.n_in:
+            # it got records from the first fault and still failed, which missing or extra records rarely explain
+            change, text = None, "not established. Check it apart from the first fault"
         else:
             continue
         ids = [

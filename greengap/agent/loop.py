@@ -16,7 +16,7 @@ from ..tools.proxy import ToolProxy
 from ..triage import classify
 from ..verify import claims, guards
 from ..verify.confidence import rate
-from . import rules
+from . import judge, rules
 from .diagnosis import parse, schema
 from .llm import LLMError
 from .tools import Toolkit
@@ -59,11 +59,15 @@ def untrusted(source, text):
     return f'<untrusted_data source="{re.sub(chr(34), "", source)}">\n{text}\n</untrusted_data>'
 
 
-def investigate(cards, triage, llm, trace, config):
+def investigate(cards, triage, llm, trace, config, quick=False):
     run = _Run(cards, triage, llm, trace, config)
     started = time.monotonic()
-    answer, note = run.ask() if llm else (None, "the model is switched off")
-    decided_by = "model" if answer else "rules"
+    judged = None
+    if llm and quick:
+        answer, (judged, note) = None, run.judge()
+    else:
+        answer, note = run.ask() if llm else (None, "the model is switched off")
+    decided_by = "model" if answer else "rules and model" if judged else "rules"
     if not answer:
         trace.log("rules_used", reason=note)
         original = rules.diagnose(cards, triage, config)
@@ -134,6 +138,24 @@ class _Run:
         self.deadline = time.monotonic() + self.budget["max_seconds"]
         self.llm_calls = self.tokens_in = self.tokens_out = 0
         self.loopbacks, self.statuses, self.asked, self.messages, self.sent = [], {}, set(), [], 0
+
+    # --- one question for each open change
+
+    def judge(self):
+        """Return (the ID of the change that the model connected to the fault or None, a note)."""
+        if self.triage["status"] != "real_incident":
+            return None, "the rules settled it without the model"
+
+        def ask(facts):
+            wrapped = {k: untrusted(k, v) for k, v in facts.items()}
+            self.messages, self.sent = [{"role": "user", "content": prompt("judge", **wrapped)}], 0
+            return self._chat(None, judge.SCHEMA).text
+
+        try:
+            return judge.judge(ask, self.cards, self.config)
+        except LLMError as error:
+            self.trace.log("llm_error", error=str(error))
+            return None, f"the model could not be used: {error}"
 
     # --- the conversation
 

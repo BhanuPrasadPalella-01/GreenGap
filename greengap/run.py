@@ -18,7 +18,7 @@ from .trace import Trace
 from .triage import triage
 
 
-def run_incident(folder, out="out", provider=None, replay_from=None, config=None):
+def run_incident(folder, out="out", provider=None, replay_from=None, config=None, quick=False):
     config, started = config or settings(), time.monotonic()
     provider = "replay" if replay_from else provider or config["agent"]["provider"]
     llm, problem = None, None
@@ -35,6 +35,7 @@ def run_incident(folder, out="out", provider=None, replay_from=None, config=None
     target = (
         Path(out) / bundle.incident_id / ("replay" if provider == "replay" else "")
     )  # a replay never overwrites its recording
+    quick = getattr(llm, "quick", quick)  # a replay goes the way that was recorded
     trace = Trace(bundle.masker, target)
     trace.log(
         "run_start",
@@ -44,13 +45,14 @@ def run_incident(folder, out="out", provider=None, replay_from=None, config=None
         provider=provider,
         model=llm.model if llm else None,
         version=__version__,
+        quick=quick,
     )
     if problem:
         trace.log("llm_error", error=problem)
     cards = build_cards(bundle, config)
     verdict = triage(cards, config)
     trace.log("triage", **verdict)
-    outcome = investigate(cards, verdict, llm, trace, config)
+    outcome = investigate(cards, verdict, llm, trace, config, quick)
     if problem:
         outcome.model_note = f"the model could not be used: {problem}"
     after = hash_bundle(folder)

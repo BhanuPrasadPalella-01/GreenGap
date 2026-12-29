@@ -28,7 +28,7 @@ class Run(Strict):
     seed: int | None
     reasoning_effort: str | None
     prompt_versions: dict[str, int | str]
-    decided_by: Literal["model", "rules"]
+    decided_by: Literal["model", "rules", "rules and model"]
     note: str
     provider_switches: list[str]
     recorded: dict | None

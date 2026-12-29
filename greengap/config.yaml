@@ -100,6 +100,7 @@ outside:
 agent:
   provider: ollama           # ollama, gemini, replay or none. Nothing leaves the machine unless gemini is chosen.
   max_llm_calls: 25
+  max_judged_changes: 4      # with --quick, the model judges at most this many open changes
   max_tool_calls: 40
   max_total_tokens: 250000
   max_seconds: 600

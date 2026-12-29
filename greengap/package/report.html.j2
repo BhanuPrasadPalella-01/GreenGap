@@ -199,7 +199,7 @@
 </details>
 
 <details id="proof" open><summary>Run details and read-only proof <span class="about">Shows that nothing was changed</span></summary>
-<p>Decided by {{ "the model " ~ p.run.model if p.run.decided_by == "model" else "fixed rules" }}{{ ", because " ~ p.run.note if p.run.note }}. Mode: {{ p.run.mode|words }}. Provider: {{ p.run.provider }}.</p>
+<p>Decided by {{ "the model " ~ p.run.model if p.run.decided_by == "model" else "fixed rules, with the model " ~ p.run.model ~ " reading the change" if p.run.decided_by == "rules and model" else "fixed rules" }}{{ ", because " ~ p.run.note if p.run.note }}. Mode: {{ p.run.mode|words }}. Provider: {{ p.run.provider }}.</p>
 {% for x in p.run.provider_switches %}<p>{{ x }}</p>{% endfor %}
 <p>{{ p.usage.llm_calls }} model calls, {{ p.usage.tool_calls }} tool calls, {{ p.usage.tokens_in|count }} tokens in, {{ p.usage.tokens_out|count }} tokens out, {{ p.usage.wall_clock_s }} seconds.</p>
 <p>Incident files {{ "unchanged" if p.readonly_proof.unchanged else "CHANGED" }}. Hash before: <code>{{ p.readonly_proof.bundle_hash_before }}</code>. After: <code>{{ p.readonly_proof.bundle_hash_after }}</code>.</p>
