@@ -174,7 +174,9 @@ def _line_counts(line, config, known, path):
             pairs = [(count_kind(k, config["count_words"]), number(v)) for k, v in data.items()]
             return [(stage, kind, n) for kind, n in pairs if kind and n is not None]
 
-    named = next((k for k in sorted(known, key=lambda k: -len(k)) if mentions(re.sub(r"\S+=\S+", " ", line), k)), None)
+    named = next(
+        (k for k in sorted(known, key=lambda k: -len(k)) if mentions(re.sub(r"(?<!\S)[^\s=]+=\S+", " ", line), k)), None
+    )
     tokens = list(TOKEN.finditer(line))
     stage, found, pending = None, [], None
     for m in tokens:

@@ -15,6 +15,7 @@ Fixed after the fourth set, with its incidents in view (now 14 right, 3 stopped,
 - A table of closing days in the repository can explain a low volume.
 - An edited number is linked to the metric of the same name, such as `maxReplicas` and the number of replicas.
 - A release without a diff is judged by the edit of the commit that it names.
+- A very long log line without spaces is read about ten times faster.
 
 ## Defects found in an audit (29 Dec 2026)
 
