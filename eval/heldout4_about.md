@@ -1,4 +1,4 @@
-A separate Claude helper wrote these 18 incidents on 29 December 2026. It was told not to open the engine, and it reported that it had not. The files were frozen before the first run, with hashes in `eval/heldout4.sha256`.
+A separate AI helper wrote these 18 incidents on 29 December 2026. It was told not to open the engine, and it reported that it had not. The files were frozen before the first run, with hashes in `eval/heldout4.sha256`.
 
 The first score, with the engine at commit `588e608`, was 9 of 18, both with the rules alone and with `--quick`. This set is easier than the third one: the engine from before all fixes (`cb2a246`, which has the same engine as `5fd10c2`) also got 9, and so did `3d60a72` and `4a2e230`. The work on earlier sets therefore did not raise the score here either.
 

@@ -131,7 +131,7 @@ The generator writes 30 scenarios: all nine classes, false alarms, planted instr
 - Three incidents run three times each gave the same conclusion every time.
 - On 300 more generated incidents, the rules got 290 right, stopped on 10 and got none wrong.
 
-The engine was improved between the first and final scores, on incidents by the same author. These are results on known problems. Separate Claude helpers that were not shown the engine wrote six held-out sets. These are the first runs:
+The engine was improved between the first and final scores, on incidents by the same author. These are results on known problems. Separate AI helpers that were not shown the engine wrote six held-out sets. These are the first runs:
 
 | Held-out | Right | Stopped | Wrong |
 |---|---|---|---|

@@ -12,4 +12,4 @@ Traces and token and tool-call totals are saved in `traces/`.
 
 **Next:** dependency tracing, metrics tools, hidden-incident testing, Level 2 approval package.
 
-**AI assistance:** initial code and sample incidents were drafted with Claude (Anthropic).
+**AI assistance:** initial code and sample incidents were drafted with an AI assistant, named in `USAGE_DECLARATION.md`.

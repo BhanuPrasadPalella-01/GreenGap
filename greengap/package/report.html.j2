@@ -11,7 +11,7 @@
 </head>
 <body>
 <nav class="bar" aria-label="Report sections">
-{% if token %}<a class="brand" href="/">&larr; All incidents</a>{% else %}<b class="brand">GreenGap</b>{% endif %}
+{% if token %}<a class="brand" href="/"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>All incidents</a>{% else %}<b class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>GreenGap</b>{% endif %}
 
 <a href="#top">Summary</a><a href="#fix">Fix</a><a href="#confidence">Confidence</a><a href="#open">Open points</a><a href="#hypotheses">Hypotheses</a><a href="#timeline">Timeline</a><a href="#changes">Changes</a><a href="#ledger">Record counts</a><a href="#evidence">Evidence</a><a href="#proof">Read-only proof</a>
 {% if following %}<a class="next" href="/incident/{{ following }}/">Next to decide: {{ following }} &rarr;</a>{% endif %}
@@ -28,17 +28,22 @@
 {% if not p.readonly_proof.unchanged or p.readonly_proof.attempted_writes %}
 <div class="flags" role="alert"><b>Warning:</b> {{ "the incident files changed during the run. " if not p.readonly_proof.unchanged }}{{ "The model asked for an action that is not allowed, and it was blocked. " if p.readonly_proof.attempted_writes }}<a href="#proof">Details</a></div>
 {% endif %}
+<header class="hero">
+<div class="top"><b>{{ p.incident_id }}</b>
+{% if s.is_real_incident is none %}<span class="status unclear">? Not clear if real</span>{% elif s.is_real_incident %}<span class="status real">&#9650; Real incident</span>{% else %}<span class="status false">&#10003; False alarm</span>{% endif %}</div>
+<h1>{{ s.one_line }}</h1>
 <div class="facts">
-<b>{{ p.incident_id }}</b>
-{% if s.is_real_incident is none %}<span class="status unclear">? Not clear if real</span>{% elif s.is_real_incident %}<span class="status real">&#9650; Real incident</span>{% else %}<span class="status false">&#10003; False alarm</span>{% endif %}
-
-<span>Severity <b>{{ s.severity }}</b></span>
-<span>Failure domain <b>{{ s.failure_domain|words }}</b></span>
-{% if s.first_affected_component %}<span>First affected <b>{{ s.first_affected_component }}</b></span>{% endif %}
-
-<span>Confidence <b>{{ d.confidence }}</b> <a href="#confidence">why</a></span>
+<div><span>Severity</span><b>{{ s.severity }}</b></div>
+<div><span>Failure domain</span><b>{{ s.failure_domain|words }}</b></div>
+{% if s.first_affected_component %}<div><span>First affected</span><b>{{ s.first_affected_component }}</b></div>{% endif %}
+<div><span>Confidence (<a href="#confidence">why</a>)</span><b>{{ d.confidence }}</b></div>
 </div>
-<h1 class="clamp2">{{ s.one_line }}</h1>
+</header>
+{% if hops.shown %}
+<div class="card flow" role="group" aria-label="Pipeline steps">
+{% for h in hops.shown %}<div class="node {{ "done" if h.status in ("balanced", "not_applicable") else "open" if h.status == "unknown" else "fault" }}">{{ h.name }}<small>{{ "records balance" if h.status == "balanced" else "nothing to compare" if h.status == "not_applicable" else "not known" if h.status == "unknown" else "fault here" }}</small></div>
+{% endfor %}</div>
+{% endif %}
 <div class="grid">
 <div class="card">
 <h2><i class="num">1</i> {% if waterfall %}Records through {{ waterfall.name }}, {{ waterfall.runs }} {{ "affected " if p.ledger.first_divergent_hop }}run(s){% else %}Record counts{% endif %}</h2>
@@ -51,9 +56,7 @@
 {% else %}
 <p>The incident data holds no record counts, so a loss of records can neither be shown nor ruled out.</p>
 {% endif %}
-{% if hops.shown %}
-<p class="hops clamp1">{% for h in hops.shown %}{{ " → " if not loop.first }}{% if h.status in ("balanced", "not_applicable") %}<span class="soft">{{ h.name }} &#10003;</span>{% elif h.status == "unknown" %}<span class="soft">{{ h.name }} ?</span>{% else %}<b>{{ h.name }} &#10007;</b>{% endif %}{% endfor %}{% if hops.hidden %} <span class="soft">and {{ hops.hidden }} more</span>{% endif %} <a href="#ledger">All counts</a></p>
-{% endif %}
+<p><a href="#ledger">All counts</a>{% if hops.hidden %} <span class="soft">({{ hops.hidden }} more step(s))</span>{% endif %}</p>
 </div>
 <div class="card">
 <h2><i class="num">2</i> Recent changes</h2>

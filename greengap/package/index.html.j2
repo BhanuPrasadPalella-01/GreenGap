@@ -3,10 +3,13 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GreenGap incidents</title><style>{% include "style.css" %}</style></head>
 <body>
-<nav class="bar" aria-label="Page"><b class="brand">GreenGap</b>{% for g in groups %}<a href="#{{ g.id }}">{{ g.title }} ({{ g.rows|length }})</a>{% endfor %}</nav>
+<nav class="bar" aria-label="Page"><b class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>GreenGap</b>{% for g in groups %}<a href="#{{ g.id }}">{{ g.title }} ({{ g.rows|length }})</a>{% endfor %}</nav>
 <main>
-<h1 class="big">Incident reports</h1>
+<header class="hero">
+<h1 class="big">Find the gap. Prove the cause.</h1>
 <p class="lead">GreenGap reads the files of a data incident, finds where records went missing and why, and drafts a fix. A person decides. It never changes anything itself.</p>
+{% if groups %}<div class="tiles"><div><b>{{ groups|map(attribute="rows")|map("length")|sum }}</b><span>incidents read</span></div>{% for g in groups %}<div><b>{{ g.rows|length }}</b><span>{{ g.title }}</span></div>{% endfor %}</div>{% endif %}
+</header>
 {% if groups %}
 <div class="grid">
 <div class="card">

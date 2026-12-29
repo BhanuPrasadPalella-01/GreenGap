@@ -2,7 +2,7 @@
 
 Written by `eval/score.py`. Do not edit by hand.
 
-A separate Claude helper wrote these 12 incidents on 29 December 2026, because no teammate had written a set. It was given the file format, three practice incidents as examples and the list of failure classes. It was told not to open the engine, and it reported that it had not. It still comes from the same family of models that wrote the engine, so this is a weaker test than incidents from a person.
+A separate AI helper wrote these 12 incidents on 29 December 2026, because no teammate had written a set. It was given the file format, three practice incidents as examples and the list of failure classes. It was told not to open the engine, and it reported that it had not. It still comes from the same family of models that wrote the engine, so this is a weaker test than incidents from a person.
 
 The incidents and answers were frozen before the first run, and their hashes are in `eval/heldout.sha256`. The engine was at commit `5fd10c2`. These are the first and only scores, and nothing in the engine was changed for them. `eval/results.md` explains "right", "stopped" and "wrong".
 

@@ -2,7 +2,7 @@
 
 Written by `eval/score.py`. Do not edit by hand.
 
-A separate Claude helper wrote these 18 incidents on 29 December 2026, after the engine had been improved twice on earlier held-out sets. It was told not to open the engine, and it reported that it had not. The set has two incidents with overlapping faults, one unknown class, false alarms and cases that cannot be decided. The files were frozen before the first run, with hashes in `eval/heldout3.sha256`.
+A separate AI helper wrote these 18 incidents on 29 December 2026, after the engine had been improved twice on earlier held-out sets. It was told not to open the engine, and it reported that it had not. The set has two incidents with overlapping faults, one unknown class, false alarms and cases that cannot be decided. The files were frozen before the first run, with hashes in `eval/heldout3.sha256`.
 
 The first score, with the engine at commit `1a52a76`, was 5 of 18. The two earlier engines were run on the same incidents: `5fd10c2`, from before any fixes, got 5, and `3d60a72` got 6. The engine that had just been improved on 24 earlier held-out incidents was therefore no better at reaching the right conclusion on new ones. It placed more incidents in the right failure class (6 of 12, against 2 and 4), but it left open two false alarms that the first engine had closed.
 

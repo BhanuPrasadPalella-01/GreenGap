@@ -37,6 +37,8 @@ Each incident has a cap of 25 model calls, 40 tool calls, 250,000 tokens and 10 
 
 pydantic (MIT), PyYAML (MIT), httpx (BSD), Jinja2 (BSD), and pytest (MIT) for the tests.
 
-## AI tools used to build this
+## Who did what
 
-Claude Code with Claude Opus 5.6 wrote the Level 2 code, tests, practice incidents and documents, directed by the team. A separate Claude helper, which was not shown the engine, wrote the first 12 held-out incidents, and helpers of the same kind wrote the 12 and 18 of the later sets. GreenGap does not use Claude when it runs.
+The team chose the problem and the approach, submitted Level 1, and made the main decisions for Level 2: a free model that runs on a laptop, read-only access, a person who approves every fix, and testing on incidents that the engine had not seen. The team also set the order of the work and decided what was published.
+
+AI tools did much of the building. Claude Code with Claude Opus 5.6 wrote the Level 2 code, tests, practice incidents and documents, directed by the team. Separate Claude helpers, which were not shown the engine, wrote the six held-out sets. Level 1 started from code and sample incidents drafted with Claude. GreenGap does not use Claude when it runs.

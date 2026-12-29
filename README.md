@@ -65,7 +65,7 @@ It is plain Python 3.11 without an agent framework. It uses pydantic to validate
 | `tests/` | Automated tests |
 | `incidents/` | 30 generated practice incidents |
 | `eval/` | The scorer and the results |
-| `out/` | Packages and traces from all scored runs. See one set with `./run.sh serve --out out/practice` |
+| `out/` | Packages and traces from the scored runs. `first_live/` and `interrupted/` keep only the traces and usage of older runs. See one set with `./run.sh serve --out out/practice` |
 | `heldout/`, `heldout2/`, `heldout3/`, `heldout4/`, `heldout5/`, `heldout6/` | 80 incidents written by separate helpers that were not shown the engine |
 | `scripts/` | The incident generator, the small live pipeline and the usage report |
 | `docs/` | Running, design, decisions, security, and how to add a failure class |
@@ -154,7 +154,7 @@ In the final live practice run, all 13 answers with High confidence were right, 
 Read these figures with care:
 
 - The same author wrote the engine and the practice incidents, and the engine was improved after its first scores. The figures do not predict results on other incidents.
-- The held-out score is much lower, and it is the better guide to new incidents. Separate Claude helpers that were not shown the engine wrote those sets, not a person.
+- The held-out score is much lower, and it is the better guide to new incidents. Separate AI helpers that were not shown the engine wrote those sets, not a person.
 - We fixed general gaps after each set. The fixes solved the incidents we had seen, but up to set 4 they did not raise the score on the next one: the engine from before all fixes also got 5 right on set 3 and 9 on set 4, which is an easier set. On set 6 they did, from 3 to 7 of 12, which is one small set. We expect about the same on new incidents: a right conclusion in 3 or 4 of 10, and otherwise mostly a stop with the changes to check first.
 - After the last fixes, the rules get 30 of 30 on practice, and 12, 12, 10 (of 18), 14 (of 18), 4 (of 8) and 8 (of 12) on the held-out sets, with 1 wrong in each of sets 3, 4 and 5. These incidents were in view, so the figures are not a fair test.
 - The local model has not made the diagnosis more accurate than the rules. On set 1 it was wrong in two more incidents. On set 2 it got one more right and one more wrong. With `--quick` it added no right conclusion on sets 4 to 6, and on set 5 it blamed a renamed variable. Code now sets such renames aside.

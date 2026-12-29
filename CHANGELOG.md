@@ -1,5 +1,11 @@
 # Changelog
 
+## New look for the reports (29 Dec 2026)
+
+- The report opens with a headline panel and a row of pipeline steps that marks where the fault is. The list page shows the totals first.
+- Saved reports were redrawn from the same packages. No result changed.
+- Reports and packages of the first live run and of interrupted runs were removed. Their traces and usage stay, because the usage table counts them.
+
 ## File coverage and time limit (29 Dec 2026)
 
 - The package lists every file with whether it was read in full. A file with invalid characters was counted as read before. Files that were not read in full limit confidence to Medium.
@@ -87,7 +93,7 @@ The rules now get all 12 incidents of the first held-out set right. That figure 
 
 ## First held-out score (29 Dec 2026)
 
-12 incidents written by a separate Claude helper that was not shown the engine. Live model: 3 right, 6 stopped without a cause, 3 wrong. Rules only: 3 right, 8 stopped, 1 wrong. The engine did not change. The tables and reasons are in `eval/heldout.md`.
+12 incidents written by a separate AI helper that was not shown the engine. Live model: 3 right, 6 stopped without a cause, 3 wrong. Rules only: 3 right, 8 stopped, 1 wrong. The engine did not change. The tables and reasons are in `eval/heldout.md`.
 
 ## Repository clean-up (29 Dec 2026)
 
